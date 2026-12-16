@@ -15,17 +15,19 @@ function Skill20122:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.baozhaDelay = 1.083
-    self.showFindDelay = 1.5
-    self.hideFindDelay = 3.75
-    self.moveLaohuDelay = 2.75
-    self.moveSpd = 6
-    self.laohu_stayTime = 0.2
+    self.skill_base:WhenReady(function()
+        self.baozhaDelay = 1.083
+        self.showFindDelay = 1.5
+        self.hideFindDelay = 3.75
+        self.moveLaohuDelay = 2.75
+        self.moveSpd = 6
+        self.laohu_stayTime = 0.2
 
-    self.go_laohu = self.skill_base:FindChildObject("Act/laohu")
-    self.go_find = self.skill_base:FindChildObject("Act/find")
-    self.go_baozha = self.skill_base:FindChildObject("Act/1")
+        self.go_laohu = self.skill_base:FindChildObject("Act/laohu")
+        self.go_find = self.skill_base:FindChildObject("Act/find")
+        self.go_baozha = self.skill_base:FindChildObject("Act/1")
 
+    end)
     return self
 end
 

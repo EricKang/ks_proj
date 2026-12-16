@@ -15,11 +15,13 @@ function Skill20012:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.go_zhixiang = self.skill_base:FindChildObject("Act/zhixiang")
-    self.back_delay = 1.5
+    self.skill_base:WhenReady(function()
+        self.go_zhixiang = self.skill_base:FindChildObject("Act/zhixiang")
+        self.back_delay = 1.5
 
-    self.uc = nil
+        self.uc = nil
 
+    end)
     return self
 end
 

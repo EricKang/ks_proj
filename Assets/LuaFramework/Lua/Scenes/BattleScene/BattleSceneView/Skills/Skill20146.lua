@@ -15,11 +15,13 @@ function Skill20146:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.RushDelay = 0.3
-    self.ShowDelay = 1.5
+    self.skill_base:WhenReady(function()
+        self.RushDelay = 0.3
+        self.ShowDelay = 1.5
 
-    self.go_SkillWorld = self.skill_base:FindChildObject("Act/enemy")
+        self.go_SkillWorld = self.skill_base:FindChildObject("Act/enemy")
 
+    end)
     return self
 end
 

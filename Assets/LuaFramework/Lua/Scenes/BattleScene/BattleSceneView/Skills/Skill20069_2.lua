@@ -15,10 +15,12 @@ function Skill20069_2:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.go_zuo= self.skill_base:FindChildObject("Act/you")
-    self.go_shang= self.skill_base:FindChildObject("Act/shang")
-    self.go_xia= self.skill_base:FindChildObject("Act/xia")
+    self.skill_base:WhenReady(function()
+        self.go_zuo= self.skill_base:FindChildObject("Act/you")
+        self.go_shang= self.skill_base:FindChildObject("Act/shang")
+        self.go_xia= self.skill_base:FindChildObject("Act/xia")
 
+    end)
     return self
 end
 

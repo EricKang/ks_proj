@@ -51,91 +51,65 @@ function SkillBase:New(pms, concreteSkill)
     self.concreteSkill = concreteSkill
 
     --logError(filename)
-    local _go = nil
-    local loadSuccess = function(go, fileName)
-        go:SetActive(true)
-        _go = go
-        BattleUsed[fileName] = go
-    end
+    self.isReady = false
+    self.readyCallbacks = {}
 
-
-    --场外机枪塔
-    if self.heroid==42001 then
-        --上边
-        if self.hero.bhlogic.y <0 then
-            filename=filename.."_xia"
-        --下边
-        elseif self.hero.bhlogic.y >= self.hero.bhlogic.tileManager.gridy  then
-            filename=filename.."_shang"
-        --左右两边
+    -- Turret variants and skin fallback are selected from the Addressables catalog.
+    if self.heroid == 42001 then
+        if self.hero.bhlogic.y < 0 then
+            filename = filename .. "_xia"
+        elseif self.hero.bhlogic.y >= self.hero.bhlogic.tileManager.gridy then
+            filename = filename .. "_shang"
         else
-            filename=filename.."_you"
+            filename = filename .. "_you"
         end
         self.isTileeffect = true
     end
-
-    local loadSkillFile = function(fileName, onfaild)
-        if BattlePreLoad[fileName] then
-            loadSuccess(BattlePreLoad[fileName], fileName)
-        elseif BattleUsed[fileName] then
-            loadSuccess(BattleUsed[fileName], fileName)
-        else
-            LuaResManager:loadSkillPrefab(
-                fileName,
-                function(_prefab)
-                    if _prefab then
-                        local go = newObject(_prefab)
-                        -- GameObject.DontDestroyOnLoad(go);
-                        go:SetActive(false)
-                        loadSuccess(go, fileName)
-                    else
-                        if onfaild then
-                            onfaild()
-                        end
-                    end
-                end
-            )
-        end
+    if skinId ~= nil and tonumber(skinId) ~= 0 and effectExists("skill", filename .. "_" .. skinId) then
+        filename = filename .. "_" .. skinId
     end
 
-
-
-
-    if skinId ~= nil and tonumber(skinId) ~= 0 then
-        loadSkillFile(filename.."_"..skinId, function()
-            loadSkillFile(filename)
-        end)
-    else
-        loadSkillFile(filename)
+    local root = BattlePreLoad[filename] or BattleUsed[filename]
+    if root == nil then root = newEffect("skill", filename) end
+    BattleUsed[filename] = root
+    root:SetActive(true)
+    local effect_parent = hero.gameObject.transform
+    if self.isTileeffect then
+        effect_parent = hero.bhlogic:getMyTile().view.transform
     end
+    root.transform:SetParent(effect_parent)
+    root.transform.localScale = Vector3.one
+    root.transform.localPosition = Vector3.zero
+    if self.SkillId == 32001 then root.transform.localPosition = Vector3(1.36, 0.41, 0) end
+    self._go = root
+    self.gameObject = root
+    self.transform = root.transform
+    self._transform = root.transform
 
-    if _go then
-        local effect_parent = hero.gameObject.transform
-        if self.isTileeffect then
-            local tile_view = hero.bhlogic:getMyTile()
-            tile_view = tile_view.view;
-            effect_parent = tile_view.transform
-        end
-        _go.transform:SetParent(effect_parent)
-        _go.transform.localScale = Vector3(1, 1, 1)
-        _go.transform.localPosition = Vector3.zero
-        if self.SkillId == 32001 then
-            _go.transform.localPosition = Vector3(1.36,0.41,0)
-        end
-
-        self._go = _go
-        self.gameObject = _go
-        self.transform = _go.transform
-        self._transform = _go.transform
-
-        self.skill_fx = SkillFx:New(self.transform, self)
-    end
-
+    whenEffectReady(root, function(stableRoot, effectObject)
+        self.effectTransform = effectObject.transform
+        self.skill_fx = SkillFx:New(self.effectTransform, self)
+        self.isReady = true
+        local callbacks = self.readyCallbacks
+        self.readyCallbacks = {}
+        for _, callback in ipairs(callbacks) do callback(self) end
+    end, function(stableRoot, message)
+        self.loadError = message
+        self.readyCallbacks = {}
+        EventDispatcher.instance():dispatchEvent("UnLockUIMsg", "SkillBase")
+        logError(message)
+        if self.concreteSkill.onend then self.concreteSkill.onend() end
+    end)
     self.hurtWait = false
     self.bulletWait = false
     self.bustWait = false
     return self
 end
+function SkillBase:WhenReady(callback)
+    if self.isReady then callback(self)
+    elseif not self.loadError then table.insert(self.readyCallbacks, callback) end
+end
+
 --音效，ACTGO显示
 function SkillBase:Play(pms)
     self.skill_fx.ActGO:SetActive(true)
@@ -329,7 +303,7 @@ function SkillBase:SetHeroDirc(di)
 end
 
 function SkillBase:FindTransform(path)
-    return self.transform:Find(path)
+    return self.effectTransform:Find(path)
 end
 
 --获取技能子对象

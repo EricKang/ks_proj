@@ -15,12 +15,14 @@ function Skill20002:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.go_lichang = self.skill_base:FindChildObject("Act/lichang_chuxian")
+    self.skill_base:WhenReady(function()
+        self.go_lichang = self.skill_base:FindChildObject("Act/lichang_chuxian")
 
-    self.puul_delay = 2
-    self.show_lichang_delay = 1.2
-    self.show_lichang_delay2 = 0.3
+        self.puul_delay = 2
+        self.show_lichang_delay = 1.2
+        self.show_lichang_delay2 = 0.3
 
+    end)
     return self
 end
 

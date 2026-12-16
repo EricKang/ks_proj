@@ -173,13 +173,12 @@ function Game.OnSceneStart( _scenename)
                     if data ~= nil then
                             
                         local loadSkillFile = function(fileName, onfaild)
-                            if BattlePreLoad[fileName] == nil then
-                                LuaResManager:loadSkillPrefab(
-                                    fileName,
-                                    function(_prefab)
-                                        if _prefab then
+                            if BattlePreLoad[fileName] == nil and effectExists("skill", fileName) then
+                                newEffect("skill", fileName,
+                                    function(effectRoot)
+                                        if effectRoot then
                                             -- print(fileName .. " exists")
-                                            local go = newObject(_prefab)
+                                            local go = effectRoot
                                             GameObject.DontDestroyOnLoad(go);
                                             go:SetActive(false)
                                             BattlePreLoad[fileName] = go

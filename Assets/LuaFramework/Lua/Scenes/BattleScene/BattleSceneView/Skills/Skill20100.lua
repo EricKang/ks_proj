@@ -14,14 +14,16 @@ function Skill20100:New(pms, onhurt, onend)
     self.onend = onend
 
     self.skill_base = SkillBase:New(pms, self)
-    self.atkDir = {}
-    local pathes = {"shang", "xia", "zuo", "you"}
-    local temp_go = nil
-    for i, v in ipairs(pathes) do
-        temp_go = self.skill_base:FindChildObject("Act/" .. v)
-        table.insert(self.atkDir, temp_go)
-    end
+    self.skill_base:WhenReady(function()
+        self.atkDir = {}
+        local pathes = {"shang", "xia", "zuo", "you"}
+        local temp_go = nil
+        for i, v in ipairs(pathes) do
+            temp_go = self.skill_base:FindChildObject("Act/" .. v)
+            table.insert(self.atkDir, temp_go)
+        end
 
+    end)
     return self
 end
 

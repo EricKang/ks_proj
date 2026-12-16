@@ -15,9 +15,11 @@ function AttackS:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.tr_fly = self.skill_base:FindTransform("Act/fly")
+    self.skill_base:WhenReady(function()
+        self.tr_fly = self.skill_base:FindTransform("Act/fly")
 
-    self.hurt_delay = 1
+        self.hurt_delay = 1
+    end)
     return self
 end
 

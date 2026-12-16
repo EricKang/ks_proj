@@ -535,11 +535,10 @@ function BattleHeroView:AddBuffEff(cfg)
 
         print("添加buff:"..cfg.prefab)
 
-        LuaResManager:loadBuffRes(
-            cfg.prefab,
-            function(_prefab)
-                if _prefab then
-                    local _go = newObject(_prefab);
+        newEffect("buff", cfg.prefab,
+            function(effectRoot)
+                if effectRoot then
+                    local _go = effectRoot;
 
                     _go.transform:SetParent(self.transform)
                     _go.transform.localScale = Vector3(1,1,1)
@@ -1461,7 +1460,9 @@ function BattleHeroView:doPlayAttackAnim(target, onhurt, onend, isAssist, isBack
     end
 
     if concrete_atk ~= nil then
+        concrete_atk.skill_base:WhenReady(function()
         concrete_atk:StartPlay()
+    end)
     else
         self:BackToIdle()
         -- te.Complete =
@@ -1477,59 +1478,34 @@ function BattleHeroView:doPlayAttackAnim(target, onhurt, onend, isAssist, isBack
         --self.spin_anim.Loop = false;
         --播动画   ToSpineEntryDelegate
 
-        LuaResManager:loadSkillPrefab(
-            "10001/Atk",
-            function(_prefab)
-                -- body
-
-                local _go = newObject(_prefab)
-
-                _go.transform:SetParent(self.spine_go.transform)
-                _go.transform.localScale = Vector3(1, 1, 1)
-                _go.transform.localPosition = Vector3.zero
-                Util.FixABSpineShaderBug(_go)
-
-                local bust = _go.transform:Find("Bust")
-                local actv = bust:GetComponentInChildren(typeof(LG.AutoDeactive))
-
-                actv.transform:SetParent(target.view.spine_go.transform)
-                actv.transform.localScale = Vector3(1, 1, 1)
-                actv.transform.localPosition = Vector3.zero
-
-                local actvGo = actv.gameObject
-                actvGo:SetActive(false)
-
-                --print("actv:"..actv.ActiveDelay);
-
-                EventDispatcher.instance():dispatchEvent("LockUIMsg","playAttackAnim") --锁定UI 操作
-
-                coroutine.start(
-                    function()
-                        -- body
-                        coroutine.wait(actv.ActiveDelay)
-                        actvGo:SetActive(true)
-                        onhurt() --伤害调用
-                    end, self.transform
-                )
-
-                coroutine.start(
-                    function()
-                        -- body
-                        coroutine.wait(actv.LifeTime)
-                        destroy(_go)
-                        destroy(actvGo)
-                        EventDispatcher.instance():dispatchEvent("UnLockUIMsg","playAttackAnim") --解锁UI 操作
-                        if onend ~= nil then
-                            onend()
-                        end
-                    end, self.transform
-                )
-            end
-        )
+        newEffect("skill", "10001/Atk", function(root)
+            root.transform:SetParent(self.spine_go.transform)
+            root.transform.localScale = Vector3.one
+            root.transform.localPosition = Vector3.zero
+        end, function(root, effectObject)
+            local bust = effectObject.transform:Find("Bust")
+            local actv = bust:GetComponentInChildren(typeof(LG.AutoDeactive))
+            local actvGo = actv.gameObject
+            keepEffectChild(root, actvGo)
+            root.transform:SetParent(target.view.spine_go.transform)
+            root.transform.localScale = Vector3.one
+            root.transform.localPosition = Vector3.zero
+            root:SetActive(false)
+            EventDispatcher.instance():dispatchEvent("LockUIMsg", "playAttackAnim")
+            coroutine.start(function()
+                coroutine.wait(actv.ActiveDelay)
+                root:SetActive(true)
+                onhurt()
+            end, self.transform)
+            coroutine.start(function()
+                coroutine.wait(actv.LifeTime)
+                destroy(root)
+                EventDispatcher.instance():dispatchEvent("UnLockUIMsg", "playAttackAnim")
+                if onend then onend() end
+            end, self.transform)
+        end)
     end
-
 end
-
 function BattleHeroView:playAttackAnim(target, onhurt, onend, isAssist, isBack)
     -- body
     -- local str_atk = "attack"
@@ -1894,7 +1870,9 @@ function BattleHeroView:playReleaseSkillAnim(pms, onhurt, onend, isSummon) --播
             end
         )
     else 
+        concrete_skill.skill_base:WhenReady(function()
         concrete_skill:StartPlay()
+    end)
     end
 end
 

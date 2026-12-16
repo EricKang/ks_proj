@@ -14,11 +14,13 @@ function Skill20056:New(pms, onhurt, onend)
     self.onend = onend
 
     self.skill_base = SkillBase:New(pms, self)
-    self.go_skills = self.skill_base:FindChildObject("duimian")
-    self.show_delay = 0.7
-    self.hide_delay2 = 1.3
-    self.show_delay2 = 1.7
+    self.skill_base:WhenReady(function()
+        self.go_skills = self.skill_base:FindChildObject("duimian")
+        self.show_delay = 0.7
+        self.hide_delay2 = 1.3
+        self.show_delay2 = 1.7
 
+    end)
     return self
 end
 

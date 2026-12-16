@@ -15,13 +15,15 @@ function Skill20032:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.go_pos = self.skill_base:FindChildObject("Act/weizhi")
-    self.go_skills = self.skill_base:FindChildObject("pingmu")
-    self.go_enemys = self.skill_base:FindChildObject("difang")
+    self.skill_base:WhenReady(function()
+        self.go_pos = self.skill_base:FindChildObject("Act/weizhi")
+        self.go_skills = self.skill_base:FindChildObject("pingmu")
+        self.go_enemys = self.skill_base:FindChildObject("difang")
 
-    self.hideEnemy_delay = 0.95
-    self.showEnemy_delay = 2.4
+        self.hideEnemy_delay = 0.95
+        self.showEnemy_delay = 2.4
 
+    end)
     return self
 end
 

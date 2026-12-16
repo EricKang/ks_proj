@@ -15,14 +15,16 @@ function Skill20095:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.go_skills = self.skill_base.transform:Find("Act/fx").gameObject
-    self.go_bullet = self.skill_base.transform:Find("Act/bullet").gameObject
+    self.skill_base:WhenReady(function()
+        self.go_skills = self.skill_base.effectTransform:Find("Act/fx").gameObject
+        self.go_bullet = self.skill_base.effectTransform:Find("Act/bullet").gameObject
 
-    self.showBulletDelay = 0.9
-    self.speed = 20
-    self.showWindDelay = 1.7
-    self.makeFlyDelay = 0.2
+        self.showBulletDelay = 0.9
+        self.speed = 20
+        self.showWindDelay = 1.7
+        self.makeFlyDelay = 0.2
 
+    end)
     return self
 end
 

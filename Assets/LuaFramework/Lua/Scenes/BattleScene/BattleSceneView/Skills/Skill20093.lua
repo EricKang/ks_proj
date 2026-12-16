@@ -15,7 +15,9 @@ function Skill20093:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.feng = self.skill_base.transform:Find("feng").gameObject
+    self.skill_base:WhenReady(function()
+        self.feng = self.skill_base.effectTransform:Find("feng").gameObject
+    end)
     return self
 end
 

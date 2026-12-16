@@ -15,9 +15,11 @@ function Skill20008:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.go_skill1 = self.skill_base:FindChildObject("Act/1")
-    self.go_skill2 = self.skill_base:FindChildObject("Act/2")
+    self.skill_base:WhenReady(function()
+        self.go_skill1 = self.skill_base:FindChildObject("Act/1")
+        self.go_skill2 = self.skill_base:FindChildObject("Act/2")
 
+    end)
     return self
 end
 

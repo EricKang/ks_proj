@@ -15,21 +15,23 @@ function SkillCommonEnemy:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    local path = "Act/enemy"
-    local skillid = self.skill_base.SkillId
-    if 20062 == skillid or 20079 == skillid or 20137 == skillid or 20138 == skillid or skillid == 20129 or skillid == 20181 then
-        path = "Act/enemy"
-    elseif 20067 == skillid then
-        path = "Act"
-    elseif 20153 == skillid then
-        path = "Act/donghua"
-    elseif 20117 == skillid or 20118 == skillid then
-        path = "Act/zhunxing"
-    elseif 20073 == skillid then
-        path = "Act/jiqiren"
-    end
-    self.go_skills = self.skill_base:FindChildObject(path)
+    self.skill_base:WhenReady(function()
+        local path = "Act/enemy"
+        local skillid = self.skill_base.SkillId
+        if 20062 == skillid or 20079 == skillid or 20137 == skillid or 20138 == skillid or skillid == 20129 or skillid == 20181 then
+            path = "Act/enemy"
+        elseif 20067 == skillid then
+            path = "Act"
+        elseif 20153 == skillid then
+            path = "Act/donghua"
+        elseif 20117 == skillid or 20118 == skillid then
+            path = "Act/zhunxing"
+        elseif 20073 == skillid then
+            path = "Act/jiqiren"
+        end
+        self.go_skills = self.skill_base:FindChildObject(path)
 
+    end)
     return self
 end
 

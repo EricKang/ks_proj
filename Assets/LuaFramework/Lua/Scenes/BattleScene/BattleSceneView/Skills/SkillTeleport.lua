@@ -16,15 +16,17 @@ function SkillTeleport:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, onhurt, onend, self)
 
-    self.SkillId = 20088
-    self.SkillId2 = 200882
+    self.skill_base:WhenReady(function()
+        self.SkillId = 20088
+        self.SkillId2 = 200882
 
-    self.hideDelay = -0.4
-    self.showDelay = 0.8
+        self.hideDelay = -0.4
+        self.showDelay = 0.8
 
-    self.go_shunyi1 = self.skill_base.transform:Find("go1")
-    self.go_shunyi2 = self.skill_base.transform:Find("go2")
+        self.go_shunyi1 = self.skill_base.effectTransform:Find("go1")
+        self.go_shunyi2 = self.skill_base.effectTransform:Find("go2")
 
+    end)
     return self
 end
 

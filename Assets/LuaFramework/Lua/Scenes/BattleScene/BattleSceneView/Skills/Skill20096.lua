@@ -15,11 +15,13 @@ function Skill20096:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.go_SkillWorld = self.skill_base:FindTransform("Skill20045").gameObject
+    self.skill_base:WhenReady(function()
+        self.go_SkillWorld = self.skill_base:FindTransform("Skill20045").gameObject
 
-    self.RushDelay = 0.3
-    self.RushTime = 0.3
+        self.RushDelay = 0.3
+        self.RushTime = 0.3
 
+    end)
     return self
 end
 

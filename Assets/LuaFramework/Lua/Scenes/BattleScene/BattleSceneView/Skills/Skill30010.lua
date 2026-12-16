@@ -15,8 +15,10 @@ function Skill30010:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.go_dixing = self.skill_base:FindChildObject("dixing_30014")
+    self.skill_base:WhenReady(function()
+        self.go_dixing = self.skill_base:FindChildObject("dixing_30014")
 
+    end)
     return self
 end
 

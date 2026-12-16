@@ -15,21 +15,23 @@ function Skill20013:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.go_zhixiang = self.skill_base:FindChildObject("Act/zhixiang")
-    self.go_acts = {}
+    self.skill_base:WhenReady(function()
+        self.go_zhixiang = self.skill_base:FindChildObject("Act/zhixiang")
+        self.go_acts = {}
 
-    local go = nil
-    for i = 1, 4 do
-        go = self.skill_base:FindChildObject("Act/act" .. i)
-        table.insert(self.go_acts, go)
-    end
-    go = nil
+        local go = nil
+        for i = 1, 4 do
+            go = self.skill_base:FindChildObject("Act/act" .. i)
+            table.insert(self.go_acts, go)
+        end
+        go = nil
 
-    self.time_2 = {1.167, 0.433}
-    self.time_3 = {1.167, 0.433, 0.93}
-    self.time_4 = {1.167, 0.433, 0.47, 0.2}
-    self.time_5 = {1.167, 0.433, 0.47, 0.2, 0.93}
+        self.time_2 = {1.167, 0.433}
+        self.time_3 = {1.167, 0.433, 0.93}
+        self.time_4 = {1.167, 0.433, 0.47, 0.2}
+        self.time_5 = {1.167, 0.433, 0.47, 0.2, 0.93}
 
+    end)
     return self
 end
 

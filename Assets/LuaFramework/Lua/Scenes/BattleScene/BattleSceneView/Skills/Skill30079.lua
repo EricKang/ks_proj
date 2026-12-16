@@ -15,11 +15,13 @@ function Skill30079:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.go_enemys = self.skill_base:FindChildObject("difang")
+    self.skill_base:WhenReady(function()
+        self.go_enemys = self.skill_base:FindChildObject("difang")
 
-    self.hideEnemy_delay = 0.2
-    self.showEnemy_delay = 0.9
+        self.hideEnemy_delay = 0.2
+        self.showEnemy_delay = 0.9
 
+    end)
     return self
 end
 

@@ -15,11 +15,13 @@ function Skill20099:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.showeff_delay = 1.67
-    self.moveSpd = 8
+    self.skill_base:WhenReady(function()
+        self.showeff_delay = 1.67
+        self.moveSpd = 8
 
-    self.go_eff = self.skill_base:FindChildObject("loop")
+        self.go_eff = self.skill_base:FindChildObject("loop")
 
+    end)
     return self
 end
 

@@ -15,9 +15,11 @@ function Skill20202:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    local path = "Act/Push"
-    self.go_skills = self.skill_base:FindChildObject(path)
+    self.skill_base:WhenReady(function()
+        local path = "Act/Push"
+        self.go_skills = self.skill_base:FindChildObject(path)
 
+    end)
     return self
 end
 

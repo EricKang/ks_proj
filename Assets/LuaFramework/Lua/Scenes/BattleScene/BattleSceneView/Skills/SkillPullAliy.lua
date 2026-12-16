@@ -15,10 +15,12 @@ function SkillPullAliy:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.PullEnemyDelay = 0.8
+    self.skill_base:WhenReady(function()
+        self.PullEnemyDelay = 0.8
 
-    self.Go_PullGo = self.skill_base:FindChildObject("Act/zhua")
+        self.Go_PullGo = self.skill_base:FindChildObject("Act/zhua")
 
+    end)
     return self
 end
 

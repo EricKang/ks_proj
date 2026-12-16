@@ -15,8 +15,10 @@ function SkillFinalFullScreen:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.go_skills = self.skill_base.transform:Find("Act/shifang").gameObject
+    self.skill_base:WhenReady(function()
+        self.go_skills = self.skill_base.effectTransform:Find("Act/shifang").gameObject
 
+    end)
     return self
 end
 

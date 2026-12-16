@@ -2133,11 +2133,10 @@ function BattleScene:onResBallPreInit()
     if res_ball == nil then
         return;
     end
-    LuaResManager:loadBuffRes(
-        res_ball.cfg.prefab,
-        function(_prefab)
-            if _prefab then
-                local _go = newObject(_prefab)
+    newEffect("buff", res_ball.cfg.prefab,
+        function(effectRoot)
+            if effectRoot then
+                local _go = effectRoot
 
                 _go.transform:SetParent(self.FxRoot)
                 _go.transform.localScale = Vector3(1, 1, 1)
@@ -2169,11 +2168,10 @@ function BattleScene:OnReadyWind(msg)
     if self.battleLogic.ready_wind_dir == 1 then
         pf = "wind_right"
     end
-    LuaResManager:loadBuffRes(
-        pf,
-        function(_prefab)
-            if _prefab then
-                local _go = newObject(_prefab)
+    newEffect("buff", pf,
+        function(effectRoot)
+            if effectRoot then
+                local _go = effectRoot
                 _go.transform:SetParent(self.FxRoot)
                 _go.transform.localScale = Vector3(1, 1, 1)
                 if self.battleLogic.ready_wind_dir == 1 then
@@ -3037,16 +3035,15 @@ function BattleScene:initViewLayer() --初始化显示层
         else
             --UnityEngine.Debug.Log("Unity wtcfg is not  nil")
             if wtcfg.prefab ~= "normal" and wtcfg.prefab ~= "" then
-                LuaResManager:loadBuffWeather(
-                    wtcfg.prefab,
-                    function(_pb)
-                        if _pb == nil then
+                newEffect("weather", wtcfg.prefab,
+                    function(effectRoot)
+                        if effectRoot == nil then
                             return
                         end
 
                         --self.transform
 
-                        local _wgo = newObject(_pb)
+                        local _wgo = effectRoot
 
                         --self.bg_root = self.uipanel.transform:Find("BG")
 
@@ -5220,11 +5217,10 @@ function BattleScene:playDeadSkillAnim(cfg, onhurt, onend)
                 --tv.view:playBoomEffect()
 
                 
-                LuaResManager:loadBuffRes(
-                    "default_boom",
-                    function(_prefab)
-                        if _prefab then
-                            local _go = newObject(_prefab);
+                newEffect("buff", "default_boom",
+                    function(effectRoot)
+                        if effectRoot then
+                            local _go = effectRoot;
 
                             _go.transform:SetParent(dhero.view.gameObject.transform)
                             _go.transform.position = dhero.view.gameObject.transform.position --:SetParent(self.transform)
@@ -7276,32 +7272,21 @@ function BattleScene:onNewJufeng(pms)
         prefabId="10005/20041_1011";
     end
     
-    LuaResManager:loadSkillPrefab(
-        prefabId,
-        function(_prefab)
-            --self.BHInfo = _prefab;
-
-            local tile = self.tileManager:getTile(jufeng.x, jufeng.y)
-            local skill_go = newObject(_prefab)
-
-            local _go = skill_go.transform:Find("buff_jufeng").gameObject
-
-            _go.transform:SetParent(self.FxRoot)
-            _go.transform.localScale = Vector3(1, 1, 1)
-            _go.transform.position = tile:getUnitPos()
-            _go:SetActive(true)
-            --_go.name="tile:"..self.x.."_"..self.y; battle_tile_jufeng
-            --self.jufeng = _go;
-            --self.spriterender = self.gameObject:GetComponent("SpriteRenderer");
-
-            jufeng.view = _go
-
-            destroy(skill_go)
-            table.insert(self.jufeng_list, jufeng)
+    newEffect("skill", prefabId, function(root)
+        local tile = self.tileManager:getTile(jufeng.x, jufeng.y)
+        root.transform:SetParent(self.FxRoot)
+        root.transform.localScale = Vector3.one
+        root.transform.position = tile:getUnitPos()
+        jufeng.view = root
+        table.insert(self.jufeng_list, jufeng)
+    end, function(root, effectObject)
+        local node = effectObject.transform:Find("buff_jufeng")
+        if node then
+            keepEffectChild(root, node.gameObject)
+            node.gameObject:SetActive(true)
         end
-    )
+    end)
 end
-
 --飓风移动
 function BattleScene:onJufengMove(onmoveend)
     local tiles = self.tileManager.tiles

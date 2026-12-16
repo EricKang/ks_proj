@@ -15,9 +15,11 @@ function SkillFinalScreenCenter:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.go_eff = self.skill_base:FindChildObject("Act/xiaohe_qusan")
-    self.show_eff_delay = 3.45
+    self.skill_base:WhenReady(function()
+        self.go_eff = self.skill_base:FindChildObject("Act/xiaohe_qusan")
+        self.show_eff_delay = 3.45
 
+    end)
     return self
 end
 

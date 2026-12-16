@@ -292,8 +292,8 @@ function TutoMgr:ShowMovie(_var , content , onend)
     end
     self.go_movie = nil;
 
-    LuaResManager:loadCommonRes("Common/TutoAnim/anim_".._var,function ( _prefab )
-        local _go = newObject(_prefab);
+    newEffect("path", "Common/TutoAnim/anim_".._var,function ( effectRoot )
+        local _go = effectRoot;
         self.go_movie = _go;
         self.go_movie.transform:SetParent(self.tr_movieRoot);
         self.go_movie.transform.localScale = Vector3(1,1,1)

@@ -15,22 +15,24 @@ function SkillCommonMouse:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    local path = ""
-    local skillid = self.skill_base.SkillId
-    if 20124 == skillid then
-        path = "Act/youfang"
-    elseif 20061 == skillid then
-        path = "Act/lichang"
-    elseif 20068 == skillid then
-        path = "Act/donghua"
-    elseif 20154 == skillid then
-        path = "Act/donghua"
-    elseif 20114 == skillid then
-        path = "Act/saoshe"
-    end
+    self.skill_base:WhenReady(function()
+        local path = ""
+        local skillid = self.skill_base.SkillId
+        if 20124 == skillid then
+            path = "Act/youfang"
+        elseif 20061 == skillid then
+            path = "Act/lichang"
+        elseif 20068 == skillid then
+            path = "Act/donghua"
+        elseif 20154 == skillid then
+            path = "Act/donghua"
+        elseif 20114 == skillid then
+            path = "Act/saoshe"
+        end
 
-    self.go_skills = self.skill_base:FindChildObject(path)
+        self.go_skills = self.skill_base:FindChildObject(path)
 
+    end)
     return self
 end
 

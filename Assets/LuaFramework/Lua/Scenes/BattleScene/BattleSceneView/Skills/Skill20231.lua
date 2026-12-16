@@ -16,11 +16,13 @@ function Skill20231:New(pms, onhurt, onend)
     self.skill_base = SkillBase:New(pms, self)
 
     
-    self.go_run = self.skill_base:FindChildObject("run")
-    self.go_act = self.skill_base:FindChildObject("skill")
-    self.go_run:SetActive(false);
-    self.go_act:SetActive(false);
+    self.skill_base:WhenReady(function()
+        self.go_run = self.skill_base:FindChildObject("run")
+        self.go_act = self.skill_base:FindChildObject("skill")
+        self.go_run:SetActive(false);
+        self.go_act:SetActive(false);
 
+    end)
     return self
 end
 

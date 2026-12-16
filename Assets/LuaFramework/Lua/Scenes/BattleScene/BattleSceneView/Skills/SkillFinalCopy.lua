@@ -15,14 +15,16 @@ function SkillFinalCopy:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    local go_path = "Act/copy"
-    local skillid = self.skill_base.SkillId
-    if 20175 == skillid then
-        go_path = "Act/copy"
-    end
+    self.skill_base:WhenReady(function()
+        local go_path = "Act/copy"
+        local skillid = self.skill_base.SkillId
+        if 20175 == skillid then
+            go_path = "Act/copy"
+        end
 
-    self.go_skills = self.skill_base.transform:Find(go_path).gameObject
-    self.go_skills:SetActive(false);
+        self.go_skills = self.skill_base.effectTransform:Find(go_path).gameObject
+        self.go_skills:SetActive(false);
+    end)
     return self
 end
 

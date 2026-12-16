@@ -15,11 +15,13 @@ function Skill20071:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.go_aim = self.skill_base:FindChildObject("Act/zhuti")
-    self.go_create = self.skill_base:FindChildObject("Act/fuzhi")
+    self.skill_base:WhenReady(function()
+        self.go_aim = self.skill_base:FindChildObject("Act/zhuti")
+        self.go_create = self.skill_base:FindChildObject("Act/fuzhi")
 
-    self.show_newHero = 0.9
+        self.show_newHero = 0.9
 
+    end)
     return self
 end
 

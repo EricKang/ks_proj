@@ -15,10 +15,12 @@ function Skill20009:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.go_leiyun = self.skill_base:FindChildObject("Act/leiyun")
-    self.tr_shandian = self.skill_base:FindTransform("Act/shandian")
-    self.show_delay = 1.6
+    self.skill_base:WhenReady(function()
+        self.go_leiyun = self.skill_base:FindChildObject("Act/leiyun")
+        self.tr_shandian = self.skill_base:FindTransform("Act/shandian")
+        self.show_delay = 1.6
 
+    end)
     return self
 end
 

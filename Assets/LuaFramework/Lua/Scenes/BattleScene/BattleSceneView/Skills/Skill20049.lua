@@ -15,12 +15,14 @@ function Skill20049:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.ShowJiqirenDelay = 1.1
+    self.skill_base:WhenReady(function()
+        self.ShowJiqirenDelay = 1.1
 
-    self.go_enemy = self.skill_base:FindChildObject("Act/enemy")
-    self.go_up = self.skill_base:FindChildObject("Act/enemy/bust_shang")
-    self.go_down = self.skill_base:FindChildObject("Act/enemy/bust_xia")
+        self.go_enemy = self.skill_base:FindChildObject("Act/enemy")
+        self.go_up = self.skill_base:FindChildObject("Act/enemy/bust_shang")
+        self.go_down = self.skill_base:FindChildObject("Act/enemy/bust_xia")
 
+    end)
     return self
 end
 

@@ -13,22 +13,17 @@ function GachaEffectController:New(parentTransform  ,onfinished)
     setmetatable(self, GachaEffectController); 
     self.onfinished = onfinished;
 
-    LuaResManager:loadRes("Gacha",'GachaEffectController'  ,function ( _prefab )
-    	local _go = newObject(_prefab);
-        self.gameObject = _go;
-        self.transform = _go.transform;
-        copyBlackBorder(self.transform);
-        _go.transform:SetParent(parentTransform);
-        _go.transform.localPosition = Vector3.zero
-        _go.transform.localScale = Vector3.one
-        _go.transform.localPosition = Vector3(0,0,7000)
-
-    end);
-
-    self.tr_effect = Util.FindChild(self.transform,"chouka_bg")
-    
-    self:ShowAnim()
-
+    newEffect("path", "Assets/LuaFramework/Prefabs/GachaController/GachaEffectController.prefab", function(root)
+        self.gameObject = root
+        self.transform = root.transform
+        root.transform:SetParent(parentTransform)
+        root.transform.localScale = Vector3.one
+        root.transform.localPosition = Vector3(0, 0, 7000)
+    end, function(root, effectObject)
+        copyBlackBorder(effectObject.transform)
+        self.tr_effect = Util.FindChild(effectObject.transform, "chouka_bg")
+        self:ShowAnim()
+    end)
     return self;  
 end
 

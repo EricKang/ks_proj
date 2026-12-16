@@ -15,12 +15,14 @@ function AttackQ_2:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.gou_spine =  self.skill_base:FindChildObject("Act/gou"):GetComponent("SkeletonAnimation")
-    self.go_pao =  self.skill_base:FindChildObject("Act/gou/GameObject/pao").gameObject;
-    self.go_atk =  self.skill_base:FindChildObject("Act/gou/GameObject/atk").gameObject;
+    self.skill_base:WhenReady(function()
+        self.gou_spine =  self.skill_base:FindChildObject("Act/gou"):GetComponent("SkeletonAnimation")
+        self.go_pao =  self.skill_base:FindChildObject("Act/gou/GameObject/pao").gameObject;
+        self.go_atk =  self.skill_base:FindChildObject("Act/gou/GameObject/atk").gameObject;
 
-    self.delay1 = 0.55;
+        self.delay1 = 0.55;
 
+    end)
     return self
 end
 

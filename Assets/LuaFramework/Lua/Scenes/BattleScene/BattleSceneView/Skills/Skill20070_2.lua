@@ -15,12 +15,14 @@ function Skill20070_2:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.ling_spine = nil
+    self.skill_base:WhenReady(function()
+        self.ling_spine = nil
 
-    self.delay = 0
-    self.go_ps = self.skill_base:FindChildObject("Act/baozha")
+        self.delay = 0
+        self.go_ps = self.skill_base:FindChildObject("Act/baozha")
 
 
+    end)
     return self
 end
 

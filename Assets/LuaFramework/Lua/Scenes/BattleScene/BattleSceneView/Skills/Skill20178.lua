@@ -16,17 +16,19 @@ function Skill20178:New(pms, onhurt, onend)
     self.skill_base = SkillBase:New(pms, self)
 
 
-    self.go_weiyi = self.skill_base:FindChildObject("Act/enemy")
-    self.go_shenshang = self.skill_base:FindChildObject("Act/1duan")
-    self.go_weiyi:SetActive(false);
-    self.go_shenshang:SetActive(false);
+    self.skill_base:WhenReady(function()
+        self.go_weiyi = self.skill_base:FindChildObject("Act/enemy")
+        self.go_shenshang = self.skill_base:FindChildObject("Act/1duan")
+        self.go_weiyi:SetActive(false);
+        self.go_shenshang:SetActive(false);
 
 
-    self.hide_delay = 0.48
-    self.show_delay = 0.8
-    self.fly_delay = 1.5
-    self.back_time=0.2
+        self.hide_delay = 0.48
+        self.show_delay = 0.8
+        self.fly_delay = 1.5
+        self.back_time=0.2
 
+    end)
     return self
 end
 

@@ -339,6 +339,28 @@ function awaitSprite(target, bundleName, spriteName, folder, oncomplete, onerror
     local success, message = coroutine.yield()
     if not success then error(message) end
 end
+-- Create a stable empty effect root; all component work belongs in onloadcomplete.
+function newEffect(kind, resourceId, oncreated, onloadcomplete, onerror)
+    local root = LuaFramework.AsyncEffect.Create(kind, tostring(resourceId))
+    if oncreated then oncreated(root) end
+    if onloadcomplete or onerror then
+        LuaFramework.AsyncEffect.WhenReady(root, onloadcomplete, onerror)
+    end
+    return root
+end
+
+function whenEffectReady(root, oncomplete, onerror)
+    LuaFramework.AsyncEffect.WhenReady(root, oncomplete, onerror)
+end
+
+function effectExists(kind, resourceId)
+    return LuaFramework.AsyncEffect.Exists(kind, tostring(resourceId))
+end
+
+function keepEffectChild(root, child)
+    LuaFramework.AsyncEffect.KeepChild(root, child)
+end
+
 -- Create one stable Spine instance; complete callback runs after resources are ready.
 function newSpine(kind, resourceId, oncreated, onloadcomplete)
     local spine = LuaFramework.AsyncSpine.Create(kind, tostring(resourceId))
@@ -1598,6 +1620,7 @@ function exchangeCoreOpen()
 end
 
 function setLayer(go, num, isAll)
+    if isAll then LuaFramework.AsyncEffect.SetLayer(go, num) end
     go.layer = num
     if isAll then
         local tr = go.transform

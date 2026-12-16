@@ -14,23 +14,25 @@ function SkillFinalMouse:New(pms, onhurt, onend)
     self.onend = onend
 
     self.skill_base = SkillBase:New(pms, self)
-    local path = ""
-    self.skillid = self.skill_base.SkillId
-    local path = ""
-    self.se_delay = 1.85
-    if 20125 == self.skillid  then
-        path = "Act/dixing_simaxiangru"
-        self.se_delay = 0
-    elseif 20076 == self.skillid  then
-        path = "Act/aim"
-        self.se_delay = 0
-    elseif 20163 == self.skillid  then
-        path = "Act/enemy"
-        self.se_delay = 0
-    end
+    self.skill_base:WhenReady(function()
+        local path = ""
+        self.skillid = self.skill_base.SkillId
+        local path = ""
+        self.se_delay = 1.85
+        if 20125 == self.skillid  then
+            path = "Act/dixing_simaxiangru"
+            self.se_delay = 0
+        elseif 20076 == self.skillid  then
+            path = "Act/aim"
+            self.se_delay = 0
+        elseif 20163 == self.skillid  then
+            path = "Act/enemy"
+            self.se_delay = 0
+        end
 
-    self.go_skills = self.skill_base:FindChildObject(path)
+        self.go_skills = self.skill_base:FindChildObject(path)
 
+    end)
     return self
 end
 

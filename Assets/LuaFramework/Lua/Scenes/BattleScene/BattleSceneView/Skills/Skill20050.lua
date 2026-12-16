@@ -15,17 +15,19 @@ function Skill20050:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.go_my = self.skill_base:FindChildObject("Act/zishen")
-    self.go_enemy = self.skill_base:FindChildObject("Act/youfang")
+    self.skill_base:WhenReady(function()
+        self.go_my = self.skill_base:FindChildObject("Act/zishen")
+        self.go_enemy = self.skill_base:FindChildObject("Act/youfang")
 
-    self.hide_hero_delay = 2
-    self.show_hero_delay = 2.8
+        self.hide_hero_delay = 2
+        self.show_hero_delay = 2.8
 
-    self.hide_enemy_delay = 2.6
-    self.show_enemy_delay = 2.8
-    self.jiqiren_show_delay = 0.8
-    self.jiqiren_hide_delay = 2.75
+        self.hide_enemy_delay = 2.6
+        self.show_enemy_delay = 2.8
+        self.jiqiren_show_delay = 0.8
+        self.jiqiren_hide_delay = 2.75
 
+    end)
     return self
 end
 

@@ -15,34 +15,36 @@ function Skill20044:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.go_skills = self.skill_base.transform:Find("Act/5").gameObject
-    self.go_heros = nil
+    self.skill_base:WhenReady(function()
+        self.go_skills = self.skill_base.effectTransform:Find("Act/5").gameObject
+        self.go_heros = nil
 
-    self.show_delay = 0.2
+        self.show_delay = 0.2
 
-    self.fly1_delay = 3.15
-    self.fly1_time = 0.05
+        self.fly1_delay = 3.15
+        self.fly1_time = 0.05
 
-    self.fly1_1_delay = 3.2
-    self.fly1_1_time = 0.35
+        self.fly1_1_delay = 3.2
+        self.fly1_1_time = 0.35
 
-    self.fly2_delay = 3.55
-    self.fly2_time = 0.05
+        self.fly2_delay = 3.55
+        self.fly2_time = 0.05
 
-    self.fly2_2_delay = 3.6
-    self.fly2_2_time = 1
+        self.fly2_2_delay = 3.6
+        self.fly2_2_time = 1
 
-    self.fly3_delay = 5.75
-    self.fly3_time = 0.08
+        self.fly3_delay = 5.75
+        self.fly3_time = 0.08
 
-    self.off_y1 = 0.5
-    self.off_y1_1 = 0.5
+        self.off_y1 = 0.5
+        self.off_y1_1 = 0.5
 
-    self.off_y2 = 1.1
-    self.off_y2_2 = 1.2
+        self.off_y2 = 1.1
+        self.off_y2_2 = 1.2
 
-    self.back_delay = 5.9
+        self.back_delay = 5.9
 
+    end)
     return self
 end
 

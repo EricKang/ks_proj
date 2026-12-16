@@ -15,18 +15,20 @@ function Skill20070:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.ling_spine = nil
+    self.skill_base:WhenReady(function()
+        self.ling_spine = nil
 
-    self.delay = 0
-    self.delay2 = 0.2
-    self.moveDelay = 0.5
+        self.delay = 0
+        self.delay2 = 0.2
+        self.moveDelay = 0.5
 
-    self.flyDelay = 0.55
-    self.flyTime = 0.2
+        self.flyDelay = 0.55
+        self.flyTime = 0.2
 
-    self.go_ps = self.skill_base:FindChildObject("Act/boom")
-    self.go_ps2 = self.skill_base:FindChildObject("Act/200701")
+        self.go_ps = self.skill_base:FindChildObject("Act/boom")
+        self.go_ps2 = self.skill_base:FindChildObject("Act/200701")
 
+    end)
     return self
 end
 

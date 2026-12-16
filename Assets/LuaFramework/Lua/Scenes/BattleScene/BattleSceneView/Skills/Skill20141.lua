@@ -15,14 +15,16 @@ function Skill20141:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
     
-    local fx = self.skill_base.skill_fx.fx
+    self.skill_base:WhenReady(function()
+        local fx = self.skill_base.skill_fx.fx
 
-    self.go_create = self.skill_base:FindChildObject("Act/xiaoguo")
-    self.show_newHero = 0.1
+        self.go_create = self.skill_base:FindChildObject("Act/xiaoguo")
+        self.show_newHero = 0.1
 
-    -- self.go_create = fx.go_create
-    -- self.show_newHero = fx.show_newHero
+        -- self.go_create = fx.go_create
+        -- self.show_newHero = fx.show_newHero
 
+    end)
     return self
 end
 

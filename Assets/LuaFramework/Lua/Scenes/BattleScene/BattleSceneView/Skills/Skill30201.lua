@@ -14,12 +14,14 @@ function Skill30201:New(pms, onhurt, onend)
     self.onend = onend
 
     self.skill_base = SkillBase:New(pms, self)
-    self.RushDealy = 0
-    self.RushSpd = 10
+    self.skill_base:WhenReady(function()
+        self.RushDealy = 0
+        self.RushSpd = 10
 
-    self.go_ps= self.skill_base:FindChildObject("Act/smoke")
-    self.IsSamePos = false
+        self.go_ps= self.skill_base:FindChildObject("Act/smoke")
+        self.IsSamePos = false
 
+    end)
     return self
 end
 

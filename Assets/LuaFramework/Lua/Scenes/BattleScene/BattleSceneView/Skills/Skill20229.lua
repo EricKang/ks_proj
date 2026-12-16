@@ -16,12 +16,14 @@ function Skill20229:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, onhurt, onend, self)
 
-    self.SkillId = 20229
+    self.skill_base:WhenReady(function()
+        self.SkillId = 20229
 
-    self.moveDelay = 0.5
+        self.moveDelay = 0.5
 
-    self.go_shunyi = self.skill_base.transform:Find("Act/shunyi")
+        self.go_shunyi = self.skill_base.effectTransform:Find("Act/shunyi")
 
+    end)
     return self
 end
 

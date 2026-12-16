@@ -14,9 +14,11 @@ function Skill20039:New(pms, onhurt, onend)
     self.onend = onend
 
     self.skill_base = SkillBase:New(pms, self)
-    self.go_skillItem = self.skill_base:FindChildObject("Act/buff_qi")
-    self.tr_qi = self.go_skillItem.transform:Find("go_qizi")
+    self.skill_base:WhenReady(function()
+        self.go_skillItem = self.skill_base:FindChildObject("Act/buff_qi")
+        self.tr_qi = self.go_skillItem.transform:Find("go_qizi")
 
+    end)
     return self
 end
 

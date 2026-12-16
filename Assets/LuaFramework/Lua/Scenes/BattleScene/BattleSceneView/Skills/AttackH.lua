@@ -15,16 +15,18 @@ function AttackH:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.go_eff1 = self.skill_base:FindChildObject("Act/attack1")
-    self.go_bust1 = self.skill_base:FindChildObject("Act/attack1/bust1")
+    self.skill_base:WhenReady(function()
+        self.go_eff1 = self.skill_base:FindChildObject("Act/attack1")
+        self.go_bust1 = self.skill_base:FindChildObject("Act/attack1/bust1")
 
-    self.go_eff2 = self.skill_base:FindChildObject("Act/attack2")
-    self.go_bust2 = self.skill_base:FindChildObject("Act/attack2/bust2")
+        self.go_eff2 = self.skill_base:FindChildObject("Act/attack2")
+        self.go_bust2 = self.skill_base:FindChildObject("Act/attack2/bust2")
 
-    self.hit1_delay = 0.6
-    self.hit2_delay = 0.18
-    self.hit2_2_delay = 0.68
+        self.hit1_delay = 0.6
+        self.hit2_delay = 0.18
+        self.hit2_2_delay = 0.68
 
+    end)
     return self
 end
 

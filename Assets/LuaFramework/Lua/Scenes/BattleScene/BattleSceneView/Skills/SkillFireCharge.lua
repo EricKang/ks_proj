@@ -24,29 +24,31 @@ function SkillFireCharge:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.go_skills = self.skill_base.transform:Find("Fx").gameObject
-    self.go_heros = self.skill_base.transform:Find("fx_hero").gameObject
+    self.skill_base:WhenReady(function()
+        self.go_skills = self.skill_base.effectTransform:Find("Fx").gameObject
+        self.go_heros = self.skill_base.effectTransform:Find("fx_hero").gameObject
 
-    self.show_delay = 0.2
+        self.show_delay = 0.2
 
-    self.fly1_delay = 1.3
-    self.fly1_time = 0.05
+        self.fly1_delay = 1.3
+        self.fly1_time = 0.05
 
-    self.fly2_delay = 2.05
-    self.fly2_time = 0.05
+        self.fly2_delay = 2.05
+        self.fly2_time = 0.05
 
-    self.fly2_2_delay = 2.1
-    self.fly2_2_time = 1.3
+        self.fly2_2_delay = 2.1
+        self.fly2_2_time = 1.3
 
-    self.fly3_delay = 3.4
-    self.fly3_time = 0.03
+        self.fly3_delay = 3.4
+        self.fly3_time = 0.03
 
-    self.offy_1 = 0.7
-    self.offy_2 = 1.5
-    self.offy_3 = 1.7
+        self.offy_1 = 0.7
+        self.offy_2 = 1.5
+        self.offy_3 = 1.7
 
-    self.BattleScene = GameManager.instance():getInstanceByKey("BattleScene")
+        self.BattleScene = GameManager.instance():getInstanceByKey("BattleScene")
 
+    end)
     return self
 end
 

@@ -14,11 +14,13 @@ function SkillTornado:New(pms, onhurt, onend)
     self.onend = onend
     self.skill_base = SkillBase:New(pms, self)
 
-    self.flyDelay = 0.45
-    self.flyTime = 0.3
+    self.skill_base:WhenReady(function()
+        self.flyDelay = 0.45
+        self.flyTime = 0.3
 
-    self.tornado = self.skill_base.transform:Find("buff_jufeng")
+        self.tornado = self.skill_base.effectTransform:Find("buff_jufeng")
 
+    end)
     return self
 end
 

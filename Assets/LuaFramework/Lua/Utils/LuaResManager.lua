@@ -48,49 +48,13 @@ end
 --Data 目录下的文件
 
 --buff
-function LuaResManager:loadBuffRes( buffname , oncallback )
-
-	if UnityEngine.Application.isEditor and IS_EDITING == true then
-
-		local prefab = Util.CreatePrefabWithEditorEnv("Assets/LuaFramework/AB_Datas/SkillFx/Buff/buff_"..buffname..".prefab");
-		
-		self:deliverPrefab(prefab, oncallback);
-
-	else
-		resMgr:LoadPrefab( "skillfx_buff_buff_"..buffname ,{ "buff_"..buffname } ,function ( _prefabs )
-			if _prefabs then
-                        self:deliverPrefab(_prefabs[0], oncallback);
-			else
-				luaIdePrintErr("no prefab for buff:" .. buffname)
-			end
-		end);
-
-		--skillfx_buff_buff_chongdong.unity3d
-
-	end
-
+function LuaResManager:loadBuffRes(name, oncreated, onloadcomplete, onerror)
+    return newEffect("buff", name, oncreated, onloadcomplete, onerror)
 end
 
---buff
-function LuaResManager:loadBuffWeather( weather_prefab , oncallback )
-
-	if UnityEngine.Application.isEditor and IS_EDITING == true then
- 
-		local prefab = Util.CreatePrefabWithEditorEnv("Assets/LuaFramework/AB_Datas/SkillFx/Weather/"..weather_prefab..".prefab".."" );
-		
-		self:deliverPrefab(prefab, oncallback);
-
-	else
-		resMgr:LoadPrefab( "skillfx_weather_"..weather_prefab,{ ""..weather_prefab } ,function ( _prefabs )
-                        self:deliverPrefab(_prefabs[0], oncallback);
-		end);
-
-		--skillfx_buff_buff_chongdong.unity3d
-
-	end
-
+function LuaResManager:loadBuffWeather(name, oncreated, onloadcomplete, onerror)
+    return newEffect("weather", name, oncreated, onloadcomplete, onerror)
 end
-
 --atlas图集
 function LuaResManager:loadAtlas( ats , oncallback )
 
@@ -282,37 +246,9 @@ end
 
 
 
-function LuaResManager:loadSkillPrefab( path ,oncallback )
-	-- body
-	if UnityEngine.Application.isEditor and IS_EDITING == true then
-		local prefab = Util.CreatePrefabWithEditorEnv("Assets/LuaFramework/AB_Datas/SkillFx/"..path..".prefab");
-		self:deliverPrefab(prefab, oncallback)
-	else
-		local arr = self:split( path,"/" )
-		local fn = arr[#arr];
-		path = string.lower(path);
-		path = string.gsub(path,"/","_");
-		path = "skillfx_"..path
-		local isHave = false
-		local tempname = path.. ".unity3d"--string.format( "sound_voice_jp_%s.unity3d",name );
-		for i=1,#LuaResManager.updatefiles do
-			if LuaResManager.updatefiles[i]==tempname then
-				isHave=true;
-				break;
-			end
-		end
-		
-		if isHave then
-			resMgr:LoadPrefab( path,{ fn } ,function ( _prefabs )
-                        self:deliverPrefab(_prefabs[0], oncallback);
-			end);
-		else
-			oncallback(nil)
-		end
-	end
-	
+function LuaResManager:loadSkillPrefab(path, oncreated, onloadcomplete, onerror)
+    return newEffect("skill", path, oncreated, onloadcomplete, onerror)
 end
-
 function LuaResManager:split( str,reps )
     local resultStrList = {}
     string.gsub(str,'[^'..reps..']+',function ( w )

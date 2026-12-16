@@ -14,9 +14,11 @@ function SkillPullEnemy:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.PullEnemyDelay = 0.8
+    self.skill_base:WhenReady(function()
+        self.PullEnemyDelay = 0.8
 
-    self.Go_PullGo = self.skill_base.transform:Find("zhua").gameObject
+        self.Go_PullGo = self.skill_base.effectTransform:Find("zhua").gameObject
+    end)
     return self
 end
 

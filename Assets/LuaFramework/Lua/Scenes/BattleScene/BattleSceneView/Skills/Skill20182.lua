@@ -15,16 +15,18 @@ function Skill20182:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.tr_dir = {}
-    local temp_tr = nil
-    for i = 1, 3 do
-        temp_tr = self.skill_base:FindTransform("Act/" .. tostring(i))
-        table.insert(self.tr_dir, temp_tr)
-    end
+    self.skill_base:WhenReady(function()
+        self.tr_dir = {}
+        local temp_tr = nil
+        for i = 1, 3 do
+            temp_tr = self.skill_base:FindTransform("Act/" .. tostring(i))
+            table.insert(self.tr_dir, temp_tr)
+        end
 
-    self.back_time=0.2
-    self.moveDelay = 0.4
+        self.back_time=0.2
+        self.moveDelay = 0.4
 
+    end)
     return self
 end
 

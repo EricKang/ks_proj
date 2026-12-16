@@ -15,16 +15,18 @@ function SkillFinalEnemy:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    local go_path = nil
-    local skillid = self.skill_base.SkillId
-    if 20086 == skillid then
-        go_path = "Act/direnshenshang"
-    elseif 20211 == skillid or 20045 == skillid or 20063 == skillid or 20139 == skillid or 20179 == skillid or 20183 == skillid  then
-        go_path = "Act/enemy"
-    end
+    self.skill_base:WhenReady(function()
+        local go_path = nil
+        local skillid = self.skill_base.SkillId
+        if 20086 == skillid then
+            go_path = "Act/direnshenshang"
+        elseif 20211 == skillid or 20045 == skillid or 20063 == skillid or 20139 == skillid or 20179 == skillid or 20183 == skillid  then
+            go_path = "Act/enemy"
+        end
 
-    self.go_skills = self.skill_base.transform:Find(go_path).gameObject
+        self.go_skills = self.skill_base.effectTransform:Find(go_path).gameObject
 
+    end)
     return self
 end
 

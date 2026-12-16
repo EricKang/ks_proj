@@ -15,11 +15,13 @@ function AttackQ:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.delay1 = 0
-    self.delay2 = 0.3
+    self.skill_base:WhenReady(function()
+        self.delay1 = 0
+        self.delay2 = 0.3
 
-    self.ling_spine = self.skill_base.hero.spine_go.transform:Find("ling"):GetComponent("SkeletonAnimation")
+        self.ling_spine = self.skill_base.hero.spine_go.transform:Find("ling"):GetComponent("SkeletonAnimation")
 
+    end)
     return self
 end
 

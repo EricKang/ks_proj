@@ -9,8 +9,8 @@ local GameManager = import "Common.GameManager"
 
 function TileView:New(tileLogic,tile_root,isBigMap)
 	-- body
-	local self = {}; 
-    setmetatable(self, TileView); 
+	local self = {};
+    setmetatable(self, TileView);
 
     self.tileLogic = tileLogic;
     self.x = self.tileLogic.x;
@@ -18,13 +18,13 @@ function TileView:New(tileLogic,tile_root,isBigMap)
     self.tileManager = tileLogic.tileManager;
 	self.tileLogic.view = self;
 	self.isBigMap = isBigMap;
-	
+
     self.tile_type = 0;--0:啥都没有，1:移动，2:攻击，3:敌人，4:技能选择范围，5:技能作用范围
 	self.BattleScene = GameManager.instance():getInstanceByKey("BattleScene")
     --地形字典
     self.terrainDic={};
 	self.light_house_dic = {}
-    LuaResManager:loadRes( "battle_tile" , "TilePrefab" , function ( _prefab ) 
+    LuaResManager:loadRes( "battle_tile" , "TilePrefab" , function ( _prefab )
 		--self.BHInfo = _prefab;
 
 
@@ -53,7 +53,7 @@ function TileView:New(tileLogic,tile_root,isBigMap)
 
     -- if self.tileLogic.obs ~= nil then--有障碍物
 
-    -- 	LuaResManager:loadRes( "obstacle", "buff_zhangai", function ( _prefab ) 
+    -- 	LuaResManager:loadRes( "obstacle", "buff_zhangai", function ( _prefab )
 	-- 	--self.BHInfo = _prefab;
 
 	-- 		self.BattleScene = GameManager.instance():getInstanceByKey("BattleScene")
@@ -90,11 +90,10 @@ function TileView:setObs( )
 		if self.tileLogic.obs==40 then
 			buffName="zhangai2";
 
-			LuaResManager:loadBuffRes(
-				buffName,
-				function(_prefab)
-					local _go = newObject(_prefab);
-					
+			newEffect("buff", buffName,
+				function(effectRoot)
+					local _go = effectRoot;
+
 					_go.transform:SetParent(self.BattleScene.FxRoot)
 					_go.transform.localScale = Vector3(1,1,1)
 					_go.transform.position = self.tileManager:getUnitPosWithXY( self.tileLogic.x, self.tileLogic.y )
@@ -108,11 +107,10 @@ function TileView:setObs( )
 				end
 			)
 		else
-			LuaResManager:loadBuffRes(
-				buffName,
-				function(_prefab)
-					local _go = newObject(_prefab);
-					
+			newEffect("buff", buffName,
+				function(effectRoot)
+					local _go = effectRoot;
+
 					_go.transform:SetParent(self.BattleScene.FxRoot)
 					_go.transform.localScale = Vector3(1,1,1)
 					-- _go.transform.position = self.tileManager:getUnitPosWithXY( self.tileLogic.x, self.tileLogic.y )
@@ -146,7 +144,7 @@ function TileView:removeObs( )
 end
 
 function TileView:initJufeng()
-	
+
 end
 
 function TileView:initPosition()
@@ -161,14 +159,13 @@ function TileView:onNewPrewarning( )
 	if self.tileLogic.pre_warning ~= nil then --预警
 		local tcfg=self.tileLogic.pre_warning.tcfg;
 
-		LuaResManager:loadBuffRes(
-            tcfg.prefab,
-            function(_prefab)
-                local _go = newObject(_prefab);
-				
+		newEffect("buff", tcfg.prefab,
+            function(effectRoot)
+                local _go = effectRoot;
+
                 _go.transform:SetParent(self.BattleScene.FxRoot)
 				_go.transform.localScale = Vector3(1,1,1)
-				
+
 				if _go.layer==9 then
 					_go.transform.position =self.transform.position;
 				else
@@ -179,43 +176,41 @@ function TileView:onNewPrewarning( )
 					_go.transform.localScale = Vector3(self.scaleNum, self.scaleNum, 1)
 					setLayer(_go, 0, true)
 				end
-                
+
                 self.pre_warning = _go;
             end
-        )    
+        )
 	end
 end
 --TODO 动画播放
-function TileView:playPrewarningAnim(onhurt,onend )
-	-- body
-	local g2 = nil
-	local g = self.pre_warning
-	if g then
-		local fx = g.gameObject:GetComponent("BuffFx")
-		if fx ~= nil then
-			self:getBuff(fx.DisableEffect, g)
-			self:getBuff(fx.DisableEffect2, g)
-		end
-	end
-	
-    --携程
-    coroutine.start(
-        function()
+function TileView:playPrewarningAnim(onhurt, onend)
+    local function play()
+        coroutine.start(function()
             coroutine.wait(1)
             onhurt()
-			coroutine.wait(1)
-			onend()
-        end, self.transform
-    )
-
-
+            coroutine.wait(1)
+            onend()
+        end, self.transform)
+    end
+    local root = self.pre_warning
+    if root then
+        whenEffectReady(root, function(stableRoot, effectObject)
+            local fx = effectObject:GetComponent("BuffFx")
+            if fx then
+                self:getBuff(fx.DisableEffect, stableRoot)
+                self:getBuff(fx.DisableEffect2, stableRoot)
+            end
+            play()
+        end)
+    else
+        play()
+    end
 end
-
 function TileView:getBuff(path,g)
 	if path ~= nil and path ~= "" then
-		LuaResManager:loadBuffRes(path, function(_prefab)
-			if _prefab then
-				local g2 = newObject(_prefab)
+		newEffect("buff", path, function(effectRoot)
+			if effectRoot then
+				local g2 = effectRoot
 				local battleScene = GameManager.instance():getInstanceByKey("BattleScene")
 				g2.transform:SetParent(battleScene.FxRoot)
 				self:setBuffPosition(g, g2)
@@ -241,14 +236,15 @@ function TileView:setBuffPosition(g,g2)
 		g2.transform.position = pos3
 	end
 
-	local fx2 = g2:GetComponent("BuffFx")
-	if fx2 and fx2.AutoDestroy >= 0 then
-		self:delayDestroy(g2, fx2.AutoDestroy)
-	else
-		destroy(g2)
-	end
+	whenEffectReady(g2, function(stableRoot, effectObject)
+        local fx = effectObject:GetComponent("BuffFx")
+        if fx and fx.AutoDestroy >= 0 then
+            self:delayDestroy(stableRoot, fx.AutoDestroy)
+        else
+            destroy(stableRoot)
+        end
+    end)
 end
-
 function TileView:delayDestroy(g, time)
 	coroutine.start(function()
 		coroutine.wait(time)
@@ -273,14 +269,13 @@ function TileView:showRoundTerrain( )
 
 		local tcfg=self.tileLogic.round_terrain.tcfg;
 
-		LuaResManager:loadBuffRes(
-			tcfg.prefab,
-			function(_prefab)
-				local _go = newObject(_prefab);
-				
+		newEffect("buff", tcfg.prefab,
+			function(effectRoot)
+				local _go = effectRoot;
+
 				_go.transform:SetParent(self.BattleScene.TileRoot)
 				_go.transform.localScale = Vector3(1,1,1)
-				
+
 				if _go.layer==9 then
 					_go.transform.position =self.transform.position;
 				else
@@ -291,7 +286,7 @@ function TileView:showRoundTerrain( )
 					_go.transform.localScale = Vector3(self.scaleNum, self.scaleNum, 1)
 					setLayer(_go, 0, true)
 				end
-				
+
 				self.round_terrain = _go;
 			end
 		)
@@ -299,25 +294,24 @@ function TileView:showRoundTerrain( )
 end
 
 function TileView:onNewTerrain( )
-	
+
 	if self.tileLogic.terrain ~= nil then --地形
 
 		if self.tileLogic:isYueshu() then
 
-			
+
 		else
 
 
 			local tcfg=self.tileLogic.terrain.tcfg;
 
-			LuaResManager:loadBuffRes(
-				tcfg.prefab,
-				function(_prefab)
-					local _go = newObject(_prefab);
-					
+			newEffect("buff", tcfg.prefab,
+				function(effectRoot)
+					local _go = effectRoot;
+
 					_go.transform:SetParent(self.BattleScene.TileRoot)
 					_go.transform.localScale = Vector3(1,1,1)
-					
+
 					if _go.layer==9 then
 						_go.transform.position =self.transform.position;
 					else
@@ -328,7 +322,7 @@ function TileView:onNewTerrain( )
 						_go.transform.localScale = Vector3(self.scaleNum, self.scaleNum, 1)
 						setLayer(_go, 0, true)
 					end
-					
+
 					self.terrain = _go;
 				end
 			)
@@ -340,18 +334,17 @@ end
 --显示灯塔
 function TileView:showLightHouse()
 	if self.light_house == nil then
-			
+
 		local tcfg = self.tileLogic.light_cfg.tcfg;
 		if not string.IsNullOrEmpty(tcfg.prefab) then
-					
-			LuaResManager:loadBuffRes(
-					tcfg.prefab,
-					function(_prefab)
-						local _go = newObject(_prefab);
-						
+
+			newEffect("buff", tcfg.prefab,
+					function(effectRoot)
+						local _go = effectRoot;
+
 						_go.transform:SetParent(self.BattleScene.TileRoot)
 						_go.transform.localScale = Vector3(1,1,1)
-						
+
 						if _go.layer==9 then
 							_go.transform.position =self.transform.position;
 						else
@@ -362,10 +355,10 @@ function TileView:showLightHouse()
 							_go.transform.localScale = Vector3(self.scaleNum, self.scaleNum, 1)
 							setLayer(_go, 0, true)
 						end
-						
+
 						self.light_house = _go;
 					end
-				)    
+				)
 		end
 	end
 
@@ -376,15 +369,14 @@ function TileView:showMissPoint()
 	if self.misspoint == nil then
 		local tcfg=self.tileLogic.miss_point.tcfg;
 		if not string.IsNullOrEmpty(tcfg.prefab) then
-				
-			LuaResManager:loadBuffRes(
-					tcfg.prefab,
-					function(_prefab)
-						local _go = newObject(_prefab);
-						
+
+			newEffect("buff", tcfg.prefab,
+					function(effectRoot)
+						local _go = effectRoot;
+
 						_go.transform:SetParent(self.BattleScene.TileRoot)
 						_go.transform.localScale = Vector3(1,1,1)
-						
+
 						if _go.layer==9 then
 							_go.transform.position =self.transform.position;
 						else
@@ -395,10 +387,10 @@ function TileView:showMissPoint()
 							_go.transform.localScale = Vector3(self.scaleNum, self.scaleNum, 1)
 							setLayer(_go, 0, true)
 						end
-						
+
 						self.misspoint = _go;
 					end
-				)    
+				)
 		end
 	end
 end
@@ -414,16 +406,15 @@ function TileView:removeTerrain()
 end
 
 function TileView:updateBlockHole( )
-	
+
 	if self.black_hole ~= nil then
 		destroy(self.black_hole);
 	end
 	if self.tileLogic.black_hole ~= nil then
-		LuaResManager:loadBuffRes(
-            self.tileLogic.black_hole.tcfg.prefab,
-            function(_prefab)
-                local _go = newObject(_prefab);
-				
+		newEffect("buff", self.tileLogic.black_hole.tcfg.prefab,
+            function(effectRoot)
+                local _go = effectRoot;
+
                 _go.transform:SetParent(self.transform)
                 _go.transform.localScale = Vector3(1,1,1)
 				--_go.name="tile:"..self.x.."_"..self.y;
@@ -439,7 +430,7 @@ function TileView:updateBlockHole( )
 				end
 				self.black_hole = _go;
             end
-		)    
+		)
 	end
 
 end
@@ -454,27 +445,26 @@ function TileView:initBlockTile()
 		return
 	end
 
-	LuaResManager:loadBuffRes(
-		"block2",
-		function(_prefab)
-			if _prefab then
-				local _go = newObject(_prefab);
+	newEffect("buff", "block2",
+		function(effectRoot)
+			if effectRoot then
+				local _go = effectRoot;
 
 				_go.transform:SetParent(self.transform)
 				_go.transform.localScale = Vector3(0.82,0.82,0.82)
 				_go.transform.localPosition = Vector3(0,0,0)
-				
-				
+
+
 				self.isBlockTileObj = _go
 
-				
+
 				--_go.transform:SetParent(self.BattleScene.FxRoot)
 			else
-				
+
 			end
 		end)
-	
-	
+
+
 
 end
 
@@ -486,12 +476,11 @@ function TileView:updateTpTile( )
 	end
 
 	if self.tileLogic.tpTile ~= nil then
-		
-		LuaResManager:loadBuffRes(
-            self.tileLogic.tpTile.tcfg.prefab,
-            function(_prefab)
-                local _go = newObject(_prefab);
-				
+
+		newEffect("buff", self.tileLogic.tpTile.tcfg.prefab,
+            function(effectRoot)
+                local _go = effectRoot;
+
                 _go.transform:SetParent(self.transform)
                 _go.transform.localScale = Vector3(1,1,1)
 				--_go.name="tile:"..self.x.."_"..self.y;
@@ -508,11 +497,10 @@ function TileView:updateTpTile( )
 
 				if self.tileLogic.tpTile.tcfg.rotation ~= nil then
 
-					
-					LuaResManager:loadBuffRes(
-						"xuanzhuan",
-						function (prefab_val2)
-							local val_go = newObject(prefab_val2);
+
+					newEffect("buff", "xuanzhuan",
+						function (effectRoot)
+							local val_go = effectRoot;
 							val_go.transform:SetParent(_go.transform)
 							val_go.transform.localScale = Vector3(1,1,1)
 							val_go.transform.localPosition = Vector3(0,0,0)
@@ -524,12 +512,12 @@ function TileView:updateTpTile( )
 
 						end
 					)
-					
+
 				end
 
 				self.tptile = _go;
             end
-		)    
+		)
 
 	end
 
@@ -541,21 +529,20 @@ end
 
 function TileView:addWarningGO()
 	local warning_go = nil
-	LuaResManager:loadBuffRes(
-		"tile_warning",
-		function(_prefab)
-			if _prefab then
-				local _go = newObject(_prefab);
+	newEffect("buff", "tile_warning",
+		function(effectRoot)
+			if effectRoot then
+				local _go = effectRoot;
 
 				_go.transform:SetParent(self.transform)
 				_go.transform.localScale = Vector3(0.82,0.82,0.82)
 				_go.transform.localPosition = Vector3(0,0,0)
-				
+
 				_go:SetActive(false)
 				warning_go = _go
 				self.fix_warning_go = warning_go
 			else
-				
+
 			end
 		end)
 	return warning_go
@@ -565,20 +552,19 @@ end
 function TileView:addLightHouse(light_house_val)
 	local key = "LH_"..light_house_val
 	if self.light_house_dic[key] == nil then
-		LuaResManager:loadBuffRes(
-            "bufftower_"..light_house_val,
-			function(_prefab)
-				if _prefab then
-					local _go = newObject(_prefab);
+		newEffect("buff", "bufftower_"..light_house_val,
+			function(effectRoot)
+				if effectRoot then
+					local _go = effectRoot;
 
 					_go.transform:SetParent(self.transform)
 					_go.transform.localScale = Vector3(0.82,0.82,0.82)
 					_go.transform.localPosition = Vector3(0,0,0)
-					
+
 					_go:SetActive(true)
 					self.light_house_dic[key] = _go
 				else
-					
+
 				end
 			end)
 	end
@@ -593,8 +579,8 @@ end
 function TileView:updateYueshu( )
 	if self.yueshu == nil and self.tileLogic:isYueshu() then
 		--battle_tile_obs
-		LuaResManager:loadBuffRes( self.tileLogic.terrain.tcfg.prefab, function ( _prefab ) 
-			local _go = newObject(_prefab);
+		newEffect("buff", self.tileLogic.terrain.tcfg.prefab, function ( effectRoot )
+			local _go = effectRoot;
 	 		_go.transform:SetParent( self.transform )
 	 		_go.transform.localScale    = Vector3(1,1,1)
 	 		_go.transform.localPosition = Vector3(0,0,0)
@@ -654,7 +640,7 @@ end
 
 function TileView:yellowMe( )
 	-- body
-	
+
 	self.gameObject:SetActive(true);
 	-- self.spriterender.color = Util.YellowColor();
 	self.tile_type = 5;
@@ -679,7 +665,7 @@ function TileView:cyanMe( )
 end
 
 function TileView:lightMe()
-	
+
 end
 
 function TileView:getPosition()

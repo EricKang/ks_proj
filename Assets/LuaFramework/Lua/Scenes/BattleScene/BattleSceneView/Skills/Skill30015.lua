@@ -15,8 +15,10 @@ function Skill30015:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.tr_act = self.skill_base:FindTransform("Act");
+    self.skill_base:WhenReady(function()
+        self.tr_act = self.skill_base:FindTransform("Act");
 
+    end)
     return self
 end
 

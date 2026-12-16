@@ -15,16 +15,18 @@ function Skill20036:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.move_delay = 0.2
-    self.move_time = 0.2
-    self.back_delay = 5.2
-    self.back_time = 0.1
-    self.show_delay = 0.4
-    self.hide_delay = 5
+    self.skill_base:WhenReady(function()
+        self.move_delay = 0.2
+        self.move_time = 0.2
+        self.back_delay = 5.2
+        self.back_time = 0.1
+        self.show_delay = 0.4
+        self.hide_delay = 5
 
-    self.go_ps = self.skill_base:FindChildObject("Act/yanwu")
-    self.SkillId = 20036
+        self.go_ps = self.skill_base:FindChildObject("Act/yanwu")
+        self.SkillId = 20036
 
+    end)
     return self
 end
 

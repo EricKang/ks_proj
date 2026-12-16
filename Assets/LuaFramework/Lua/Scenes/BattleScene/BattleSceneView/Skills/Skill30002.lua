@@ -15,14 +15,16 @@ function Skill30002:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.hideDelay = 0.1
-    self.showDelay = 0.7
+    self.skill_base:WhenReady(function()
+        self.hideDelay = 0.1
+        self.showDelay = 0.7
 
-    self.go_shunyi1_1 = self.skill_base:FindChildObject("chuansong1_1")
-    self.go_shunyi2_1 = self.skill_base:FindChildObject("chuansong2_1")
-    self.go_shunyi1_2 = self.skill_base:FindChildObject("chuansong1_2")
-    self.go_shunyi2_2 = self.skill_base:FindChildObject("chuansong2_2")
+        self.go_shunyi1_1 = self.skill_base:FindChildObject("chuansong1_1")
+        self.go_shunyi2_1 = self.skill_base:FindChildObject("chuansong2_1")
+        self.go_shunyi1_2 = self.skill_base:FindChildObject("chuansong1_2")
+        self.go_shunyi2_2 = self.skill_base:FindChildObject("chuansong2_2")
 
+    end)
     return self
 end
 

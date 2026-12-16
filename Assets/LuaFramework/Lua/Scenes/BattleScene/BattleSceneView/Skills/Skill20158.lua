@@ -15,13 +15,15 @@ function Skill20158:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.go_weiyi = self.skill_base:FindChildObject("Act/enemy")
-    self.go_weiyi:SetActive(false)
-    self.go_shenshang = self.skill_base:FindChildObject("Act/self")
+    self.skill_base:WhenReady(function()
+        self.go_weiyi = self.skill_base:FindChildObject("Act/enemy")
+        self.go_weiyi:SetActive(false)
+        self.go_shenshang = self.skill_base:FindChildObject("Act/self")
 
-    --self.hide_delay = 0.48
-    self.show_delay = 0.5
+        --self.hide_delay = 0.48
+        self.show_delay = 0.5
 
+    end)
     return self
 end
 

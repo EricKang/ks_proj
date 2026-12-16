@@ -15,13 +15,15 @@ function Skill20007:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.tr_laihui = self.skill_base:FindTransform("Act/laihui")
-    self.go_weiyi = self.skill_base:FindChildObject("weiyi")
-    self.go_shenshang = self.skill_base:FindChildObject("shenshang")
+    self.skill_base:WhenReady(function()
+        self.tr_laihui = self.skill_base:FindTransform("Act/laihui")
+        self.go_weiyi = self.skill_base:FindChildObject("weiyi")
+        self.go_shenshang = self.skill_base:FindChildObject("shenshang")
 
-    self.hide_delay = 0.3
-    self.show_delay = 1.1
+        self.hide_delay = 0.3
+        self.show_delay = 1.1
 
+    end)
     return self
 end
 

@@ -15,14 +15,16 @@ function SkillCommonAliy:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    local path = "Act/aliy"
-    local skillid = self.skill_base.SkillId
-    if 20121 == skillid then
-        path = "Act/2"
-    end
+    self.skill_base:WhenReady(function()
+        local path = "Act/aliy"
+        local skillid = self.skill_base.SkillId
+        if 20121 == skillid then
+            path = "Act/2"
+        end
 
-    self.go_skills = self.skill_base:FindChildObject(path)
+        self.go_skills = self.skill_base:FindChildObject(path)
 
+    end)
     return self
 end
 

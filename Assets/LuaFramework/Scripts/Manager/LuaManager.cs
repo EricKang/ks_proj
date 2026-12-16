@@ -30,6 +30,7 @@ namespace LuaFramework {
             AddressableResourcesLuaBinding.Register(lua);
             AsyncSpineLuaBinding.Register(lua);
             AsyncSpriteLuaBinding.Register(lua);
+            AsyncEffectLuaBinding.Register(lua);
             DelegateFactory.Init();
             LuaCoroutine.Register(lua, this);
 

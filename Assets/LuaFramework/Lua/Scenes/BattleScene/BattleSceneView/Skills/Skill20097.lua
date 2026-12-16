@@ -15,13 +15,15 @@ function Skill20097:New(pms, onhurt, onend)
 
     self.skill_base = SkillBase:New(pms, self)
 
-    self.hideDelay = 0.3
-    self.showDelay = 1.2
-    self.backDelay = 2.5
+    self.skill_base:WhenReady(function()
+        self.hideDelay = 0.3
+        self.showDelay = 1.2
+        self.backDelay = 2.5
 
-    self.go_ps1 = self.skill_base:FindChildObject("Act/ps1")
-    self.go_ps2 = self.skill_base:FindChildObject("Act/ps2")
+        self.go_ps1 = self.skill_base:FindChildObject("Act/ps1")
+        self.go_ps2 = self.skill_base:FindChildObject("Act/ps2")
 
+    end)
     return self
 end
 
