@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local TestCharSelectLayer = {}
 
 
@@ -8,9 +9,23 @@ local LuaResManager = import("Utils.LuaResManager")
 local UnitConfig = import("Config.UnitConfig")
 local TestHeroItem = import("Scenes.BattleScene.test.TestHeroItem")
 
-function TestCharSelectLayer:New(tr) 
-    local self = {};    
-    setmetatable(self, TestCharSelectLayer);
+function TestCharSelectLayer:New(tr, onloadcomplete)
+    local self = {}
+    setmetatable(self, TestCharSelectLayer)
+    self.tr = tr
+    self._uiClass = TestCharSelectLayer
+    return AsyncUI.begin(self, "Scenes.BattleScene.test.TestCharSelectLayer", AsyncUI.pack(tr), onloadcomplete)
+end
+
+function TestCharSelectLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Team/TeamHeroItem"
+    }, oncomplete)
+end
+
+function TestCharSelectLayer:afterpreload(tr)
+
+
 
     self.transform = tr
     self.gameObject = tr.gameObject
@@ -19,14 +34,14 @@ function TestCharSelectLayer:New(tr)
     LuaResManager:loadRes(
         "Team",
         "TeamHeroItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.go_HeroItem = newObject(_prefab)
-        end
+        end, true, false)
     )
 
-    Util.FindChild(self.transform, "TeamListbackBtn"):GetComponent("JButton"):SetOnClickLuaCallback(function()
+    Util.FindChild(self.transform, "TeamListbackBtn"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function()
         self:Show(false)
-    end)
+    end, true, false))
 
     self.HeroItems = {}
     self.heroList = {}
@@ -34,12 +49,13 @@ function TestCharSelectLayer:New(tr)
     self.SCView:NewScroll(
         self.go_HeroItem,
         0,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshHero(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 
-    return self;
+    return self
+
 end
 
 function TestCharSelectLayer:Show(b, roleItem)
@@ -61,12 +77,12 @@ function TestCharSelectLayer:getHeroList()
         for k, v in pairs(cfgs) do
             table.insert(self.heroList, v)
         end
-        table.sort(self.heroList, function(a, b)
+        table.sort(self.heroList, AsyncUI.action(function(a, b)
             local aVal = a.id
             local bVal = b.id
     
             return aVal < bVal
-        end)
+        end, true, false))
     end
 end
 
@@ -82,9 +98,9 @@ function TestCharSelectLayer:OnRefeshHero(_transform, ID)
     local qi =
     TestHeroItem:New(
         _transform,
-        function(_hi)
+        AsyncUI.action(function(_hi)
             self:ChoseHero(_hi)
-        end,
+        end, true, false),
         NOP
     )
     qi:refreshMe(self.heroList[ID])
@@ -96,4 +112,6 @@ function TestCharSelectLayer:ChoseHero(heroItem)
     self:Show(false)
 end
 
+
+AsyncUI.install(TestCharSelectLayer, "Scenes.BattleScene.test.TestCharSelectLayer", 2, true)
 return TestCharSelectLayer

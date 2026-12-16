@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local BossReady = {
 }
 
@@ -71,7 +72,7 @@ function BossReady:New(go,bossBattle,buyEnergy,onChangeType)
 
     self.gameObject:SetActive(false);
     
-    return self;
+    return self
 end
 
 
@@ -110,31 +111,30 @@ function BossReady:ChanegTypeClick(idx)
 end
 
 function BossReady:OnTeamClick()
-    self.bossBattle:Show(false)
+    return AsyncUI.run(function()
+
     local tl =
-        TeamControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(TeamControllerLayer, getRootPos(), function()
             self.bossBattle:Show(true)
             self:RefeshTeamInfo()
-        end,
-        function()
+        end, function()
             self.bossBattle:onBackHomeBtnClick()
-        end,
-        true,false,true
-    )
+        end, true, false, true)
+    self.bossBattle:Show(false)
+
+    end)
 end
 
 --
 function BossReady:getMaxBp()
-    return GConfig.max_bp;
+    return GConfig.max_bp
 end
 
 function BossReady:getBpLeftTime()
     
     --判断是否已满
     if (self.bp >= self:getMaxBp() ) then
-        return 0;
+        return 0
     end
 
     local cost_time   = ( GBIns:GetServerTime() - self.bp_time );
@@ -142,9 +142,9 @@ function BossReady:getBpLeftTime()
     local less_bp =  self:getMaxBp() - self.bp 
 
     if add_bp >= less_bp then
-        return 0;
+        return 0
     else
-        return self.bp_resume_time - (cost_time - add_bp*self.bp_resume_time);
+        return self.bp_resume_time - (cost_time - add_bp*self.bp_resume_time)
     end
     
 end
@@ -158,7 +158,7 @@ function BossReady:getBp( )
 
     -- 判断是否已满
     if ( self.bp >= self:getMaxBp( ) ) then
-        return self.bp;
+        return self.bp
     end
     
     local cost_time   = ( GBIns:GetServerTime() - self.bp_time );
@@ -176,7 +176,7 @@ function BossReady:getBp( )
     if bp < 0 then
         bp = 0
     end
-    return bp;
+    return bp
 end
 
 function BossReady:RefeshBp(  )

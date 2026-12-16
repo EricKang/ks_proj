@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local EmailControllerLayer = {
     --邮件列表
     tr_emailRoot = nil,
@@ -20,16 +21,34 @@ local PopStone = import(".PopItem.PopStone")
 local PopHero = import(".PopItem.PopHero")
 local PopDress = import(".PopItem.PopDress")
 
-function EmailControllerLayer:New(parentTransform, onfinished, onAllfinish)
+function EmailControllerLayer:New(parentTransform, onfinished, onAllfinish, onloadcomplete)
     local self = {}
     setmetatable(self, EmailControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self._uiClass = EmailControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.EmailControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish), onloadcomplete)
+end
+
+function EmailControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Email/EmailController",
+        "UI/Email/EmailItem"
+    }, oncomplete)
+end
+
+function EmailControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
 
     LuaResManager:loadRes(
         "Email",
         "EmailController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -41,7 +60,7 @@ function EmailControllerLayer:New(parentTransform, onfinished, onAllfinish)
 
             local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
-        end
+        end, true, false)
     )
 
     --标题栏货币
@@ -49,56 +68,56 @@ function EmailControllerLayer:New(parentTransform, onfinished, onAllfinish)
         CurControllerLayer:New(
         GameObject.Instantiate(DD.Cur),
         self.transform:Find("title"),
-        function()
+        AsyncUI.action(function()
             self.Cur:RefeshTitle()
             self.gameObject:SetActive(true)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
+        end, true, false),
         nil,
         5,
-        function()
+        AsyncUI.action(function()
             self.gameObject:SetActive(false)
-        end
+        end, true, false)
     )
 
     --返回
     local backBtn =
         Util.FindChild(self.gameObject.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.gameObject.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     --一键领取
     local AllGetBtn =
         Util.FindChild(self.gameObject.transform, "getAllBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnAllGetClick()
-        end
+        end, true, false)
     )
 
     --删除已读
     local AllGetBtn =
         Util.FindChild(self.gameObject.transform, "delAllBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnAllReadClick()
-        end
+        end, true, false)
     )
 
     --领取
     local GetBtn =
         Util.FindChild(self.gameObject.transform, "getBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnGetCkick()
-        end
+        end, true, false)
     )
 
     self.go_btn_get = self.gameObject.transform:Find("getBtn").gameObject
@@ -111,9 +130,9 @@ function EmailControllerLayer:New(parentTransform, onfinished, onAllfinish)
     LuaResManager:loadRes(
         "Email",
         "EmailItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.eamil_item = newObject(_prefab)
-        end
+        end, true, false)
     )
     self.eamil_item.transform:SetParent(self.tr_emailRoot.transform)
     self.eamil_item:SetActive(false)
@@ -189,14 +208,15 @@ function EmailControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.SCView:NewScroll(
         self.eamil_item,
         0,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshEmail(Tr_item, _ItemId)
-        end
+        end, true, false)
     )
 
     self:Show(true)
 
     return self
+
 end
 
 function EmailControllerLayer:Show(bool)
@@ -210,9 +230,9 @@ function EmailControllerLayer:Show(bool)
     if bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -403,9 +423,9 @@ function EmailControllerLayer:OnRefeshEmail(_transform, ID)
         EmailItem:SetItem(
         _transform,
         self.ShowList[ID + 1],
-        function(_ei)
+        AsyncUI.action(function(_ei)
             self:OnEmailClick(_ei)
-        end
+        end, true, false)
     )
     table.insert(self.EmailItems, ei)
 end
@@ -425,7 +445,7 @@ function EmailControllerLayer:GetEmailList()
 
     table.sort(
         self.ShowList,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             if a.status == b.status then
                 if a.status == 0 then
                     local leftDayA = self:getExpireDay(a)
@@ -439,7 +459,7 @@ function EmailControllerLayer:GetEmailList()
             else
                 return a.status < b.status
             end
-        end
+        end, true, false)
     )
 end
 
@@ -485,7 +505,7 @@ function EmailControllerLayer:OnAllGetClick()
 
     --点击领取
     GBLua.Instance():getAllMailRewards(
-        function()
+        AsyncUI.action(function()
             self:RefeshEmail()
             if self.selectedMail ~= nil then
                 --清空附件
@@ -494,9 +514,9 @@ function EmailControllerLayer:OnAllGetClick()
                 self.selectedMail:MakeSelected(true)
             end
             self.Cur:RefeshTitle()
-        end,
-        function(msg)
-        end
+        end, true, false),
+        AsyncUI.action(function(msg)
+        end, true, false)
     )
 end
 
@@ -534,7 +554,7 @@ function EmailControllerLayer:OnAllReadClick()
 
     --点击删除已读
     GBLua.Instance():deleteAllMails(
-        function()
+        AsyncUI.action(function()
             self:RefeshEmail()
             --[[
         if self.selectedMail~=nil then
@@ -542,9 +562,9 @@ function EmailControllerLayer:OnAllReadClick()
             self:ShowMailInfo(self.selectedMail);
         end
         ]]
-        end,
-        function(msg)
-        end
+        end, true, false),
+        AsyncUI.action(function(msg)
+        end, true, false)
     )
 end
 
@@ -561,7 +581,7 @@ function EmailControllerLayer:OnGetCkick()
         local id = self.selectedMail.id
         GBLua.Instance():getMailRewards(
             id,
-            function(data)
+            AsyncUI.action(function(data)
                 self:RefeshEmail()
                 for k, v in pairs(self.EmailItems) do
                     if v.id == id then
@@ -574,13 +594,13 @@ function EmailControllerLayer:OnGetCkick()
 
                 PopRewardBox:ShowPopItems(
                     data,
-                    function()
-                    end
+                    AsyncUI.action(function()
+                    end, true, false)
                 )
-            end,
-            function(msg)
+            end, true, false),
+            AsyncUI.action(function(msg)
                 -- PopBox:ShowPopTex(msg);
-            end
+            end, true, false)
         )
     end
 end
@@ -594,7 +614,7 @@ function EmailControllerLayer:OnEmailClick(_ei)
     if _ei.status == 0 then
         GBLua.Instance():readMail(
             _ei.id,
-            function()
+            AsyncUI.action(function()
                 -- self:RefeshEmail();
                 _ei.data.status = 1
                 _ei:refreshMe(_ei.data)
@@ -605,9 +625,9 @@ function EmailControllerLayer:OnEmailClick(_ei)
                 --         v:MakeSelected(true);
                 --     end
                 -- end
-            end,
-            function(msg)
-            end
+            end, true, false),
+            AsyncUI.action(function(msg)
+            end, true, false)
         )
     end
 
@@ -622,4 +642,6 @@ end
 function EmailControllerLayer:onDestroy()
 end
 
+
+AsyncUI.install(EmailControllerLayer, "ControllerLayer.EmailControllerLayer", 4, true)
 return EmailControllerLayer

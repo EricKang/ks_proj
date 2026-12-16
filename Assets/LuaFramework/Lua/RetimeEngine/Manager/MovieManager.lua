@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local MovieManager = {}
 
 MovieManager.__index = MovieManager
@@ -5,11 +6,12 @@ MovieManager.__index = MovieManager
 local LuaResManager = require("Utils.LuaResManager");
 
 
-function MovieManager:New(tr) 
-    local self = {};    
-    setmetatable(self, MovieManager); 
+function MovieManager:New(tr)
+    return AsyncUI.run(function()
+    local self = {};
+    setmetatable(self, MovieManager);
 
-    local _go = GameObject.Instantiate(LG.AssetMgr.LoadChangePrefab("storymovie"));
+    local _go = GameObject.Instantiate(AsyncUI.change("storymovie"));
     _go.transform:SetParent(tr);
     _go.transform.localPosition = Vector3.zero
     _go.transform.localScale = Vector3.one
@@ -29,7 +31,7 @@ function MovieManager:New(tr)
     end);
     ]]
 
-    
+
     local backBtn = Util.FindChild(self.gameObject.transform,"Btn_Skip"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
         self:Show(false)
         if self.tw~= nil then
@@ -44,7 +46,9 @@ function MovieManager:New(tr)
 
     self.gameObject:SetActive(false);
 
-    return self;    --返回自身
+    return self    --返回自身
+
+    end)
 end
 
 function MovieManager:PlayMovie(name,time,onfinish)
@@ -69,4 +73,4 @@ function MovieManager:Show(b)
 end
 
 
-return MovieManager;
+return MovieManager

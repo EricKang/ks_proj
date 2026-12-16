@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local GuideControllerLayer = {
     archiveType = nil,
     onlyone = false
@@ -33,9 +34,30 @@ local StoryConfig = import("Config.StoryConfig")
 local Relation2Config = import("Config.Relation2Config")
 local StageConfig = import("Config.StageConfig")
 
-function GuideControllerLayer:New(tr, onfinished, onAllfinish, showParentFunc)
+function GuideControllerLayer:New(tr, onfinished, onAllfinish, showParentFunc, onloadcomplete)
     local self = {}
     setmetatable(self, GuideControllerLayer)
+    self.tr = tr
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.showParentFunc = showParentFunc
+    self._uiClass = GuideControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.GuideControllerLayer", AsyncUI.pack(tr, onfinished, onAllfinish, showParentFunc), onloadcomplete)
+end
+
+function GuideControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Guide/GuideDressItem",
+        "UI/Guide/GuideFetterItem",
+        "UI/Guide/GuideHeroItem",
+        "UI/Guide/GuidePowerItem"
+    }, oncomplete)
+end
+
+function GuideControllerLayer:afterpreload(tr, onfinished, onAllfinish, showParentFunc)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
 
@@ -123,29 +145,29 @@ function GuideControllerLayer:New(tr, onfinished, onAllfinish, showParentFunc)
 
 
     self.go_Diary.transform:Find("btnMain"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onDiaryClick(1)
-        end
+        end, true, false)
     )
     self.go_Diary.transform:Find("btnFavor"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onDiaryClick(2)
-        end
+        end, true, false)
     )
     self.go_Diary.transform:Find("btnBranch"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onDiaryClick(3)
-        end
+        end, true, false)
     )
     self.go_Diary.transform:Find("btnClue"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onDiaryClick(4)
-        end
+        end, true, false)
     )
     self.go_Diary.transform:Find("btnEvent"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onDiaryClick(5)
-        end
+        end, true, false)
     )
 
     --总Tag页
@@ -155,29 +177,29 @@ function GuideControllerLayer:New(tr, onfinished, onAllfinish, showParentFunc)
     local Tag_Story = MenuTagItem:SetItem(Util.FindChild(self.transform, "MenuTag_Story").gameObject)
     local Tag_Power = MenuTagItem:SetItem(Util.FindChild(self.transform, "MenuTag_Power").gameObject)
     Tag_Hero.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(1)
-        end
+        end, true, false)
     )
     Tag_Dress.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(2)
-        end
+        end, true, false)
     )
     Tag_Monster.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(3)
-        end
+        end, true, false)
     )
     Tag_Story.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(4)
-        end
+        end, true, false)
     )
     Tag_Power.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(5)
-        end
+        end, true, false)
     )
     -- 当前版本   关闭羁绊
     -- Tag_Power.gameObject:SetActive(false)
@@ -192,22 +214,22 @@ function GuideControllerLayer:New(tr, onfinished, onAllfinish, showParentFunc)
     --返回
     local backBtn =
         Util.FindChild(self.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     local backBtn_HeroDressType =
         Util.FindChild(self.transform, "backBtn_Type"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onCloseTypeClick()
-        end
+        end, true, false)
     )
 
     --左下角预览
@@ -225,11 +247,11 @@ function GuideControllerLayer:New(tr, onfinished, onAllfinish, showParentFunc)
     LuaResManager:loadRes(
         "Guide",
         "GuideHeroItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.Hero_item = newObject(_prefab)
             self.Hero_item.transform:SetParent(self.transform)
             self.Hero_item:SetActive(false)
-        end
+        end, true, false)
     )
     --CV
     self.CVItems = {}
@@ -268,24 +290,24 @@ function GuideControllerLayer:New(tr, onfinished, onAllfinish, showParentFunc)
     local HeroActonBtn = MenuTagItem:SetItem(Util.FindChild(self.transform, "Hero_ActionTag").gameObject)
     local HeroSkillBtn = MenuTagItem:SetItem(Util.FindChild(self.transform, "Hero_SkillTag").gameObject)
     HeroInfoBtn.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect_HeroMenu(1)
-        end
+        end, true, false)
     )
     HeroVoiceBtn.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect_HeroMenu(2)
-        end
+        end, true, false)
     )
     HeroActonBtn.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect_HeroMenu(3)
-        end
+        end, true, false)
     )
     HeroSkillBtn.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect_HeroMenu(4)
-        end
+        end, true, false)
     )
 
     self.heroCVBtn = HeroVoiceBtn.transform:GetComponent("JButton")
@@ -332,11 +354,11 @@ function GuideControllerLayer:New(tr, onfinished, onAllfinish, showParentFunc)
     LuaResManager:loadRes(
         "Guide",
         "GuideDressItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.Dress_item = newObject(_prefab)
             self.Dress_item.transform:SetParent(self.transform)
             self.Dress_item:SetActive(false)
-        end
+        end, true, false)
     )
 
     self.dressid = Util.FindChild(self.go_DressType.transform, "id"):GetComponent("Text")
@@ -357,11 +379,11 @@ function GuideControllerLayer:New(tr, onfinished, onAllfinish, showParentFunc)
     LuaResManager:loadRes(
         "Guide",
         "GuideHeroItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.Monster_item = newObject(_prefab)
             self.Monster_item.transform:SetParent(self.transform)
             self.Monster_item:SetActive(false)
-        end
+        end, true, false)
     )
 
     self.monsterid = Util.FindChild(self.go_MonsterType.transform, "id"):GetComponent("Text")
@@ -400,14 +422,14 @@ function GuideControllerLayer:New(tr, onfinished, onAllfinish, showParentFunc)
     local Hero_FetterTag = MenuTagItem:SetItem(Util.FindChild(self.transform, "Hero_FetterTag").gameObject)
     local Power_FetterTag = MenuTagItem:SetItem(Util.FindChild(self.transform, "Power_FetterTag").gameObject)
     Hero_FetterTag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect_FetterMenuTags(1)
-        end
+        end, true, false)
     )
     Power_FetterTag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect_FetterMenuTags(2)
-        end
+        end, true, false)
     )
     self.FetterMenuTags = {}
     table.insert(self.FetterMenuTags, Hero_FetterTag)
@@ -416,20 +438,20 @@ function GuideControllerLayer:New(tr, onfinished, onAllfinish, showParentFunc)
     LuaResManager:loadRes(
         "Guide",
         "GuidePowerItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.Power_item = newObject(_prefab)
             self.Power_item.transform:SetParent(self.transform)
             self.Power_item:SetActive(false)
-        end
+        end, true, false)
     )
     LuaResManager:loadRes(
         "Guide",
         "GuideFetterItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.Fetter_item = newObject(_prefab)
             self.Fetter_item.transform:SetParent(self.transform)
             self.Fetter_item:SetActive(false)
-        end
+        end, true, false)
     )
 
     --ScrollView表
@@ -455,9 +477,9 @@ function GuideControllerLayer:New(tr, onfinished, onAllfinish, showParentFunc)
     --系统规则
     self.RuleBtn = Util.FindChild(self.gameObject.transform, "RuleBtn"):GetComponent("JButton")
     self.RuleBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRuleBtnClick()
-        end
+        end, true, false)
     )
 
     if not GBIns:isTutoEnd("Guilde") then
@@ -473,6 +495,7 @@ function GuideControllerLayer:New(tr, onfinished, onAllfinish, showParentFunc)
     end
 
     return self
+
 end
 
 --显示系统规则
@@ -507,9 +530,9 @@ function GuideControllerLayer:Show(bool)
     if bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -618,9 +641,9 @@ function GuideControllerLayer:RefeshUnit(index)
         self.SCView_Hero:NewScroll(
             self.Hero_item,
             #self.ShowList_Hero,
-            function(Tr_item, _ItemId)
+            AsyncUI.action(function(Tr_item, _ItemId)
                 self:OnRefeshUnit(index, Tr_item, _ItemId + 1)
-            end
+            end, true, false)
         )
 
         self.num_hero.text = self.ShowCountHero .. "/" .. self.ManualJoDic.HeroCount
@@ -629,9 +652,9 @@ function GuideControllerLayer:RefeshUnit(index)
         self.SCView_Dress:NewScroll(
             self.Dress_item,
             #self.ShowList_Dress,
-            function(Tr_item, _ItemId)
+            AsyncUI.action(function(Tr_item, _ItemId)
                 self:OnRefeshUnit(index, Tr_item, _ItemId + 1)
-            end
+            end, true, false)
         )
 
         self.num_dress.text = self.ShowCountDress .. "/" .. self.ManualJoDic.DressCount
@@ -640,9 +663,9 @@ function GuideControllerLayer:RefeshUnit(index)
         self.SCView_Monster:NewScroll(
             self.Monster_item,
             #self.ShowList_Monster,
-            function(Tr_item, _ItemId)
+            AsyncUI.action(function(Tr_item, _ItemId)
                 self:OnRefeshUnit(index, Tr_item, _ItemId + 1)
-            end
+            end, true, false)
         )
 
         self.num_monster.text = self.ShowCountMonster .. "/" .. self.ManualJoDic.MonsterCount
@@ -683,9 +706,9 @@ function GuideControllerLayer:OnRefeshUnit(index, _transform, ID)
             GuideHeroItem:SetItem_Hero(
             _transform,
             self.ShowList_Hero[ID],
-            function(_ui)
+            AsyncUI.action(function(_ui)
                 self:OnUnitItemCkick(index, _ui)
-            end
+            end, true, false)
         )
         table.insert(self.HeroItems, hi)
     elseif index == 2 then
@@ -693,9 +716,9 @@ function GuideControllerLayer:OnRefeshUnit(index, _transform, ID)
             GuideDressItem:SetItem_Hero(
             _transform,
             self.ShowList_Dress[ID],
-            function(_ui)
+            AsyncUI.action(function(_ui)
                 self:OnUnitItemCkick(index, _ui)
-            end
+            end, true, false)
         )
         table.insert(self.DressItems, hi)
     elseif index == 3 then
@@ -703,9 +726,9 @@ function GuideControllerLayer:OnRefeshUnit(index, _transform, ID)
             GuideMonsterItem:SetItem_Hero(
             _transform,
             self.ShowList_Monster[ID],
-            function(_ui)
+            AsyncUI.action(function(_ui)
                 self:OnUnitItemCkick(index, _ui)
-            end
+            end, true, false)
         )
         table.insert(self.MonsterItems, hi)
     end
@@ -761,7 +784,7 @@ end
 function GuideControllerLayer:SortList(index, ShowList)
     table.sort(
         ShowList,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             local havea = a.id
             local haveb = b.id
 
@@ -789,7 +812,7 @@ function GuideControllerLayer:SortList(index, ShowList)
             end
 
             return havea < haveb
-        end
+        end, true, false)
     )
 end
 
@@ -808,9 +831,9 @@ function GuideControllerLayer:OnUnitItemCkick(Type, _hi)
 
     --返回键注册
     DD:AddBackBtn(
-        function()
+        AsyncUI.action(function()
             self:onCloseTypeClick()
-        end
+        end, true, false)
     )
 
     self.go_Type:SetActive(true)
@@ -866,9 +889,9 @@ function GuideControllerLayer:RefeshHeroInfo(_hi)
             self.ActItems[i].transform,
             i,
             nil,
-            function(_ai)
+            AsyncUI.action(function(_ai)
                 self:OnGuideActItemClick(_ai)
-            end
+            end, true, false)
         )
     end
 
@@ -877,27 +900,27 @@ function GuideControllerLayer:RefeshHeroInfo(_hi)
         self.ActItems[3].transform,
         3,
         heroJo.Skills[1],
-        function(_ai)
+        AsyncUI.action(function(_ai)
             self:OnGuideActItemClick(_ai)
-        end
+        end, true, false)
     )
     self.ActItems[4] =
         GuideActItem:SetAct(
         self.ActItems[4].transform,
         4,
         heroJo.Skills[2],
-        function(_ai)
+        AsyncUI.action(function(_ai)
             self:OnGuideActItemClick(_ai)
-        end
+        end, true, false)
     )
     self.ActItems[5] =
         GuideActItem:SetAct(
         self.ActItems[5].transform,
         5,
         heroJo.ult,
-        function(_ai)
+        AsyncUI.action(function(_ai)
             self:OnGuideActItemClick(_ai)
-        end
+        end, true, false)
     )
 
     local userHero = GBIns:getHeroWithHeroId(_hi.HeroID)
@@ -965,9 +988,9 @@ function GuideControllerLayer:RefeshHeroInfo(_hi)
     ver.enabled = false
     self.transform:DOLocalMoveZ(0, 0.1):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 ver.enabled = true
-            end
+            end, true, false)
         )
     )
 
@@ -1038,7 +1061,7 @@ function GuideControllerLayer:LoadHeroFg(sid)
     --加载spine
     resMgr:LoadFgHeroSelectAysn(
         self.NowFg,
-        function(go)
+        AsyncUI.action(function(go)
             self.NowSpine = go.transform
             self.NowSpine.gameObject:SetActive(true)
             self.NowSpine:SetParent(self.go_HeroType.transform)
@@ -1047,7 +1070,7 @@ function GuideControllerLayer:LoadHeroFg(sid)
             self.NowSpine.localScale = Vector3(1, 1, 1)
             self.NowSpine:GetComponent("Image").material = nil
             self.LoopShowold = self.NowSpine.localPosition
-        end
+        end, true, false)
     )
 
     local go = newSpine("battle", self.NowFg)
@@ -1096,9 +1119,9 @@ function GuideControllerLayer:RefeshAllCvItems(hid)
                 GuideCvItemItem:SetCv(
                 self.CVItems[index].transform,
                 v,
-                function(_ci)
+                AsyncUI.action(function(_ci)
                     self:OnCvItemClick(_ci)
-                end
+                end, true, false)
             )
             index = index + 1
         end
@@ -1142,10 +1165,10 @@ function GuideControllerLayer:OnGuideActItemClick(_ai)
         te2.Complete =
             te2.Complete +
             Util.ToSpineEntryDelegate(
-                function(_te)
+                AsyncUI.action(function(_te)
                     local te3 = self.Spine.state:SetAnimation(0, "idle", true)
                     te3:ClearComplete()
-                end
+                end, true, false)
             )
     else
         self.Spine.AnimationState:SetAnimation(0, _ai.AnimName, true)
@@ -1166,22 +1189,22 @@ function GuideControllerLayer:RefeshDressInfo(_hi)
     self.dressNull:SetActive(not had)
     if had then
         coroutine.start(
-            function()
+            AsyncUI.action(function()
                 self.dressinfo.gameObject:SetActive(true)
-                coroutine.step(1)
+                if not AsyncUI.step(1) then return end
                 self.dressinfo.gameObject:SetActive(false)
                 self.dressinfo.gameObject:SetActive(true)
-            end,
+            end, true, false),
             self.transform
         )
     else
         coroutine.start(
-            function()
+            AsyncUI.action(function()
                 self.dressInfoLock:SetActive(true)
-                coroutine.step(1)
+                if not AsyncUI.step(1) then return end
                 self.dressInfoLock:SetActive(false)
                 self.dressInfoLock:SetActive(true)
-            end,
+            end, true, false),
             self.transform
         )
     end
@@ -1468,9 +1491,9 @@ function GuideControllerLayer:RefeshStory()
     end
     table.sort(
         ChapterList,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             return a.id < b.id
-        end
+        end, true, false)
     )
 
     local index = 1
@@ -1479,9 +1502,9 @@ function GuideControllerLayer:RefeshStory()
             self.chaptlist[index].gameObject:SetActive(true)
             self.chaptlist[index]:SetGuideChapterItem(
                 v,
-                function(_ci)
+                AsyncUI.action(function(_ci)
                     self:RefeshStoryState(_ci)
-                end
+                end, true, false)
             )
             index = index + 1
         end
@@ -1537,9 +1560,9 @@ function GuideControllerLayer:RefeshStoryState(_si)
                         GuideStageItem:SetItem(
                         psi,
                         sJO,
-                        function(_gsi)
+                        AsyncUI.action(function(_gsi)
                             self:OnGuideStageClick(_gsi)
-                        end
+                        end, true, false)
                     )
 
                     table.insert(self.StageShowList, psi)
@@ -1577,18 +1600,18 @@ function GuideControllerLayer:refeshStageType(_sJO)
         self.storyA.gameObject,
         1,
         _sJO,
-        function()
+        AsyncUI.action(function()
             self:ChangeStageType(self.storyA)
-        end
+        end, true, false)
     )
     self.storyB =
         GuideStageTypeItem:SetItem(
         self.storyB.gameObject,
         2,
         _sJO,
-        function()
+        AsyncUI.action(function()
             self:ChangeStageType(self.storyB)
-        end
+        end, true, false)
     )
 
     local t_info = "pve_begin_" .. _sJO.id
@@ -1639,6 +1662,7 @@ end
 
 --点击播放剧情
 function GuideControllerLayer:OnGuideStageClick(_si)
+    return AsyncUI.run(function()
     self.NowStage = _si.stageId
 
     local t_info = "pve_begin_" .. _si.stageId
@@ -1658,22 +1682,21 @@ function GuideControllerLayer:OnGuideStageClick(_si)
         end
     end
 
-    self.gameObject:SetActive(false)
+
     local storyConroller =
-        StoryControllerLayer:New(
-        getRootPos(),
-        function()
-        end,
-        function()
+        AsyncUI.new(StoryControllerLayer, getRootPos(), AsyncUI.action(function()
+        end, true, false), AsyncUI.action(function()
             -- self:SetBGM();
-        end
-    )
+        end, true, false))
+    self.gameObject:SetActive(false)
     storyConroller:PlayStory(
         tonumber(storyid),
-        function()
+        AsyncUI.action(function()
             self.gameObject:SetActive(true)
-        end
+        end, true, false)
     )
+
+    end)
 end
 
 function GuideControllerLayer:RefeshGuideStageType()
@@ -1683,10 +1706,10 @@ function GuideControllerLayer:RefeshGuideStageType()
     end
     self.continue =
         coroutine.start(
-        function()
+        AsyncUI.action(function()
             local stageIndex = 1
             while self.IsOpen == true do
-                coroutine.wait(1)
+                if not AsyncUI.wait(1) then return end
                 local pos = self.tr_stageRoot.localPosition.x
                 if self.lastPos == pos then
                 else
@@ -1705,7 +1728,7 @@ function GuideControllerLayer:RefeshGuideStageType()
                     end
                 end
             end
-        end,
+        end, true, false),
         self.transform
     )
 end
@@ -1762,22 +1785,22 @@ function GuideControllerLayer:RefeshFetter(index)
 
     table.sort(
         PowerList,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             return a.id < b.id
-        end
+        end, true, false)
     )
 
-    local fetterUnlock = function(rjo)
+    local fetterUnlock = AsyncUI.action(function(rjo)
         local fetter = GBIns:getShiliWithId(rjo.id)
         if fetter then
             return true
         end
         return false
-    end
+    end, true, false)
 
     table.sort(
         FetterList,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             local aWeight = a.id
             local bWeight = b.id
             if fetterUnlock(a) then
@@ -1787,7 +1810,7 @@ function GuideControllerLayer:RefeshFetter(index)
                 bWeight = b.id - 100
             end
             return aWeight < bWeight
-        end
+        end, true, false)
     )
 
     if index == 1 then
@@ -1800,7 +1823,7 @@ function GuideControllerLayer:RefeshFetter(index)
         end
         self.continue =
             coroutine.start(
-            function()
+            AsyncUI.action(function()
                 self.IsPowerInit = true
                 for k, v in pairs(PowerList) do
                     --创建新的对象
@@ -1813,14 +1836,14 @@ function GuideControllerLayer:RefeshFetter(index)
                         GuidePowerItem:SetItem(
                         _go,
                         v,
-                        function(_pi)
+                        AsyncUI.action(function(_pi)
                             self:OnFetterItemCkick(_pi)
-                        end
+                        end, true, false)
                     )
                     table.insert(self.PowerItems, fi)
-                    coroutine.wait(0.01)
+                    if not AsyncUI.wait(0.01) then return end
                 end
-            end,
+            end, true, false),
             self.transform
         )
     else
@@ -1833,7 +1856,7 @@ function GuideControllerLayer:RefeshFetter(index)
         end
         self.continue2 =
             coroutine.start(
-            function()
+            AsyncUI.action(function()
                 self.IsFetterInit = true
                 for k, v in pairs(FetterList) do
                     --创建新的对象
@@ -1846,12 +1869,12 @@ function GuideControllerLayer:RefeshFetter(index)
                         GuideFetterItem:SetItem(
                         _go,
                         v,
-                        function(_pi)
+                        AsyncUI.action(function(_pi)
                             self:OnFetterItemCkick(_pi)
-                        end
+                        end, true, false)
                     )
                     table.insert(self.FetterItems, fi)
-                    coroutine.wait(0.01)
+                    if not AsyncUI.wait(0.01) then return end
                 end
 
                 -- for i,v in ipairs(self.FetterItems) do
@@ -1859,7 +1882,7 @@ function GuideControllerLayer:RefeshFetter(index)
                 --           v.transform:SetAsFirstSibling()
                 --     end
                 -- end
-            end,
+            end, true, false),
             self.transform
         )
     end
@@ -1954,20 +1977,20 @@ function GuideControllerLayer:OnLBtnClick()
 end
 
 function GuideControllerLayer:onDiaryClick(index)
+    return AsyncUI.run(function()
     -- if index == 5 then
     --     PopBox:ShowPopID(20066)
     --     return
     -- end
 
     self.showParentFunc(false)
-    DiaryControllerLayer:New(
-        getRootPos(),
-        function()
+    AsyncUI.new(DiaryControllerLayer, getRootPos(), AsyncUI.action(function()
             self.showParentFunc(true)
-        end,
-        handler(self, self.onBackHomeBtnClick),
-        index
-    )
+        end, true, false), handler(self, self.onBackHomeBtnClick), index)
+
+    end)
 end
 
+
+AsyncUI.install(GuideControllerLayer, "ControllerLayer.GuideControllerLayer", 5, true)
 return GuideControllerLayer

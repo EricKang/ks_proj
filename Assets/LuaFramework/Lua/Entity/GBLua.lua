@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local GBLua = {
     dressDic = {}, --纪年Dictionary<id, dress>  id:纪年数据库id
     rankInfo = {},
@@ -54,7 +55,7 @@ function GBLua.Instance()
         GBIns = GBLua._instance;
 	end
 
-	return GBLua._instance;
+	return GBLua._instance
 
 end
 
@@ -67,7 +68,7 @@ function GBLua:New()
     --self.skip_tutorial = true;
 
 
-    return self;
+    return self
 end
 
 function GBLua:getCurrentSurver()
@@ -102,7 +103,7 @@ function GBLua:isSurverEnd()
     local _key = self:getSurverKey()
     for k,v in pairs(self.tutorial) do
         if v == _key then
-            return true;
+            return true
         end
     end
 
@@ -693,16 +694,16 @@ end
 function GBLua:canLvUpQuestBoxGet( cond )
 
     if cond> self.quest_growup then
-        return false;
+        return false
     end
 
     for i=1,#self.growup_state do
         if self.growup_state[i]==cond then
-            return false;
+            return false
         end
     end
 
-    return true;
+    return true
 end
 
 
@@ -779,7 +780,7 @@ function GBLua:GetItemExpireDate(itid)
                 local ds=self:GetServerTime();
                 if ds<tonumber(v.end_time) then
                     local time=v.end_time;
-                    return time;
+                    return time
                 end
             end
         end
@@ -812,7 +813,7 @@ function GBLua:GetItemExpireDate(itid)
     end
 
 
-    return nil;
+    return nil
 end
 
 function GBLua:canWeekTaskGet()
@@ -897,11 +898,11 @@ end
 --根据位置解锁角色
 function GBLua:getMaxTeamNum( )
     if self.lv < GConfig.team3_unlock then
-        return 2;
+        return 2
     elseif self.lv < GConfig.team4_unlock then
-        return 3;
+        return 3
     end
-    return 4;
+    return 4
 end 
 
 
@@ -992,14 +993,14 @@ end
 
 function GBLua:isTutoEnd(_tuto)
     if self.skip_tutorial then
-        return true;
+        return true
     end
     for k,v in pairs(self.tutorial) do
         if v == _tuto then
-            return true;
+            return true
         end
     end
-    return false;
+    return false
 end
 
 --今天是否活动签到过
@@ -1008,15 +1009,15 @@ function GBLua:isEventSignToday()
 
     --如果活动没开放就算签到过
     if ActiveConfig:getEventSignCfg() ==nil or ActiveConfig:getEventSignCfg()=="" then
-        return true;
+        return true
     end
     if not ActiveConfig:isActiveOpen(ActiveEnum.ESIGN) then
-        return true;
+        return true
     end
     --全部签到完就算签过
     local allday=#ActiveConfig:getEventSignCfg().rewards;
     if self.activity.even_signdays >= allday then
-        return true;
+        return true
     end
 
 
@@ -1024,10 +1025,10 @@ function GBLua:isEventSignToday()
     local nowDay = timeStampToDay(now)
 
     if nowDay~= tostring(self.activity.last_evensign)  then
-        return false;
+        return false
     end
 
-    return true;
+    return true
 end
 
 --今天是否创角签到过
@@ -1035,25 +1036,25 @@ function GBLua:isCreateRoleSignToday()
 
     --如果活动没开放就算签到过
     if ActiveConfig:getCreateRoleSignCfg() ==nil or ActiveConfig:getCreateRoleSignCfg()=="" then
-        return true;
+        return true
     end
     if not ActiveConfig:isActiveOpen(ActiveEnum.REGSIGN) then
-        return true;
+        return true
     end
     --全部签到完就算签过
     local allday=#ActiveConfig:getCreateRoleSignCfg().rewards;
     if self.activity.createrole_sign >= allday then
-        return true;
+        return true
     end
 
     local now = self:getServerDateStamp()
     local nowDay = timeStampToDay(now)
 
     if nowDay ~= tostring(self.activity.last_createrole)  then
-        return false;
+        return false
     end
 
-    return true;
+    return true
 end
 
 --------------------------------------------
@@ -1160,32 +1161,32 @@ function GBLua:GetPayCount(type,_id)
         for k,v in pairs(self.pay.pay_daily) do
             local count=v
             if  tonumber(k) ==_id then
-                return count;
+                return count
             end
         end
     elseif type==2 then
         for k,v in pairs(self.pay.pay_week) do
             local count=v
             if  tonumber(k) ==_id then
-                return count;
+                return count
             end
         end
     elseif type==3 then
         for k,v in pairs(self.pay.pay_month) do
             local count=v
             if  tonumber(k) ==_id then
-                return count;
+                return count
             end
         end
     elseif type==4 then
         for k,v in pairs(self.pay.pay_total) do
             local count=v
             if  tonumber(k) ==_id then
-                return count;
+                return count
             end
         end
     end
-    return 0;
+    return 0
 end
 
 -- false:买了， true：没买
@@ -1213,32 +1214,32 @@ function GBLua:GetPayCount(type,_id)
         for k,v in pairs(self.pay.pay_daily) do
             local count=v
             if  tonumber(k) ==_id then
-                return count;
+                return count
             end
         end
     elseif type==2 then
         for k,v in pairs(self.pay.pay_week) do
             local count=v
             if  tonumber(k) ==_id then
-                return count;
+                return count
             end
         end
     elseif type==3 then
         for k,v in pairs(self.pay.pay_month) do
             local count=v
             if  tonumber(k) ==_id then
-                return count;
+                return count
             end
         end
     elseif type==4 then
         for k,v in pairs(self.pay.pay_total) do
             local count=v
             if  tonumber(k) ==_id then
-                return count;
+                return count
             end
         end
     end
-    return 0;
+    return 0
 end
 
 
@@ -1565,10 +1566,10 @@ end
 function GBLua:getRoomWithBuildId(_no)
     for k,room in pairs(self.room_list) do
         if room.no == _no then
-            return room;
+            return room
         end
     end
-    return nil;
+    return nil
 end
 
 function GBLua:heroBathing( _hid , _rno ,_pos , onsuccess, onfaild)
@@ -1727,7 +1728,7 @@ function GBLua:getPhysic( )
 
     -- 判断是否已满
     if ( self.physic >= self:getMaxPhysic( ) ) then
-        return self.physic;
+        return self.physic
     end
     
     local cost_time   = ( self:GetServerTime() - self.physic_time );
@@ -1745,7 +1746,7 @@ function GBLua:getPhysic( )
     if physic < 0 then
         physic = 0
     end
-    return physic;
+    return physic
 
 
 
@@ -1782,7 +1783,7 @@ function GBLua:getAllPhysicLeftTime()
     
 
     lefttime = lefttime - (self.physic_resume_time - self:getPhysicalLeftTime() );
-    return lefttime;
+    return lefttime
 end
 
 function GBLua:getAllPhysicLeftTimeStr( )
@@ -1796,7 +1797,7 @@ function GBLua:getPhysicalLeftTime()
     --判断是否已满
     if (self.physic >= self:getMaxPhysic() ) then
 
-        return 0;
+        return 0
     end
 
     local cost_time   = ( self:GetServerTime() - self.physic_time );
@@ -1805,10 +1806,10 @@ function GBLua:getPhysicalLeftTime()
 
     local physic = 0;
     if add_physic >= less_physic then
-        return 0;
+        return 0
     else
 
-        return self.physic_resume_time - (cost_time - add_physic*self.physic_resume_time);
+        return self.physic_resume_time - (cost_time - add_physic*self.physic_resume_time)
     end
     
 end
@@ -1977,7 +1978,7 @@ function GBLua:OnPayServerMsg( MsgInfo)
                 local itJo = ItemDic.instance():getItemCfgWithId(k)
                 if itJo.auto_open ==1 then
                     auto_open_box[tostring(k)] = {
-                        count = v;
+                        count = v
                     } 
                 end
             end
@@ -2087,7 +2088,7 @@ function GBLua:checkIsHaveBathRedPoint()
             end
         end
     end
-    return false;
+    return false
 end
 
 function GBLua:checkRestaruantRedPoint()
@@ -2155,7 +2156,7 @@ function GBLua:checkIsHaveBathRedPointIndex()
         end
     end
 
-    return self.needShowPoint;
+    return self.needShowPoint
 end
 
 function GBLua:refreshDynamicProb(data)
@@ -2206,13 +2207,13 @@ function GBLua:checkIsHaveResaruentRedPoint()
             end
 
             if foodNum>=GConfig.foodbox_max then
-                return true;
+                return true
             end
 
         end
     end
 
-    return false;
+    return false
 end
 
 --获取服务器时间(秒)
@@ -2437,14 +2438,14 @@ function GBLua:initServerZone(zone)
 end
 
 function GBLua:getActivity()
-    return self.activity;
+    return self.activity
 end
 
 function GBLua:getXb(_type)
     if _type == 102 then
-        return self.activity.xb2;
+        return self.activity.xb2
     end
-    return self.activity.xb;
+    return self.activity.xb
 end
 
 function GBLua:initActivityCfg(actCfg)
@@ -2523,19 +2524,19 @@ end
 function GBLua:getHeroWithId(_id)
     for k,hero in pairs(self.heros) do
         if hero.id == _id then
-            return hero;
+            return hero
         end
     end
-    return nil;
+    return nil
 end
 
 function GBLua:getHeroWithHeroId(_hid)
     for k, hero in ipairs(self.heros) do
         if hero.hid == _hid then
-            return hero;
+            return hero
         end
     end
-    return nil;
+    return nil
 end
 
 
@@ -2767,7 +2768,7 @@ function GBLua:buyInvestigateItem(id, buy_count,onsuccess, onfaild)
                             local itJo = ItemDic.instance():getItemCfgWithId(k)
                             if itJo.auto_open ==1 then
                                 auto_open_box[tostring(k)] = {
-                                    count = v;
+                                    count = v
                                 }  
                             end
                         end
@@ -2895,7 +2896,7 @@ function GBLua:resetNickName( _nickname , onsuccess , onfaild )
     if _nickname == self.nickname then
         EventDispatcher.instance():dispatchEvent("ShowErrorBox", 20027);
         onfaild()
-        return;
+        return
     end
     NetMgr:RequestAPI( 
         "User/resetNickName",
@@ -2948,7 +2949,7 @@ function GBLua:resetHead( _head , onsuccess , onfaild )
     if _head == self.head then
         EventDispatcher.instance():dispatchEvent("ShowErrorBox", 20029);
         onfaild()
-        return;
+        return
     end
     NetMgr:RequestAPI( 
         "User/resetHead",
@@ -2983,7 +2984,7 @@ function GBLua:resetFhead( _fhead , onsuccess , onfaild )
     if _fhead == self.fhead then
         EventDispatcher.instance():dispatchEvent("ShowErrorBox", 20029);
         onfaild("")
-        return;
+        return
     end
     NetMgr:RequestAPI( 
         "User/resetHeadFrame",
@@ -3017,7 +3018,7 @@ end
 function GBLua:resetPanelHero( _panel_hero , onsuccess , onfaild )
     if _panel_hero == self.panel_hero then
         onfaild("看板未修改")
-        return;
+        return
     end
     
     self.panel_hero = _panel_hero;
@@ -3177,7 +3178,7 @@ function GBLua:initHands(_head_unlock, _fhead_unlock, _title_unlock)
 end
 
 function GBLua:getPortraitWithId(_id)
-    return self.portrait['portrait'.. _id];
+    return self.portrait['portrait'.. _id]
 end
 
 function GBLua:initShili(shili_list)
@@ -3289,10 +3290,10 @@ end
 
 function GBLua:getStageWithSId(_id)
     if self.stagelist == nil then
-        return nil;
+        return nil
     end
 
-    return self.stagelist["stage_".._id];
+    return self.stagelist["stage_".._id]
 end
 
 function GBLua:doesPuppetOpen( )
@@ -3321,7 +3322,7 @@ function GBLua:IsStageDone(_id)
     if stage == nil then
         return true
     end
-    return (tonumber(stage.cond1) < 1);
+    return (tonumber(stage.cond1) < 1)
 end
 
 function GBLua:canStageRepeat(id)
@@ -3357,7 +3358,7 @@ function GBLua:canStageRepeat(id)
         return true
     end
 
-    return ((tonumber(stage.cond2) or 0) > 0);
+    return ((tonumber(stage.cond2) or 0) > 0)
 end
 
 function GBLua:isStageUnlock(_id)
@@ -3374,17 +3375,17 @@ function GBLua:isStageUnlock(_id)
     end
 
     if scfg.unlock == nil or scfg.unlock == "" then
-        return true;
+        return true
     else
         for v in string.gmatch(scfg.unlock, "%d+") do
             local stage = self:getStageWithSId(v);
             if stage ~= nil and tonumber(stage.cond1) >= 1 then
-                return true;
+                return true
             end
         end
     end
     
-    return false;
+    return false
 end
 
 function GBLua:initFinishedQuests(_list)
@@ -3396,10 +3397,10 @@ function GBLua:isQuestFinished( _qstid )
     for k,v in pairs(self.finished_quest) do
         --print(k,v)
         if _qstid == v then
-            return true;
+            return true
         end
     end
-    return false;
+    return false
 end
 
 function GBLua:GetShowQuests()
@@ -3573,7 +3574,7 @@ function GBLua:getQuestWithQid( _qid )
     -- body
     for k,v in pairs(self.quests) do
         if _qid==v.qid then
-            return v;
+            return v
         end
     end
 end
@@ -3581,14 +3582,14 @@ function GBLua:getFinishedQuestWithQid( _qid )
     -- body
     for k,v in pairs(self.finished_quest) do
         if _qid==v then
-            return v;
+            return v
         end
     end
 end
 
 function GBLua:getQuestWithId( _id )
     -- body
-    return self.quests['id'.._id];
+    return self.quests['id'.._id]
 end
 
 function GBLua:deleteQuestWithId(_id)
@@ -5247,11 +5248,11 @@ function GBLua:getMailWithId(id )
     end
     for k,v in pairs(self.mails) do 
         if v.id==id then 
-            return v;
+            return v
         end
     end
 
-    return nil;
+    return nil
 
 end
 
@@ -5329,7 +5330,7 @@ function GBLua:GetSpecialMail(mtype)
             local mail=self.mails[i];
             --未读
             if mail.mtype==mtype and mail.status==0 then
-                return mail;
+                return mail
             end
         end
     end
@@ -5530,16 +5531,16 @@ function GBLua:getMailRewards( _mid,onsuccess,onfaild )
     local mail= self:getMailWithId(_mid );
     if mail== nil then
         onfaild("");
-        return;
+        return
     end
 
     if mail.status ==2 then
         onfaild("无可领取的附件");
-        return;
+        return
     end
     if mail.rewards ==nil then
         onfaild("无可领取的附件");
-        return;
+        return
     end
 
     NetMgr:RequestAPI( 
@@ -5738,7 +5739,7 @@ end
 
 function GBLua:removeDress(_dressId)
     if self.dress == nil then
-        return;
+        return
     end
 
     for k,v in pairs(self.dress) do
@@ -5752,7 +5753,7 @@ end
 
 function GBLua:removeMail(_mailid)
     if self.mails == nil then
-        return;
+        return
     end
 
     for k,mail in pairs(self.mails) do
@@ -5766,7 +5767,7 @@ end
 
 function GBLua:setMailRead(_mailid ,state )
     if self.mails == nil then
-        return;
+        return
     end
 
     for k,mail in pairs(self.mails) do
@@ -7736,55 +7737,55 @@ function GBLua:getRarityHeroNum(rarity)
             num=num+1;
         end
     end
-    return num;
+    return num
 end
 
 --教程
 
 function GBLua:isShowingPveRedPoint()
     if not self:isTutoEnd('Chest') then
-        return false;
+        return false
     elseif self:isRunningTeamTutorial() then
-        return false;
+        return false
     elseif self:isRunningBattleTuto() then
-        return false;
+        return false
     elseif self:isRunningQuestTuto() then --任务教程
-        return false;
+        return false
     elseif self:isRunningMix() then --合成依依
-        return false;
+        return false
     --3号位上阵
     elseif self:isRunningTeam3Edit() then
-        return false;
+        return false
     --第二关
     end
 
     if self.cur_stage <= 105 then
-        return true;
+        return true
     end
 
 
-    return false;
+    return false
 end
 
 function GBLua:isShowingTeamRedPoint()
     if self.lv == 5 then
         local team1 = self.teams['team1'];
         if team1[4] == -1 and UnityEngine.PlayerPrefs.GetInt(self.id.."Team4Setted", 0) == 0 then
-            return true;
+            return true
         end
     end
-    return false;
+    return false
 end
 
 function GBLua:isRunningShowTuto()
     
     if self.skip_tutorial then
-        return false;
+        return false
     end
 
     -- if string.IsNullOrEmpty(self:getUserName()) then
     if self:getUserName() == "" and self.lv == 1 then
-        return true;
+        return true
     end
 
     return false
@@ -7793,7 +7794,7 @@ end
 function GBLua:isRunningStartingBattle( )
     -- body
     if self.skip_tutorial then
-        return false;
+        return false
     end
 
     --[[
@@ -7804,10 +7805,10 @@ function GBLua:isRunningStartingBattle( )
     end
     ]]
     if self:isTutoEnd('stg4') then
-        return false;
+        return false
     end
     if self.lv ~= 1 then
-        return false;
+        return false
     end
     local team1 = self.teams['team1'];
     for k,v in pairs(team1) do
@@ -7816,7 +7817,7 @@ function GBLua:isRunningStartingBattle( )
         end
     end
 
-    return false;
+    return false
 
 end
 --[[
@@ -7837,7 +7838,7 @@ end
 function GBLua:isRunningTeamTutorial()
     
     if self.skip_tutorial then
-        return false;
+        return false
     end
     if self.lv == 1  then 
         local team1 = self.teams['team1'];
@@ -7847,10 +7848,10 @@ function GBLua:isRunningTeamTutorial()
             end
         end]]
         if team1[1] == -1 then
-            return true;
+            return true
         end
     end
-    return false;
+    return false
 end
 
 function GBLua:isRunningSubGift()
@@ -7873,20 +7874,20 @@ end
 --任务教程
 function GBLua:isRunningQuestTuto()
     if self.skip_tutorial then
-        return false;
+        return false
     end
 
 
     local manqst = self:getQuestWithQid( 2401 );
     if manqst == nil then
-        return false;
+        return false
     end
 
     if manqst.state == 1 then
-        return true;
+        return true
     end
 
-    return false;
+    return false
 end
 
 function GBLua:isRunningMix( )
@@ -7894,36 +7895,36 @@ function GBLua:isRunningMix( )
     --合成依依
 
     if self.skip_tutorial then
-        return false;
+        return false
     end
     
-    do return false; end
+    do return false end
 
     -- 10004 
     
     if self.lv == 2 and self:getItemCountById(3004) == 10 and self:getHeroWithHeroId(10004) == nil then
-        return true;
+        return true
     end
     
-    return false;
+    return false
 end
 
 --3号位上阵
 function GBLua:isRunningTeam3Edit( )
     if self.skip_tutorial then
-        return false;
+        return false
     end
 
     if #self.heros >= 3 and self.lv == SYSLOCK.team3 then
         local team1 = self.teams['team1'];
         if team1[3] == -1  then
             if not self:isTutoEnd('team3edt') then
-                return true;
+                return true
             end
         end
     end
 
-    return false;
+    return false
 end
 
 
@@ -7936,62 +7937,62 @@ end
 --没打过
 function GBLua:isRunningStage2( )
     if self.skip_tutorial then
-        return false;
+        return false
     end
     
     if self.cur_stage == 102 then
-        return false;
+        return false
     end
 
-    return false;
+    return false
 end
 
 --是否有触发型教程
 function GBLua:isRunningAnyLvupTuto( )
     if self.skip_tutorial then
-        return false;
+        return false
     end
     if self:isRunningRoleLvupTuto() then
-        return true;
+        return true
     end
     if self:isRunningXingbingTuto() then
-        return true;
+        return true
     end
     if self:isRunningDressLvup() then
-        return true;
+        return true
     end
     if self:isRunningTalent() then
-        return true;
+        return true
     end
     if self:isRunningDailyAction() then
-        return true;
+        return true
     end
     if self:isRunningAsyncPVP() then
-        return true;
+        return true
     end
     if self:isRunningRealPVP() then
-        return true;
+        return true
     end
     if self:isRunningTalent() then
-        return true;
+        return true
     end
     if self:isRunningTower() then
-        return true;
+        return true
     end
-    return false;
+    return false
 end
 
 function GBLua:isRunning15Tuto()
     
     if self.skip_tutorial then
-        return false;
+        return false
     end
 
     if self.cur_stage == 115 and not self:isTutoEnd('stg15') then
-        return true;
+        return true
     end
 
-    return false;
+    return false
     
 end
 
@@ -7999,7 +8000,7 @@ function GBLua:isRunningRoleLvupTuto()
     -- do return true end
 
     if self.skip_tutorial then
-        return false;
+        return false
     end
 
     if self.lv == SYSLOCK.roleLvUp and not self:isTutoEnd('rolelv') and self:getItemCountById(7) > 0 then
@@ -8008,10 +8009,10 @@ function GBLua:isRunningRoleLvupTuto()
                 return false
             end
         end
-        return true;
+        return true
     end
 
-    return false;
+    return false
 end
 
 --新兵考核教程
@@ -8019,41 +8020,41 @@ function GBLua:isRunningXingbingTuto( )
     do return false end
 
     if self.skip_tutorial then
-        return false;
+        return false
     end
     if self.lv == SYSLOCK.novice and not self:isTutoEnd('xingbing') and ActiveConfig:isActiveOpen(ActiveEnum.XB) then
-        return true;
+        return true
     end
-    return false;
+    return false
 end
 
 function GBLua:isRunningDressLvup( )
     if self.skip_tutorial then
-        return false;
+        return false
     end
 
     --必须有纪年
     if self.lv == SYSLOCK.dressLvUp and #self.dress > 0 and not self:isTutoEnd('dresslvup') then
-        return true;
+        return true
     end
-    return false;
+    return false
 end
 
 --天赋教程
 function GBLua:isRunningTalent( )
     if self.skip_tutorial then
-        return false;
+        return false
     end
     if self.lv >= SYSLOCK.talent and not self:isTutoEnd('talent') then
-        return true;
+        return true
     end
-    return false;
+    return false
 end
 
 --基地教程
 function GBLua:isRunningBase()
     if self.skip_tutorial then
-        return false;
+        return false
     end
     local bcount = 0
     if self.buildings ~= nil then
@@ -8062,7 +8063,7 @@ function GBLua:isRunningBase()
         end
     end
     if self.lv >= SYSLOCK.base and bcount == 0 then
-        return true;
+        return true
     end
 
     return false
@@ -8070,10 +8071,10 @@ end
 
 function GBLua:isRunningBaseCommandCenter()
     if self.skip_tutorial then
-        return false;
+        return false
     end
     if self.lv >= SYSLOCK.base and self.buildings["101"] ~= nil and not self:isTutoEnd('Base') then
-        return true;
+        return true
     end
 
     return false
@@ -8083,12 +8084,12 @@ end
 function GBLua:isRunningRoom()
     do return false end
     if self.skip_tutorial then
-        return false;
+        return false
     end
     if self.lv >= SYSLOCK.bath and not self:isTutoEnd('room') then
-        return true;
+        return true
     end
-    return false;
+    return false
 end
 
 
@@ -8096,29 +8097,29 @@ end
 function GBLua:isRunninParlorRoom( )
     do return false end
     if self.skip_tutorial then
-        return false;
+        return false
     end
     if self.lv >= SYSLOCK.livingroom and not self:isTutoEnd('parlor') then
-        return true;
+        return true
     end
-    return false;
+    return false
 end
 
 --每日活动
 function GBLua:isRunningDailyAction( )
     if self.skip_tutorial then
-        return false;
+        return false
     end
     if self.lv >= SYSLOCK.dailyAct and not self:isTutoEnd('DailyAction') then
-        return true;
+        return true
     end
-    return false;
+    return false
 end
 
 --异步pvp
 function GBLua:isRunningAsyncPVP( )
     if self.skip_tutorial then
-        return false;
+        return false
     end
 
     -- if self:doesPuppetOpen() and not self:isTutoEnd('AsynPVP') then
@@ -8126,44 +8127,44 @@ function GBLua:isRunningAsyncPVP( )
     -- end
 
     if self:doesPuppetOpen() and not self:isTutoEnd('AsynPVP') then
-        return true;
+        return true
     end
-    return false;
+    return false
 end
 
 --同步pvp
 function GBLua:isRunningRealPVP( )
     if self.skip_tutorial then
-        return false;
+        return false
     end
     if true then
         return false
     end
     if self.lv >= SYSLOCK.RTA and not self:isTutoEnd('RealPVP') then
-        return true;
+        return true
     end
-    return false;
+    return false
 end
 
 
 --爬塔
 function GBLua:isRunningTower( )
     if self.skip_tutorial then
-        return false;
+        return false
     end
     
     if self.lv >= SYSLOCK.tower and not self:isTutoEnd('Tower')  then
-        return true;
+        return true
         --return false;
     end
-    return false;
+    return false
 end
 
 function GBLua:isRunningGuildTuto()
     do return false end
 
     if self.skip_tutorial then
-        return false;
+        return false
     end
 
     
@@ -8183,7 +8184,7 @@ end
 function GBLua:isRunningBattleTuto()
     
     if self.skip_tutorial then
-        return false;
+        return false
     end
 
     --[[local team0 = LG.GB.TeamDic:get_Item(0);
@@ -8194,31 +8195,31 @@ function GBLua:isRunningBattleTuto()
         return false
     end]]
     if self.cur_stage == 101 then
-        return true;
+        return true
     end
 
-    return false;
+    return false
 end
 
 function GBLua:isRunningBattleStage1Tuto( )
     
     if self.skip_tutorial then
-        return false;
+        return false
     end
     
     if self.cur_stage == 101 and not self:isTutoEnd('stage1') then
-        return true;
+        return true
     end
     return false
 end
 function GBLua:isRunningBattleStage4Tuto( )
     
     if self.skip_tutorial then
-        return false;
+        return false
     end
     
     if self.cur_stage == 201 and not self:isTutoEnd('stage201') then
-        return true;
+        return true
     end
     return false
 end
@@ -8227,11 +8228,11 @@ end
 function GBLua:isRunningBattleStage3Tuto( )
     
     if self.skip_tutorial then
-        return false;
+        return false
     end
     
     if self.cur_stage == 103 and not self:isTutoEnd('stage3') then
-        return true;
+        return true
     end
     return false
 end
@@ -8240,24 +8241,24 @@ function GBLua:isRunningExplore()
     do return false end
 
     if self.skip_tutorial then
-        return false;
+        return false
     end
     
     if self.lv >= SYSLOCK.entrust and not self:isTutoEnd('Explore') then
-        return true;
+        return true
     end
 
-    return false;
+    return false
 end
 
 function GBLua:isRunningRestaurant()
     do return false end
     if self.skip_tutorial then
-        return false;
+        return false
     end
 
     if self.lv >= SYSLOCK.restaurant and not self:isTutoEnd('Restaurant') then
-        return true;
+        return true
     end
     return false
 
@@ -8266,11 +8267,11 @@ end
 --无尽关卡教程
 function GBLua:isRunningEndlessStage()
     if self.skip_tutorial then
-        return false;
+        return false
     end
 
     if self.lv >= SYSLOCK.infinity and not self:isTutoEnd('EndlessStage') then
-        return true;
+        return true
     end
     return false
 
@@ -8351,7 +8352,7 @@ function GBLua:resetLv(data)
 end
 
 function GBLua:getLv()
-    return self.lv;
+    return self.lv
 end
 
 function GBLua:getRoleMaxLv(hid)
@@ -8440,7 +8441,7 @@ function GBLua:getDressById(id)
     if id == nil or id == 0 then
         return nil
     end
-    return self.dressDic["dress_"..id];
+    return self.dressDic["dress_"..id]
 end
 
 function GBLua:getDressByDId(id)
@@ -8517,7 +8518,7 @@ function GBLua:getTili()
     -- end
     -- return self.tili
 
-    return self:getItemCountById(4);
+    return self:getItemCountById(4)
 end
 
 function GBLua:setTili(val)
@@ -8526,7 +8527,7 @@ function GBLua:setTili(val)
 end
 
 function GBLua:getFenchen()
-    return self:getItemCountById(3);
+    return self:getItemCountById(3)
 end
 
 function GBLua:getRescueCoin()
@@ -8539,7 +8540,7 @@ end
 function GBLua:getItemCountById(id)
     --if()
     if tonumber(id) == 4 then --体力
-        return self:getPhysic();
+        return self:getPhysic()
     end
 
     if tonumber(id) == 2 then
@@ -8646,12 +8647,12 @@ function GBLua:getTowerShopBuyCount(_id)
     for k,v in pairs(self.towerShop.buy_state) do
         if k==tostring(_id) then
 
-            return v;
+            return v
 
         end
 
     end
-    return 0;
+    return 0
 end
 
 function GBLua:saveTowerHeros(onloading, onsuccess, onfaild, pms)
@@ -8973,7 +8974,7 @@ function GBLua:buyShopItem(shopid, stockid, onsuccess, onfaild)
                             local itJo = ItemDic.instance():getItemCfgWithId(k)
                             if itJo.auto_open ==1 then
                                 auto_open_box[tostring(k)] = {
-                                    count = v;
+                                    count = v
                                 }  
                             end
                         end
@@ -12516,9 +12517,9 @@ end
 function GBLua:redPoint_canGetShouchong( )
     local PayInfo = self:GetShouChongInfo()
     if PayInfo==1 then
-        return true;
+        return true
     end
-    return false;
+    return false
 end
 
 
@@ -12533,16 +12534,16 @@ function GBLua:redPoint_canGetYueka( )
                 local leftDays=self:GetMoonCardTime(yueka.stock_id);
                 if leftDays>=1 then
                     if not self:IsRewMoonCard(yueka.stock_id) then
-                        return true;
+                        return true
                     end
                 end
             end
         --特权月卡
         else
-            return false;
+            return false
         end
     end
-    return false;
+    return false
 end
 
 
@@ -12559,7 +12560,7 @@ function GBLua:redPoint_canGetJijin( )
                 local JiJin=v;
                 if self.lv >= JiJin.lv then
                     if (not self:IsFirstBuy(stock_id) and not self:IsGetFundLv(JiJin.id)) or not self:isFreeFundGot(JiJin.id) then
-                        return true;
+                        return true
                     end
                 end
             end 
@@ -12567,7 +12568,7 @@ function GBLua:redPoint_canGetJijin( )
     end
 
 
-    return false;
+    return false
 end
 
 --成长礼包红点
@@ -12640,9 +12641,9 @@ end
 function GBLua:getStageSweep(stageId)
     local SJO = StageConfig.instance():getCfgWithId(stageId)
     if SJO and SJO.sweep~= nil  then
-        return SJO.sweep;
+        return SJO.sweep
     end
-    return 0;
+    return 0
 end
 
 function GBLua:getStageCost(stageId)
@@ -12751,7 +12752,7 @@ function GBLua:checkShopRedPoint(shopid)
     local shopid = tonumber(shopid) or 0
     if shopid < 20000 then
         if shopid == 6 then
-            return false;
+            return false
             --return self:redPoint_canGetYueka()
         elseif shopid == 7 then
             return self:redPoint_canGetJijin()
@@ -13636,7 +13637,7 @@ function GBLua:IsHaveUnGetBossQuest()
 
     local bossCfg= ActiveConfig.Cfgs.boss_cfg;
     if bossCfg==nil then
-        return false;
+        return false
     end
 
     local list = {}
@@ -13644,11 +13645,11 @@ function GBLua:IsHaveUnGetBossQuest()
     for i, cfg in ipairs(questCfgs) do
         local gbQuest = GBIns:getQuestWithQid(cfg.cid)
         if gbQuest~= nil and gbQuest.state == 1 then
-            return true;
+            return true
         end
     end
 
-    return false;
+    return false
 
 end
 
@@ -14369,16 +14370,12 @@ function GBLua:watchStageSubfieldStory(id, stage_id,onsuccess , onfaild )
 
                     PopRewardBox:ShowPopItems(
                         obj,
-                        function()
+                        AsyncUI.action(function()
                             local UnlockFunctionBox = import("ControllerLayer.TwoStageBox.UnlockFunctionBox")
-                            UnlockFunctionBox:New(
-                                getRootPos(),
-                                GetUITransTex(11208),
-                                function()
+                            AsyncUI.new(UnlockFunctionBox, getRootPos(), GetUITransTex(11208), function()
                                     
-                                end
-                            )
-                        end
+                                end)
+                        end, true, false)
                     )
 
 
@@ -14425,13 +14422,13 @@ function GBLua:CheckGetReward(chaptid,star)
             if tonumber(k) ==chaptid then   
                 for i=1,#v do
                     if tonumber(v[i]) ==star then   
-                        return true;
+                        return true
                     end
                 end
             end
         end
     end
-    return false;
+    return false
 end
 --势力
 function GBLua:CheckShiliReward(_shiliid)
@@ -14439,12 +14436,12 @@ function GBLua:CheckShiliReward(_shiliid)
         for k,v in pairs(self.shili_rewards) do
             if v.shili ==_shiliid then   
                     if v.unlock_rew == 0 then   
-                        return true;
+                        return true
                     end
             end
         end
     end
-    return false;
+    return false
 end
 
 function GBLua:CheckShiliRewardRedPoint()
@@ -14628,14 +14625,14 @@ function GBLua:SpecialCommandRewardRedpoint()
                 end
 
                 if rew==nil then
-                    return true;
+                    return true
 
                 else
                     if (rew.rewards1==nil or rew.rewards1==0) then
-                        return true;
+                        return true
                     end
                     if (rew.rewards2==nil or rew.rewards2==0) and num>0 then
-                        return true;
+                        return true
                     end
                 end
 
@@ -14644,7 +14641,7 @@ function GBLua:SpecialCommandRewardRedpoint()
 
     end
 
-    return false;
+    return false
 end
 
 --特殊指令任务成就红点
@@ -14658,13 +14655,13 @@ function GBLua:SpecialCommandQuestRedpoint()
             if gbQuest ~= nil then
 
                 if gbQuest.state==1 then
-                    return true;
+                    return true
                 end
             end
         end
     end
 
-    return false;
+    return false
 end
 
 
@@ -14769,13 +14766,13 @@ function GBLua:InquiryEventQuestRedpoint()
             if gbQuest ~= nil then
 
                 if gbQuest.state==1 then
-                    return true;
+                    return true
                 end
             end
         end
     end
 
-    return false;
+    return false
 end
 
 --新行动力补给红点
@@ -14820,7 +14817,7 @@ function GBLua:CheckPhysicEventRedpoint()
         isHave=true;
     end
 
-    return isHave;
+    return isHave
 end
 
 function GBLua:getTotalCumulative( onsuccess, onfaild )
@@ -14855,4 +14852,4 @@ function GBLua:getTotalCumulative( onsuccess, onfaild )
     )
 end
 
-return GBLua;
+return GBLua

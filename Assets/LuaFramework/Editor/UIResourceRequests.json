@@ -1,0 +1,714 @@
+{
+  "requests": [
+    {
+      "group": "Cover",
+      "folder": "Assets/LuaFramework/Prefabs/CommonBorder",
+      "names": [
+        "blankborder"
+      ],
+      "all": false
+    },
+    {
+      "group": "loadingview",
+      "folder": "Assets/LuaFramework/Prefabs/LoadingView",
+      "names": [
+        "LoadingView"
+      ],
+      "all": false
+    },
+    {
+      "group": "prompt",
+      "folder": "",
+      "names": [
+        "PromptItem"
+      ],
+      "all": false
+    },
+    {
+      "group": "Bag",
+      "folder": "Assets/LuaFramework/Prefabs/BagController",
+      "names": [
+        "BagController",
+        "BagItem"
+      ],
+      "all": false
+    },
+    {
+      "group": "Base",
+      "folder": "Assets/LuaFramework/Prefabs/BaseController",
+      "names": [
+        "BaseController",
+        "BaseShopController",
+        "GoldItem",
+        "BaseShopItem",
+        "SkillResearch"
+      ],
+      "all": false
+    },
+    {
+      "group": "Bathroom",
+      "folder": "Assets/LuaFramework/Prefabs/BathroomController",
+      "names": [
+        "BathroomController",
+        "NewBathroomController"
+      ],
+      "all": false
+    },
+    {
+      "group": "BindActionControllerLayer",
+      "folder": "Assets/LuaFramework/Prefabs/BindAccount",
+      "names": [
+        "BindActionControllerLayer"
+      ],
+      "all": false
+    },
+    {
+      "group": "BindAccount",
+      "folder": "Assets/LuaFramework/Prefabs/BindAccount",
+      "names": [
+        "BindControllerLayer"
+      ],
+      "all": false
+    },
+    {
+      "group": "BindSelectAccount",
+      "folder": "Assets/LuaFramework/Prefabs/BindAccount",
+      "names": [
+        "BindSelectControllerLayer"
+      ],
+      "all": false
+    },
+    {
+      "group": "BossBattle",
+      "folder": "Assets/LuaFramework/Prefabs/BossBattleController",
+      "names": [
+        "BossBuyBox",
+        "BossInviteController",
+        "BossBattleController"
+      ],
+      "all": false
+    },
+    {
+      "group": "Cash",
+      "folder": "Assets/LuaFramework/Prefabs/CashController",
+      "names": [
+        "LvUpFundItem",
+        "MoonCardItem",
+        "QiChengItem",
+        "CashController"
+      ],
+      "all": false
+    },
+    {
+      "group": "ChangeDress",
+      "folder": "Assets/LuaFramework/Prefabs/ChangeDressController",
+      "names": [
+        "ChangeDressController",
+        "ChangeDressItem"
+      ],
+      "all": false
+    },
+    {
+      "group": "Char",
+      "folder": "Assets/LuaFramework/Prefabs/CharController",
+      "names": [
+        "CharControllerNew",
+        "ResetController"
+      ],
+      "all": false
+    },
+    {
+      "group": "Dorm",
+      "folder": "Assets/LuaFramework/Prefabs/DormController",
+      "names": [
+        "DormController",
+        "HeroCardItem",
+        "GiftItem"
+      ],
+      "all": false
+    },
+    {
+      "group": "Dress",
+      "folder": "Assets/LuaFramework/Prefabs/DressController",
+      "names": [
+        "DressController"
+      ],
+      "all": false
+    },
+    {
+      "group": "DressSelect",
+      "folder": "Assets/LuaFramework/Prefabs/DressSelectController",
+      "names": [
+        "DressSelectController"
+      ],
+      "all": false
+    },
+    {
+      "group": "DropShop",
+      "folder": "Assets/LuaFramework/Prefabs/DropShopController",
+      "names": [
+        "DropShopController"
+      ],
+      "all": false
+    },
+    {
+      "group": "Email",
+      "folder": "Assets/LuaFramework/Prefabs/EmailController",
+      "names": [
+        "EmailController",
+        "EmailItem"
+      ],
+      "all": false
+    },
+    {
+      "group": "Entrust",
+      "folder": "Assets/LuaFramework/Prefabs/EntrustController",
+      "names": [
+        "EntrustController",
+        "YBItem"
+      ],
+      "all": false
+    },
+    {
+      "group": "Event",
+      "folder": "Assets/LuaFramework/Prefabs/EventController",
+      "names": [
+        "EventController",
+        "LvUpTaskController",
+        "NoviceEventController",
+        "WeeklyTaskController"
+      ],
+      "all": false
+    },
+    {
+      "group": "Fetter",
+      "folder": "Assets/LuaFramework/Prefabs/FetterController",
+      "names": [
+        "FetterController"
+      ],
+      "all": false
+    },
+    {
+      "group": "Friend",
+      "folder": "Assets/LuaFramework/Prefabs/FriendController",
+      "names": [
+        "FriendController",
+        "FriendItem"
+      ],
+      "all": false
+    },
+    {
+      "group": "TwoStage",
+      "folder": "Assets/LuaFramework/Prefabs/TwoStageBox",
+      "names": [
+        "GachaCharInfo",
+        "OpenFacilitiesBox",
+        "IsNextPvpBox",
+        "PvpSetBox",
+        "PvpWaitRoom",
+        "ActiveCodeBox",
+        "AppointmentBox",
+        "BulletinBox",
+        "ConditionGiftBox",
+        "CoreExchangeBox",
+        "DressInfoBox",
+        "FinishBox",
+        "FriendPvpPopBox",
+        "InfoBox",
+        "InquiryEventDropDress",
+        "InquiryEventDropInfo",
+        "ItemGetBox",
+        "JPAccountController",
+        "LetterBox",
+        "LvFundBuyBox",
+        "MultipleChoiceBox",
+        "MultShopBox",
+        "NewCharController",
+        "NewTipsBox",
+        "NicknameBox",
+        "PopBox",
+        "PopRewardBox",
+        "PopTalkBox",
+        "PuppetNewRecord",
+        "RealPvpBox",
+        "RepeatBattleBox",
+        "researchLvupBox",
+        "researchUnlockBox",
+        "RuleInfoBox",
+        "ShareBox",
+        "ShopBox",
+        "ShowRewardBox",
+        "SkillInfo",
+        "SkinPreviewLayer",
+        "SortScreenBox",
+        "TutoInfoBox",
+        "TutoInfoBoxNew",
+        "UnlockFunctionBox",
+        "NewEnemyBox",
+        "BlackUI"
+      ],
+      "all": false
+    },
+    {
+      "group": "GachaCardList",
+      "folder": "Assets/LuaFramework/Prefabs/Gacha2",
+      "names": [
+        "GachaCardList"
+      ],
+      "all": false
+    },
+    {
+      "group": "Gacha",
+      "folder": "Assets/LuaFramework/Prefabs/GachaController",
+      "names": [
+        "GachaResultController",
+        "GachaEffectController",
+        "mapCir",
+        "GachaController",
+        "PoolTag"
+      ],
+      "all": false
+    },
+    {
+      "group": "GachaMask",
+      "folder": "Assets/LuaFramework/Prefabs/Gacha2",
+      "names": [
+        "GachaMask"
+      ],
+      "all": false
+    },
+    {
+      "group": "GachaMaskSearchPos",
+      "folder": "Assets/LuaFramework/Prefabs/Gacha2",
+      "names": [
+        "GachaMaskSearchPos"
+      ],
+      "all": false
+    },
+    {
+      "group": "Guide",
+      "folder": "Assets/LuaFramework/Prefabs/GuideController",
+      "names": [
+        "GuideHeroItem",
+        "GuideDressItem",
+        "GuidePowerItem",
+        "GuideFetterItem",
+        "DiaryController",
+        "NewGuideController"
+      ],
+      "all": false
+    },
+    {
+      "group": "guild",
+      "folder": "Assets/LuaFramework/Prefabs/Guild",
+      "names": [
+        "GuildCreateBox",
+        "GuildIconUpdate",
+        "GuildController"
+      ],
+      "all": false
+    },
+    {
+      "group": "infinity",
+      "folder": "Assets/LuaFramework/Prefabs/InfinityLevelController",
+      "names": [
+        "RecordItem",
+        "PRecordItem",
+        "InfinityLevelController"
+      ],
+      "all": false
+    },
+    {
+      "group": "Info",
+      "folder": "Assets/LuaFramework/Prefabs/InfoController",
+      "names": [
+        "InfoController",
+        "BoardHeroItem",
+        "HandItem",
+        "DesignItem"
+      ],
+      "all": false
+    },
+    {
+      "group": "Inquiry",
+      "folder": "Assets/LuaFramework/Prefabs/InquiryController",
+      "names": [
+        "InquiryController",
+        "SpecialCommand"
+      ],
+      "all": false
+    },
+    {
+      "group": "LanSelectControllerLayer",
+      "folder": "Assets/LuaFramework/Prefabs/LanSelectController",
+      "names": [
+        "LanSelectControllerLayer"
+      ],
+      "all": false
+    },
+    {
+      "group": "ParlorController",
+      "folder": "Assets/LuaFramework/Prefabs/ParlorController",
+      "names": [
+        "ParlorControllerLayer"
+      ],
+      "all": false
+    },
+    {
+      "group": "Shop",
+      "folder": "Assets/LuaFramework/Prefabs/ShopController",
+      "names": [
+        "NewShopController",
+        "ShopController"
+      ],
+      "all": false
+    },
+    {
+      "group": "Sign",
+      "folder": "Assets/LuaFramework/Prefabs/SignController",
+      "names": [
+        "NewSignController",
+        "SignController",
+        "SignItem"
+      ],
+      "all": false
+    },
+    {
+      "group": "Pvp",
+      "folder": "Assets/LuaFramework/Prefabs/PvpController",
+      "names": [
+        "PraticePvpController",
+        "PuppetPvpController",
+        "PvpShopController",
+        "RealtimePvpController",
+        "ReformationController"
+      ],
+      "all": false
+    },
+    {
+      "group": "Pve",
+      "folder": "Assets/LuaFramework/Prefabs/PveController",
+      "names": [
+        "PveController",
+        "PveChaptItem",
+        "DailyChaptItem"
+      ],
+      "all": false
+    },
+    {
+      "group": "Quest",
+      "folder": "Assets/LuaFramework/Prefabs/QuestController",
+      "names": [
+        "QuestController",
+        "QuestListItem",
+        "AchiListItem"
+      ],
+      "all": false
+    },
+    {
+      "group": "ResaurentController",
+      "folder": "Assets/LuaFramework/Prefabs/ResaurentController",
+      "names": [
+        "ResaurentControllerLayer"
+      ],
+      "all": false
+    },
+    {
+      "group": "ServerListPanel",
+      "folder": "Assets/LuaFramework/Prefabs/ServerListPanel",
+      "names": [
+        "ServerListPanel"
+      ],
+      "all": false
+    },
+    {
+      "group": "signbox",
+      "folder": "Assets/LuaFramework/Prefabs/SignBox",
+      "names": [
+        "SignBox"
+      ],
+      "all": false
+    },
+    {
+      "group": "Stone",
+      "folder": "Assets/LuaFramework/Prefabs/StoneController",
+      "names": [
+        "StoneController_Play",
+        "StoneItemRight",
+        "StoneController",
+        "StoneItemBag"
+      ],
+      "all": false
+    },
+    {
+      "group": "Story",
+      "folder": "Assets/LuaFramework/Prefabs/StoryController",
+      "names": [
+        "StoryController"
+      ],
+      "all": false
+    },
+    {
+      "group": "Team",
+      "folder": "Assets/LuaFramework/Prefabs/TeamController",
+      "names": [
+        "ModuleSkillItem",
+        "TeamAIManual",
+        "TeamController",
+        "TeamHeroItem"
+      ],
+      "all": false
+    },
+    {
+      "group": "hero_show",
+      "folder": "Assets/Data/Resources/Common",
+      "names": [
+        "heroShow"
+      ],
+      "all": false
+    },
+    {
+      "group": "TeamLvupAnim",
+      "folder": "Assets/LuaFramework/Prefabs/TeamLvupAnim",
+      "names": [
+        "TeamLvupAnim"
+      ],
+      "all": false
+    },
+    {
+      "group": "Tower",
+      "folder": "Assets/LuaFramework/Prefabs/TowerController",
+      "names": [
+        "TowerController"
+      ],
+      "all": false
+    },
+    {
+      "group": "tuto_handcamera",
+      "folder": "Assets/LuaFramework/Prefabs/HandCamera",
+      "names": [
+        "tuto_handcamera"
+      ],
+      "all": false
+    },
+    {
+      "group": "tuto_c",
+      "folder": "Assets/LuaFramework/Prefabs/TutoLayer",
+      "names": [
+        "Tuto"
+      ],
+      "all": false
+    },
+    {
+      "group": "LoginVivo",
+      "folder": "Assets/LuaFramework/Prefabs/LoginVivo",
+      "names": [],
+      "all": true
+    },
+    {
+      "group": "LoadingAnim",
+      "folder": "Assets/LuaFramework/Prefabs/LoadingAnim",
+      "names": [
+        "LoadingAnim"
+      ],
+      "all": false
+    },
+    {
+      "group": "RetimeEngine",
+      "folder": "Assets/LuaFramework/Prefabs/RetimeEngine",
+      "names": [
+        "StoryScene"
+      ],
+      "all": false
+    },
+    {
+      "group": "tuto_ai",
+      "folder": "Assets/LuaFramework/Prefabs/TutoLayer",
+      "names": [
+        "AI_Tuto"
+      ],
+      "all": false
+    },
+    {
+      "group": "battle_info",
+      "folder": "Assets/LuaFramework/Prefabs/Battle",
+      "names": [
+        "BHInfo"
+      ],
+      "all": false
+    },
+    {
+      "group": "hero_gongji",
+      "folder": "Assets/Data/Resources/Common",
+      "names": [
+        "gongji"
+      ],
+      "all": false
+    },
+    {
+      "group": "hero_youli",
+      "folder": "Assets/Data/Resources/Common",
+      "names": [
+        "youli"
+      ],
+      "all": false
+    },
+    {
+      "group": "hero_buli",
+      "folder": "Assets/Data/Resources/Common",
+      "names": [
+        "buli"
+      ],
+      "all": false
+    },
+    {
+      "group": "hero_scenego",
+      "folder": "Assets/Data/Resources/Common",
+      "names": [
+        "Scene"
+      ],
+      "all": false
+    },
+    {
+      "group": "hero_fanji",
+      "folder": "Assets/Data/Resources/Common",
+      "names": [
+        "fanji"
+      ],
+      "all": false
+    },
+    {
+      "group": "hero_commonrelease",
+      "folder": "Assets/Data/Resources/Common",
+      "names": [
+        "tongyongshifang"
+      ],
+      "all": false
+    },
+    {
+      "group": "hero_chonneng",
+      "folder": "Assets/Data/Resources/Common",
+      "names": [
+        "chongneng"
+      ],
+      "all": false
+    },
+    {
+      "group": "hero_move",
+      "folder": "Assets/Data/Resources/Common",
+      "names": [
+        "jiaoxia"
+      ],
+      "all": false
+    },
+    {
+      "group": "hero_intoStage",
+      "folder": "Assets/Data/Resources/Common",
+      "names": [
+        "IntoStageEffect"
+      ],
+      "all": false
+    },
+    {
+      "group": "hero_target",
+      "folder": "Assets/Data/Resources/Common",
+      "names": [
+        "target"
+      ],
+      "all": false
+    },
+    {
+      "group": "battle_test_skill",
+      "folder": "Assets/LuaFramework/Prefabs/Battle",
+      "names": [
+        "TestSkillPrefab"
+      ],
+      "all": false
+    },
+    {
+      "group": "battle_tile",
+      "folder": "Assets/LuaFramework/Prefabs/Battle",
+      "names": [
+        "TilePrefab"
+      ],
+      "all": false
+    },
+    {
+      "group": "battle_ui",
+      "folder": "Assets/LuaFramework/Prefabs/Battle",
+      "names": [
+        "Battle"
+      ],
+      "all": false
+    },
+    {
+      "group": "click",
+      "folder": "Assets/Data/Prefabs/UI",
+      "names": [
+        "dianji"
+      ],
+      "all": false
+    },
+    {
+      "group": "Cur",
+      "folder": "Assets/LuaFramework/Prefabs/CurController",
+      "names": [
+        "CurController"
+      ],
+      "all": false
+    },
+    {
+      "group": "logo",
+      "folder": "Assets/LuaFramework/Prefabs/Logo",
+      "names": [
+        "LogoController"
+      ],
+      "all": false
+    },
+    {
+      "group": "home",
+      "folder": "Assets/LuaFramework/Prefabs/Home",
+      "names": [
+        "HomeController",
+        "eventBanner"
+      ],
+      "all": false
+    },
+    {
+      "group": "@atlas",
+      "folder": "Assets/LuaFramework/AB_Datas/Atlas",
+      "names": [
+        "atlas",
+        "heroatlas",
+        "skillatlas"
+      ],
+      "all": false
+    },
+    {
+      "group": "@atlas_hexie",
+      "folder": "Assets/LuaFramework/AB_Datas/Atlas_hexie",
+      "names": [
+        "atlas",
+        "heroatlas",
+        "skillatlas"
+      ],
+      "all": false
+    },
+    {
+      "group": "@change",
+      "folder": "Assets/LuaFramework/AB_Datas/Prefabs",
+      "names": [],
+      "all": true
+    },
+    {
+      "group": "Upgrade",
+      "folder": "Assets/LuaFramework/Prefabs/UpgradeController",
+      "names": [
+        "UpgradeController",
+        "UpgradeHeroItem",
+        "UpgradeDressItem"
+      ],
+      "all": false
+    }
+  ]
+}

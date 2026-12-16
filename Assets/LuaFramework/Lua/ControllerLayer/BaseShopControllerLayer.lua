@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local BaseShopControllerLayer = {
     showList = {},
     goldShopList = {}
@@ -15,9 +16,28 @@ local GoldItem = import(".BaseShop.GoldItem")
 local ShopItem = import(".Shop.ShopItem")
 local RuleBoxLayer = import(".TwoStageBox.RuleBoxLayer")
 
-function BaseShopControllerLayer:New(parentTr, onFinish, onAllFinish)
+function BaseShopControllerLayer:New(parentTr, onFinish, onAllFinish, onloadcomplete)
     local self = {}
     setmetatable(self, BaseShopControllerLayer)
+    self.parentTr = parentTr
+    self.onFinish = onFinish
+    self.onAllFinish = onAllFinish
+    self._uiClass = BaseShopControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.BaseShopControllerLayer", AsyncUI.pack(parentTr, onFinish, onAllFinish), onloadcomplete)
+end
+
+function BaseShopControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Base/BaseShopController",
+        "UI/Base/BaseShopItem",
+        "UI/Base/GoldItem",
+        "UI/Cover/blankborder"
+    }, oncomplete)
+end
+
+function BaseShopControllerLayer:afterpreload(parentTr, onFinish, onAllFinish)
+
+
 
     local self = {}
     setmetatable(self, BaseShopControllerLayer)
@@ -27,7 +47,7 @@ function BaseShopControllerLayer:New(parentTr, onFinish, onAllFinish)
     LuaResManager:loadRes(
         "Base",
         "BaseShopController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -39,25 +59,25 @@ function BaseShopControllerLayer:New(parentTr, onFinish, onAllFinish)
             local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
             ld:SetOnUpdateDelegate(handler(self, self.onUpdate))
-        end
+        end, true, false)
     )
 
     self.Cur =
         CurControllerLayer:New(
         GameObject.Instantiate(DD.Cur),
         self.transform:Find("title"),
-        function()
+        AsyncUI.action(function()
             self.Cur:RefeshTitle()
             self.gameObject:SetActive(true)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
+        end, true, false),
         nil,
         5,
-        function (  )
+        AsyncUI.action(function (  )
             self.gameObject:SetActive(false)
-        end)
+        end, true, false))
 
     --Tag页
     self.tr_ShopTags = Util.FindChild(self.transform, "ShopTags")
@@ -71,28 +91,28 @@ function BaseShopControllerLayer:New(parentTr, onFinish, onAllFinish)
     LuaResManager:loadRes(
         "Base",
         "GoldItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.goGoldItem = newObject(_prefab)
             self.goGoldItem.transform:SetParent(self.transform)
             self.goGoldItem.gameObject:SetActive(false)
             self.goGoldItem.transform.localScale = Vector3.one
-        end
+        end, true, false)
     )
 
     self.shopGo = self.transform:Find("Shop").gameObject
     self.SCView = self.shopGo:GetComponent("SuperScrollViewController");
-    LuaResManager:loadRes("Base",'BaseShopItem'  ,function ( _prefab )
+    LuaResManager:loadRes("Base",'BaseShopItem'  ,AsyncUI.action(function ( _prefab )
         self.go_ShopItem = newObject(_prefab);
         self.go_ShopItem.transform:SetParent(self.transform);
         self.go_ShopItem.gameObject:SetActive(false)
-    end);
+    end, true, false));
 
     self.TopTime = Util.FindChild(self.transform, "time"):GetComponent("Text")
     self.RefeshShopBtn = Util.FindChild(self.transform, "RefeshBtn")
     self.RefeshShopBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnRefeshShopCkick()
-        end
+        end, true, false)
     )
     self.White = Util.FindChild(self.RefeshShopBtn, "white").gameObject
 
@@ -104,21 +124,21 @@ function BaseShopControllerLayer:New(parentTr, onFinish, onAllFinish)
     --返回
     local backBtn =
         Util.FindChild(self.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     self.transform:Find("title/RuleBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRuleBtnClick()
-        end
+        end, true, false)
     )
 
     local goldShopCfg = ShopConfig.instance():getCfgWithId2(13)
@@ -133,6 +153,7 @@ function BaseShopControllerLayer:New(parentTr, onFinish, onAllFinish)
     self:Show(true)
 
     return self
+
 end
 
 function BaseShopControllerLayer:Show(bool)
@@ -140,9 +161,9 @@ function BaseShopControllerLayer:Show(bool)
 
     if bool then
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:onBackBtnClick()
-        end);
+        end, true, false));
     else
         --删除一个返回键
         DD:DelOneBackBtn()
@@ -158,9 +179,9 @@ function BaseShopControllerLayer:refreshShopTag()
     --按ID排序
     table.sort(
         Shops,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             return a.id < b.id
-        end
+        end, true, false)
     )
 
     for k, v in pairs(Shops) do
@@ -172,9 +193,9 @@ function BaseShopControllerLayer:refreshShopTag()
 
             local tag = MenuTagItem:SetShopItem(go, v)
             tag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-                function()
+                AsyncUI.action(function()
                     self:makeSelect(v.id)
-                end
+                end, true, false)
             )
             tag["id"] = v.id
             go:SetActive(true)
@@ -264,7 +285,7 @@ function BaseShopControllerLayer:OnRefeshShopCkick()
     --不能刷新了
     if resetTime >= resetLimit then
         PopBox:ShowPopID(20108)
-        return;
+        return
     end
     ---钱不够
     local shopItem = ShopConfig.instance():getCfgWithId2(self.nowShopId)
@@ -272,16 +293,16 @@ function BaseShopControllerLayer:OnRefeshShopCkick()
     local IT = ItemDic.instance():getItemCfgWithId(Item.id)
     if IT then
         if not GBIns:isItemEnough(Item.id, Item.count) then
-            return;
+            return
         end
-        PopTalkBox:ShowContentWithIdAndItemifno4(10022, Item.count,IT.name,"","",function()
+        PopTalkBox:ShowContentWithIdAndItemifno4(10022, Item.count,IT.name,"","",AsyncUI.action(function()
         
-            GBIns:ResetShop(self.nowShopId,function (  )
+            GBIns:ResetShop(self.nowShopId,AsyncUI.action(function (  )
                 self:makeSelect(self.nowShopId);
-            end,function (  )
+            end, true, false),AsyncUI.action(function (  )
                 -- logError("刷新失败")
-            end);
-        end)
+            end, true, false));
+        end, true, false))
     end
 
 end
@@ -348,12 +369,12 @@ function BaseShopControllerLayer:RefeshLeftTime()
             self.TopTime.text = ""
             GBIns:ResetShop(
                 self.nowShopId,
-                function()
+                AsyncUI.action(function()
                     self:ContiRefeshShop()
-                end,
-                function()
+                end, true, false),
+                AsyncUI.action(function()
                     -- logError("刷新失败")
-                end
+                end, true, false)
             )
         end
     else
@@ -371,17 +392,17 @@ end
 --刷新商店
 function BaseShopControllerLayer:RefeshShop()
     self:getShopList();
-    self.SCView:NewScroll(self.go_ShopItem,#self.showList , function (Tr_item , _ItemId)
+    self.SCView:NewScroll(self.go_ShopItem,#self.showList , AsyncUI.action(function (Tr_item , _ItemId)
         self:OnRefeshShop(Tr_item, _ItemId + 1)
-    end);
+    end, true, false));
 end
 
 function BaseShopControllerLayer:OnRefeshShop(_transform, ID)
     local mi = ShopItem:SetItem(_transform, self.showList[ID])
     mi:setClickEvent(
-        function(_mi)
+        AsyncUI.action(function(_mi)
             self:OnShopItemClick(_mi)
-        end
+        end, true, false)
     )
     table.insert(self.goldShopList, mi)
 end
@@ -399,9 +420,9 @@ function BaseShopControllerLayer:refreshGoldShop()
     self.GSScroll:NewScroll(
         self.goGoldItem,
         #self.showList,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshGoldShop(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
     self.gsInited = true
 end
@@ -417,9 +438,9 @@ end
 function BaseShopControllerLayer:OnRefeshGoldShop(_transform, ID)
     local mi = GoldItem:SetItem(_transform, self.showList[ID], self.goldUnlockConds[ID])
     mi:setClickEvent(
-        function(_mi)
+        AsyncUI.action(function(_mi)
             self:OnShopItemClick(_mi)
-        end
+        end, true, false)
     )
     table.insert(self.goldShopList, mi)
 end
@@ -430,9 +451,9 @@ function BaseShopControllerLayer:OnShopItemClick(mi)
     ShopBox:ShowContent(
         self.ItemNow.itemId or self.ItemNow.ItemId,
         2,
-        function()
+        AsyncUI.action(function()
             self:OnShopBuy()
-        end
+        end, true, false)
     )
 end
 
@@ -455,14 +476,14 @@ function BaseShopControllerLayer:OnShopBuy()
             GBIns:buyShopItem(
                 self.nowShopId,
                 cfg.id,
-                function()
+                AsyncUI.action(function()
                     self.ItemNow = nil
                     self:ContiRefeshGoldShop()
-                end,
-                function()
+                end, true, false),
+                AsyncUI.action(function()
                     self.ItemNow = nil
                     logError("购买失败")
-                end
+                end, true, false)
             )
         else
             return
@@ -499,9 +520,9 @@ function BaseShopControllerLayer:getShopList(index)
     else
         table.sort(
             self.showList,
-            function(a, b)
+            AsyncUI.action(function(a, b)
                 return a.stock_id < b.stock_id
-            end
+            end, true, false)
         )
     end
 end
@@ -528,8 +549,13 @@ function BaseShopControllerLayer:destroyMe()
 end
 
 function BaseShopControllerLayer:onRuleBtnClick()
-    local RuleBox = RuleBoxLayer:New(getRootPos(), 14)
+    return AsyncUI.run(function()
+    local RuleBox = AsyncUI.new(RuleBoxLayer, getRootPos(), 14)
     RuleBox.gameObject.layer = 5
+
+    end)
 end
 
+
+AsyncUI.install(BaseShopControllerLayer, "ControllerLayer.BaseShopControllerLayer", 4, true)
 return BaseShopControllerLayer

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local NewEnemyWarning = {}
 
 NewEnemyWarning.__index = NewEnemyWarning
@@ -5,9 +6,26 @@ NewEnemyWarning.__index = NewEnemyWarning
 local LuaResManager = require("Utils.LuaResManager")
 local UnitConfig = import("Config.UnitConfig")
 
-function NewEnemyWarning:New(parent, npcId, onEnd, onShow)
+function NewEnemyWarning:New(parent, npcId, onEnd, onShow, onloadcomplete)
     local self = {}
     setmetatable(self, NewEnemyWarning)
+    self.parent = parent
+    self.npcId = npcId
+    self.onEnd = onEnd
+    self.onShow = onShow
+    self._uiClass = NewEnemyWarning
+    return AsyncUI.begin(self, "Scenes.BattleScene.BattleSceneView.NewEnemyWarning", AsyncUI.pack(parent, npcId, onEnd, onShow), onloadcomplete)
+end
+
+function NewEnemyWarning:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/NewEnemyBox"
+    }, oncomplete)
+end
+
+function NewEnemyWarning:afterpreload(parent, npcId, onEnd, onShow)
+
+
 
     self.onEnd = onEnd
     self.onShow = onShow
@@ -15,14 +33,14 @@ function NewEnemyWarning:New(parent, npcId, onEnd, onShow)
     LuaResManager:loadRes(
         "TwoStage",
         "NewEnemyBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
             _go.transform:SetParent(parent)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
-        end
+        end, true, false)
     )
 
     self.transform:Find("white"):GetComponent("JButton"):SetOnClickLuaCallback(handler(self, self.onCloseClick))
@@ -59,6 +77,7 @@ function NewEnemyWarning:New(parent, npcId, onEnd, onShow)
     self:Show(true)
 
     return self
+
 end
 
 function NewEnemyWarning:Show(b)
@@ -78,16 +97,18 @@ end
 function NewEnemyWarning:onCloseClick()
     self.bgTr:DOLocalMove(self.toPos, 0.3, true):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self:Show(false)
                 destroy(self.gameObject)
                 if self.onEnd ~= nil then
                     self.onEnd()
                     self.onEnd = nil
                 end
-            end
+            end, true, false)
         )
     )
 end
 
+
+AsyncUI.install(NewEnemyWarning, "Scenes.BattleScene.BattleSceneView.NewEnemyWarning", 5, true)
 return NewEnemyWarning

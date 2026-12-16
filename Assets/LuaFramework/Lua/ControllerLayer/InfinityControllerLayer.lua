@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local InfinityControllerLayer = {}
 
 local LuaResManager = require("Utils.LuaResManager")
@@ -22,32 +23,50 @@ InfinityControllerLayer.__index = InfinityControllerLayer
 
 -- minStageIndex = 101
 
-function InfinityControllerLayer:New(parent, onfinish, onAllFinish, onRequestEnd)
+function InfinityControllerLayer:New(parent, onfinish, onAllFinish, onRequestEnd, onloadcomplete)
     local self = {}
     setmetatable(self, InfinityControllerLayer)
+    self.parent = parent
+    self.onfinish = onfinish
+    self.onAllFinish = onAllFinish
+    self.onRequestEnd = onRequestEnd
+    self._uiClass = InfinityControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.InfinityControllerLayer", AsyncUI.pack(parent, onfinish, onAllFinish, onRequestEnd), onloadcomplete)
+end
+
+function InfinityControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/infinity/InfinityLevelController"
+    }, oncomplete)
+end
+
+function InfinityControllerLayer:afterpreload(parent, onfinish, onAllFinish, onRequestEnd)
+
+
 
     self.onfinish = onfinish
     self.onAllFinish = onAllFinish
     self.parent = parent
 
-    local func = function()
+    local func = AsyncUI.action(function()
         if onRequestEnd then
             onRequestEnd()
         end
 
         self:Init()
-    end
+    end, true, false)
 
     if GBIns.infinityInfo == nil then
         -- if true then
         GBIns:getInfinityData(
-            function()
+            AsyncUI.action(function()
                 func()
 
                 func = nil
-            end,
-            function()
-            end
+            end, true, false),
+            AsyncUI.action(function()
+            end, true, false)
         )
     else
         func()
@@ -55,13 +74,15 @@ function InfinityControllerLayer:New(parent, onfinish, onAllFinish, onRequestEnd
     end
 
     return self
+
 end
 
 function InfinityControllerLayer:Init()
+    return AsyncUI.run(function()
     LuaResManager:loadRes(
         "infinity",
         "InfinityLevelController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -70,19 +91,19 @@ function InfinityControllerLayer:Init()
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
-        end
+        end, true, false)
     )
 
     --返回
     self.transform:Find("InfCpt/title/backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackClick()
-        end
+        end, true, false)
     )
     self.transform:Find("InfCpt/title/backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeClick()
-        end
+        end, true, false)
     )
     self.titleGo = self.transform:Find("InfCpt/title").gameObject
     self.transform:Find("InfCpt/title/RuleBtn"):GetComponent("JButton"):SetOnClickLuaCallback(handler(self, self.onRuleClick))
@@ -129,23 +150,23 @@ function InfinityControllerLayer:Init()
     self.btnUp = self.transform:Find("InfCpt/btnUp").gameObject
     self.btnDown = self.transform:Find("InfCpt/btnDown").gameObject
     self.btnUp:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             local index = self.nowIndex - 1
             if index < 1 then
                 index = 1
             end
             self:skipToIndex(index)
-        end
+        end, true, false)
     )
 
     self.btnDown:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             local index = self.nowIndex + 1
             if index > #self.levelData then
                 index = #self.levelData
             end
             self:skipToIndex(index)
-        end
+        end, true, false)
     )
 
     -- [[
@@ -157,9 +178,9 @@ function InfinityControllerLayer:Init()
     self.dropUpList:NewScroll(
         chooseItem,
         #self.levelData,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:onRefreshChooseItem(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
     -- ]]
 
@@ -200,18 +221,18 @@ function InfinityControllerLayer:Init()
     ]]
     self.dropUpGo = self.transform:Find("InfCpt/title/chooseCover").gameObject
     self.dropUpGo:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:showLevelChooseDrop(false)
-        end
+        end, true, false)
     )
 
     self.chooseArrow = self.transform:Find("InfCpt/title/levelChoose/arrow")
 
     self.topLevelTxt = self.transform:Find("InfCpt/title/levelChoose/t"):GetComponent("Text")
     self.transform:Find("InfCpt/title/levelChoose"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:showLevelChooseDrop(not self.dropState)
-        end
+        end, true, false)
     )
     --[[
     self.levelScroll:ContinueScroll(#self.levelData)
@@ -221,20 +242,20 @@ function InfinityControllerLayer:Init()
     self.rankPanel =
         InfinityRankPanel:New(
         self.transform:Find("LevelRank"),
-        function()
+        AsyncUI.action(function()
             self:showHomePage(true)
-        end,
+        end, true, false),
         handler(self, self.onBackHomeClick),
-        function()
+        AsyncUI.action(function()
             self:showHomePage(false)
-        end
+        end, true, false)
     )
 
     self.rankBtn = self.transform:Find("InfCpt/title/rankBtn")
     self.rankBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:openRankPanel()
-        end
+        end, true, false)
     )
 
     self.LogBtn = self.transform:Find("InfCpt/title/levelRewardBtn")
@@ -243,36 +264,31 @@ function InfinityControllerLayer:Init()
     self.redPointReward:SetActive(false)
 
     self.LogBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onLogBtnClick()
-        end
+        end, true, false)
     )
 
     self.recordPanel =
         InfinityRecordPanel:New(
         self.transform:Find("RecordGo"),
-        function()
+        AsyncUI.action(function()
             self:showHomePage(true)
-        end,
+        end, true, false),
         handler(self, self.onBackHomeClick),
         handler(self, self.battleStart),
-        function()
+        AsyncUI.action(function()
             self:showHomePage(false)
-        end,
+        end, true, false),
         self
     )
 
     self.logPanel =
-        InfinityLogPanel:New(
-        self.transform:Find("LogPanel"),
-        function()
+        AsyncUI.new(InfinityLogPanel, self.transform:Find("LogPanel"), AsyncUI.action(function()
             self:showHomePage(true)
-        end,
-        handler(self, self.onBackHomeClick),
-        function()
+        end, true, false), handler(self, self.onBackHomeClick), AsyncUI.action(function()
             self:showHomePage(false)
-        end
-    )
+        end, true, false))
 
     self.recordPanel.gameObject:SetActive(false)
     self.rankPanel.gameObject:SetActive(false)
@@ -281,9 +297,9 @@ function InfinityControllerLayer:Init()
     self.tr_stageInfo = self.transform:Find("InfCpt/stageInfo")
     local coverBtn = self.tr_stageInfo:Find("cover"):GetComponent("JButton")
     coverBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:showStageInfo(false)
-        end
+        end, true, false)
     )
     self.go_stageInfo = self.tr_stageInfo.gameObject
     self.tex_cost = self.tr_stageInfo:Find("RightInfo/startBtn/tili"):GetComponent("Text")
@@ -292,9 +308,9 @@ function InfinityControllerLayer:Init()
     self.tex_sTitle = self.tr_stageInfo:Find("PopInfo/title"):GetComponent("Text")
     self.tex_sId = self.tr_stageInfo:Find("PopInfo/id"):GetComponent("Text")
     self.tr_stageInfo:Find("title/backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:showStageInfo(false)
-        end
+        end, true, false)
     )
     self.tr_stageInfo:Find("title/backHome"):GetComponent("JButton"):SetOnClickLuaCallback(handler(self, self.onBackHomeClick))
 
@@ -324,14 +340,14 @@ function InfinityControllerLayer:Init()
     self.tex_teamName = self.tr_stageInfo:Find("RightInfo/teamName"):GetComponent("Text")
 
     self.tr_stageInfo:Find("RightInfo/teamBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:onTeamClick()
-        end
+        end, true, false)
     )
     self.tr_stageInfo:Find("RightInfo/startBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnStartClick()
-        end
+        end, true, false)
     )
 
     self:skipToIndex(1)
@@ -363,6 +379,8 @@ function InfinityControllerLayer:Init()
     end
 
     self:Show(true)
+
+    end)
 end
 
 function InfinityControllerLayer:showHomePage(b)
@@ -482,21 +500,20 @@ function InfinityControllerLayer:onBattleClick(levelItem)
 end
 
 function InfinityControllerLayer:battleStart(stageId)
+    return AsyncUI.run(function()
     InfinityFrom = stageId
-    self.gameObject:SetActive(false)
+
     local pcl =
-        PveControllerLayer:New(
-        getRootPos(),
-        1,
-        function()
+        AsyncUI.new(PveControllerLayer, getRootPos(), 1, AsyncUI.action(function()
             InfinityFrom = nil
             self.gameObject:SetActive(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             InfinityFrom = nil
             self:onBackHomeClick()
-        end
-    )
+        end, true, false))
+    self.gameObject:SetActive(false)
+
+    end)
 end
 
 function InfinityControllerLayer:showStageInfo(b, stageId)
@@ -590,9 +607,9 @@ function InfinityControllerLayer:Show(b)
     if b then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -615,7 +632,10 @@ function InfinityControllerLayer:onBackHomeClick()
 end
 
 function InfinityControllerLayer:onRuleClick()
-    local RuleBox = RuleBoxLayer:New(getRootPos(), 16)
+    return AsyncUI.run(function()
+    local RuleBox = AsyncUI.new(RuleBoxLayer, getRootPos(), 16)
+
+    end)
 end
 
 function InfinityControllerLayer:onLogBtnClick()
@@ -627,36 +647,37 @@ function InfinityControllerLayer:InfCptShow(b)
 end
 
 function InfinityControllerLayer:onTeamClick()
-    self:Show(false)
+    return AsyncUI.run(function()
+
     local tl =
-        TeamControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(TeamControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
             self:refreshTeamInfo()
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeClick()
-        end,
-        true
-    )
+        end, true, false), true)
+    self:Show(false)
+
+    end)
 end
 
 function InfinityControllerLayer:OnStartClick()
     GBIns:startBattle(
         GBIns.cur_team,
         InfinityFrom,
-        function(data)
+        AsyncUI.action(function(data)
             BattleData.pms = data
             SwitchToScene("BattleScene") --跳转到战斗场景
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             -- body
-        end,
+        end, true, false),
         nil,
         nil,
         0
     )
 end
 
+
+AsyncUI.install(InfinityControllerLayer, "ControllerLayer.InfinityControllerLayer", 5, true)
 return InfinityControllerLayer

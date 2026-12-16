@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local LetterBox = {
     
 }
@@ -7,16 +8,31 @@ LetterBox.__index = LetterBox
 local LuaResManager = require("Utils.LuaResManager")
 local PopItem = import ("..PopItem.PopItem");
 
-function LetterBox:New(parentTransform, onfinished)
-
+function LetterBox:New(parentTransform, onfinished, onloadcomplete)
     local self = {}
     setmetatable(self, LetterBox)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self._uiClass = LetterBox
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.LetterBox", AsyncUI.pack(parentTransform, onfinished), onloadcomplete)
+end
+
+function LetterBox:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/LetterBox"
+    }, oncomplete)
+end
+
+function LetterBox:afterpreload(parentTransform, onfinished)
+
+
+
     
     DD.CanClickBackBtn=false;
     LuaResManager:loadRes(
         "TwoStage",
         "LetterBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -24,7 +40,7 @@ function LetterBox:New(parentTransform, onfinished)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     self.anim= self.transform:GetComponent("Animator")
@@ -35,13 +51,13 @@ function LetterBox:New(parentTransform, onfinished)
 
     --tag页面
     self.btnTag1 = self.transform:Find("tag1"):GetComponent("JButton");
-    self.btnTag1:SetOnClickLuaCallback(function ()
+    self.btnTag1:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnTagClick(1)
-    end); 
+    end, true, false));
     self.btnTag2 = self.transform:Find("tag2"):GetComponent("JButton");
-    self.btnTag2:SetOnClickLuaCallback(function ()
+    self.btnTag2:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnTagClick(2)
-    end); 
+    end, true, false));
 
     self.btnTag1.gameObject:SetActive(false);
     self.btnTag2.gameObject:SetActive(false);
@@ -70,13 +86,13 @@ function LetterBox:New(parentTransform, onfinished)
 
     --点击领取
     self.getBtn = self.transform:Find("getBtn"):GetComponent("JButton");
-    self.getBtn:SetOnClickLuaCallback(function ()
+    self.getBtn:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnGetMail()
-    end); 
+    end, true, false));
 
     --点击关闭
     self.closeBtn = self.transform:Find("white"):GetComponent("JButton");
-    self.closeBtn:SetOnClickLuaCallback(function ()
+    self.closeBtn:SetOnClickLuaCallback(AsyncUI.action(function ()
 
         if not DD.CanClickBackBtn then
 
@@ -86,28 +102,28 @@ function LetterBox:New(parentTransform, onfinished)
             enableUICameraBlur(false)
             self.transform:DOScaleZ(1, 0):SetDelay(1):OnComplete(
                 funcToTweenAction(
-                    function()
+                    AsyncUI.action(function()
                         
                         onfinished();
                         destroy( self.gameObject)
-                    end
+                    end, true, false)
                 )
             )
 
         end
 
 
-    end); 
+    end, true, false));
 
     self.anim:SetInteger("state", 1)
     self.anim.enabled = false
     self.anim:Update(0)
     DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 enableUICameraBlur(true)
                 self.anim.enabled = true
-            end
+            end, true, false)
         )
     ):Play()
 
@@ -116,6 +132,7 @@ function LetterBox:New(parentTransform, onfinished)
     
 
     return self
+
 end
 
 function LetterBox:OnGetMail()
@@ -124,19 +141,19 @@ function LetterBox:OnGetMail()
     if self.letterNow.status== 2 then
         PopBox:ShowPopID(20121);
     else
-        GBIns:getMailRewards(self.letterNow.id,function (data)
+        GBIns:getMailRewards(self.letterNow.id,AsyncUI.action(function (data)
             self.go_get1:SetActive(true);
             self.go_get2:SetActive(true);
 
 
-            PopRewardBox:ShowPopItems(data,function (  )
+            PopRewardBox:ShowPopItems(data,AsyncUI.action(function (  )
                 --enableUICameraBlur(true)
-            end)
+            end, true, false))
 
             --self:LoadMails()
-        end,function (msg)
+        end, true, false),AsyncUI.action(function (msg)
             -- PopBox:ShowPopTex(msg);
-        end);
+        end, true, false));
     end
 end
 
@@ -148,7 +165,7 @@ function LetterBox:LoadMails()
         self.btnTag1.gameObject:SetActive(true);
         self.btnTag2.gameObject:SetActive(true);
         self:OnTagClick(1)
-        return;
+        return
     end
     self.btnTag1.gameObject:SetActive(false);
     self.btnTag2.gameObject:SetActive(false);
@@ -188,11 +205,11 @@ function LetterBox:LaodLetter(mail)
 
     --已读邮件
     if self.letterNow.status== 0 then
-        GBIns:readMail(mail.id,function ()
+        GBIns:readMail(mail.id,AsyncUI.action(function ()
 
-        end,function (msg)
+        end, true, false),AsyncUI.action(function (msg)
             
-        end);
+        end, true, false));
     end
 
     --已领邮件
@@ -226,4 +243,6 @@ function LetterBox:OnTagClick(idx)
     end
 end
 
+
+AsyncUI.install(LetterBox, "ControllerLayer.TwoStageBox.LetterBox", 3, true)
 return LetterBox

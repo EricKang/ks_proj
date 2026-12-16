@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local LvFundBuyBox = {}
 
 LvFundBuyBox.__index = LvFundBuyBox
@@ -6,16 +7,30 @@ local ActiveConfig = import("Config.ActiveConfig")
 local LuaResManager = require("Utils.LuaResManager")
 local ItemDic = import("Config.ItemDic")
 
-function LvFundBuyBox:New(onBuyClick)
+function LvFundBuyBox:New(onBuyClick, onloadcomplete)
     local self = {}
     setmetatable(self, LvFundBuyBox)
+    self.onBuyClick = onBuyClick
+    self._uiClass = LvFundBuyBox
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.LvFundBuyBox", AsyncUI.pack(onBuyClick), onloadcomplete)
+end
+
+function LvFundBuyBox:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/LvFundBuyBox"
+    }, oncomplete)
+end
+
+function LvFundBuyBox:afterpreload(onBuyClick)
+
+
 
     self.onBuyClick = onBuyClick
 
     LuaResManager:loadRes(
         "TwoStage",
         "LvFundBuyBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -23,7 +38,7 @@ function LvFundBuyBox:New(onBuyClick)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     self.Item = self.transform:Find("content/item").gameObject
@@ -36,17 +51,17 @@ function LvFundBuyBox:New(onBuyClick)
     self.nowGrid = self.transform:Find("content/now/Viewport/grid")
 
     local cover = self.transform:Find("cover"):GetComponent("JButton")
-    cover:SetOnClickLuaCallback(function()
+    cover:SetOnClickLuaCallback(AsyncUI.action(function()
         self:onCloseClick()
-    end)
+    end, true, false))
 
     local btnBuy = self.transform:Find("content/btnBuy"):GetComponent("JButton")
-    btnBuy:SetOnClickLuaCallback(function()
+    btnBuy:SetOnClickLuaCallback(AsyncUI.action(function()
         if self.onBuyClick ~= nil then
             self.onBuyClick()
         end
         self:onCloseClick()
-    end)
+    end, true, false))
 
     local JinjinInfo = ActiveConfig:getJiJinCfg()
 
@@ -55,9 +70,9 @@ function LvFundBuyBox:New(onBuyClick)
         table.insert(list, v)
     end
 
-    table.sort(list, function(a,b)
+    table.sort(list, AsyncUI.action(function(a,b)
         return a.lv < b.lv
-    end)
+    end, true, false))
 
     local totalList = {}
     local nowList = {}
@@ -115,6 +130,7 @@ function LvFundBuyBox:New(onBuyClick)
     self:Show(true)
 
     return self
+
 end
 
 function LvFundBuyBox:newItem(id, count, parent)
@@ -130,10 +146,10 @@ function LvFundBuyBox:newItem(id, count, parent)
     local icon = go.transform:Find("icon"):GetComponent("Image")
     icon.sprite = DD.SkillAtlas[itemJo.icon]
 
-    go:GetComponent("JButton"):SetOnClickLuaCallback(function()
+    go:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function()
         local txt = "<color=#ff0>" .. itemJo.name .. ":</color>" .. itemJo.desc;
         InfoBox:ShowContent(txt, go.transform.position)
-    end)
+    end, true, false))
 end
 
 function LvFundBuyBox:Show(b)
@@ -151,4 +167,6 @@ function LvFundBuyBox:onCloseClick()
     destroy(self.gameObject)
 end
 
+
+AsyncUI.install(LvFundBuyBox, "ControllerLayer.TwoStageBox.LvFundBuyBox", 2, true)
 return LvFundBuyBox

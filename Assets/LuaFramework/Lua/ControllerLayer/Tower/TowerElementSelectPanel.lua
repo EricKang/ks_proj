@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local TowerElementSelectPanel = {}
 
 local TowerElementItem = import(".TowerElementItem")
@@ -63,7 +64,7 @@ function TowerElementSelectPanel:OnConfirmClick()
     if self.selectNow==0 then
         PopBox:ShowPopID(11226);
     else
-        GBIns:choiceAttribute(self.selectNow,function (  )
+        GBIns:choiceAttribute(self.selectNow,AsyncUI.action(function (  )
             
             self:OnCloseClick();
 
@@ -83,13 +84,9 @@ function TowerElementSelectPanel:OnConfirmClick()
             if isfinish==nil or isfinish==0 then
 
                 local storyController =
-                StoryControllerLayer:New(
-                    getRootPos(),
-                    function()
-                    end,
-                    function()
-                    end
-                )
+                AsyncUI.new(StoryControllerLayer, getRootPos(), function()
+                    end, function()
+                    end)
                 storyController:PlayStory(storyId, function (  )
                     UnityEngine.PlayerPrefs.SetInt("tower"..storyId, 1)
                     self.afterSelect();
@@ -100,7 +97,7 @@ function TowerElementSelectPanel:OnConfirmClick()
             end
 
 
-        end , function (  )
+        end, true, false) , function (  )
             
         end )
     end

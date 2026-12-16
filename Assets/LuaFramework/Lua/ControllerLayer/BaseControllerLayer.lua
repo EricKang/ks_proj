@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local BaseControllerLayer = {}
 
 BaseControllerLayer.__index = BaseControllerLayer
@@ -29,16 +30,33 @@ local MenuTagItem = import(".MenuTag.MenuTagItem")
 
 local RuleBoxLayer = import(".TwoStageBox.RuleBoxLayer")
 
-function BaseControllerLayer:New(parentTransform, onfinished, onAllfinish)
+function BaseControllerLayer:New(parentTransform, onfinished, onAllfinish, onloadcomplete)
     local self = {}
     setmetatable(self, BaseControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self._uiClass = BaseControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.BaseControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish), onloadcomplete)
+end
+
+function BaseControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Base/BaseController",
+        "UI/Cover/blankborder"
+    }, oncomplete)
+end
+
+function BaseControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
 
     LuaResManager:loadRes(
         "Base",
         "BaseController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -50,21 +68,21 @@ function BaseControllerLayer:New(parentTransform, onfinished, onAllfinish)
             local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
             ld:SetOnUpdateDelegate(handler(self, self.onUpdate))
-        end
+        end, true, false)
     )
 
     --标题栏
     self.RuleBtn = Util.FindChild(self.transform, "RuleBtn"):GetComponent("JButton")
     self.RuleBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRuleBtnClick()
-        end
+        end, true, false)
     )
     self.title_tr = self.transform:Find("title")
     self.transform:Find("title/balancebg"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             InfoBox:ShowContentBig(302)
-        end
+        end, true, false)
     )
     local itemCfg = ItemDic.instance():getItemCfgWithId(302)
     local itemIcon = self.transform:Find("title/balancebg/icon"):GetComponent("Image")
@@ -74,9 +92,9 @@ function BaseControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.currencyListener =
         G_EventDispatcher:addEvent(
         "RefreshCurrency",
-        function()
+        AsyncUI.action(function()
             self.itemCount.text = GBIns:getItemCountById(302)
-        end
+        end, true, false)
     )
     self.tr_bg = self.transform:Find("Panel/bg")
 
@@ -92,9 +110,9 @@ function BaseControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.DormBtn = Util.FindChild(self.transform, "DormBtn")
     self.rect_Dorm_btn = self.DormBtn:Find("btn"):GetComponent("RectTransform")
     self.DormBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onDormBtnClick()
-        end
+        end, true, false)
     )
 
     SystemLock:New(
@@ -103,16 +121,16 @@ function BaseControllerLayer:New(parentTransform, onfinished, onAllfinish)
         self.DormBtn:GetComponent("JButton"),
         self.transform,
         {self.DormBtn:Find("ps")},
-        function(bid)
+        AsyncUI.action(function(bid)
             self:PlayUnlock(bid)
-        end
+        end, true, false)
     )
 
     self.BathBtn = Util.FindChild(self.transform, "BathBtn")
     self.BathBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBathBtnBtnClick()
-        end
+        end, true, false)
     )
     SystemLock:New(
         self.BathBtn:Find("sysLock"),
@@ -120,16 +138,16 @@ function BaseControllerLayer:New(parentTransform, onfinished, onAllfinish)
         self.BathBtn:GetComponent("JButton"),
         self.transform,
         {self.BathBtn:Find("ps")},
-        function(bid)
+        AsyncUI.action(function(bid)
             self:PlayUnlock(bid)
-        end
+        end, true, false)
     )
 
     self.ResaurentBtn = Util.FindChild(self.transform, "ResaurentBtn")
     self.ResaurentBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onResaurentBtnClick()
-        end
+        end, true, false)
     )
     SystemLock:New(
         self.ResaurentBtn:Find("sysLock"),
@@ -137,16 +155,16 @@ function BaseControllerLayer:New(parentTransform, onfinished, onAllfinish)
         self.ResaurentBtn:GetComponent("JButton"),
         self.transform,
         {self.ResaurentBtn:Find("ps")},
-        function(bid)
+        AsyncUI.action(function(bid)
             self:PlayUnlock(bid)
-        end
+        end, true, false)
     )
 
     self.EntrustBtn = Util.FindChild(self.transform, "EntrustBtn")
     self.EntrustBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onEntrustBtnClick()
-        end
+        end, true, false)
     )
     SystemLock:New(
         self.EntrustBtn:Find("sysLock"),
@@ -154,16 +172,16 @@ function BaseControllerLayer:New(parentTransform, onfinished, onAllfinish)
         self.EntrustBtn:GetComponent("JButton"),
         self.transform,
         {self.EntrustBtn:Find("ps")},
-        function(bid)
+        AsyncUI.action(function(bid)
             self:PlayUnlock(bid)
-        end
+        end, true, false)
     )
 
     self.GuideBtn = Util.FindChild(self.transform, "GuideBtn")
     self.GuideBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onGuideBtnClick()
-        end
+        end, true, false)
     )
     SystemLock:New(
         self.GuideBtn:Find("sysLock"),
@@ -171,16 +189,16 @@ function BaseControllerLayer:New(parentTransform, onfinished, onAllfinish)
         self.GuideBtn:GetComponent("JButton"),
         self.transform,
         {self.GuideBtn:Find("ps")},
-        function(bid)
+        AsyncUI.action(function(bid)
             self:PlayUnlock(bid)
-        end
+        end, true, false)
     )
 
     self.ParlorBtn = Util.FindChild(self.transform, "ParlorBtn")
     self.ParlorBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnParlorBtnClick()
-        end
+        end, true, false)
     )
     SystemLock:New(
         self.ParlorBtn:Find("sysLock"),
@@ -188,17 +206,17 @@ function BaseControllerLayer:New(parentTransform, onfinished, onAllfinish)
         self.ParlorBtn:GetComponent("JButton"),
         self.transform,
         {self.ParlorBtn:Find("ps")},
-        function(bid)
+        AsyncUI.action(function(bid)
             self:PlayUnlock(bid)
-        end
+        end, true, false)
     )
 
     self.TradeBtn = Util.FindChild(self.transform, "TradeBtn")
     self.TradeBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             print("on Trade Click")
             self:onBaseShopClick(13)
-        end
+        end, true, false)
     )
     SystemLock:New(
         self.TradeBtn:Find("sysLock"),
@@ -206,9 +224,9 @@ function BaseControllerLayer:New(parentTransform, onfinished, onAllfinish)
         self.TradeBtn:GetComponent("JButton"),
         self.transform,
         {self.TradeBtn:Find("ps")},
-        function(bid)
+        AsyncUI.action(function(bid)
             self:PlayUnlock(bid)
-        end
+        end, true, false)
     )
 
     self.ResearchBtn = Util.FindChild(self.transform, "SkillResearch")
@@ -222,9 +240,9 @@ function BaseControllerLayer:New(parentTransform, onfinished, onAllfinish)
     -- end)
 
     self.ResearchBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onResearchClick()
-        end
+        end, true, false)
     )
     SystemLock:New(
         self.ResearchBtn:Find("sysLock"),
@@ -232,31 +250,31 @@ function BaseControllerLayer:New(parentTransform, onfinished, onAllfinish)
         self.ResearchBtn:GetComponent("JButton"),
         self.transform,
         {self.ResearchBtn:Find("ps")},
-        function(bid)
+        AsyncUI.action(function(bid)
             self:PlayUnlock(bid)
-        end
+        end, true, false)
     )
 
     self.GameConfig = GameConfig.instance()
     --返回
     local backBtn =
         Util.FindChild(self.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     self.buildManagerPage = self.transform:Find("buildManagerPage").gameObject
     self.buildManagerPage.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self.buildManagerPage:SetActive(false)
-        end
+        end, true, false)
     )
     self.buildManagerPage:SetActive(false)
 
@@ -270,23 +288,23 @@ function BaseControllerLayer:New(parentTransform, onfinished, onAllfinish)
 
     self.friendManager = BaseFriendManager:New(self.transform:Find("Friend"), handler(self, self.onVisitClick))
     self.friendManager.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self.friendManager:Show(false)
-        end
+        end, true, false)
     )
     self.friendManager.gameObject:SetActive(false)
     self.showBtnCVS = true
     self.btnCVS = self.transform:Find("btnCVS")
 
     self.transform:Find("showBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self.showBtnCVS = not self.showBtnCVS
             self.btnCVS.gameObject:SetActive(self.showBtnCVS)
-        end
+        end, true, false)
     )
 
     self.btnCVS:Find("btnInfo"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             local center = GBIns:getBuildingByBid(101)
             if center then
                 self.buildManagerPage:SetActive(true)
@@ -294,18 +312,18 @@ function BaseControllerLayer:New(parentTransform, onfinished, onAllfinish)
             else
                 PopBox:ShowPopID(20232)
             end
-        end
+        end, true, false)
     )
 
     self.btnCVS:Find("btnFriend"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             local center = GBIns:getBuildingByBid(101)
             if center then
                 self.friendManager:Show(true)
             else
                 PopBox:ShowPopID(20232)
             end
-        end
+        end, true, false)
     )
     self.tr_btninfo_t = self.btnCVS:Find("btnInfo/Text")
     self.tr_btninfo_en = self.btnCVS:Find("btnInfo/t1")
@@ -409,6 +427,7 @@ function BaseControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self:Show(true)
 
     return self
+
 end
 
 function BaseControllerLayer:screenAdapt()
@@ -461,9 +480,9 @@ function BaseControllerLayer:PlayUnlock(bid)
     self.tw =
         self.transform:DOScaleZ(1, 0):SetDelay(1):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.go_jidijiesuo:SetActive(false)
-            end
+            end, true, false)
         )
     )
 
@@ -471,17 +490,17 @@ function BaseControllerLayer:PlayUnlock(bid)
 end
 
 function BaseControllerLayer:onResearchClick()
-    self:Show(false)
-    local layer = ResearchControllerLayer:New(
-        getRootPos(),
-        function()
+    return AsyncUI.run(function()
+
+    local layer = AsyncUI.new(ResearchControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,{1, 2, 3, 4}
-    )
+        end, true, false), {1, 2, 3, 4})
+    self:Show(false)
     layer:Show(true, nil)
+
+    end)
 end
 
 function BaseControllerLayer:refreshVisitItems()
@@ -491,6 +510,7 @@ function BaseControllerLayer:refreshVisitItems()
 end
 
 function BaseControllerLayer:onVisitClick(data, list)
+    return AsyncUI.run(function()
     local openVisit = data.base_open_visit
     local uid = data.uid
     local bid = math.floor(openVisit / 100)
@@ -499,61 +519,49 @@ function BaseControllerLayer:onVisitClick(data, list)
     -- openVisit = 10401
 
     if bid == 101 then
-        self:Show(false)
-        CommandCenter:New(
-            uid,
-            self.uiroot,
-            function()
+
+        AsyncUI.new(CommandCenter, uid, self.uiroot, AsyncUI.action(function()
                 --self.gameObject:SetActive(true)
                 self:Show(true)
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 --self.gameObject:SetActive(true)
                 self:onBackHomeBtnClick()
-            end,
-            list
-        )
+            end, true, false), list)
+    self:Show(false)
     else
         GBIns:getBuildInfo(
             uid,
             bid,
-            function(data)
-                self:Show(false)
+            AsyncUI.action(function(data)
+
                 local dl =
-                    NewBathroomControllerLayer:New(
-                    getRootPos(),
-                    function()
+                    AsyncUI.new(NewBathroomControllerLayer, getRootPos(), AsyncUI.action(function()
                         self:Show(true)
-                    end,
-                    function()
+                    end, true, false), AsyncUI.action(function()
                         self:onBackHomeBtnClick()
-                    end,
-                    uid,
-                    openVisit,
-                    list,
-                    data
-                )
-            end,
+                    end, true, false), uid, openVisit, list, data)
+    self:Show(false)
+            end, true, false),
             NOP
         )
     end
+
+    end)
 end
 
 function BaseControllerLayer:onBaseShopClick(index)
-    self:Show(false)
+    return AsyncUI.run(function()
+
 
     local cl =
-        ShopControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(ShopControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
-        nil,
-        24
-    )
+        end, true, false), nil, 24)
+    self:Show(false)
+
+    end)
 end
 
 function BaseControllerLayer:checkRedpoint()
@@ -575,9 +583,9 @@ function BaseControllerLayer:Show(bool)
     if bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -611,56 +619,52 @@ function BaseControllerLayer:onBackHomeBtnClick()
 end
 
 function BaseControllerLayer:onResaurentBtnClick()
-    self:Show(false)
+    return AsyncUI.run(function()
 
-    ResaurentControllerLayer:New(
-        self.uiroot,
-        function()
+
+    AsyncUI.new(ResaurentControllerLayer, self.uiroot, AsyncUI.action(function()
             --self.gameObject:SetActive(true)
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             --self.gameObject:SetActive(true)
             self:onBackHomeBtnClick()
-        end
-    )
+        end, true, false))
+    self:Show(false)
+
+    end)
 end
 
 --进入客厅
 function BaseControllerLayer:OnParlorBtnClick()
+    return AsyncUI.run(function()
     --self.gameObject:SetActive(false)
-    self:Show(false)
 
-    CommandCenter:New(
-        GBIns.id,
-        self.uiroot,
-        function()
+
+    AsyncUI.new(CommandCenter, GBIns.id, self.uiroot, AsyncUI.action(function()
             --self.gameObject:SetActive(true)
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             --self.gameObject:SetActive(true)
             self:onBackHomeBtnClick()
-        end
-    )
+        end, true, false))
+    self:Show(false)
+
+    end)
 end
 
 --进入好感度系统
 function BaseControllerLayer:onDormBtnClick()
-    local func = function()
-        self:Show(false)
+    local func = AsyncUI.action(function()
+
 
         local cl =
-            DormControllerLayer:New(
-            getRootPos(),
-            function()
+            AsyncUI.new(DormControllerLayer, getRootPos(), AsyncUI.action(function()
                 self:Show(true)
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end
-        )
-    end
+            end, true, false))
+    self:Show(false)
+    end, true, false)
 
     self:checkBuilding(103, func)
 end
@@ -671,32 +675,32 @@ function BaseControllerLayer:checkBuilding(bid, openFunc)
     else
         PopTalkBox:ShowContent(
             "确认花费XX 解锁该建筑？",
-            function()
+            AsyncUI.action(function()
                 GBIns:upgradeBuilding(bid, openFunc, NOP)
-            end
+            end, true, false)
         )
     end
 end
 
 --进入泳池系统
 function BaseControllerLayer:onBathBtnBtnClick()
-    self:Show(false)
+    return AsyncUI.run(function()
+
     local dl =
-        NewBathroomControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(NewBathroomControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
-    )
+        end, true, false))
+    self:Show(false)
     --拉去浴室信息
     -- GBIns:getRoomList(function( )
 
     -- end , function()
     --     -- logError("拉取浴室信息失败");
     -- end )
+
+    end)
 end
 
 --进入离线委托系统
@@ -712,24 +716,21 @@ function BaseControllerLayer:onEntrustBtnClick()
 
     --self:Show(false);
 
-    local func = function()
-        self:Show(false)
-        EntrustControllerLayer:New(
-            getRootPos(),
-            function()
+    local func = AsyncUI.action(function()
+
+        AsyncUI.new(EntrustControllerLayer, getRootPos(), AsyncUI.action(function()
                 self:Show(true)
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end
-        )
-    end
+            end, true, false))
+    self:Show(false)
+    end, true, false)
     if GBIns.entrustList == nil then
         GBIns:getEntrustData(
             func,
-            function()
+            AsyncUI.action(function()
                 --self:Show(true);
-            end
+            end, true, false)
         )
     else
         func()
@@ -738,18 +739,18 @@ end
 
 --进入图鉴系统
 function BaseControllerLayer:onGuideBtnClick()
-    self:Show(false)
+    return AsyncUI.run(function()
+
 
     local el =
-        NewGuideControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(NewGuideControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
-    )
+        end, true, false))
+    self:Show(false)
+
+    end)
 end
 
 function BaseControllerLayer:onUpdate(_go)
@@ -796,4 +797,6 @@ function BaseControllerLayer:onDestroy()
     end
 end
 
+
+AsyncUI.install(BaseControllerLayer, "ControllerLayer.BaseControllerLayer", 4, true)
 return BaseControllerLayer

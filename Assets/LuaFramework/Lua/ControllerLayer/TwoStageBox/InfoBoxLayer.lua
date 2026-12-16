@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local InfoBoxLayer = {
     isInited = false
 }
@@ -18,14 +19,28 @@ function InfoBoxLayer.instance()
     return InfoBoxLayer.__instance
 end
 
-function InfoBoxLayer:New(parentTransform)
+function InfoBoxLayer:New(parentTransform, onloadcomplete)
     local self = {}
     setmetatable(self, InfoBoxLayer)
+    self.parentTransform = parentTransform
+    self._uiClass = InfoBoxLayer
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.InfoBoxLayer", AsyncUI.pack(parentTransform), onloadcomplete)
+end
+
+function InfoBoxLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/InfoBox"
+    }, oncomplete)
+end
+
+function InfoBoxLayer:afterpreload(parentTransform)
+
+
 
     LuaResManager:loadRes(
         "TwoStage",
         "InfoBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -33,7 +48,7 @@ function InfoBoxLayer:New(parentTransform)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     local tr = self.transform
@@ -49,9 +64,9 @@ function InfoBoxLayer:New(parentTransform)
     self.icon = tr:Find("big/content/img"):GetComponent("Image")
     self.CloseBtn = tr:Find("big/white"):GetComponent("JButton")
     self.CloseBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnCloseBtnClick()
-        end
+        end, true, false)
     )
 
     self.Small = tr:Find("small").gameObject
@@ -63,6 +78,7 @@ function InfoBoxLayer:New(parentTransform)
     ld:SetOnUpdateDelegate(handler(self, self.onUpdate))
 
     return self
+
 end
 
 function InfoBoxLayer:ShowContent(_tex, _pos)
@@ -87,14 +103,14 @@ function InfoBoxLayer:ShowContent(_tex, _pos)
     self.Small.transform.localPosition = Vector3(x, localPosition.y, 0)
 
     coroutine.start(
-        function()
-            coroutine.step(1)
+        AsyncUI.action(function()
+            if not AsyncUI.step(1) then return end
             self.content.color = Color(255, 255, 255, 255)
             self.smallImg1.color = Color(255, 255, 255, 255)
             self.smallImg2.color = Color(255, 255, 255, 255)
             self.Small:SetActive(false)
             self.Small:SetActive(true)
-        end
+        end, true, false)
     )
 end
 
@@ -166,9 +182,9 @@ function InfoBoxLayer:Show(b)
     else
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:OnCloseBtnClick()
-            end
+            end, true, false)
         )
     end
 end
@@ -180,4 +196,6 @@ function InfoBoxLayer:onUpdate()
     end
 end
 
+
+AsyncUI.install(InfoBoxLayer, "ControllerLayer.TwoStageBox.InfoBoxLayer", 2, true)
 return InfoBoxLayer

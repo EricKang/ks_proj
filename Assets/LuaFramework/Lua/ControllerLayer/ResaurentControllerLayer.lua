@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local ResaurentControllerLayer = {}
 
 ResaurentControllerLayer.__index = ResaurentControllerLayer
@@ -19,9 +20,26 @@ local HeroManage = import("ControllerLayer.NewBase.HeroManage")
 
 local Building = import("Entity.Building")
 
-function ResaurentControllerLayer:New(parentTransform, onfinished, onAllfinish)
+function ResaurentControllerLayer:New(parentTransform, onfinished, onAllfinish, onloadcomplete)
     local self = {}
     setmetatable(self, ResaurentControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self._uiClass = ResaurentControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.ResaurentControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish), onloadcomplete)
+end
+
+function ResaurentControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/ResaurentController/ResaurentControllerLayer"
+    }, oncomplete)
+end
+
+function ResaurentControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish)
+
+
 
     self.foodNum = 0
     self.oneMax = 0
@@ -34,7 +52,7 @@ function ResaurentControllerLayer:New(parentTransform, onfinished, onAllfinish)
     LuaResManager:loadRes(
         "ResaurentController",
         "ResaurentControllerLayer",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -48,7 +66,7 @@ function ResaurentControllerLayer:New(parentTransform, onfinished, onAllfinish)
             ld:SetOnUpdateDelegate(handler(self, self.onUpdate))
 
             self.luadelegate = ld
-        end
+        end, true, false)
     )
 
     self:ResetScreenCamera()
@@ -76,9 +94,9 @@ function ResaurentControllerLayer:New(parentTransform, onfinished, onAllfinish)
         self.transform:Find("CVS/Info"),
         105,
         NOP,
-        function()
+        AsyncUI.action(function()
             self:RefeshResaurentInfo()
-        end
+        end, true, false)
     )
     self.infoPanel.gameObject:SetActive(false)
 
@@ -89,9 +107,9 @@ function ResaurentControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.time2 = self.time2Go.transform:Find("t"):GetComponent("Text")
 
     self.transform:Find("CVS/btnGetAll"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnGetFoodClick()
-        end
+        end, true, false)
     )
 
     --管理角色
@@ -100,37 +118,37 @@ function ResaurentControllerLayer:New(parentTransform, onfinished, onAllfinish)
         self.transform:Find("CVS/manager"),
         105,
         10501,
-        function()
+        AsyncUI.action(function()
             EasyTouch.SetEnabled(true)
             self.CanDrag = true
-        end,
-        function(data)
+        end, true, false),
+        AsyncUI.action(function(data)
             self:RefeshResaurentInfo()
-        end
+        end, true, false)
     )
     self.Manager.gameObject:SetActive(false)
 
     --建筑升级按钮
     self.lvUpBtn = self.transform:Find("CVS/btnbg/btnInfo"):GetComponent("JButton")
     self.lvUpBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             --建筑升级
             -- self:OnLvUpBuildClick()
             self.infoPanel:Show(true)
-        end
+        end, true, false)
     )
 
     self.btnBg = self.transform:Find("CVS/btnbg").gameObject
     self.btnBg:SetActive(true)
     self.showMenuBtn = self.transform:Find("CVS/showBtn").gameObject
     self.showMenuBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             if self.btnBg.activeSelf then
                 self.btnBg:SetActive(false)
             else
                 self.btnBg:SetActive(true)
             end
-        end
+        end, true, false)
     )
 
     self.MgrBtnGo = self.transform:Find("CVS/btnbg/btnMgr").gameObject
@@ -177,18 +195,18 @@ function ResaurentControllerLayer:New(parentTransform, onfinished, onAllfinish)
         table.insert(self.guos, guo)
     end
     self.transform:Find("CVS/Foods/GetBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnGetFoodClick()
-        end
+        end, true, false)
     )
 
     --升级板子
     self.lvUpBox =
         ResaurentLvUpBox:New(
         self.transform:Find("CVS/LvUpBox"),
-        function()
+        AsyncUI.action(function()
             self:MakeLvUp()
-        end
+        end, true, false)
     )
 
     --厨师位置
@@ -210,22 +228,22 @@ function ResaurentControllerLayer:New(parentTransform, onfinished, onAllfinish)
 
     local backBtn =
         self.transform:Find("CVS/title/backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         self.transform:Find("CVS/title/backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     self.RuleBtn = Util.FindChild(self.gameObject.transform, "RuleBtn"):GetComponent("JButton")
     self.RuleBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRuleBtnClick()
-        end
+        end, true, false)
     )
     self.RuleBtn.gameObject:SetActive(true)
 
@@ -257,6 +275,7 @@ function ResaurentControllerLayer:New(parentTransform, onfinished, onAllfinish)
     DD.UICam.enabled = false
 
     return self
+
 end
 
 function ResaurentControllerLayer:onHeroManagerClick()
@@ -311,7 +330,7 @@ end
 function ResaurentControllerLayer:MakeLvUp()
     GBIns:upgradeBuilding(
         105,
-        function()
+        AsyncUI.action(function()
             --扩建中
             print("扩建成功")
             self:RefeshResaurentInfo()
@@ -326,10 +345,10 @@ function ResaurentControllerLayer:MakeLvUp()
             -- for i = 1, self.cookerMaxNum do
             --     self.arrowBtn[i].gameObject:SetActive(false)
             -- end
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             print("扩建失败")
-        end
+        end, true, false)
     )
 end
 
@@ -353,9 +372,9 @@ function ResaurentControllerLayer:CookFood(idx, hid)
         hidArr,
         105,
         10501,
-        function()
+        AsyncUI.action(function()
             self:RefeshResaurentInfo()
-        end,
+        end, true, false),
         NOP
     )
 end
@@ -384,7 +403,7 @@ function ResaurentControllerLayer:CancelCookFood(idx, hid)
         hidArr,
         105,
         10501,
-        function()
+        AsyncUI.action(function()
             --角色去大厅
             for k, v in pairs(self.heros) do
                 if v.idx == idx then
@@ -393,7 +412,7 @@ function ResaurentControllerLayer:CancelCookFood(idx, hid)
             end
 
             self:RefeshResaurentInfo()
-        end,
+        end, true, false),
         NOP
     )
 end
@@ -476,9 +495,9 @@ function ResaurentControllerLayer:OnGetFoodClick()
         nil,
         105,
         10501,
-        function()
+        AsyncUI.action(function()
             self:RefeshResaurentInfo()
-        end,
+        end, true, false),
         NOP
     )
 
@@ -702,7 +721,7 @@ function ResaurentControllerLayer:GetResaurentInfo()
     GBIns:getBuildInfo(
         GBIns.id,
         105,
-        function(data)
+        AsyncUI.action(function(data)
             self.resaurentInfo = Building:New(data)
 
             self.bathinfo = self.resaurentInfo:getRoomByRid(10501)
@@ -757,9 +776,9 @@ function ResaurentControllerLayer:GetResaurentInfo()
 
             self:RefeshCookers(Cookers)
             -- end
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
 end
 
@@ -893,9 +912,9 @@ function ResaurentControllerLayer:Show(bool)
     if bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -931,4 +950,6 @@ function ResaurentControllerLayer:onRuleBtnClick()
     TutoInfoBox:ShowMultiTutoImg2({"kitchen1", "kitchen2", "kitchen3"}, nil)
 end
 
+
+AsyncUI.install(ResaurentControllerLayer, "ControllerLayer.ResaurentControllerLayer", 4, true)
 return ResaurentControllerLayer

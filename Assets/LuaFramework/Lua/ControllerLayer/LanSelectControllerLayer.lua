@@ -1,18 +1,34 @@
+local AsyncUI = require("Utils.AsyncUI")
 local LanSelectControllerLayer = {}
 
 LanSelectControllerLayer.__index = LanSelectControllerLayer
 
 local LuaResManager = require("Utils.LuaResManager")
 
-function LanSelectControllerLayer:New(parentTransform, onfinished)
+function LanSelectControllerLayer:New(parentTransform, onfinished, onloadcomplete)
     local self = {}
     setmetatable(self, LanSelectControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self._uiClass = LanSelectControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.LanSelectControllerLayer", AsyncUI.pack(parentTransform, onfinished), onloadcomplete)
+end
+
+function LanSelectControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/LanSelectControllerLayer/LanSelectControllerLayer"
+    }, oncomplete)
+end
+
+function LanSelectControllerLayer:afterpreload(parentTransform, onfinished)
+
+
 
     self.onfinished = onfinished
     LuaResManager:loadRes(
         "LanSelectControllerLayer",
         "LanSelectControllerLayer",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
 
         self.gameObject = _go
@@ -23,9 +39,9 @@ function LanSelectControllerLayer:New(parentTransform, onfinished)
         self.transform.localScale = Vector3.one
 
         self.btn_cover = self.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(
-            function ()
+            AsyncUI.action(function ()
                 self:onCloseClick()
-            end
+            end, true, false)
         )
      
 
@@ -39,27 +55,28 @@ function LanSelectControllerLayer:New(parentTransform, onfinished)
         jbth:SetOnClickLuaCallback(handler(self,self.onThClick))
              
 
-        end)
+        end, true, false))
 
     return self
+
 end
 
 function LanSelectControllerLayer:onCnClick()
     PopTalkBox:ShowContentWithName(
         10071,
         "中文",
-        function (  )
+        AsyncUI.action(function (  )
             self:switchLan("Chinese")
-        end
+        end, true, false)
     )
 end
 function LanSelectControllerLayer:onEnClick()
     PopTalkBox:ShowContentWithName(
         10071,
         "English",
-        function (  )
+        AsyncUI.action(function (  )
             self:switchLan("English")
-        end
+        end, true, false)
     )
     --self:switchLan("English")
 end
@@ -67,9 +84,9 @@ function LanSelectControllerLayer:onThClick()
     PopTalkBox:ShowContentWithName(
         10071,
         "ภาษาไทย",
-        function (  )
+        AsyncUI.action(function (  )
             self:switchLan("Thai")
-        end
+        end, true, false)
     )
     --self:switchLan("Thai")
 end
@@ -99,4 +116,6 @@ function LanSelectControllerLayer:onCloseClick()
 end
 
 
+
+AsyncUI.install(LanSelectControllerLayer, "ControllerLayer.LanSelectControllerLayer", 3, true)
 return LanSelectControllerLayer

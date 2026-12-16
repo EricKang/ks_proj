@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local TowerTeamChangePanel = {
     TeamNum = 8
 }
@@ -61,25 +62,24 @@ function TowerTeamChangePanel:New(tr, towerController)
 end
 
 function TowerTeamChangePanel:onResearchClick()
+    return AsyncUI.run(function()
     if not GBIns:doesBuildingUnlock(108) then
         PopBox:ShowPopID(20237)
         return
     end
 
-    self.gameObject:SetActive(false)
+
     local layer =
-        ResearchControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(ResearchControllerLayer, getRootPos(), function()
             self.gameObject:SetActive(true)
             self:refreshTeamSkill()
-        end,
-        function()
+        end, function()
             self.towerController:onBackHomeClick()
-        end,
-        {10}
-    )
+        end, {10})
+    self.gameObject:SetActive(false)
     layer:Show(true, 10)
+
+    end)
 end
 
 function TowerTeamChangePanel:refreshTeamSkill()
@@ -191,21 +191,18 @@ function TowerTeamChangePanel:ClickHero(_thi)
 end
 
 function TowerTeamChangePanel:ClickDressBtn(tci)
+    return AsyncUI.run(function()
     self.SelectCard = tci
 
     self.transform.parent.position=Vector3(10000,0,0);
-    ChangeDressControllerLayer:New(
-        getRootPos(),
-        self.SelectCard.HInfo,
-        function(  )
+    AsyncUI.new(ChangeDressControllerLayer, getRootPos(), self.SelectCard.HInfo, function(  )
             self.transform.parent.position=Vector3(0,0,0);
             self:RefeshCardTeam();
-        end,
-        function()
+        end, function()
             self.towerController:onBackHomeClick()
-        end,
-        10
-    )
+        end, 10)
+
+    end)
 end
 
 function TowerTeamChangePanel:RefeshCardTeam()

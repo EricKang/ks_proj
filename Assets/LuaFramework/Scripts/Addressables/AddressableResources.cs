@@ -22,6 +22,7 @@ namespace LuaFramework
             public string[] Addresses;
             public LuaFunction Callback;
             public bool Ready;
+            public bool Bound;
             public bool ReleaseRequested;
             public readonly Dictionary<string, AsyncOperationHandle<GameObject>> Handles =
                 new Dictionary<string, AsyncOperationHandle<GameObject>>(StringComparer.Ordinal);
@@ -74,7 +75,8 @@ namespace LuaFramework
 
         private static bool OwnerIsValid(Scope scope)
         {
-            return scope.Owner != null && SceneManager.GetActiveScene().handle == scope.Scene;
+            return scope.Bound ? scope.View != null :
+                scope.Owner != null && SceneManager.GetActiveScene().handle == scope.Scene;
         }
 
         private static IEnumerator Load(Scope scope)
@@ -166,12 +168,89 @@ namespace LuaFramework
 
             scope.Owner = view;
             scope.View = view;
+            scope.Bound = true;
             var lifetime = view.GetComponent<AddressableResourceOwner>();
             if (lifetime == null)
                 lifetime = view.AddComponent<AddressableResourceOwner>();
-            lifetime.ScopeId = scopeId;
+            lifetime.Attach(scopeId);
         }
 
+        public static bool IsAlive(int scopeId)
+        {
+            Scope scope;
+            return Scopes.TryGetValue(scopeId, out scope) && !scope.ReleaseRequested && OwnerIsValid(scope);
+        }
+
+        public static GameObject FindPrefab(int scopeId, string address)
+        {
+            Scope scope;
+            AsyncOperationHandle<GameObject> handle;
+            return Scopes.TryGetValue(scopeId, out scope) && !scope.ReleaseRequested && scope.Ready &&
+                OwnerIsValid(scope) && scope.Handles.TryGetValue(address, out handle) && handle.IsValid() &&
+                handle.Status == AsyncOperationStatus.Succeeded ? handle.Result : null;
+        }
+
+        public static GameObject FindCached(string address)
+        {
+            foreach (var scope in Scopes.Values)
+            {
+                var prefab = FindPrefab(scope.Id, address);
+                if (prefab != null) return prefab;
+            }
+            return null;
+        }
+
+        // Used only for nested initialization whose assets were already preloaded
+        // by its parent. Acquire existing handles; this never starts synchronous I/O.
+        public static int TryPreloadCached(GameObject owner, string[] addresses)
+        {
+            if (owner == null || shuttingDown || !Application.isPlaying) return 0;
+            var found = new Dictionary<string, AsyncOperationHandle<GameObject>>(StringComparer.Ordinal);
+            foreach (var address in addresses.Distinct(StringComparer.Ordinal))
+            {
+                var existing = Scopes.Values.FirstOrDefault(scope => scope.Ready && !scope.ReleaseRequested &&
+                    OwnerIsValid(scope) && scope.Handles.ContainsKey(address) &&
+                    scope.Handles[address].IsValid() && scope.Handles[address].Status == AsyncOperationStatus.Succeeded);
+                if (existing == null) return 0;
+                found.Add(address, existing.Handles[address]);
+            }
+            if (host == null)
+            {
+                var go = new GameObject("AddressableResources");
+                UnityEngine.Object.DontDestroyOnLoad(go);
+                host = go.AddComponent<AddressableResourceHost>();
+            }
+            var result = new Scope { Id = ++nextId, Owner = owner,
+                Scene = SceneManager.GetActiveScene().handle, Addresses = found.Keys.ToArray(), Ready = true };
+            foreach (var pair in found)
+                result.Handles.Add(pair.Key, Addressables.ResourceManager.Acquire(pair.Value));
+            Scopes.Add(result.Id, result);
+            return result.Id;
+        }
+
+        public static void NextFrame(LuaFunction callback)
+        {
+            if (host == null)
+            {
+                var go = new GameObject("AddressableResources");
+                UnityEngine.Object.DontDestroyOnLoad(go);
+                host = go.AddComponent<AddressableResourceHost>();
+            }
+            host.StartCoroutine(InvokeNextFrame(callback));
+        }
+
+        private static IEnumerator InvokeNextFrame(LuaFunction callback)
+        {
+            yield return null;
+            try { if (!shuttingDown && callback.IsAlive) callback.Call(); }
+            finally { callback.Dispose(); }
+        }
+
+        internal static void Sweep()
+        {
+            foreach (var scope in Scopes.Values.ToArray())
+                if (!scope.ReleaseRequested && !OwnerIsValid(scope)) Release(scope.Id);
+        }
         public static void Release(int scopeId)
         {
             Scope scope;

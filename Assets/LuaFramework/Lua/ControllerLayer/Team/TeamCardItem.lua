@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local TeamCardItem = {}
 
 TeamCardItem.__index = TeamCardItem
@@ -243,6 +244,7 @@ function TeamCardItem:SetItem(Transform, Index, onClick, onSearchClick, OnDressC
 end
 
 function TeamCardItem:ShowCard(_ID, teamIndex, forceRefesh)
+    return AsyncUI.run(function()
     local oldID = self.HeroID
 
     self.HeroID = _ID
@@ -519,6 +521,8 @@ function TeamCardItem:ShowCard(_ID, teamIndex, forceRefesh)
     end
 
     self.name.text = self.HJO.name
+
+    end)
 end
 
 function TeamCardItem:HideChar(b)

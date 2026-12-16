@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local GachaControllerLayer = {}
 
 GachaControllerLayer.__index = GachaControllerLayer
@@ -37,16 +38,37 @@ local SoundUtil = import("Utils.SoundUtil")
 
 local NetMgr = require("Utils.NetMgr")
 
-function GachaControllerLayer:New(parentTransform, onfinished, onAllfinish, onLoadFinish)
+function GachaControllerLayer:New(parentTransform, onfinished, onAllfinish, onLoadFinish, onloadcomplete)
     local self = {}
     setmetatable(self, GachaControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.onLoadFinish = onLoadFinish
+    self._uiClass = GachaControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.GachaControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish, onLoadFinish), onloadcomplete)
+end
+
+function GachaControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Gacha/GachaController",
+        "UI/Gacha/PoolTag",
+        "UI/Gacha/mapCir",
+        "UI/TwoStage/GachaCharInfo"
+    }, oncomplete)
+end
+
+function GachaControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish, onLoadFinish)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
     self.parentTransform = parentTransform
     LuaResManager:loadRes(
         "Gacha",
         "GachaController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -58,7 +80,7 @@ function GachaControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
             if type(onLoadFinish) == "function" then
                 onLoadFinish()
             end
-        end
+        end, true, false)
     )
 
     local ggc = import("Config/data/GameConfig")
@@ -72,20 +94,20 @@ function GachaControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
         CurControllerLayer:New(
         GameObject.Instantiate(DD.Cur),
         self.transform:Find("title"),
-        function()
+        AsyncUI.action(function()
             self.Cur:RefeshTitle()
             self.gameObject:SetActive(true)
             self:registListener()
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
+        end, true, false),
         nil,
         5,
-        function()
+        AsyncUI.action(function()
             self.gameObject:SetActive(false)
             self:removeListener()
-        end
+        end, true, false)
     )
 
     --[[local Items = {2}
@@ -135,7 +157,7 @@ function GachaControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
     LuaResManager:loadRes(
         "Gacha",
         "PoolTag",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.go_PoolTag = newObject(_prefab)
             self.go_PoolTag.transform.localPosition = Vector3.zero
             self.go_PoolTag.transform.localScale = Vector3.one
@@ -149,16 +171,16 @@ function GachaControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
                    self.no_engt.gameObject:SetActive(false)
                 end
             end
-        end
+        end, true, false)
     )
     self.Banners = self.transform:Find("Banners/img"):GetComponent("Image")
 
     --返回
     self.backBtn = Util.FindChild(self.transform, "backBtn")
     self.backBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnBackClick()
-        end
+        end, true, false)
     )
     --self.backBtn2 = Util.FindChild(self.transform, "backBtn2")
     --self.search_title = self.transform:Find("Mask/SearchPos/title") -- Util.FindChild(self.transform, "backBtn2")
@@ -183,9 +205,9 @@ function GachaControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
     )]]
     self.backHomeBtn = Util.FindChild(self.transform, "backHome")
     self.backHomeBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
     --[[
     self.btnOrgPos = self.backBtn3.position
@@ -233,9 +255,9 @@ function GachaControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
     if Util.FindChild(self.transform, "GachaRate") ~= nil then
         self.closeRateBtn =
             Util.FindChild(self.transform, "GachaRate"):GetComponent("JButton"):SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:OnCloseRateClick()
-            end
+            end, true, false)
         )
         self.go_rate = transform.Find("GachaRate").gameObject
         self.go_rate:SetActive(false)
@@ -243,15 +265,15 @@ function GachaControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
 
     self.makeGacha1Btn = Util.FindChild(self.transform, "gacha1Btn")
     self.makeGacha1Btn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnMakeGachaClick(1)
-        end
+        end, true, false)
     )
     self.makeGacha10Btn = Util.FindChild(self.transform, "gacha10Btn")
     self.makeGacha10Btn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnMakeGachaClick(10)
-        end
+        end, true, false)
     )
     self.posGacha10 = self.makeGacha10Btn.position
     self.posGacha1 = self.makeGacha1Btn.position
@@ -378,25 +400,25 @@ function GachaControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
     --扭蛋概率
     self.btnInfo = Util.FindChild(self.transform, "btnInfo")
     self.btnInfo:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnBtnInfoCkick()
-        end
+        end, true, false)
     )
 
 
     self.Info = GachaProb:New(Util.FindChild(self.transform, "Info"))
     self.Info.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnCloseBtnInfoCkick()
-        end
+        end, true, false)
     )
 
     --up hero info
     self.btnChar = Util.FindChild(self.transform, "btnChar")
     self.btnChar:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:showHeroInfo()
-        end
+        end, true, false)
     )
 
 
@@ -404,12 +426,12 @@ function GachaControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
     --几个比商城
     self.btnShop = Util.FindChild(self.transform, "btnShop")
     self.btnShop:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:showJumpToShop(18)
-        end
+        end, true, false)
     )
 
-    self.charInfo = GachaCharInfo:New(self.transform, self)
+    self.charInfo = AsyncUI.new(GachaCharInfo, self.transform, self)
 
     --扭蛋概率按钮
     self.go_rate = self.transform:Find("RateBox").gameObject
@@ -417,9 +439,9 @@ function GachaControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
 
     self.btnRate = Util.FindChild(self.transform, "btnRate")
     self.btnRate:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self.go_rate:SetActive(true)
-        end
+        end, true, false)
     )
 
     if isENChannel() then
@@ -428,17 +450,17 @@ function GachaControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
     self.go_rate:SetActive(false)
     self.rateText = self.transform:Find("RateBox/List2/Mask/List/Info/tex2"):GetComponent("Text")
     self.transform:Find("RateBox/close"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self.go_rate:SetActive(false)
-        end
+        end, true, false)
     )
 
     --系统规则
     self.RuleBtn = Util.FindChild(self.gameObject.transform, "RuleBtn"):GetComponent("JButton")
     self.RuleBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRuleBtnClick()
-        end
+        end, true, false)
     )
 
     self.gachaTip = self.transform:Find("gachaTip").gameObject
@@ -452,6 +474,7 @@ function GachaControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
     self:Show(true)
 
     return self
+
 end
 
 function GachaControllerLayer:SetRate(poolId)
@@ -473,24 +496,21 @@ function GachaControllerLayer:SetRate(poolId)
 end
 
 function GachaControllerLayer:showJumpToShop(id,selected)
+    return AsyncUI.run(function()
     local layer = import("ControllerLayer.ShopControllerLayer")
     local pcl =
-        layer:New(
-        self.parentTransform,
-        function()
+        AsyncUI.new(layer, self.parentTransform, AsyncUI.action(function()
             self:Show(true)
             if selected~= nil then
                 self:MakeSelect(selected)
             end
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(false)
-        end,
-        id
-    )
+        end, true, false), id)
+
+    end)
 end
 
 function GachaControllerLayer:lockUI()
@@ -571,9 +591,9 @@ function GachaControllerLayer:Show(bool)
         self.gacha_anim:Update(0)
         DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.gacha_anim.enabled = true
-                end
+                end, true, false)
             )
         ):Play()
 
@@ -605,9 +625,9 @@ function GachaControllerLayer:Show(bool)
     if bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:OnBackClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -645,9 +665,9 @@ function GachaControllerLayer:RefeshPoolTag()
 
     table.sort(
         pools,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             return a.sortId < b.sortId
-        end
+        end, true, false)
     )
 
     for k, v in pairs(pools) do
@@ -660,9 +680,9 @@ function GachaControllerLayer:RefeshPoolTag()
 
                 local tag = MenuTagItem:SetPoolItem(go, v)
                 tag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-                    function()
+                    AsyncUI.action(function()
                         self:MakeSelect(v.id)
-                    end
+                    end, true, false)
                 )
                 tag["id"] = v.id
                 tag["cover"] = v.cover
@@ -842,9 +862,9 @@ function GachaControllerLayer:OnBackClick3()
     self.gacha_anim:Update(0)
     DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.gacha_anim.enabled = true
-            end
+            end, true, false)
         )
     ):Play()
 
@@ -956,9 +976,9 @@ function GachaControllerLayer:SetSale()
     end
 
     self.makeGacha1Btn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnMakeGachaClick(1)
-        end
+        end, true, false)
     )
 
     if PJO.pool == 7 then
@@ -979,10 +999,10 @@ function GachaControllerLayer:SetSale()
             local bi = SimpleItem:SetItem(self.Gacha1Cost, PJO.SaleCost1[1].count, PJO.SaleCost1[1].id, nil, nil)
             bi:refreshCount(0)
             self.makeGacha1Btn:GetComponent("JButton"):SetOnClickLuaCallback(
-                function()
+                AsyncUI.action(function()
                     -- 跳转商店
                     self:showJumpToShop(6002,202103)
-                end
+                end, true, false)
             )
             local payCfg = PurchaseConfig.instance():getItemCfgWithId(PJO.purchaseID)
             -- bi:refreshCurrencyCount("JPY", payCfg.cost_pay)
@@ -997,9 +1017,9 @@ function GachaControllerLayer:SetSale()
         end
     else
         self.makeGacha1Btn:GetComponent("JButton"):SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:OnMakeGachaClick(1)
-            end
+            end, true, false)
         )
     end
 end
@@ -1044,17 +1064,17 @@ function GachaControllerLayer:Changgetosearch()
     self.gacha_anim:Update(0)
     DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.gacha_anim.enabled = true
-            end
+            end, true, false)
         )
     ):Play()
 
     GachaEffectController:New(
         self.transform,
-        function()
+        AsyncUI.action(function()
             self:StartAnim()
-        end
+        end, true, false)
     )
 end
 
@@ -1067,14 +1087,15 @@ function GachaControllerLayer:StartAnim()
     self.tw =
         self.transform:DOLocalMoveZ(0, 3.15):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self:ShowPosPanel()
-            end
+            end, true, false)
         )
     )
 end
 
 function GachaControllerLayer:ShowPosPanel()
+    return AsyncUI.run(function()
     self.go_gachaEnter:SetActive(false)
     self.startGacha = false
     self.CanSkip = false
@@ -1096,9 +1117,9 @@ function GachaControllerLayer:ShowPosPanel()
     self.anim:Update(0)
     DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.anim.enabled = true
-            end
+            end, true, false)
         )
     ):Play()
 
@@ -1137,11 +1158,11 @@ function GachaControllerLayer:ShowPosPanel()
     LuaResManager:loadRes(
         "Gacha",
         "mapCir",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.go_mapDir = newObject(_prefab)
             self.go_mapDir:SetActive(false)
             self.go_mapDir.transform:SetParent(self.transform)
-        end
+        end, true, false)
     )
 
     for i = 1, 5 do
@@ -1162,12 +1183,14 @@ function GachaControllerLayer:ShowPosPanel()
     end
     self.continue2 =
         coroutine.start(
-        function()
-            coroutine.wait(1)
+        AsyncUI.action(function()
+            if not AsyncUI.wait(1) then return end
             self.isFinishEnter = true
-        end,
+        end, true, false),
         self.transform
     )
+
+    end)
 end
 
 function GachaControllerLayer:UpdatePos(mapPos)
@@ -1213,9 +1236,9 @@ function GachaControllerLayer:ShowLunpan()
 
         DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.lunpananim.enabled = true
-                end
+                end, true, false)
             )
         ):Play()
 
@@ -1230,9 +1253,9 @@ function GachaControllerLayer:ShowLunpan()
 
         DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.lunpananim.enabled = true
-                end
+                end, true, false)
             )
         ):Play()
 
@@ -1247,9 +1270,9 @@ function GachaControllerLayer:CloseLunpan()
 
     DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.lunpananim.enabled = true
-            end
+            end, true, false)
         )
     ):Play()
 
@@ -1279,25 +1302,25 @@ function GachaControllerLayer:CheckWarning(mapPos)
                     self.anim:Update(0)
                     DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                         funcToTweenAction(
-                            function()
+                            AsyncUI.action(function()
                                 self.anim.enabled = true
-                            end
+                            end, true, false)
                         )
                     ):Play()
                     self.transform:DOScaleZ(1, 0):SetDelay(0.4):OnComplete(
                         funcToTweenAction(
-                            function()
+                            AsyncUI.action(function()
                                 self.anim:SetInteger("state", 8)
                                 self.anim.enabled = false
                                 self.anim:Update(0)
                                 DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                                     funcToTweenAction(
-                                        function()
+                                        AsyncUI.action(function()
                                             self.anim.enabled = true
-                                        end
+                                        end, true, false)
                                     )
                                 ):Play()
-                            end
+                            end, true, false)
                         )
                     )
                 end
@@ -1329,14 +1352,14 @@ function GachaControllerLayer:CheckWarning(mapPos)
                         self.anim:Update(0)
                         DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                             funcToTweenAction(
-                                function()
+                                AsyncUI.action(function()
                                     self.anim.enabled = true
-                                end
+                                end, true, false)
                             )
                         ):Play()
                         self.transform:DOScaleZ(1, 0):SetDelay(1.2):OnComplete(
                             funcToTweenAction(
-                                function()
+                                AsyncUI.action(function()
                                     self.sl_length_dir = 0
                                     self.sl_length = 0
                                     self.sl_length_min = 0.1
@@ -1346,23 +1369,23 @@ function GachaControllerLayer:CheckWarning(mapPos)
                                     self.GSInfo:SetInfo(v)
                                     self.transform:DOScaleZ(1, 0):SetDelay(0.4):OnComplete(
                                         funcToTweenAction(
-                                            function()
+                                            AsyncUI.action(function()
                                                 self.anim:SetInteger("state", 5)
                                                 self.anim.enabled = false
                                                 self.anim:Update(0)
                                                 DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                                                     funcToTweenAction(
-                                                        function()
+                                                        AsyncUI.action(function()
                                                             self.anim.enabled = true
                                                             self.isSearched = false
                                                             self.IsChange = false
-                                                        end
+                                                        end, true, false)
                                                     )
                                                 ):Play()
-                                            end
+                                            end, true, false)
                                         )
                                     )
-                                end
+                                end, true, false)
                             )
                         )
                     end
@@ -1386,9 +1409,9 @@ function GachaControllerLayer:CheckWarning(mapPos)
         self.anim:Update(0)
         DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.anim.enabled = true
-                end
+                end, true, false)
             )
         ):Play()
         self.ismove = true
@@ -1431,9 +1454,9 @@ function GachaControllerLayer:onUpdate(_go)
             self.anim:Update(0)
             DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                 funcToTweenAction(
-                    function()
+                    AsyncUI.action(function()
                         self.anim.enabled = true
-                    end
+                    end, true, false)
                 )
             ):Play()
         end
@@ -1448,20 +1471,20 @@ function GachaControllerLayer:onUpdate(_go)
                     self.GSInfo:SetInfo(v)
                     self.rect_map.transform:DOLocalMove(v.rect3, 0.2, false):AppendCallback(
                         funcToTweenAction(
-                            function()
+                            AsyncUI.action(function()
                                 self.anim:SetInteger("state", 3)
                                 self.anim.enabled = false
                                 self.anim:Update(0)
                                 DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                                     funcToTweenAction(
-                                        function()
+                                        AsyncUI.action(function()
                                             self.anim.enabled = true
-                                        end
+                                        end, true, false)
                                     )
                                 ):Play()
                                 self.GB.Es:SetActive(true)
                                 self.GSInfo:Show(true)
-                            end
+                            end, true, false)
                         )
                     ):Play()
                 end
@@ -1474,9 +1497,9 @@ function GachaControllerLayer:onUpdate(_go)
             self.anim:Update(0)
             DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                 funcToTweenAction(
-                    function()
+                    AsyncUI.action(function()
                         self.anim.enabled = true
-                    end
+                    end, true, false)
                 )
             ):Play()
         end
@@ -1555,6 +1578,7 @@ end
 
 --单抽/10抽
 function GachaControllerLayer:OnMakeGachaClick(num, isRetry)
+    return AsyncUI.run(function()
     self.gachaType = num
 
     local cfg = self.CardPoolDic:getCfgWithId(self.poolIndex)
@@ -1586,8 +1610,8 @@ function GachaControllerLayer:OnMakeGachaClick(num, isRetry)
                 local payCfg = PurchaseConfig.instance():getItemCfgWithId(PJO.purchaseID)
                 GBIns:buyRMBItem(
                     PJO.purchaseID,
-                    function()
-                    end
+                    AsyncUI.action(function()
+                    end, true, false)
                 )
                 --bi:refreshCurrencyCount("JPY", payCfg.cost_pay)
                 --self.makeGacha1Btn:GetComponent("JButton"):SetOnClickLuaCallback(function()
@@ -1647,11 +1671,7 @@ function GachaControllerLayer:OnMakeGachaClick(num, isRetry)
     end
 
     self:HideMe()
-    GachaSearchAnim:New(
-        cfg,
-        self.gachaType,
-        self.parentTransform,
-        function()
+    AsyncUI.new(GachaSearchAnim, cfg, self.gachaType, self.parentTransform, AsyncUI.action(function()
             self:ShowMe()
 
             for k, v in pairs(GBIns.condGiftFlag) do
@@ -1666,9 +1686,9 @@ function GachaControllerLayer:OnMakeGachaClick(num, isRetry)
             self.gacha_anim:Update(0)
             DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                 funcToTweenAction(
-                    function()
+                    AsyncUI.action(function()
                         self.gacha_anim.enabled = true
-                    end
+                    end, true, false)
                 )
             ):Play()
 
@@ -1680,14 +1700,10 @@ function GachaControllerLayer:OnMakeGachaClick(num, isRetry)
             else
                 self:MakeSelect(self.select_index)
             end
-        end,
-        self.onAllfinish,
-        function()
+        end, true, false), self.onAllfinish, AsyncUI.action(function()
             self:OnMakeGachaClick(num, true)
          --retry
-        end,
-        isRetry
-    )
+        end, true, false), isRetry)
 
     --print( 'tokens:'..tokens )
     --[[
@@ -1700,6 +1716,8 @@ function GachaControllerLayer:OnMakeGachaClick(num, isRetry)
     
     self:Changgetosearch()
     ]]
+
+    end)
 end
 
 --开始抽卡抽卡
@@ -1740,7 +1758,7 @@ function GachaControllerLayer:MakeGacha()
     local pool = self.poolIndex
     GBLua.Instance():gacha(
         {type = self.gachaType, pool = pool},
-        function(obj)
+        AsyncUI.action(function(obj)
             self.searchTitleGo:SetActive(true)
             self.gachaResult = obj.rewards
 
@@ -1777,10 +1795,10 @@ function GachaControllerLayer:MakeGacha()
             end
 
             self:Gogacha()
-        end,
-        function(msg)
+        end, true, false),
+        AsyncUI.action(function(msg)
             logError("失败")
-        end
+        end, true, false)
     )
 end
 
@@ -1856,9 +1874,9 @@ function GachaControllerLayer:Gogacha()
     self.anim:Update(0)
     DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.anim.enabled = true
-            end
+            end, true, false)
         )
     ):Play()
 
@@ -1874,9 +1892,9 @@ function GachaControllerLayer:Gogacha()
     local tw =
         self.transform:DOScaleZ(1, 0):SetDelay(1.5):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self:MakeGachaDelay_eff()
-            end
+            end, true, false)
         )
     )
     table.insert(self.Tws, tw)
@@ -1886,9 +1904,9 @@ function GachaControllerLayer:ShowGachaItem(i)
     local tw =
         self.transform:DOScaleZ(1, 0):SetDelay(0.3 + 0.15 * i):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.gachaSearchItems[i]:Show(3)
-            end
+            end, true, false)
         )
     )
     table.insert(self.Tws, tw)
@@ -1939,9 +1957,9 @@ function GachaControllerLayer:MakeGachaDelay_eff()
     local tw =
         self.transform:DOScaleZ(1, 0):SetDelay(delay + delayAdd + 0.5):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self:MakeGachaDelay(0)
-            end
+            end, true, false)
         )
     )
 
@@ -1952,11 +1970,11 @@ function GachaControllerLayer:ShowFinal(index, delay, rare)
     local tw =
         self.transform:DOScaleZ(1, 0):SetDelay(delay):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.gachaSearchItems[index]:CloseFinal(rare)
 
                 --OnShowGachaList
-            end
+            end, true, false)
         )
     )
     table.insert(self.Tws, tw)
@@ -1981,11 +1999,11 @@ function GachaControllerLayer:MakeGachaDelay(delay)
     local tw =
         self.transform:DOScaleZ(1, 0):SetDelay(delay):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.go_GachaPos:SetActive(false)
                 self:Hide(true)
                 self.GachaResultController:SetInfo(self.gachaResult[self.gachaIndex])
-            end
+            end, true, false)
         )
     )
     table.insert(self.Tws, tw)
@@ -2030,10 +2048,10 @@ function GachaControllerLayer:ShowGachaList()
         self.gcItems[i]:SetItem(
             self.gcItems[i].transform,
             Gr,
-            function(_gci)
+            AsyncUI.action(function(_gci)
                 --logError("显示详情")
                 self:ShowHeroOrDressInfo(_gci)
-            end
+            end, true, false)
         )
     end
 
@@ -2067,11 +2085,11 @@ function GachaControllerLayer:ShowGachaList()
     self.anim_list:Update(0)
     DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.anim_list.enabled = true
                 --OnShowGachaList
                 EventDispatcher.instance():dispatchEvent("OnShowGachaList")
-            end
+            end, true, false)
         )
     ):Play()
 end
@@ -2090,7 +2108,8 @@ end
 
 --显示详情
 function GachaControllerLayer:ShowHeroOrDressInfo(_gci)
-    self.gameObject:SetActive(false)
+    return AsyncUI.run(function()
+    AsyncUI.deferHide(function() self.gameObject:SetActive(false) end)
     if _gci.ID > 20000 then
         local idx = 1
         local ShowList = {}
@@ -2102,15 +2121,11 @@ function GachaControllerLayer:ShowHeroOrDressInfo(_gci)
         end
 
         local ccl =
-            DressControllerLayer:New(
-            getRootPos(),
-            function()
+            AsyncUI.new(DressControllerLayer, getRootPos(), AsyncUI.action(function()
                 self.gameObject:SetActive(true)
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end
-        )
+            end, true, false))
         ccl:Show(true)
         ccl:ShowInfo(ShowList, ShowList[idx], idx)
         ccl:onDescClick()
@@ -2126,18 +2141,14 @@ function GachaControllerLayer:ShowHeroOrDressInfo(_gci)
         end
 
         local ccl =
-            CharControllerLayerNew:New(
-            getRootPos(),
-            hlist,
-            idx,
-            function()
+            AsyncUI.new(CharControllerLayerNew, getRootPos(), hlist, idx, AsyncUI.action(function()
                 self.gameObject:SetActive(true)
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end
-        )
+            end, true, false))
     end
+
+    end)
 end
 
 function GachaControllerLayer:showHeroInfo()
@@ -2147,4 +2158,6 @@ function GachaControllerLayer:showHeroInfo()
     end
 end
 
+
+AsyncUI.install(GachaControllerLayer, "ControllerLayer.GachaControllerLayer", 5, true)
 return GachaControllerLayer

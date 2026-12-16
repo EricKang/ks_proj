@@ -12,36 +12,8 @@ local util = require "3rd/cjson/util"
 local print_r = require "3rd/sproto/print_r"
 
 
-function LuaResManager:loadRes( filename , prefabname , oncallback )
-	-- body
-
-	--if false then
-	if UnityEngine.Application.isEditor and IS_EDITING == true then
-
-		if LuaResManager.MAPPING == nil then
-			local path = Util.DebugLuaPath().."Lua/Utils/ExportResMapping.json";
-    		local text = util.file_load(path);
-
-    		
-
-    		LuaResManager.MAPPING = json.decode(text);
-		end
-		--print_r(LuaResManager.MAPPING);
-		--print("filename:"..filename)
-		local _mp = LuaResManager.MAPPING[filename]
-
-		local prefab = Util.CreatePrefabWithEditorEnv(_mp[1].."/"..prefabname..".prefab");
-		
-		self:deliverPrefab(prefab, oncallback);
-		
-	else
-
-		resMgr:LoadPrefab( filename ,{ prefabname } ,function ( _prefabs )
-                        self:deliverPrefab(_prefabs[0], oncallback);
-		end);
-
-	end
-
+function LuaResManager:loadRes(filename, prefabname, oncallback)
+    return require("Utils.AsyncUI").loadRes(filename, prefabname, oncallback)
 end
 
 
@@ -56,29 +28,8 @@ function LuaResManager:loadBuffWeather(name, oncreated, onloadcomplete, onerror)
     return newEffect("weather", name, oncreated, onloadcomplete, onerror)
 end
 --atlas图集
-function LuaResManager:loadAtlas( ats , oncallback )
-
-
-
-	if UnityEngine.Application.isEditor and IS_EDITING == true then
-
-		if AppConst.IsHexie then
-			local prefab = Util.CreatePrefabWithEditorEnv("Assets/LuaFramework/AB_Datas/Atlas_hexie/"..ats..".prefab");
-			self:deliverPrefab(prefab, oncallback);
-		else
-			local prefab = Util.CreatePrefabWithEditorEnv("Assets/LuaFramework/AB_Datas/Atlas/"..ats..".prefab");
-			self:deliverPrefab(prefab, oncallback);
-		end
-
-	else
-		resMgr:LoadPrefab( "atlas_"..ats ,{ ats } ,function ( _prefabs )
-                        self:deliverPrefab(_prefabs[0], oncallback);
-		end);
-
-		--spines_spinehero_hero10013
-
-	end
-
+function LuaResManager:loadAtlas(ats, oncallback)
+    return require("Utils.AsyncUI").loadAtlas(ats, oncallback)
 end
 
 --背景
@@ -162,9 +113,9 @@ function LuaResManager:PlayVoice(name)
 	if ishave then
 		return VoiceManager.Instance:PlayVoice(name,function (  )
 			
-		end);
+		end)
 	else
-		return 0;
+		return 0
 	end
 
 end
@@ -275,4 +226,4 @@ function LuaResManager:loadCommonRes(path,oncallback)
 end
 
 
-return LuaResManager;
+return LuaResManager

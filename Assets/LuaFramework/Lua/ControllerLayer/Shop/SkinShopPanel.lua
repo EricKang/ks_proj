@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local SkinShopPanel = {}
 
 
@@ -28,7 +29,7 @@ function SkinShopPanel:New(transform, parentLayer)
         self:onRefreshShopItem(Tr_item, _ItemId + 1)
     end)
 
-    return self;
+    return self
 end
 
 function SkinShopPanel:onRefreshShopItem(tr, id)
@@ -37,13 +38,17 @@ function SkinShopPanel:onRefreshShopItem(tr, id)
 end
 
 function SkinShopPanel:onShopItemClick(si)
+    return AsyncUI.run(function()
     if si.heroId ~= nil then
-        self.parentLayer:Show(false)
-        SkinPreviewLayer:New(getRootPos(), si.heroId, si.skinId, function()
+
+        AsyncUI.new(SkinPreviewLayer, getRootPos(), si.heroId, si.skinId, function()
             self.parentLayer:Show(true)
             self:refreshShop()
         end)
+    self.parentLayer:Show(false)
     end
+
+    end)
 end
 
 function SkinShopPanel:refreshShop()

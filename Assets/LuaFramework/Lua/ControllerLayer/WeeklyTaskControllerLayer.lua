@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local WeeklyTaskControllerLayer = {}
 
 WeeklyTaskControllerLayer.__index = WeeklyTaskControllerLayer
@@ -13,9 +14,26 @@ local WeeklyDayItem = import(".Weekly.WeeklyDayItem")
 local EventDispatcher = require("Common.EventDispatcher")
 local ObjectPool = import("Utils.ObjectPool")
 
-function WeeklyTaskControllerLayer:New(parentTransform, onfinished, onAllfinish)
+function WeeklyTaskControllerLayer:New(parentTransform, onfinished, onAllfinish, onloadcomplete)
     local self = {}
     setmetatable(self, WeeklyTaskControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self._uiClass = WeeklyTaskControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.WeeklyTaskControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish), onloadcomplete)
+end
+
+function WeeklyTaskControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Event/WeeklyTaskController"
+    }, oncomplete)
+end
+
+function WeeklyTaskControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish)
+
+
 
     local expCfg = ActiveConfig.expWeekQuestCfg
     local goldCfg = ActiveConfig.goldWeekQuestCfg
@@ -41,7 +59,7 @@ function WeeklyTaskControllerLayer:New(parentTransform, onfinished, onAllfinish)
     LuaResManager:loadRes(
         "Event",
         "WeeklyTaskController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -51,35 +69,35 @@ function WeeklyTaskControllerLayer:New(parentTransform, onfinished, onAllfinish)
             _go.transform.localScale = Vector3.one
             local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
-        end
+        end, true, false)
     )
     --title
     self.Cur =
         CurControllerLayer:New(
         GameObject.Instantiate(DD.Cur),
         self.transform:Find("title"),
-        function()
+        AsyncUI.action(function()
             self:refreshTitle()
             self:Show(true)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
+        end, true, false),
         nil,
         5,
-        function()
+        AsyncUI.action(function()
             self:Show(false)
-        end
+        end, true, false)
     )
     Util.FindChild(self.gameObject.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     Util.FindChild(self.gameObject.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     self.roleRoot = self.transform:Find("role")
@@ -95,9 +113,9 @@ function WeeklyTaskControllerLayer:New(parentTransform, onfinished, onAllfinish)
                 MenuTagItem:setSubShopItem(
                 go,
                 nil,
-                function()
+                AsyncUI.action(function()
                     self:makeSelect(i)
-                end
+                end, true, false)
             )
             tag.index = i
             if i >= #self.eventCfgs then
@@ -124,9 +142,9 @@ function WeeklyTaskControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.taskSCView:NewScroll(
         self.quest_item,
         0,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:onRefreshTask(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 
     self.wordImg = self.transform:Find("wordImg"):GetComponent("Image")
@@ -175,6 +193,7 @@ function WeeklyTaskControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self:makeSelect(self.tags[1].index)
 
     return self
+
 end
 
 function WeeklyTaskControllerLayer:refreshTitle()
@@ -243,16 +262,16 @@ function WeeklyTaskControllerLayer:onJumpClick(data)
         }
         ItemGet.onJumpClick(
             skipData,
-            function()
+            AsyncUI.action(function()
                 self:Show(false)
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 self:Show(true)
                 self:refreshMe()
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end
+            end, true, false)
         )
     end
 end
@@ -271,9 +290,9 @@ function WeeklyTaskControllerLayer:makeSelect(index)
     local filename1 = "weeklyLeft_" .. str
     local filename2 = "weeklyWord_" .. str
     loadSprite(self.taskImg, "eventbanner_"..filename1, filename1, "EventBanner")
-    loadSprite(self.wordImg, "eventbanner_"..filename2, filename2, "EventBanner", function(image, sprite)
+    loadSprite(self.wordImg, "eventbanner_"..filename2, filename2, "EventBanner", AsyncUI.action(function(image, sprite)
         image:SetNativeSize()
-    end)
+    end, true, false))
     self.cfg = nil
     if index == 1 then
         self.cfg = ActiveConfig.expWeekQuestCfg
@@ -353,7 +372,7 @@ function WeeklyTaskControllerLayer:LoadHeroFg(sid)
     --加载spine
     resMgr:LoadFgHeroSelectAysn(
         fgName,
-        function(go)
+        AsyncUI.action(function(go)
             self.Spine = go
             self.Spine:SetActive(true)
             self.Spine.transform:SetParent(self.roleRoot)
@@ -364,7 +383,7 @@ function WeeklyTaskControllerLayer:LoadHeroFg(sid)
             self.Spine.transform.localScale = Vector3(1, 1, 1) * 0.8
             local a = self.Spine:GetComponent("Image")
             self.Spine:GetComponent("Image").raycastTarget = false
-        end
+        end, true, false)
     )
 end
 
@@ -386,11 +405,11 @@ function WeeklyTaskControllerLayer:onGetWeekRewardClick()
     end
     GBIns:getWeekQuestReward(
         self.tagIndex + 300,
-        function()
+        AsyncUI.action(function()
             self:refreshWeeklyProgress()
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
 end
 
@@ -411,12 +430,12 @@ function WeeklyTaskControllerLayer:onDailyRewardClick()
     GBIns:getWeekTaskDailyReward(
         self.tagIndex + 300,
         self.day,
-        function()
+        AsyncUI.action(function()
             self:refreshDailyProgress()
             self:refreshWeeklyProgress()
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
 end
 
@@ -526,9 +545,9 @@ function WeeklyTaskControllerLayer:Show(bool)
     if bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -536,4 +555,6 @@ function WeeklyTaskControllerLayer:Show(bool)
     end
 end
 
+
+AsyncUI.install(WeeklyTaskControllerLayer, "ControllerLayer.WeeklyTaskControllerLayer", 4, true)
 return WeeklyTaskControllerLayer

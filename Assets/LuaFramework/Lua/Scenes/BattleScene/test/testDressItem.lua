@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local testDressItem = {}
 
 testDressItem.__index = testDressItem
@@ -25,10 +26,10 @@ function testDressItem:New(tr, onClick, onLongPress)
         end
     )
     self.transform:GetComponent("JButton"):SetOnLongPressDownLuaCallback(
-        function()
-            local pp = DressInfoBox:New()
+        AsyncUI.action(function()
+            local pp = AsyncUI.new(DressInfoBox)
             pp:refreshMe2({did = self.did, affix = 0})
-        end
+        end, true, false)
     )
     return self
 end

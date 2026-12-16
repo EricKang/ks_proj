@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local BossBattleControllerLayer = {}
 
 BossBattleControllerLayer.__index = BossBattleControllerLayer
@@ -31,10 +32,31 @@ local UnitDic = require "Config.UnitConfig"
 
 local ItemDic = require "Config.ItemDic"
 
-function BossBattleControllerLayer:New(parentTransform, onfinished, onAllfinish,binfo,jumpIdx)
+function BossBattleControllerLayer:New(parentTransform, onfinished, onAllfinish, binfo, jumpIdx, onloadcomplete)
     local self = {}
-
     setmetatable(self, BossBattleControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.binfo = binfo
+    self.jumpIdx = jumpIdx
+    self._uiClass = BossBattleControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.BossBattleControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish, binfo, jumpIdx), onloadcomplete)
+end
+
+function BossBattleControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/BossBattle/BossBattleController",
+        "UI/BossBattle/BossBuyBox",
+        "UI/BossBattle/BossInviteController",
+        "UI/Cover/blankborder"
+    }, oncomplete)
+end
+
+function BossBattleControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish, binfo, jumpIdx)
+
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
     self.isReady=isReady;
@@ -44,7 +66,7 @@ function BossBattleControllerLayer:New(parentTransform, onfinished, onAllfinish,
     LuaResManager:loadRes(
         "BossBattle",
         "BossBattleController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -52,7 +74,7 @@ function BossBattleControllerLayer:New(parentTransform, onfinished, onAllfinish,
             _go.transform:SetParent(parentTransform)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
-        end
+        end, true, false)
     )
 
     self.UnitDic = UnitDic.instance()
@@ -60,26 +82,26 @@ function BossBattleControllerLayer:New(parentTransform, onfinished, onAllfinish,
     
     --标题栏货币
     self.Cur = CurControllerLayer:New(GameObject.Instantiate(DD.Cur),self.transform:Find("title"),
-    function ()
+    AsyncUI.action(function ()
         self.Cur:RefeshTitle()
         self.gameObject:SetActive(true)
-    end,function ()
+    end, true, false),AsyncUI.action(function ()
         self:onBackHomeBtnClick()
-    end,{2,32},5,function (  )
+    end, true, false),{2,32},5,AsyncUI.action(function (  )
         self.gameObject:SetActive(false)
-    end)
+    end, true, false))
 
     self.backBtn = self.transform:Find("title/backBtn"):GetComponent("JButton");
-    self.backBtn:SetOnClickLuaCallback(function ()
+    self.backBtn:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onBackBtnClick()
-    end);
+    end, true, false));
 
-    local backHomeBtn =  self.transform:Find("title/backHome"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    local backHomeBtn =  self.transform:Find("title/backHome"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onBackHomeBtnClick()
-    end);
+    end, true, false));
 
 
-    self.bossRecord=BossRecord:New(self.transform:Find("Record").gameObject,function (info )
+    self.bossRecord=BossRecord:New(self.transform:Find("Record").gameObject,AsyncUI.action(function (info )
         --点击对战
         
         local boss_pms={};
@@ -92,35 +114,35 @@ function BossBattleControllerLayer:New(parentTransform, onfinished, onAllfinish,
         self.bossFrom=self.bossRecord.NowSelectTagIndex
         self:CheckBattle(boss_pms);
 
-    end);
+    end, true, false));
 
-    self.bossInvite=BossInvite:New(self.transform);
+    self.bossInvite=AsyncUI.new(BossInvite, self.transform);
 
-    self.bossBuy=BossBuyBox:New(self.transform,function ( num )
+    self.bossBuy=AsyncUI.new(BossBuyBox, self.transform, AsyncUI.action(function ( num )
         self:BuyEnergy(num);
-    end);
+    end, true, false));
     
-    self.bossReady=BossReady:New(self.transform:Find("Ready").gameObject,self,function ()
+    self.bossReady=BossReady:New(self.transform:Find("Ready").gameObject,self,AsyncUI.action(function ()
 
         local pms={};
         pms.price=( math.floor(self.bossInfo.buy_energy  / 20) + 1 )* 10;
         pms.maxBuyNum=( math.floor(self.bossInfo.buy_energy  / 20) + 1 )*20-self.bossInfo.buy_energy;
 
         self.bossBuy:Show(true,pms);
-    end,function ( style )
+    end, true, false),AsyncUI.action(function ( style )
         self.bossRecord:RefeshCost(style);
-    end);
+    end, true, false));
 
     self.bossRank=BossRank:New(self.transform:Find("Rank").gameObject);
     
-    self.bossReward=BossReward:New(self.transform:Find("Reward").gameObject,function (  )
+    self.bossReward=BossReward:New(self.transform:Find("Reward").gameObject,AsyncUI.action(function (  )
         self.bossBattle:RefeshRedPoint();
-    end,self);
+    end, true, false),self);
 
     self.bossConfirmBox=BossConfirmBox:New(self.transform:Find("ConfirmBox").gameObject);
 
 
-    self.bossBattle=BossBattle:New(self.transform:Find("Battle").gameObject,function ( data )
+    self.bossBattle=BossBattle:New(self.transform:Find("Battle").gameObject,AsyncUI.action(function ( data )
         --点击战斗
 
         local boss_pms={};
@@ -142,7 +164,7 @@ function BossBattleControllerLayer:New(parentTransform, onfinished, onAllfinish,
         self:CheckBattle(boss_pms);
 
 
-    end,function (bossId)
+    end, true, false),AsyncUI.action(function (bossId)
         --点击邀请
 
         --没有打的时候不让邀请
@@ -152,7 +174,7 @@ function BossBattleControllerLayer:New(parentTransform, onfinished, onAllfinish,
 
            
             --重新拉去一次boss的信息
-            GBIns:getBossInfo(bossId,function (bossInfo)
+            GBIns:getBossInfo(bossId,AsyncUI.action(function (bossInfo)
 
                 --是否超时了
                 local isOverTime=false;
@@ -173,18 +195,18 @@ function BossBattleControllerLayer:New(parentTransform, onfinished, onAllfinish,
                     self.bossInvite:Show(true,bossInfo);
                 end
 
-            end, function (  )
+            end, true, false), AsyncUI.action(function (  )
                 
-            end)
+            end, true, false))
 
             
 
 
         end
 
-    end,function (  )
+    end, true, false),AsyncUI.action(function (  )
         --查看列表
-        GBIns:getBossHelpList(function ( data )
+        GBIns:getBossHelpList(AsyncUI.action(function ( data )
             self.bossBattle:Show(false);
             self.bossRecord:Show(true,data,self.bossReady.battleType);
             self.bossReady:SetPos(2);
@@ -192,37 +214,37 @@ function BossBattleControllerLayer:New(parentTransform, onfinished, onAllfinish,
             
 
             --返回键注册
-            DD:AddBackBtn(function (  )
+            DD:AddBackBtn(AsyncUI.action(function (  )
                 --删除一个返回键
                 DD:DelOneBackBtn()
                 self:ShowBattleInfo()
-            end);
+            end, true, false));
 
-            self.backBtn:SetOnClickLuaCallback(function ()
+            self.backBtn:SetOnClickLuaCallback(AsyncUI.action(function ()
                 --删除一个返回键
                 DD:DelOneBackBtn()
                 self:ShowBattleInfo();
-            end);
+            end, true, false));
 
 
-        end, function (  )
+        end, true, false), AsyncUI.action(function (  )
             self:ShowBattleInfo();
-        end)
-    end,function (  )
+        end, true, false))
+    end, true, false),AsyncUI.action(function (  )
         --点击排行
-        GBIns:getRanking(function ( data )
+        GBIns:getRanking(AsyncUI.action(function ( data )
             
             self.bossRank:Show(true,data);
 
-        end, function (  )
+        end, true, false), AsyncUI.action(function (  )
             self:ShowBattleInfo();
-        end)
-    end,function (  )
+        end, true, false))
+    end, true, false),AsyncUI.action(function (  )
         self.bossReward:Show(true);
-    end,function(  )
+    end, true, false),AsyncUI.action(function(  )
         --点击商店
         self.bossShopPage:SetActive(true);
-    end);
+    end, true, false));
 
     self.bossShopPage=BossShopPage:New(self.transform:Find("shopPage"),self);
     self.bossShopPage:SetActive(false)
@@ -238,19 +260,23 @@ function BossBattleControllerLayer:New(parentTransform, onfinished, onAllfinish,
 
     --系统规则
     self.RuleBtn = Util.FindChild(self.gameObject.transform,"RuleBtn"):GetComponent("JButton")
-    self.RuleBtn:SetOnClickLuaCallback(function ()
+    self.RuleBtn:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onRuleBtnClick()
-    end);
+    end, true, false));
 
     self:SetInfo(binfo);
     self:Show(true);
 
     return self
+
 end
 
 --显示系统规则
 function BossBattleControllerLayer:onRuleBtnClick()
-    local RuleBox = RuleBoxLayer:New(getRootPos(), 19)
+    return AsyncUI.run(function()
+    local RuleBox = AsyncUI.new(RuleBoxLayer, getRootPos(), 19)
+
+    end)
 end
 
 
@@ -267,23 +293,23 @@ function BossBattleControllerLayer:BuyEnergy(num)
         name1,
         num,
         name2,
-        function()
+        AsyncUI.action(function()
             local haveNum=GBIns:getItemCountById(2);
             if useNum>haveNum then
                 PopBox:ShowPopID(20218);
             else
 
-                GBIns:buyEnergy(num,function (data)
+                GBIns:buyEnergy(num,AsyncUI.action(function (data)
                     self.bossInfo.buy_energy=data.buy_energy;
                     self.bossInfo.energy=data.energy;
                     self.bossInfo.energy_time=data.energy_time;
                     self.bossReady:RefeshBp();
                     PopBox:ShowPopID(20219);
-                end,function (  )
+                end, true, false),AsyncUI.action(function (  )
                     
-                end)
+                end, true, false))
             end
-        end
+        end, true, false)
     )
 
 end
@@ -326,7 +352,7 @@ function BossBattleControllerLayer:CheckBattle(boss_pms)
 
 
     --重新拉去一次boss的信息
-    GBIns:getBossInfo(boss_pms.boss_id,function (bossInfo)
+    GBIns:getBossInfo(boss_pms.boss_id,AsyncUI.action(function (bossInfo)
 
 
         --是否超时了
@@ -356,7 +382,7 @@ function BossBattleControllerLayer:CheckBattle(boss_pms)
             b_info.boss_Maxhp=bossInfo.max_hp;
             b_info.cost_bp=needBp;
 
-            self.bossConfirmBox:Show(true,b_info,function (  )
+            self.bossConfirmBox:Show(true,b_info,AsyncUI.action(function (  )
 
                 --传参给再次战斗
                 BattleData.boss_id=boss_pms.boss_id;
@@ -365,22 +391,22 @@ function BossBattleControllerLayer:CheckBattle(boss_pms)
                 GBIns:startBattle(
                     GBIns.cur_team,
                     bossInfo.stage_id,
-                    function(data)
+                    AsyncUI.action(function(data)
                         -- body
                         BattleSceneFrom = "bossbattle" .. "|" .. self.bossFrom
                         BattleData.pms = data
                         SwitchToScene("BattleScene") --跳转到战斗场景
-                    end,
-                    function()
+                    end, true, false),
+                    AsyncUI.action(function()
                         -- body
-                    end,nil,boss_pms
+                    end, true, false),nil,boss_pms
                 );
-            end)
+            end, true, false))
         end
 
-    end, function (  )
+    end, true, false), AsyncUI.action(function (  )
         
-    end)
+    end, true, false))
 
 end
 
@@ -395,17 +421,17 @@ function BossBattleControllerLayer:ShowJump(idx)
    self.bossReady:Show(true);
    
    --返回键注册
-   DD:AddBackBtn(function (  )
+   DD:AddBackBtn(AsyncUI.action(function (  )
        --删除一个返回键
        DD:DelOneBackBtn()
        self:ShowBattleInfo()
-   end);
+   end, true, false));
 
-   self.backBtn:SetOnClickLuaCallback(function ()
+   self.backBtn:SetOnClickLuaCallback(AsyncUI.action(function ()
        --删除一个返回键
        DD:DelOneBackBtn()
        self:ShowBattleInfo();
-   end);
+   end, true, false));
 
 end
 
@@ -425,13 +451,13 @@ function BossBattleControllerLayer:SetInfo(info)
 
     end
 
-    self.backBtn:SetOnClickLuaCallback(function ()
+    self.backBtn:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onBackBtnClick()
-    end);
+    end, true, false));
 end
 
 function BossBattleControllerLayer:ShowBattleInfo()
-    GBIns:getInfo(function (data)
+    GBIns:getInfo(AsyncUI.action(function (data)
         local info=data;
         self:SetInfo(info);
 
@@ -443,21 +469,21 @@ function BossBattleControllerLayer:ShowBattleInfo()
             self:ShowJump(self.jumpIdx)
             self.jumpIdx=nil;
         end
-    end,function (  )
+    end, true, false),AsyncUI.action(function (  )
         
-    end)
+    end, true, false))
 end
 
 function BossBattleControllerLayer:onRefeshBossInfo()
     
-    GBIns:getInfo(function (data)
+    GBIns:getInfo(AsyncUI.action(function (data)
         local info=data;
         self.bossInfo=info.info;
         self.bossBattle:Show(true,info.boss);
         self.bossReady:RefeshBp();
-    end,function (  )
+    end, true, false),AsyncUI.action(function (  )
         
-    end)
+    end, true, false))
 end
 
 
@@ -482,9 +508,9 @@ function BossBattleControllerLayer:Show(bool)
 
     if bool then
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:onBackBtnClick()
-        end);
+        end, true, false));
     else
         --删除一个返回键
         DD:DelOneBackBtn()
@@ -496,4 +522,6 @@ function BossBattleControllerLayer:onDestroy( )
     self.gameObject = nil
 end
 
+
+AsyncUI.install(BossBattleControllerLayer, "ControllerLayer.BossBattleControllerLayer", 6, true)
 return BossBattleControllerLayer

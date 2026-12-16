@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local BattleScene = {
     atlas = nil,
     lockui = 0,
@@ -94,9 +95,60 @@ local TutoLayer = import("ControllerLayer.TutoLayer")
 
 local CommonListener = require("Common.CommonListener")
 local SoundUtil = import("Utils.SoundUtil")
-function BattleScene:New()
+function BattleScene:New(onloadcomplete)
     local self = {}
     setmetatable(self, BattleScene)
+
+    self._uiClass = BattleScene
+    return AsyncUI.begin(self, "Scenes.BattleScene", AsyncUI.pack(), onloadcomplete)
+end
+
+function BattleScene:preload(oncomplete)
+    AsyncUI.preload(self, {
+        AsyncUI.atlas("atlas"),
+        AsyncUI.atlas("heroatlas"),
+        AsyncUI.atlas("skillatlas"),
+        "UI/Cover/blankborder",
+        "UI/Cur/CurController",
+        "UI/TwoStage/BulletinBox",
+        "UI/TwoStage/FinishBox",
+        "UI/TwoStage/FriendPvpPopBox",
+        "UI/TwoStage/InfoBox",
+        "UI/TwoStage/NewEnemyBox",
+        "UI/TwoStage/PopBox",
+        "UI/TwoStage/PopRewardBox",
+        "UI/TwoStage/PopTalkBox",
+        "UI/TwoStage/PvpWaitRoom",
+        "UI/TwoStage/RealPvpBox",
+        "UI/TwoStage/ShopBox",
+        "UI/TwoStage/SkillInfo",
+        "UI/TwoStage/TutoInfoBox",
+        "UI/TwoStage/TutoInfoBoxNew",
+        "UI/battle_info/BHInfo",
+        "UI/battle_test_skill/TestSkillPrefab",
+        "UI/battle_tile/TilePrefab",
+        "UI/battle_ui/Battle",
+        "UI/click/dianji",
+        "UI/hero_buli/buli",
+        "UI/hero_chonneng/chongneng",
+        "UI/hero_commonrelease/tongyongshifang",
+        "UI/hero_fanji/fanji",
+        "UI/hero_gongji/gongji",
+        "UI/hero_intoStage/IntoStageEffect",
+        "UI/hero_move/jiaoxia",
+        "UI/hero_scenego/Scene",
+        "UI/hero_target/target",
+        "UI/hero_youli/youli",
+        "UI/loadingview/LoadingView",
+        "UI/tuto_ai/AI_Tuto",
+        "UI/tuto_c/Tuto",
+        "UI/tuto_handcamera/tuto_handcamera"
+    }, oncomplete)
+end
+
+function BattleScene:afterpreload()
+
+
     LG.GB.LockUINum = 0;
     self.tuto_disabledcolision = {}
     local _uid = 1
@@ -108,7 +160,7 @@ function BattleScene:New()
         self.TimeScale = 1
     end
     self.faild_retry_time = 0
-    DontDestroy.instance():resetUICam()
+    AsyncUI.instance(DontDestroy, "instance", false):resetUICam()
     --[[
 
     ]]
@@ -177,8 +229,8 @@ function BattleScene:New()
     
     local org_print = print
     self.org_print = print
-    print = function()
-    end
+    print = AsyncUI.action(function()
+    end, true, false)
 
     self.oprating = {} --玩家操作，用来回放
 
@@ -275,7 +327,7 @@ function BattleScene:New()
         server_print = org_print
         self.debug_msgs = ""
         self.debugvarify_msgs = {}
-        self.battleLogic.debugServerStepDelegate = function(_dginfo, __msg)
+        self.battleLogic.debugServerStepDelegate = AsyncUI.action(function(_dginfo, __msg)
             local _info = {}
             _info.dginfo =  json.decode(_dginfo)
             _info.msg = __msg
@@ -286,10 +338,10 @@ function BattleScene:New()
 
             UnityEngine.Debug.Log(_dginfo)
             table.insert( self.debugvarify_msgs,  ( _info ) )
-        end
+        end, true, false)
     else
-        server_print = function()
-        end
+        server_print = AsyncUI.action(function()
+        end, true, false)
     end
     --加载英雄馆图集
     self.HeroAtlas = DD.HeroAtlas
@@ -356,7 +408,7 @@ function BattleScene:New()
     LuaResManager:loadRes(
         "battle_ui",
         "Battle",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
 
             _go.transform.localPosition = Vector3.zero
@@ -367,7 +419,7 @@ function BattleScene:New()
 
             self.uipanel = _go
 
-            TutoLayer.instance(self.cvs_transform);
+            AsyncUI.instance(TutoLayer, "instance", false, self.cvs_transform);
             TutoBox:setCurrentScene("BattleScene")
             if self.isTuto then
                 TutoBox:show(false)
@@ -382,19 +434,19 @@ function BattleScene:New()
             self.tempNewSkillCard = {}
 
             self.skipTutoBtn = Util.FindChild(_go.transform, "skipTuto").gameObject
-            self.skipTutoBtn:GetComponent("Button").onClick:AddListener(function()
-                local func = function()
+            self.skipTutoBtn:GetComponent("Button").onClick:AddListener(AsyncUI.action(function()
+                local func = AsyncUI.action(function()
                     if self.battleLogic.from_forcetuto then
                         TutoBox:CloseAllTuto()
                         LG.GB.LockUINum = 0;
                         EMPTYLOADING = true
                         SceneManager.LoadScene("LoadingScene")
-                        emptyLoadingFunc = function()
+                        emptyLoadingFunc = AsyncUI.action(function()
                             if self.tuto_stage == 1 then
                                 --强制教程第二关
                                 GBIns:saveTuto(
                                     "stg1",
-                                    function()
+                                    AsyncUI.action(function()
                                         BattleData.pms = {}
                                         BattleData.pms.isTuto = true --教程关卡
                                         BattleData.pms.tuto_stage = 3 --移动教学
@@ -436,15 +488,15 @@ function BattleScene:New()
                                         --         )
                                         --     end
                                         -- )
-                                    end,
-                                    function()
-                                    end,
+                                    end, true, false),
+                                    AsyncUI.action(function()
+                                    end, true, false),
                                     true
                                 )
                             elseif self.tuto_stage == 3 then
                                 GBIns:saveTuto(
                                     "stg3",
-                                    function()
+                                    AsyncUI.action(function()
                                         --保存教程状态
                         
                                         BattleData.pms = {}
@@ -486,36 +538,32 @@ function BattleScene:New()
                                         --             )
                                         --         end
                                         --     )
-                                        end,
-                                        function()
-                                        end,
+                                        end, true, false),
+                                        AsyncUI.action(function()
+                                        end, true, false),
                                         true
                                     )
                             elseif self.tuto_stage == 4 then
-                                StoryScene:New(
-                                    getRootPos(),
-                                    "tutorial/StageTuto/stage-3-end",
-                                    function()
+                                AsyncUI.new(StoryScene, getRootPos(), "tutorial/StageTuto/stage-3-end", AsyncUI.action(function()
                                         GBIns:saveTuto(
                                             "stg4",
-                                            function()
+                                            AsyncUI.action(function()
                                                 --保存教程状态
                                                 SwitchToScene("MainScene")
-                                            end,
-                                            function()
-                                            end,
+                                            end, true, false),
+                                            AsyncUI.action(function()
+                                            end, true, false),
                                             true
                                         )
-                                    end
-                                )
+                                    end, true, false))
                             end
-                        end
+                        end, true, false)
                     end
-                end
+                end, true, false)
 
                 PopTalkBox:ShowContent(10058, func)
                 -- SwitchToScene("MainScene")
-            end)
+            end, true, false))
 
             local test_btns = {}
             local btn_card = Util.FindChild(_go.transform, "btn_testskill")
@@ -593,7 +641,7 @@ function BattleScene:New()
             self.opCancel = self.cvs_transform:Find("opCancel").gameObject
             self.opCancel:SetActive(false)
 
-            self.operateCancel = OperateCancel:New(self.cvs_transform:Find("operateCancel"), function()
+            self.operateCancel = OperateCancel:New(self.cvs_transform:Find("operateCancel"), AsyncUI.action(function()
                 --[[if self.control_state == "hero_confirm_control" then
                     local tile = self.tileManager:getTile(self.current_hero.x, self.current_hero.y)
                     self.current_hero.view:preMoveToTile(tile)
@@ -601,7 +649,7 @@ function BattleScene:New()
                 ]]
                 self:simpleFSM({cmd = "drag_operateCancel"})
                 --self:onEnterNoneState()
-            end, self.UICam)
+            end, true, false), self.UICam)
             self.operateCancel.gameObject:SetActive(false)
 
             self.FxRoot = self.uipanel.transform:Find("Fx")
@@ -619,16 +667,16 @@ function BattleScene:New()
             self.goElementIntro:SetActive(false)
 
             local elementBtn = self.cvsGO.transform:Find("Round/btnElement")
-            elementBtn:GetComponent("JButton"):SetOnClickLuaCallback(function()
+            elementBtn:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function()
                 self:blurUI(true, true)
                 self.goElementIntro:SetActive(true)
-            end)
+            end, true, false))
             
             self.goElementIntro.transform:Find("big/white"):GetComponent("JButton"):SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:blurUI(false, true)
                 self.goElementIntro:SetActive(false);
-            end)
+            end, true, false))
 
             if self.isBigMap then
                 -- self.cvsGO:GetComponent("Canvas").sortingOrder = 26
@@ -776,10 +824,10 @@ function BattleScene:New()
                 ShowResultPvp:New(
                 self,
                 pvpGo,
-                function()
+                AsyncUI.action(function()
                     -- LG.GB.Instance:ReloadMain();
                     SwitchToScene("MainScene")
-                end
+                end, true, false)
             )
             --异步pvp结算
             local asnypvpGo = self.cvsGO.transform:Find("ResultAsynPvp").gameObject
@@ -787,10 +835,10 @@ function BattleScene:New()
                 ShowResultAsynPvp:New(
                 self,
                 asnypvpGo,
-                function()
+                AsyncUI.action(function()
                     -- LG.GB.Instance:ReloadMain();
                     SwitchToScene("MainScene")
-                end
+                end, true, false)
             )
             --Puppet pvp 结算
             local puppetGo = self.cvsGO.transform:Find("ResultPuppet").gameObject
@@ -798,10 +846,10 @@ function BattleScene:New()
                 ShowResultPuppet:New(
                 self,
                 puppetGo,
-                function()
+                AsyncUI.action(function()
                     -- LG.GB.Instance:ReloadMain();
                     SwitchToScene("MainScene")
-                end
+                end, true, false)
             )
             
 
@@ -1019,9 +1067,9 @@ function BattleScene:New()
             self.recordList:NewScroll(
                 self.recordItem, 
                 #self.recorder , 
-                function (Tr_item , _ItemId)
+                AsyncUI.action(function (Tr_item , _ItemId)
                     self:onRefreshRecord(Tr_item, _ItemId + 1)
-                end);
+                end, true, false));
 
             if self.testMode == 0 then
                 self.statisticGo:SetActive(false)
@@ -1029,12 +1077,12 @@ function BattleScene:New()
 
 
             --pvp表情
-            self.battleEmoj=BattleEmoj:New(self.cvsGO.transform:Find("EmojObjs"),function (pms)
+            self.battleEmoj=BattleEmoj:New(self.cvsGO.transform:Find("EmojObjs"),AsyncUI.action(function (pms)
                 self:sendPvpMsg({
                     cmd = "OnReceivePvpEmoj",
                     pms=pms
                 });
-            end, self);
+            end, true, false), self);
 			
 
             --大地图不在视口内的角色头像
@@ -1047,7 +1095,7 @@ function BattleScene:New()
             self.headIconPool = ObjectPool:New(headIconGo, 4, self.headIconRoot)
 			
 			
-        end
+        end, true, false)
     )
 
     self.t_roundMax.text = self.battleLogic:getMaxRound()/2
@@ -1055,7 +1103,7 @@ function BattleScene:New()
     --加载背景
     LuaResManager:loadBg(
         self.map,
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
 
             self.bg_root = self.uipanel.transform:Find("BG")
@@ -1085,7 +1133,7 @@ function BattleScene:New()
                 end--[[]]
             end
 
-        end
+        end, true, false)
     )
 
     --加载loading
@@ -1146,11 +1194,11 @@ function BattleScene:New()
         if self.battleLogic.state == "reformation" then
             --self:onEnterReformationDelegate
             coroutine.start(
-            function()
+            AsyncUI.action(function()
                 -- body
-                coroutine.step(1)
+                if not AsyncUI.step(1) then return end
                 self:onEnterReformationDelegate();
-            end, self.transform)
+            end, true, false), self.transform)
         end
 
         --把改显示的显示出来
@@ -1325,6 +1373,7 @@ function BattleScene:New()
     self.commonListener = CommonListener:New(self.transform)
 
     return self
+
 end
 
 function BattleScene:afterSet( )
@@ -1334,15 +1383,16 @@ function BattleScene:afterSet( )
 end
 
 function BattleScene:onRepeatClick( )
+    return AsyncUI.run(function()
     if BattleData.repeatCount > 0 then
-        PopTalkBox:ShowContentTex("", GetUITransTex(10827), function()
+        PopTalkBox:ShowContentTex("", GetUITransTex(10827), AsyncUI.action(function()
             BattleData.repeatCount = 0
             BattleData.repeatMax = 0
             self:OnClickAutoAct()
             self:refreshRepeat()
-        end)
+        end, true, false))
     else
-        self.rebox = RepeatBattleBox:New(self.battleLogic.stageID , 1, true, function()
+        self.rebox = AsyncUI.new(RepeatBattleBox, self.battleLogic.stageID, 1, true, AsyncUI.action(function()
             if self.battleLogic.state == "reformation" then
                 self.PBattle:ClickConfirm()
             end
@@ -1350,8 +1400,10 @@ function BattleScene:onRepeatClick( )
             self:refreshRepeat()
 
             self.rebox:Show(false)
-        end)
+        end, true, false))
     end
+
+    end)
 end
 
 function BattleScene:refreshRepeat()
@@ -1479,7 +1531,7 @@ end
 
 function BattleScene:onEventonCardDraging(msg)
     if not self.skill_drag_start then
-        return;
+        return
     end
     
     local skillcard = msg.card
@@ -1498,7 +1550,7 @@ end
 
 function BattleScene:onEventonCardDragend(msg)
     if not self.skill_drag_start then
-        return;
+        return
     end
     self.skill_drag_start = false
     
@@ -1583,9 +1635,9 @@ function BattleScene:trigeAI()
 
     self.aiTr =
         coroutine.start(
-        function()
+        AsyncUI.action(function()
             -- body
-            coroutine.step(1)
+            if not AsyncUI.step(1) then return end
 
             coroutine.waitWhile(handler(self, self.aiTrigger))
             --self.battleLogic:startAI( self.flag ,nil );
@@ -1594,7 +1646,7 @@ function BattleScene:trigeAI()
             if self.isAuto and self.battleLogic.current_msg == nil then
                 self.battleLogic:startAI(self.flag, nil)
             end
-        end, self.transform
+        end, true, false), self.transform
     )
 end
 
@@ -1857,12 +1909,12 @@ function BattleScene:onFriendPvp(cmd)
     local data=cmd.data;
     --战斗中自动拒绝
     GBIns:setFriendPvpInvite(data.id,2,
-    function(data)
+    AsyncUI.action(function(data)
         
-    end,
-    function()
+    end, true, false),
+    AsyncUI.action(function()
         logError("拒绝pvp失败");
-    end
+    end, true, false)
     )
 
 end
@@ -2049,9 +2101,9 @@ function BattleScene:ShowSkipItemAnim(i)
     local tw =
         self.transform:DOScaleZ(1, 0):SetDelay(1.5 + 0.2 * (i - 1)):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.go_skip_my[i]:SetInteger("state", 1)
-            end
+            end, true, false)
         )
     )
     table.insert(self.tw_skips, tw)
@@ -2131,10 +2183,10 @@ function BattleScene:onResBallPreInit()
     --self.res_ball = {cfg = res_cfg , count = res_cfg.count , tile = res_tile }--资源球
     local res_ball = self.battleLogic.res_ball
     if res_ball == nil then
-        return;
+        return
     end
     newEffect("buff", res_ball.cfg.prefab,
-        function(effectRoot)
+        AsyncUI.action(function(effectRoot)
             if effectRoot then
                 local _go = effectRoot
 
@@ -2151,7 +2203,7 @@ function BattleScene:onResBallPreInit()
                 self.res_ball_view = _go
             else
             end
-        end
+        end, true, false)
     )
 end
 
@@ -2169,7 +2221,7 @@ function BattleScene:OnReadyWind(msg)
         pf = "wind_right"
     end
     newEffect("buff", pf,
-        function(effectRoot)
+        AsyncUI.action(function(effectRoot)
             if effectRoot then
                 local _go = effectRoot
                 _go.transform:SetParent(self.FxRoot)
@@ -2181,7 +2233,7 @@ function BattleScene:OnReadyWind(msg)
                 self.battle_wind = _go
             end
             --self.FxRoot
-        end
+        end, true, false)
     )
 end
 
@@ -2314,9 +2366,9 @@ function BattleScene:ShowSkipBtn(b)
         self.skip_anim:Update(0)
         DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.skip_anim.enabled = true
-                end
+                end, true, false)
             )
         ):Play()
     else
@@ -2326,9 +2378,9 @@ function BattleScene:ShowSkipBtn(b)
         self.skip_anim:Update(0)
         DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.skip_anim.enabled = true
-                end
+                end, true, false)
             )
         ):Play()
     end
@@ -2343,9 +2395,9 @@ function BattleScene:ShowSkip(b)
         self.skip_anim:Update(0)
         DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.skip_anim.enabled = true
-                end
+                end, true, false)
             )
         ):Play()
     end
@@ -2858,7 +2910,8 @@ function BattleScene:computeVirtualRockerDir()
     return nil
 end
 
-function BattleScene:initViewLayer() --初始化显示层
+function BattleScene:initViewLayer()
+    return AsyncUI.run(function() --初始化显示层
     -- body
 
     local battleLogic = self.battleLogic
@@ -2958,7 +3011,7 @@ function BattleScene:initViewLayer() --初始化显示层
     self.edgeBorderView:ResetVertices()
 
 
-    self.ai_tuto = AITuto:New(self.cvs_transform);
+    self.ai_tuto = AsyncUI.new(AITuto, self.cvs_transform);
 
 
 
@@ -3008,9 +3061,9 @@ function BattleScene:initViewLayer() --初始化显示层
         hpItem = HpItem:New(hpGo)
         local indicator = nil
         if self.isBigMap and bhl.isEnemy == self.flag then
-            indicator = Indicator:New(bhl, self.headIconPool:Get(), function(hero)
+            indicator = Indicator:New(bhl, self.headIconPool:Get(), AsyncUI.action(function(hero)
                 self:OnFocusHero({target = hero})
-            end)
+            end, true, false))
         end
         bhv = BattleHeroView:New(bhl, self.hero_root, hpItem, indicator)
         
@@ -3036,7 +3089,7 @@ function BattleScene:initViewLayer() --初始化显示层
             --UnityEngine.Debug.Log("Unity wtcfg is not  nil")
             if wtcfg.prefab ~= "normal" and wtcfg.prefab ~= "" then
                 newEffect("weather", wtcfg.prefab,
-                    function(effectRoot)
+                    AsyncUI.action(function(effectRoot)
                         if effectRoot == nil then
                             return
                         end
@@ -3052,7 +3105,7 @@ function BattleScene:initViewLayer() --初始化显示层
                         _wgo.transform.localScale = Vector3(1, 1, 1)
 
                         self.weatherGo=_wgo;
-                    end
+                    end, true, false)
                 )
             end
         end
@@ -3224,6 +3277,8 @@ function BattleScene:initViewLayer() --初始化显示层
         --pvp 检测版本号 Ver
         WebSocket.Instance():SendMsg({cmd = "check_ver", ver = Ver.version()})
     end
+
+    end)
 end
 
 --屏幕全部黑掉
@@ -3658,10 +3713,10 @@ function BattleScene:UICameraFSM(msg)
     elseif self.camera_state == "WaitCardUp" then
         if cmd == "OnCardTouchUp" then
             self.camera_state = "none"
-            return true;
+            return true
         elseif cmd == "OnFocusHero" then
             self.camera_state = "FocusHero"
-            return false;
+            return false
         end
     elseif self.camera_state == "Waiting" then
         if cmd == "reformation_end" then
@@ -3674,7 +3729,7 @@ function BattleScene:UICameraFSM(msg)
             return false
         elseif cmd == "UnFocusHero" then
             self.camera_state = "none"
-            return false;
+            return false
         end
     elseif self.camera_state == "CameraDraging" then
         if cmd == "tiledragend" then
@@ -3687,13 +3742,13 @@ function BattleScene:UICameraFSM(msg)
             self.camera_state = "WaitCardUp"
             return true
         elseif cmd == "hero_moveend" then--移动结束，放行
-            return true;
+            return true
         elseif cmd == "OnBattleMsgExec" then--操作结束，放行
-            return true;
+            return true
             
         elseif cmd == "OnFocusHero" then
             self.camera_state = "FocusHero"
-            return false;
+            return false
         elseif cmd == "SceneDraging" then
 
 
@@ -3790,7 +3845,7 @@ function BattleScene:TutoControlFSM(msg)
             self.tuto_state = "tuto_dragemzfskill1_skillcontrol"--跳到技能控制状态
             return true
         end
-        return false;
+        return false
     elseif self.tuto_state == "tuto_dragemzfskill1_skillcontrol" then--1号技能第二步
         if msg.cmd == "onCardDraging" then
             return true
@@ -3819,7 +3874,7 @@ function BattleScene:TutoControlFSM(msg)
             self.tuto_state = "stage1dragemzfskill1_skillcontrol"--跳到技能控制状态
             return true
         end
-        return false;
+        return false
     elseif self.tuto_state == "stage1dragemzfskill1_skillcontrol" then--1号技能第二步
         if msg.cmd == "onCardDraging" then
             return true
@@ -3844,7 +3899,7 @@ function BattleScene:TutoControlFSM(msg)
             self.tuto_state = "stage1dragemzfskill2_skillcontrol"--跳到技能控制状态
             return true
         end
-        return false;
+        return false
     elseif self.tuto_state == "stage1dragemzfskill2_skillcontrol" then--1号技能第二步
         if msg.cmd == "onCardDraging" then
             return true
@@ -3899,7 +3954,7 @@ function BattleScene:TutoControlFSM(msg)
             self.tuto_state = "stage1dragemzfcommonskill_skillcontrol"--跳到技能控制状态
             return true
         end
-        return false;
+        return false
     elseif self.tuto_state == "stage1dragemzfcommonskill_skillcontrol" then--1号技能第二步
         if msg.cmd == "onCardDraging" then
             return true
@@ -3923,7 +3978,7 @@ function BattleScene:TutoControlFSM(msg)
             self.tuto_state = "zy_bjsj_skillcontrol"--跳到技能控制状态
             return true
         end
-        return false;
+        return false
     elseif self.tuto_state == "zy_bjsj_skillcontrol" then
         if msg.cmd == "onCardDragStart" and msg.card.cfg.id == 20083 then
             self.tuto_state = "zy_bjsj_skillcontrol"--跳到技能控制状态
@@ -3960,7 +4015,7 @@ function BattleScene:TutoControlFSM(msg)
             self.tuto_state = "stage1dragemzfskillult_skillcontrol"--跳到技能控制状态
             return true
         end
-        return false;
+        return false
     elseif self.tuto_state == "stage1dragemzfskillult_skillcontrol" then--1号技能第二步
         if msg.cmd == "onCardDraging" then
             return true
@@ -3983,10 +4038,10 @@ function BattleScene:TutoControlFSM(msg)
     elseif self.tuto_state == "click_roundend" then
 
         if msg.cmd == "roundend" then
-            return true;
+            return true
         end
 
-        return false;
+        return false
         
     elseif self.tuto_state == "wait" then
         return false
@@ -4011,10 +4066,10 @@ end
 function BattleScene:enableAIAction()
     self.ai_noti = UnityEngine.PlayerPrefs.GetInt("AIGUIDENOTI", 1) == 1
     if self.ai_noti ~= true then
-        return;
+        return
     end
     if self.flag ~= self.battleLogic.flag then
-        return;
+        return
     end
     if self.aiguild_cor  == nil then
 
@@ -4023,12 +4078,12 @@ function BattleScene:enableAIAction()
         local ai_delegate = self.battleLogic.onAIMsgDelegate;--缓存AI代理
 
         local next_msg = nil;
-        self.battleLogic.onAIMsgDelegate = function(msg, onend, flag)
+        self.battleLogic.onAIMsgDelegate = AsyncUI.action(function(msg, onend, flag)
 
             next_msg = msg; 
 
-            return true;
-        end
+            return true
+        end, true, false)
         self.battleLogic:startAI(self.flag, nil)
 
         self.battleLogic.onAIMsgDelegate = ai_delegate;
@@ -4081,11 +4136,11 @@ function BattleScene:enableAIAction()
             self.ai_tuto:ShowHands( (start_pos.x)..'|'..(start_pos.y)..'|'..(end_pos.x)..'|'..end_pos.y);
         end
 
-        self.aiguild_cor = coroutine.start(function()
-            coroutine.step(1)
+        self.aiguild_cor = coroutine.start(AsyncUI.action(function()
+            if not AsyncUI.step(1) then return end
             --UnityEngine.Debug.Log('WWWW');
             self.aiguild_cor = nil;
-        end);
+        end, true, false));
     end
 end
 
@@ -4118,13 +4173,13 @@ function BattleScene:simpleFSM(msg)
     --是否ui事件执行传递
     local camera_cross = self:UICameraFSM(msg)
     if not camera_cross then
-        return;
+        return
     end
 
     --是否执行教程拖过
     local tuto_cross = self:TutoControlFSM(msg)
     if not tuto_cross then
-        return;
+        return
     end
 
 
@@ -4515,12 +4570,12 @@ function BattleScene:onTutorialHeroDragStart(msg)
 end
 
 function BattleScene:tutorialHeroDragEnd()
-    local onErr = function()
+    local onErr = AsyncUI.action(function()
         self:switchFSMToState("tutorial")
         self:restoreAimUnits();
         self:restoreAttackedAimUnits()
         self:setNoneState()
-    end
+    end, true, false)
     if self.tuto_stage == 1 and self.battleLogic.round == 1 then
         --tutorial_waiting
         if self.ready_moveto ~= nil and not self.ready_moveto:isMoveAble() then
@@ -4674,8 +4729,8 @@ function BattleScene:ShowOperateCancel(b)
         return
     end
     self.doOpCancelAnim = true
-    self.opCor = coroutine.start(function()
-        coroutine.step(1)
+    self.opCor = coroutine.start(AsyncUI.action(function()
+        if not AsyncUI.step(1) then return end
         if self.lastOpCancelShow == self.opCancelShow then
             self.doOpCancelAnim = false
             return
@@ -4712,14 +4767,14 @@ function BattleScene:ShowOperateCancel(b)
         end
         self.rbtw = tr:DOLocalMove(aimPos, 0.3):OnComplete(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.rightBtnGo:SetActive(rActive)
                     self.doOpCancelAnim = false
                     self.rbtw = nil
                     self.opCor = nil
-                end
+                end, true, false)
             ))
-    end, self.transform)
+    end, true, false), self.transform)
 
     
 end
@@ -5095,12 +5150,12 @@ function BattleScene:onNewHeroAnim(onend,heros)
     if #allys == 0 then
 
         coroutine.start(
-        function()
+        AsyncUI.action(function()
             -- body
-            coroutine.wait(0.5)
+            if not AsyncUI.wait(0.5) then return end
             onend()
             EventDispatcher.instance():dispatchEvent("UnLockUIMsg", "onNewHeroAnim") --解锁UI 操作
-        end, self.transform)
+        end, true, false), self.transform)
         
     else
         
@@ -5117,11 +5172,11 @@ function BattleScene:onNewHeroAnim(onend,heros)
                     handler(hero.view, hero.view.SyncHPPos)
                 ):OnComplete(
                     funcToTweenAction(
-                        function()
+                        AsyncUI.action(function()
                             --EventDispatcher.instance():dispatchEvent("UnLockUIMsg", "onNewHeroAnimRun") --解锁UI 操作
                             hero.view:BackToIdle()
                             hero.view.runPsGo:SetActive(false)
-                        end
+                        end, true, false)
                     )
                 )
             else
@@ -5132,25 +5187,25 @@ function BattleScene:onNewHeroAnim(onend,heros)
                     handler(hero.view, hero.view.SyncHPPos)
                 ):OnComplete(
                     funcToTweenAction(
-                        function()
+                        AsyncUI.action(function()
                             --EventDispatcher.instance():dispatchEvent("LockUIMsg", "onNewHeroAnimRun") --解锁UI 操作
                             hero.view.runPsGo:SetActive(false)
                             hero.view:BackToIdle()
-                        end
+                        end, true, false)
                     )
                 )
             end
 
         end
         coroutine.start(
-            function()
+            AsyncUI.action(function()
                 -- body
-                coroutine.wait(2)
+                if not AsyncUI.wait(2) then return end
                 onend()
                 EventDispatcher.instance():dispatchEvent("UnLockUIMsg", "onNewHeroAnim") --解锁UI 操作
 
                 
-            end, self.transform
+            end, true, false), self.transform
         )
 
         
@@ -5172,7 +5227,7 @@ end
 function BattleScene:onMovingHurt(actions,onend)
     EventDispatcher.instance():dispatchEvent("LockUIMsg", "onMovingHurt") --锁定UI 操作
     coroutine.start(
-            function()
+            AsyncUI.action(function()
                 -- body
                 for k,action in pairs(actions) do
 
@@ -5183,11 +5238,11 @@ function BattleScene:onMovingHurt(actions,onend)
                     --{ hero = _hero, tgt_pos = end_pos , hurt_hero = _hurt_hero  }
 
                 end
-                coroutine.wait(0.1)
+                if not AsyncUI.wait(0.1) then return end
                 EventDispatcher.instance():dispatchEvent("UnLockUIMsg", "onMovingHurt") --锁定UI 操作
 
                 onend()
-    end)
+    end, true, false))
 
 end
 
@@ -5200,17 +5255,17 @@ function BattleScene:playDeadSkillAnim(cfg, onhurt, onend)
         if #targets == 0 then
             targets = nil
         end
-        dhero.view:playAttackAnim(targets, onhurt, function() 
+        dhero.view:playAttackAnim(targets, onhurt, AsyncUI.action(function()
             onend();
 
             dhero.view:doOnDead()
-        end)
+        end, true, false))
     else
         EventDispatcher.instance():dispatchEvent("LockUIMsg", "playDeadSkillAnim") --锁定UI 操作
         coroutine.start(
-            function()
+            AsyncUI.action(function()
                 -- body
-                coroutine.wait(0.01)
+                if not AsyncUI.wait(0.01) then return end
 
                 --playBoomEffect
                 --local tv = self.tileManager:getTile(dhero.x, dhero.y)
@@ -5218,7 +5273,7 @@ function BattleScene:playDeadSkillAnim(cfg, onhurt, onend)
 
                 
                 newEffect("buff", "default_boom",
-                    function(effectRoot)
+                    AsyncUI.action(function(effectRoot)
                         if effectRoot then
                             local _go = effectRoot;
 
@@ -5230,29 +5285,29 @@ function BattleScene:playDeadSkillAnim(cfg, onhurt, onend)
                             --_go:SetActive(false)
                             --warning_go = _go
                             coroutine.start(
-                            function()
-                                coroutine.wait(1)
+                            AsyncUI.action(function()
+                                if not AsyncUI.wait(1) then return end
                                 destroy(_go)
-                            end, self.transform
+                            end, true, false), self.transform
                             )
 
                         else
                             
                         end
-                end)
+                end, true, false))
                 SeManager.Instance:PlaySe("201154")
 
 
                 onhurt()
 
-                coroutine.wait(0.01)
+                if not AsyncUI.wait(0.01) then return end
 
                 onend()
                 
                 dhero.view:doOnDead()
 
                 EventDispatcher.instance():dispatchEvent("UnLockUIMsg", "playDeadSkillAnim") --解锁UI 操作
-            end, self.transform
+            end, true, false), self.transform
         )
     end
 end
@@ -5903,7 +5958,7 @@ function BattleScene:onEnterHeroDraging(msg)
         end
     end
 
-    local onDragCancel = function()
+    local onDragCancel = AsyncUI.action(function()
         -- body
         self.pathLineView:RecyclePathLine()
         self.dragGirl:EndDrag()
@@ -5911,7 +5966,7 @@ function BattleScene:onEnterHeroDraging(msg)
         self.ready_moveto = nil
         self.drag_pre_tile = nil
         self.drag_pre_list = nil
-    end
+    end, true, false)
     --没有拖拽到地板上
     if msg.tile == nil then
         onDragCancel()
@@ -6129,8 +6184,8 @@ function BattleScene:onMissCfg(msg)
     PopTalkBox:ShowContentTex(
         "错误",
         "技能没有配置:" .. msg.id,
-        function()
-        end
+        AsyncUI.action(function()
+        end, true, false)
     )
 end
 
@@ -6153,10 +6208,10 @@ function BattleScene:onVerFaild()
     PopTalkBox:ShowContentNoCancelTex(
         "错误",
         "版本号不一致",
-        function()
+        AsyncUI.action(function()
             -- LG.GB.Instance:ReloadMain();/
             SwitchToScene("MainScene")
-        end
+        end, true, false)
     )
 end
 
@@ -6190,7 +6245,7 @@ function BattleScene:sendToBattle(msg)
 
     --pvp 不允许随便发消息
     if (self.isPVP and self.real_pvp_record == nil ) and self.flag ~= self.battleLogic.flag and self.battleLogic.state == "playstate" and msg.bcmd ~= "BattleRs" and msg.bcmd ~= "surrender" then
-        return;
+        return
     end
     self.sending_msg_count = self.sending_msg_count + 1
     msg.cmd = "battleMsg"
@@ -6221,7 +6276,7 @@ end
 
 function BattleScene:updateAIGuild()
     if self.isPVP then
-        return;
+        return
     end
     if self.ai_wait == nil then
         self.ai_wait = 0;
@@ -6471,7 +6526,7 @@ function BattleScene:onWin(skipTuto)
                 self.ResultAsnyPvp:Show(false,false,data);
             end
         end
-        return;
+        return
     end
 
     if self.endless_trials_record then
@@ -6489,7 +6544,7 @@ function BattleScene:onWin(skipTuto)
         Util.CreateOrOPenFileStr("G:/UnityProjects/KSv1.0.0/","DebugSceneScene.txt", json.encode(self.debugvarify_msgs) )
         
         SwitchToScene("PVPTestScene")
-        return;
+        return
     end
 
     if self.testMode ~= 0 then
@@ -6523,7 +6578,7 @@ function BattleScene:onDrawGame()
         else
             self.ResultAsnyPvp:Show(false,true,nil);
         end
-        return;
+        return
     end
 
     if self.testMode ~= 0 then
@@ -6571,7 +6626,7 @@ function BattleScene:onLose()
                 self.ResultAsnyPvp:Show(false,false,data);
             end
         end
-        return;
+        return
     end
     
     if self.endless_trials_record then
@@ -6582,7 +6637,7 @@ function BattleScene:onLose()
     print("onLose")
     if self.isRecord then
         SwitchToScene("PVPTestScene")
-        return;
+        return
     end
 
     if BattleSceneFrom == "PUPPETTEST" then
@@ -6627,10 +6682,10 @@ function BattleScene:onPveEnd()
     self.hpRoot.gameObject:SetActive(false)
 
     
-    local onLvupAnimEnd = function() 
+    local onLvupAnimEnd = AsyncUI.action(function()
         self.cvsGO:SetActive(false)
         SwitchToScene("MainScene")
-    end
+    end, true, false)
     -- if self.battleLogic.from_forcetuto then
         -- if self.isTuto and self.tuto_stage == 1 then
         --     --[[
@@ -6674,19 +6729,19 @@ function BattleScene:afterSaveStage1()
     GBLua.Instance():startBattle(
         1,
         11,
-        function(data)
+        AsyncUI.action(function(data)
             -- body
             BattleData.pms = data
             BattleData.pms.isTuto = true --教程关卡
             BattleData.pms.tuto_stage = 2 --移动教学
             SwitchToScene("BattleScene")
-        end,
-        function(msg)
+        end, true, false),
+        AsyncUI.action(function(msg)
             -- if msg ~= nil then
             --     PopBox:ShowPopTex(msg)
             -- end
             self:afterSaveStage1()
-        end
+        end, true, false)
     )
 
 end
@@ -6698,13 +6753,13 @@ function BattleScene:postPuppetResult()
     rs.Loser = self.battleLogic.p2
     rs.ver = Ver.version()
     rs.tuto = self.isTuto
-    GBIns:postPVEResult(json.encode(rs), function(data)
+    GBIns:postPVEResult(json.encode(rs), AsyncUI.action(function(data)
         self.puppetResult = data
 
         if inWhiteList() then
             self:onSurrender()
         end
-    end, NOP, 1)
+    end, true, false), NOP, 1)
 end
 
 function BattleScene:onBattleResult()
@@ -6737,7 +6792,7 @@ function BattleScene:onBattleResult()
 
         GBLua.Instance():postPVEResult(
             json.encode(rs),
-            function(data)
+            AsyncUI.action(function(data)
                 if not self.isPVP then
 
                     if  self.isAsynPVP then
@@ -6764,13 +6819,13 @@ function BattleScene:onBattleResult()
 
                                 if self.team_lvupdata ~= nil and self.team_lvupdata.lv > self.team_lvupdata.oldlv then --升级啦
                                     
-                                    self.ResultPve.onlvupdelegate = function ( onestorystartfunc )
+                                    self.ResultPve.onlvupdelegate = AsyncUI.action(function ( onestorystartfunc )
                                         
-                                        self.teamLvupLayer = TeamLvupAnimLayer:New(self.cvs_transform,self.team_lvupdata,function()
+                                        self.teamLvupLayer = AsyncUI.new(TeamLvupAnimLayer, self.cvs_transform, self.team_lvupdata, AsyncUI.action(function()
                                             onestorystartfunc()
                                             self.teamLvupLayer = nil
-                                        end)
-                                    end
+                                        end, true, false))
+                                    end, true, false)
                                 else
 
                                 end
@@ -6782,17 +6837,17 @@ function BattleScene:onBattleResult()
                             --延迟两秒
                             self.transform:DOScaleZ(1, 0):SetDelay(1):OnComplete(
                                 funcToTweenAction(
-                                    function()
+                                    AsyncUI.action(function()
                                         self.ResultPve:Show(data, self.battleLogic:isWin(), rs.dps)
-                                    end
+                                    end, true, false)
                                 )
                             )
                         end
                     end
                     
                 end
-            end,
-            function(code)
+            end, true, false),
+            AsyncUI.action(function(code)
 
                 if code ~= nil then
                     SwitchToScene("MainScene",1)
@@ -6802,27 +6857,27 @@ function BattleScene:onBattleResult()
                             GBIns:offline()
                         end
                         SwitchToScene("LoginScene",1)
-                        return;
+                        return
                     end
 
-                    local onYesClick = function()
+                    local onYesClick = AsyncUI.action(function()
                         self.faild_retry_time = self.faild_retry_time + 1
                         self:onBattleResult();
-                    end
+                    end, true, false)
 
                     PopTalkBox:ShowContentWc(10043,onYesClick,
-                        function()
+                        AsyncUI.action(function()
                             if GBIns then
                                 GBIns:offline()
                             end
                             SwitchToScene("LoginScene",1)
-                        end, 
-                        function()
-                        end
+                        end, true, false),
+                        AsyncUI.action(function()
+                        end, true, false)
                     )
                 end
 
-            end
+            end, true, false)
         )
     else
         --[[
@@ -6956,8 +7011,8 @@ function BattleScene:onNewCards(cards)
         
         --避免同一帧收到多条新卡片消息
         coroutine.start(
-            function()
-                coroutine.step(1)
+            AsyncUI.action(function()
+                if not AsyncUI.step(1) then return end
                 if #self.tempNewSkillCard == 0 then
                     EventDispatcher.instance():dispatchEvent("UnLockUIMsg", "onNewCards") --锁定UI 操作
                     return
@@ -6990,14 +7045,14 @@ function BattleScene:onNewCards(cards)
                         self.tempNewSkillCard[i],
                         delay,
                         false,
-                        function()
+                        AsyncUI.action(function()
                             SeManager.Instance:PlaySe("battle_gacha2");
                             v:setEnable()
                             --新卡进入完毕
                             if i == #tempList then
                                 self:popSkillCards()
                             end
-                        end
+                        end, true, false)
                     )
                     if self.isPVP and self.battleLogic.flag ~= self.flag then
                         v:setPvpDisable()
@@ -7019,14 +7074,14 @@ function BattleScene:onNewCards(cards)
 
                 self.uipanel.transform:DOScaleZ(1, 0):SetDelay(delay + 0.866):OnComplete(
                     funcToTweenAction(
-                        function()
+                        AsyncUI.action(function()
                             EventDispatcher.instance():dispatchEvent("UnLockUIMsg", "onNewCards") --锁定UI 操作
-                        end
+                        end, true, false)
                     )
                 )
 
                 self:checkGuantongjianTuto()
-            end, self.transform
+            end, true, false), self.transform
         )
     end
 end
@@ -7196,10 +7251,10 @@ function BattleScene:onHeroCrit(pms)
     if prefab == "20032" then
 
         coroutine.start(
-            function()
-                coroutine.wait(0.2)
+            AsyncUI.action(function()
+                if not AsyncUI.wait(0.2) then return end
                 self.damageView:Show(pms.hero.view, "Crit", pms.hp)
-            end, self.transform
+            end, true, false), self.transform
         )
         
     else
@@ -7230,10 +7285,10 @@ function BattleScene:onHeroHpReduce(pms)
     if prefab == "20032" then
 
         coroutine.start(
-            function()
-                coroutine.wait(0.2)
+            AsyncUI.action(function()
+                if not AsyncUI.wait(0.2) then return end
                 self.damageView:Show(pms.hero.view, "Hit", pms.hp, pms.attr == 1)
-            end, self.transform
+            end, true, false), self.transform
         )
         
     else
@@ -7272,20 +7327,20 @@ function BattleScene:onNewJufeng(pms)
         prefabId="10005/20041_1011";
     end
     
-    newEffect("skill", prefabId, function(root)
+    newEffect("skill", prefabId, AsyncUI.action(function(root)
         local tile = self.tileManager:getTile(jufeng.x, jufeng.y)
         root.transform:SetParent(self.FxRoot)
         root.transform.localScale = Vector3.one
         root.transform.position = tile:getUnitPos()
         jufeng.view = root
         table.insert(self.jufeng_list, jufeng)
-    end, function(root, effectObject)
+    end, true, false), AsyncUI.action(function(root, effectObject)
         local node = effectObject.transform:Find("buff_jufeng")
         if node then
             keepEffectChild(root, node.gameObject)
             node.gameObject:SetActive(true)
         end
-    end)
+    end, true, false))
 end
 --飓风移动
 function BattleScene:onJufengMove(onmoveend)
@@ -7309,10 +7364,10 @@ function BattleScene:onJufengMove(onmoveend)
 
     --携程
     coroutine.start(
-        function()
-            coroutine.wait(0.2)
+        AsyncUI.action(function()
+            if not AsyncUI.wait(0.2) then return end
             onmoveend()
-        end, self.transform
+        end, true, false), self.transform
     )
 end
 
@@ -7673,7 +7728,7 @@ function BattleScene:onSaveRecordClick()
             uid = _id,
             ver = Ver.version()
         },
-        function(resp)
+        AsyncUI.action(function(resp)
             --print("data_txt:"..resp.DataAsText);
             if UnityEngine.Application.isEditor and IS_EDITING == true then
                 local data_txt = Util.Decompress(resp.Data)
@@ -7682,9 +7737,9 @@ function BattleScene:onSaveRecordClick()
                 local data = json.decode(data_txt)
                 self:OnGetRecord({rs = data.obj})
             end
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
     --[[
     NetMgr:CommonReqApi(GameConfig.API.saveRecordApi,
@@ -7777,9 +7832,9 @@ function BattleScene:onDebugNumClick()
 end
 
 function BattleScene:onPrintTargetClick()
-    self.battleLogic.print_targets = function(str)
+    self.battleLogic.print_targets = AsyncUI.action(function(str)
         UnityEngine.Debug.Log(str)
-    end
+    end, true, false)
 end
 
 function BattleScene:onUnlimitMoveClick()
@@ -7822,12 +7877,12 @@ function BattleScene:OnRoomReady()
 
     if self.waitpvp_delegate ~= nil then
         coroutine.start(
-            function()
-                coroutine.wait(0.1)
+            AsyncUI.action(function()
+                if not AsyncUI.wait(0.1) then return end
                 
 
                 self.waitpvp_delegate() --开始游戏
-            end, self.transform
+            end, true, false), self.transform
         )
     end
 end
@@ -7889,10 +7944,10 @@ end
 function BattleScene:playWinCond(onend)
     if self.isPVP or self.battleLogic.isBoss or self.isTuto then
         coroutine.start(
-            function()
-                coroutine.wait(0.01)
+            AsyncUI.action(function()
+                if not AsyncUI.wait(0.01) then return end
                 onend()
-            end, self.transform
+            end, true, false), self.transform
         )
         return
     end
@@ -7927,11 +7982,11 @@ function BattleScene:playWinCond(onend)
         LG.GB.LockUINum = LG.GB.LockUINum + 1
         --print("LG.GB.LockUINum:"..LG.GB.LockUINum)
         coroutine.start(
-            function()
-                coroutine.wait(2.6)
+            AsyncUI.action(function()
+                if not AsyncUI.wait(2.6) then return end
                 LG.GB.LockUINum = LG.GB.LockUINum - 1
                 onend()
-            end, self.transform
+            end, true, false), self.transform
         ) --锁定UI1秒钟
     end
 
@@ -8006,13 +8061,13 @@ function BattleScene:onEnterReformationDelegate()
     if self.playing_recording then
         
         coroutine.start(
-            function()
-                coroutine.wait(0.05)
+            AsyncUI.action(function()
+                if not AsyncUI.wait(0.05) then return end
                 self:playPVPNextCmd();
                 if self.real_pvp_record then
                     self:playPVPNextCmd();
                 end
-            end, self.transform
+            end, true, false), self.transform
         )
     else
 
@@ -8042,35 +8097,35 @@ function BattleScene:onRidiculeMoveDelegate(hero_a , hero_b , a2b , onend )
     local tile_b = hero_b:getMyTile();
     if a2b then
         if not  hero_a:isDead() then
-            hero_a.view:preMoveToTile(tile_b,function ( )
+            hero_a.view:preMoveToTile(tile_b,AsyncUI.action(function ( )
 
-            end)
+            end, true, false))
         end
 
         if not  hero_b:isDead() then
-            hero_b.view:preMoveToTile(tile_a,function ( )
+            hero_b.view:preMoveToTile(tile_a,AsyncUI.action(function ( )
 
-            end)
+            end, true, false))
         end
     else
         if not  hero_b:isDead() then
-            hero_b.view:preMoveToTile(tile_b,function ( )
+            hero_b.view:preMoveToTile(tile_b,AsyncUI.action(function ( )
 
-            end)
+            end, true, false))
         end
         if not  hero_a:isDead() then
-            hero_a.view:preMoveToTile(tile_a,function ( )
+            hero_a.view:preMoveToTile(tile_a,AsyncUI.action(function ( )
 
-            end)
+            end, true, false))
         end
     end
     EventDispatcher.instance():dispatchEvent("LockUIMsg", "onRidiculeMoveDelegate") --锁定UI 操作
     coroutine.start(
-        function()
-            coroutine.wait(0.3)
+        AsyncUI.action(function()
+            if not AsyncUI.wait(0.3) then return end
             onend();
             EventDispatcher.instance():dispatchEvent("UnLockUIMsg", "onRidiculeMoveDelegate") --解锁UI 操作
-        end, self.transform
+        end, true, false), self.transform
     )
 end
 
@@ -8148,9 +8203,9 @@ function BattleScene:doReformationEnd(onend)
     self.skip_anim:Update(0)
     DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.skip_anim.enabled = true
-            end
+            end, true, false)
         )
     ):Play()
     --能量数量
@@ -8174,14 +8229,14 @@ function BattleScene:doReformationEnd(onend)
 
     EventDispatcher.instance():dispatchEvent("LockUIMsg", "onReformationEnd") --锁定UI 操作
     coroutine.start(
-        function()
-            coroutine.wait(0.3)
+        AsyncUI.action(function()
+            if not AsyncUI.wait(0.3) then return end
             LG.GB.LockUINum = LG.GB.LockUINum - 1
 
-            local onCoruEnd = function() 
+            local onCoruEnd = AsyncUI.action(function()
                 onend()
                 EventDispatcher.instance():dispatchEvent("UnLockUIMsg", "onReformationEnd") --解锁UI 操作
-            end
+            end, true, false)
 
             if 
             
@@ -8196,9 +8251,9 @@ function BattleScene:doReformationEnd(onend)
                 EasyTouch.SetEnabled(false)
                 LG.GB.LockUINum = LG.GB.LockUINum + 1
                 coroutine.start(
-                    function()
+                    AsyncUI.action(function()
                         -- body
-                        coroutine.wait(1)
+                        if not AsyncUI.wait(1) then return end
         
                         
                         LG.GB.LockUINum = LG.GB.LockUINum - 1
@@ -8208,13 +8263,13 @@ function BattleScene:doReformationEnd(onend)
                         elseif GBLua.Instance():isRunningBattleStage3Tuto() then
                             tmp = {66,67};
                         end
-                        TutoInfoBox:ShowMultiTutoImg(tmp,function() 
+                        TutoInfoBox:ShowMultiTutoImg(tmp,AsyncUI.action(function()
                             EasyTouch.SetEnabled(true)
                             
                             if GBLua.Instance():isRunningBattleStage4Tuto() then
-                                GBLua.Instance():saveTuto('stage201',function ()end,function()end,true);
+                                GBLua.Instance():saveTuto('stage201',AsyncUI.action(function ()end, true, false),AsyncUI.action(function()end, true, false),true);
                             elseif GBLua.Instance():isRunningBattleStage3Tuto() then
-                                GBLua.Instance():saveTuto('stage3',function ()end,function()end,true);
+                                GBLua.Instance():saveTuto('stage3',AsyncUI.action(function ()end, true, false),AsyncUI.action(function()end, true, false),true);
                             else
                                 
                             end
@@ -8222,8 +8277,8 @@ function BattleScene:doReformationEnd(onend)
                             --onWincondEnd()
                             
                             onCoruEnd()
-                        end); 
-                    end, self.transform
+                        end, true, false));
+                    end, true, false), self.transform
                 )
             elseif (GBLua.Instance():isRunningBattleStage1Tuto() and self:isPlayingStage(101) ) then
                 --GBLua.Instance():saveTuto('stage2',function ()end,function()end,true);
@@ -8231,9 +8286,9 @@ function BattleScene:doReformationEnd(onend)
                 self:disableAllJButton()
                 LG.GB.LockUINum = LG.GB.LockUINum + 1
                 coroutine.start(
-                    function()
+                    AsyncUI.action(function()
                         -- body
-                        coroutine.wait(0.5)
+                        if not AsyncUI.wait(0.5) then return end
                         self.tuto_state = "wait"
                         
 
@@ -8251,13 +8306,13 @@ function BattleScene:doReformationEnd(onend)
                         --local _fgo = mask_obj
                         --self:playTutoFocusAnim(mask_obj,function()
 
-                            TutoBox:setBlankEvent(function()
+                            TutoBox:setBlankEvent(AsyncUI.action(function()
                                 
                                 local cfg = TutoConfig.instance():getCfgWithId(6313)
                                 obj_name = "Battle(Clone)/CVS/WinBar"
                                 mask_obj = GameObject.Find(obj_name).gameObject
                                 TutoBox:ShowCfg(cfg,mask_obj);
-                                TutoBox:setBlankEvent(function()
+                                TutoBox:setBlankEvent(AsyncUI.action(function()
 
                                     local cfg = TutoConfig.instance():getCfgWithId(6315)
                                     obj_name = "Battle(Clone)/CVS/rightBtns/SettingBtn"
@@ -8265,7 +8320,7 @@ function BattleScene:doReformationEnd(onend)
                                     TutoBox:ShowCfg(cfg,mask_obj);
 
                                     
-                                    TutoBox:setBlankEvent(function()
+                                    TutoBox:setBlankEvent(AsyncUI.action(function()
 
                                         local cfg = TutoConfig.instance():getCfgWithId(6316)
                                         obj_name = "Battle(Clone)/CVS/rightBtns/AutoActionBtn"
@@ -8273,7 +8328,7 @@ function BattleScene:doReformationEnd(onend)
                                         --spdBtn
                                         TutoBox:ShowCfg(cfg,mask_obj);
 
-                                        TutoBox:setBlankEvent(function()
+                                        TutoBox:setBlankEvent(AsyncUI.action(function()
                                             TutoBox:CloseAllTuto()
 
                                             
@@ -8282,29 +8337,29 @@ function BattleScene:doReformationEnd(onend)
                                             mask_obj = GameObject.Find(obj_name).gameObject
                                             TutoBox:ShowCfg(cfg,mask_obj);
                                             
-                                            TutoBox:setBlankEvent(function()
+                                            TutoBox:setBlankEvent(AsyncUI.action(function()
                                                 TutoBox:CloseAllTuto()
                                                 local cfg = TutoConfig.instance():getCfgWithId(6318)
                                                 obj_name = "Battle(Clone)/CVS/rightBtns/waringBtn"
                                                 mask_obj = GameObject.Find(obj_name).gameObject
                                                 TutoBox:ShowCfg(cfg,mask_obj);
 
-                                                TutoBox:setBlankEvent(function()
+                                                TutoBox:setBlankEvent(AsyncUI.action(function()
                                                     TutoBox:CloseAllTuto()
 
                                                     self.tuto_state = nil
                                                     self:enableAllJButton()
-                                                    GBLua.Instance():saveTuto('stage1',function ()end,function()end,true);
+                                                    GBLua.Instance():saveTuto('stage1',AsyncUI.action(function ()end, true, false),AsyncUI.action(function()end, true, false),true);
                                                     onCoruEnd()
-                                                end);
+                                                end, true, false));
 
-                                            end)
+                                            end, true, false))
                                             --[[
                                             ]]
-                                        end)
-                                    end)
-                                end)
-                            end)
+                                        end, true, false))
+                                    end, true, false))
+                                end, true, false))
+                            end, true, false))
 
                         --end)
                         
@@ -8316,7 +8371,7 @@ function BattleScene:doReformationEnd(onend)
                             self:enableAllJButton()
                         end)]]
                         
-                    end,
+                    end, true, false),
                 self.transform) 
                  
 
@@ -8326,14 +8381,14 @@ function BattleScene:doReformationEnd(onend)
 
 
             
-        end, self.transform
+        end, true, false), self.transform
     )
 end
 
 function BattleScene:onReformationEnd(onend)
     self.PBattle:Hide()
 
-    local onWincondEnd = function()
+    local onWincondEnd = AsyncUI.action(function()
         self.reformationEnd = true
 
         
@@ -8345,13 +8400,13 @@ function BattleScene:onReformationEnd(onend)
 
         self:doReformationEnd(onend)
 
-    end
+    end, true, false)
     
     coroutine.start(
-        function()
-            coroutine.wait(0.01)
+        AsyncUI.action(function()
+            if not AsyncUI.wait(0.01) then return end
             onWincondEnd()
-        end, self.transform
+        end, true, false), self.transform
     )
     
     --显示在别处
@@ -8373,20 +8428,20 @@ function BattleScene:waitPVP(onend)
     -- body
     if not self.isPVP then --非PVP 不需要
         coroutine.start(
-            function()
-                coroutine.wait(0.1)
+            AsyncUI.action(function()
+                if not AsyncUI.wait(0.1) then return end
                 onend()
-            end, self.transform
+            end, true, false), self.transform
         )
         return
     else
         --同步pvp录像
         if self.real_pvp_record then
             coroutine.start(
-                function()
-                    coroutine.wait(0.1)
+                AsyncUI.action(function()
+                    if not AsyncUI.wait(0.1) then return end
                     onend()
-                end, self.transform
+                end, true, false), self.transform
             )
             return
         end
@@ -8397,10 +8452,10 @@ function BattleScene:waitPVP(onend)
     WebSocket.Instance():SendMsg({cmd = "JoinRoom", room_id = BattleData.roomid},true)
     if self.room_ready == true or #BattleData.cmds ~= 0 then
         coroutine.start(
-            function()
-                coroutine.wait(0.1)
+            AsyncUI.action(function()
+                if not AsyncUI.wait(0.1) then return end
                 self.waitpvp_delegate() --开始游戏
-            end, self.transform
+            end, true, false), self.transform
         )
     end
 end
@@ -8430,19 +8485,22 @@ end
 
 --开场动画
 function BattleScene:playCommonStartAnim(onend)
+    return AsyncUI.run(function()
     if self.battleLogic.show_chapter ~= 0 then
             
         self:playChapterShowHeros()
 
-        StoryScene:New(self.cvs_transform,"tutorial/begin",function (  )
+        AsyncUI.new(StoryScene, self.cvs_transform, "tutorial/begin", AsyncUI.action(function (  )
             self:escapeShowHeros()
-        end);
+        end, true, false));
 
 
     else
         self:doPlayStory(onend)--播放剧情
     end
             
+
+    end)
 end
 
 
@@ -8507,22 +8565,22 @@ function BattleScene:escapeShowHeros()
                     if hero.y==4 then
                         --第1排敌人往左移动7
                         
-                        hero:moveToTile(self.tileManager:getTile(hero.x - 7,hero.y), function() end)
+                        hero:moveToTile(self.tileManager:getTile(hero.x - 7,hero.y), AsyncUI.action(function() end, true, false))
                         
                     elseif hero.y==3 then
                         --第2排敌人往左移动4
                         
-                        hero:moveToTile(self.tileManager:getTile(hero.x - 4,hero.y), function() end)
+                        hero:moveToTile(self.tileManager:getTile(hero.x - 4,hero.y), AsyncUI.action(function() end, true, false))
                         
                     elseif hero.y==2 then
                         --第3排敌人往左移动5
                         
-                        hero:moveToTile(self.tileManager:getTile(hero.x - 5,hero.y), function() end)
+                        hero:moveToTile(self.tileManager:getTile(hero.x - 5,hero.y), AsyncUI.action(function() end, true, false))
                         
                     elseif hero.y==1 then
                         --第4排敌人往左移动3
                         
-                        hero:moveToTile(self.tileManager:getTile(hero.x - 3,hero.y), function() end)
+                        hero:moveToTile(self.tileManager:getTile(hero.x - 3,hero.y), AsyncUI.action(function() end, true, false))
                         
                     end
                 end
@@ -8543,16 +8601,16 @@ function BattleScene:escapeShowHeros()
     khero.view:playEscapeShowKMoveIn()
 
     coroutine.start(
-        function()
+        AsyncUI.action(function()
             -- body
-            coroutine.wait(3.0)
+            if not AsyncUI.wait(3.0) then return end
 
-            StoryScene:New(self.cvs_transform,"tutorial/begin2",function (  )
+            AsyncUI.new(StoryScene, self.cvs_transform, "tutorial/begin2", AsyncUI.action(function (  )
                 self:playKSkills(khero)
-            end);
+            end, true, false));
 
 
-        end, self.transform
+        end, true, false), self.transform
     )
 
 
@@ -8567,33 +8625,34 @@ function BattleScene:playKSkills(khero)
 
     self.battleLogic:releaseSkill(skill_card, 5, 1)
 
-    skill_card.onskillend = function()
+    skill_card.onskillend = AsyncUI.action(function()
         local skill_card_2 = self.battleLogic:newSkillCard( 20070 ,khero.hero_id)
         self.battleLogic:releaseSkill(skill_card_2, 5, 1)
-        skill_card_2.onskillend = function()
+        skill_card_2.onskillend = AsyncUI.action(function()
             local tmp_enemy1 = self.tileManager:getTile(5, 1).current
             tmp_enemy1.force_stun = true --强制眩晕状态
             tmp_enemy1.view:updateState()
 
             local tmp_enemy = self.tileManager:getTile(2, 3).current
-            tmp_enemy:moveToTile(self.tileManager:getTile(4, 2), function()
+            tmp_enemy:moveToTile(self.tileManager:getTile(4, 2), AsyncUI.action(function()
 
                 self.transform:DOScaleZ(1,0):OnComplete(
                     funcToTweenAction(
-                        function()
+                        AsyncUI.action(function()
                             self:onKSkillEnd()
-                        end
+                        end, true, false)
                     )
                 )
                 
 
-            end)
-        end
-    end
+            end, true, false))
+        end, true, false)
+    end, true, false)
 
 end
 
 function BattleScene:onKSkillEnd()
+    return AsyncUI.run(function()
     --[[local tr = self.cvs_transform
         --GameObject.Find("Main/CVS").transform;
     local storyConroller =
@@ -8615,9 +8674,11 @@ function BattleScene:onKSkillEnd()
         end
     )]]
 
-    StoryScene:New(self.cvs_transform,"tutorial/begin3",function (  )
+    AsyncUI.new(StoryScene, self.cvs_transform, "tutorial/begin3", AsyncUI.action(function (  )
         self:playShowKULTSkill()
-    end);
+    end, true, false));
+
+    end)
 end
 
 function BattleScene:playShowKULTSkill()
@@ -8625,23 +8686,23 @@ function BattleScene:playShowKULTSkill()
 
     local khero = self.tileManager:getTile(7, 1).current
 
-    khero:moveToTile(self.tileManager:getTile(6, 1), function()
+    khero:moveToTile(self.tileManager:getTile(6, 1), AsyncUI.action(function()
 
             
         local skill_card = self.battleLogic:newSkillCard( 20032 ,khero.hero_id)
 
         self.battleLogic:releaseSkill(skill_card, 5, 1)
 
-        skill_card.before_skillhurt = function()
+        skill_card.before_skillhurt = AsyncUI.action(function()
             coroutine.start(
-                function()
+                AsyncUI.action(function()
                     -- body
                     
                     --coroutine.wait(0.5)
 
-                    self.hero_root.gameObject:SetActive(false)
-                    self.bg_root.gameObject:SetActive(false)
-                    coroutine.wait(2)
+
+
+                    if not AsyncUI.wait(2) then return end
 
                     --[[
                     local tr = self.cvs_transform
@@ -8665,13 +8726,15 @@ function BattleScene:playShowKULTSkill()
                     )]]
 
                     
-                    StoryScene:New(self.cvs_transform,"tutorial/begin4",function (  ) 
+                    AsyncUI.new(StoryScene, self.cvs_transform, "tutorial/begin4", AsyncUI.action(function (  )
                         SwitchToScene("MainScene");
-                    end);
+                    end, true, false))
+    self.hero_root.gameObject:SetActive(false)
+    self.bg_root.gameObject:SetActive(false);
 
-                end, self.transform
+                end, true, false), self.transform
             )
-        end
+        end, true, false)
         --[[
         skill_card.onskillend = function()
 
@@ -8697,7 +8760,7 @@ function BattleScene:playShowKULTSkill()
 
         end]]
 
-    end)
+    end, true, false))
     
 
 end
@@ -8739,6 +8802,7 @@ end
 
 
 function BattleScene:doPlayStory(onend)
+    return AsyncUI.run(function()
 
     local stageID = self.battleLogic.stageID
 
@@ -8777,22 +8841,18 @@ function BattleScene:doPlayStory(onend)
             local tr = self.cvs_transform
              --GameObject.Find("Main/CVS").transform;
             local storyConroller =
-                StoryControllerLayer:New(
-                tr,
-                function()
+                AsyncUI.new(StoryControllerLayer, tr, AsyncUI.action(function()
 
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:SetBGM()
-                end
-            )
+                end, true, false))
 
             storyConroller:PlayStageStory(
                 "pve_begin",
                 stageID,
-                function()
+                AsyncUI.action(function()
                     self:showLoading(onend)
-                end
+                end, true, false)
             )
         else
             self:showLoading(onend)
@@ -8800,6 +8860,8 @@ function BattleScene:doPlayStory(onend)
     else
         self:showLoading(onend)
     end
+
+    end)
 end
 
 
@@ -8821,10 +8883,10 @@ function BattleScene:showLoading(onend)
     --self.TimeScale=1;
     --UnityEngine.Time.timeScale=1;
     EasyTouch.SetEnabled(false)
-    self.loading.onAfterPlayDelegate = function()
+    self.loading.onAfterPlayDelegate = AsyncUI.action(function()
         self.bg_root:DOLocalMove(Vector3(0, 0, -13), 1.2):OnComplete(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     if onend ~= nil then
                         EasyTouch.SetEnabled(true)
                         onend()
@@ -8833,7 +8895,7 @@ function BattleScene:showLoading(onend)
                         --self:OnClickAutoAct();
                         end
                     end
-                end
+                end, true, false)
             )
         )
 
@@ -8845,7 +8907,7 @@ function BattleScene:showLoading(onend)
             end
             self.tw_time = self.sliderPvpWait:DOValue(0, 65)
         end
-    end
+    end, true, false)
 
     self.bg_root.localPosition = Vector3(0, -2, -13)
     self.loading:ShowLoading()
@@ -8856,7 +8918,7 @@ function BattleScene:playSkillCardReleaseAnim(skill_card, onReleaseAnimEnd)
     -- body
     self.lockui_anim_card = self.lockui_anim_card + 1
     coroutine.start(
-        function()
+        AsyncUI.action(function()
             -- body
             coroutine.waitWhile(handler(self, self.waitUIDelegate))
             self.lockui_anim_card = self.lockui_anim_card - 1
@@ -8864,11 +8926,11 @@ function BattleScene:playSkillCardReleaseAnim(skill_card, onReleaseAnimEnd)
                 skill_card.view:playReleaseAnim(onReleaseAnimEnd)
             else
                 EventDispatcher.instance():dispatchEvent("LockUIMsg", "playSkillCardReleaseAnim") --锁定UI 操作
-                coroutine.wait(0.1)
+                if not AsyncUI.wait(0.1) then return end
                 onReleaseAnimEnd()
                 EventDispatcher.instance():dispatchEvent("UnLockUIMsg", "playSkillCardReleaseAnim") --解锁UI 操作
             end
-        end, self.transform
+        end, true, false), self.transform
     )
 
 end
@@ -8911,9 +8973,9 @@ function BattleScene:showSkillName(heroPos, sn)
         self.tw_skillName =
             self.tr_skillName:DOMoveY(pos2.y + 0.5, 1):OnComplete(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.tr_skillName.gameObject:SetActive(false)
-                end
+                end, true, false)
             )
         )
     end
@@ -8944,10 +9006,10 @@ function BattleScene:playMoveIn(onend)
     self.hero_root.gameObject:SetActive(true)
     local co =
         coroutine.start(
-        function()
-            coroutine.step(1)
+        AsyncUI.action(function()
+            if not AsyncUI.step(1) then return end
             self.hpRoot.gameObject:SetActive(true)
-        end, self.transform
+        end, true, false), self.transform
     )
 
     local show_movein = true
@@ -8972,10 +9034,10 @@ function BattleScene:playMoveIn(onend)
                         handler(hero.view, hero.view.SyncHPPos)
                     ):OnComplete(
                         funcToTweenAction(
-                            function()
+                            AsyncUI.action(function()
                                 hero.view:BackToIdle()
                                 hero.view.runPsGo:SetActive(false)
-                            end
+                            end, true, false)
                         )
                     )
                 else
@@ -8991,10 +9053,10 @@ function BattleScene:playMoveIn(onend)
                         handler(hero.view, hero.view.SyncHPPos)
                     ):OnComplete(
                         funcToTweenAction(
-                            function()
+                            AsyncUI.action(function()
                                 hero.view.runPsGo:SetActive(false)
                                 hero.view:BackToIdle()
-                            end
+                            end, true, false)
                         )
                     )
                 else
@@ -9011,9 +9073,9 @@ function BattleScene:playMoveIn(onend)
         hero.view.gameObject:SetActive(false)
     end
     coroutine.start(
-        function()
+        AsyncUI.action(function()
             -- body
-            coroutine.wait(1)
+            if not AsyncUI.wait(1) then return end
             --结束移动
             for k, hero in pairs(self.battleLogic.block_team) do 
                     --显示障碍物
@@ -9022,11 +9084,11 @@ function BattleScene:playMoveIn(onend)
 
             
 
-            self:playWinCond(function() 
+            self:playWinCond(AsyncUI.action(function()
                 onend()
-            end)
+            end, true, false))
 
-        end, self.transform
+        end, true, false), self.transform
     )
 
 
@@ -9109,9 +9171,9 @@ function BattleScene:playTutoFocusAnim(_go,onend)
     sq_focus:Append(tw_hand);
     tw_hand = _go.transform:DOScale(Vector3(1.0,1.0,1), 0.3);
     sq_focus:Append(tw_hand);
-    sq_focus:AppendCallback(funcToTweenAction(function()
+    sq_focus:AppendCallback(funcToTweenAction(AsyncUI.action(function()
         onend()
-    end));
+    end, true, false)));
     --[[
     _go.transform:DOScale(Vector3(1.1,1.1,1), 0.3):OnComplete(
         funcToTweenAction(
@@ -9138,9 +9200,9 @@ function BattleScene:checkStage1TutoConfirmClick()
     EasyTouch.SetEnabled(false)
     LG.GB.LockUINum = LG.GB.LockUINum + 1
     coroutine.start(
-        function()
+        AsyncUI.action(function()
             -- body
-            coroutine.wait(5)
+            if not AsyncUI.wait(5) then return end
 
             
             LG.GB.LockUINum = LG.GB.LockUINum - 1
@@ -9165,7 +9227,7 @@ function BattleScene:checkStage1TutoConfirmClick()
 
 
 
-        end, self.transform
+        end, true, false), self.transform
     )
 end
 
@@ -9188,16 +9250,16 @@ function BattleScene:onTutoMzfMoveEnd()
 
     self.tuto_state = "wait" --跳到沐子菲教程
     coroutine.start(
-        function()
+        AsyncUI.action(function()
             -- body
-            coroutine.wait(1)
+            if not AsyncUI.wait(1) then return end
 
             
             LG.GB.LockUINum = LG.GB.LockUINum - 1
             
 
             self.battleLogic:addTutoCards()
-            coroutine.wait(2)
+            if not AsyncUI.wait(2) then return end
 
             self.tuto_state = "wait" 
             
@@ -9209,7 +9271,7 @@ function BattleScene:onTutoMzfMoveEnd()
             local cfg = TutoConfig.instance():getCfgWithId(63010103)
             TutoBox:ShowCfg(cfg); 
             
-            self:playTutoFocusAnim(skillobj.gameObject,function()
+            self:playTutoFocusAnim(skillobj.gameObject,AsyncUI.action(function()
 
                 --[[
                 TutoBox:setBlankEvent(function()
@@ -9228,27 +9290,27 @@ function BattleScene:onTutoMzfMoveEnd()
                 local _jb = skillobj.gameObject:GetComponent(typeof(LG.JButton))
                 _jb:TutoEnable()
                 self.tuto_longpress_jb = _jb
-                _jb:SetOnLongPressDownLuaCallback(function ( )
+                _jb:SetOnLongPressDownLuaCallback(AsyncUI.action(function ( )
                     self:onTutoLongPressSkillcard()
-                end);
+                end, true, false));
                 --[[
                 _jb:SetOnLongPressUpLuaCallback(function ( )
                     UnityEngine.Debug.Log("SetOnLongPressUpLuaCallback"); 
                 end);
                 ]]
                 
-                _jb:ReplaceActionWithLuaFunc(function()
+                _jb:ReplaceActionWithLuaFunc(AsyncUI.action(function()
 
                     self:onTutoLongPressSkillcard()
 
-                end, false) 
+                end, true, false), false)
                 
-            end)
+            end, true, false))
                 
 
 
  
-        end, self.transform
+        end, true, false), self.transform
     )
 
 
@@ -9260,16 +9322,16 @@ function BattleScene:onTutoLongPressSkillcard()
     local org_longPressUpDelegate = self.skills_list[2].longPressUpDelegate
     self.skills_list[2].longPressUpDelegate = nil
 
-    self.tuto_longpress_jb:SetOnLongPressDownLuaCallback(function ( )
+    self.tuto_longpress_jb:SetOnLongPressDownLuaCallback(AsyncUI.action(function ( )
         
-    end);
+    end, true, false));
     LG.GB.LockUINum = LG.GB.LockUINum + 1
 
     --self.tuto_state = "wait" --跳到沐子菲教程
     coroutine.start(
-        function()
+        AsyncUI.action(function()
             -- body
-            coroutine.wait(1)
+            if not AsyncUI.wait(1) then return end
 
             
             LG.GB.LockUINum = LG.GB.LockUINum - 1
@@ -9278,17 +9340,17 @@ function BattleScene:onTutoLongPressSkillcard()
             local cfg = TutoConfig.instance():getCfgWithId(630102)
             TutoBox:ShowCfg(cfg)
 
-            TutoBox:setBlankEvent(function()
+            TutoBox:setBlankEvent(AsyncUI.action(function()
                 cfg = TutoConfig.instance():getCfgWithId(630103)
                 TutoBox:ShowCfg(cfg)
                 
-                TutoBox:setBlankEvent(function()
+                TutoBox:setBlankEvent(AsyncUI.action(function()
                     self:OnLongPressEnd()
-                end)
-            end)
+                end, true, false))
+            end, true, false))
             
 
-        end,self.transform);
+        end, true, false),self.transform);
 
 end
 
@@ -9298,9 +9360,9 @@ function BattleScene:OnLongPressEnd()
     TutoBox:CloseAllTuto()
     --self.tuto_state = "wait" --跳到沐子菲教程
     coroutine.start(
-        function()
+        AsyncUI.action(function()
             -- body
-            coroutine.wait(2)
+            if not AsyncUI.wait(2) then return end
             LG.GB.LockUINum = LG.GB.LockUINum - 1
 
             self.SkillInfo:hideSelf()
@@ -9308,32 +9370,32 @@ function BattleScene:OnLongPressEnd()
             self:simpleFSM({cmd = "onCardClick", card = self.skills_list[2].skill_card})
             self.tuto_state = "wait"
 
-            coroutine.wait(1)
+            if not AsyncUI.wait(1) then return end
 
             
             local cfg = TutoConfig.instance():getCfgWithId(630104)
             TutoBox:ShowCfg(cfg)
             
-            TutoBox:setBlankEvent(function()
+            TutoBox:setBlankEvent(AsyncUI.action(function()
                 --self:OnLongPressEnd()
                 
                 local cfg = TutoConfig.instance():getCfgWithId(630105)
                 TutoBox:ShowCfg(cfg)
 
                 
-                TutoBox:setBlankEvent(function()
+                TutoBox:setBlankEvent(AsyncUI.action(function()
                     
                     local cfg = TutoConfig.instance():getCfgWithId(63010102)
                     TutoBox:ShowCfg(cfg)
 
-                    TutoBox:setBlankEvent(function()
+                    TutoBox:setBlankEvent(AsyncUI.action(function()
                         self:onLongPressEndNext()
-                    end)
+                    end, true, false))
                     
-                end)
-            end)
+                end, true, false))
+            end, true, false))
 
-        end,
+        end, true, false),
     self.transform)
 end
 
@@ -9353,9 +9415,9 @@ function BattleScene:onStage1SkillCardClick()
     EasyTouch.SetEnabled(false)
     LG.GB.LockUINum = LG.GB.LockUINum + 1
     coroutine.start(
-        function()
+        AsyncUI.action(function()
             -- body
-            coroutine.wait(1)
+            if not AsyncUI.wait(1) then return end
 
             
             EasyTouch.SetEnabled(true)
@@ -9370,7 +9432,7 @@ function BattleScene:onStage1SkillCardClick()
 
 
 
-        end
+        end, true, false)
     ,self.transform)
 
 end
@@ -9384,15 +9446,15 @@ function BattleScene:onStage1SkillCard1Release( )
     EasyTouch.SetEnabled(false)
     LG.GB.LockUINum = LG.GB.LockUINum + 1
     coroutine.start(
-        function()
+        AsyncUI.action(function()
             -- body
-            coroutine.wait(3)
+            if not AsyncUI.wait(3) then return end
 
             
             local skills_obj = GameObject.Find("Battle(Clone)/CVS/Skills")
             local skillobj = skills_obj.transform:GetChild(0):GetChild(0);
 
-            self:playTutoFocusAnim(skillobj.gameObject,function() 
+            self:playTutoFocusAnim(skillobj.gameObject,AsyncUI.action(function()
                 
                 EasyTouch.SetEnabled(true)
 
@@ -9409,17 +9471,17 @@ function BattleScene:onStage1SkillCard1Release( )
                 local _jb = skillobj.gameObject:GetComponent(typeof(LG.JButton))
                 _jb:TutoEnable()
     
-                _jb:SetOnLongPressDownLuaCallback(function ( )
+                _jb:SetOnLongPressDownLuaCallback(AsyncUI.action(function ( )
                 
-                end);
-            end)
+                end, true, false));
+            end, true, false))
 
 
             --TutoBox:ShowCfg(cfg); self.tuto_state == "stage1dragemzfskill1_skillcontrol"
 
 
 
-        end
+        end, true, false)
     ,self.transform)
     --[[]]
 
@@ -9431,9 +9493,9 @@ function BattleScene:onStage1SkillCard1ReleaseEnd()
     EasyTouch.SetEnabled(false)
     LG.GB.LockUINum = LG.GB.LockUINum + 1
     coroutine.start(
-        function()
+        AsyncUI.action(function()
             -- body
-            coroutine.wait(3)
+            if not AsyncUI.wait(3) then return end
             --self.tuto_state = "stage1dragemzfskillult"
             EasyTouch.SetEnabled(true)
             LG.GB.LockUINum = LG.GB.LockUINum - 1
@@ -9450,7 +9512,7 @@ function BattleScene:onStage1SkillCard1ReleaseEnd()
             self.tuto_state = "wait"
             ]]
 
-            coroutine.wait(1)
+            if not AsyncUI.wait(1) then return end
 
             --self.battleLogic:addTutoHeros()
             
@@ -9465,9 +9527,9 @@ function BattleScene:onStage1SkillCard1ReleaseEnd()
             local _jb = self.skipBtn:GetComponent("JButton")
             _jb:TutoEnable() 
             
-            _jb:SetTutoCallback(function()
+            _jb:SetTutoCallback(AsyncUI.action(function()
                 self:clickNextroundTuto()
-            end)
+            end, true, false))
             
 
 
@@ -9483,7 +9545,7 @@ function BattleScene:onStage1SkillCard1ReleaseEnd()
             ]]
 
 
-        end
+        end, true, false)
     ,self.transform)
 end
 
@@ -9502,9 +9564,9 @@ function BattleScene:onStage1CommonSkillRelease()
     EasyTouch.SetEnabled(false)
     LG.GB.LockUINum = LG.GB.LockUINum + 1
     coroutine.start(
-        function()
+        AsyncUI.action(function()
             -- body
-            coroutine.wait(1.5)
+            if not AsyncUI.wait(1.5) then return end
             --self.battleLogic:addTutoMana()
              
 
@@ -9513,32 +9575,32 @@ function BattleScene:onStage1CommonSkillRelease()
             local skills_obj = GameObject.Find("Battle(Clone)/CVS/Skills")
             local skillobj = skills_obj.transform:GetChild(1):GetChild(0);
 
-            self:playTutoFocusAnim(skillobj,function()
+            self:playTutoFocusAnim(skillobj,AsyncUI.action(function()
                 local cfg = TutoConfig.instance():getCfgWithId(6306)
                 TutoBox:ShowCfg(cfg);
 
                 local _jb = skillobj.gameObject:GetComponent(typeof(LG.JButton))
                 _jb:TutoEnable()
     
-                _jb:SetOnLongPressDownLuaCallback(function ( )
+                _jb:SetOnLongPressDownLuaCallback(AsyncUI.action(function ( )
                 
-                end);
+                end, true, false));
                 --[[
                 _jb:ReplaceActionWithLuaFunc(function()
                     self:playTutoSkill2() --放大招
                 end, false)
                 ]]
-                TutoBox:setBlankEvent(function()
+                TutoBox:setBlankEvent(AsyncUI.action(function()
                     self:playTutoSkill1() --放第一个技能
-                end)
+                end, true, false))
 
-            end)
+            end, true, false))
             
             --[[
 
             ]]
 
-        end
+        end, true, false)
     ,self.transform)
 end
 
@@ -9548,9 +9610,9 @@ function BattleScene:playTutoSkill1()
     EasyTouch.SetEnabled(false)
     LG.GB.LockUINum = LG.GB.LockUINum + 1
     coroutine.start(
-        function()
+        AsyncUI.action(function()
             -- body
-            coroutine.wait(1.5)
+            if not AsyncUI.wait(1.5) then return end
             self.tuto_state = "stage1dragemzfskill1"
             EasyTouch.SetEnabled(true)
             LG.GB.LockUINum = LG.GB.LockUINum - 1
@@ -9560,7 +9622,7 @@ function BattleScene:playTutoSkill1()
             local cfg = TutoConfig.instance():getCfgWithId(6307)
             TutoBox:ShowCfg(cfg);
              
-        end
+        end, true, false)
     ,self.transform)
 
 end
@@ -9642,11 +9704,11 @@ function BattleScene:clickNextroundTuto()
     --self.tuto_state = "wait"
     LG.GB.LockUINum = LG.GB.LockUINum + 1
     coroutine.start(
-        function()
+        AsyncUI.action(function()
             -- body 
-            coroutine.wait(0.5)
+            if not AsyncUI.wait(0.5) then return end
             self.tuto_state = "wait"
-            coroutine.wait(5)
+            if not AsyncUI.wait(5) then return end
             
             EasyTouch.SetEnabled(true)
             LG.GB.LockUINum = LG.GB.LockUINum - 1
@@ -9654,19 +9716,19 @@ function BattleScene:clickNextroundTuto()
             
             local cfg = TutoConfig.instance():getCfgWithId(6311)
             TutoBox:ShowCfg(cfg);
-            TutoBox:setBlankEvent(function()
+            TutoBox:setBlankEvent(AsyncUI.action(function()
                 local cfg = TutoConfig.instance():getCfgWithId(6308)
                 TutoBox:ShowCfg(cfg);
                     
-                TutoBox:setBlankEvent(function()
+                TutoBox:setBlankEvent(AsyncUI.action(function()
                     TutoBox:CloseAllTuto()
                     self.tuto_state = nil
                     self.battleLogic.stage1forcetuto = nil--关闭教程
                     self:enableAllJButton()
-                end)
-            end)
+                end, true, false))
+            end, true, false))
             --self:enableAllJButton()
-        end,
+        end, true, false),
     self.transform) 
 end
 
@@ -9709,15 +9771,15 @@ function BattleScene:playStatingAnim(onend) --开场动画结束回调
     -- body
 
     coroutine.start(
-        function()
+        AsyncUI.action(function()
             -- body
-            coroutine.wait(1)
+            if not AsyncUI.wait(1) then return end
             --SceneManager.LoadScene(NEXT_SCENE);
 
             --print("playStatingAnim coroutine.wait(1) end")
 
             onend()
-        end, self.transform
+        end, true, false), self.transform
     )
     --[[]]
 end
@@ -9754,13 +9816,13 @@ function BattleScene:onNewRoundAnimDelegate(_onanimend, ismyround)
     LG.GB.LockUINum = LG.GB.LockUINum + 1
     EasyTouch.SetEnabled(false)
     coroutine.start(
-        function()
+        AsyncUI.action(function()
             -- body
 
             if isTuto1round3 then
-                coroutine.wait(0.1)
+                if not AsyncUI.wait(0.1) then return end
             else
-                coroutine.wait(1.5)
+                if not AsyncUI.wait(1.5) then return end
             end
             --SceneManager.LoadScene(NEXT_SCENE);
 
@@ -9796,7 +9858,7 @@ function BattleScene:onNewRoundAnimDelegate(_onanimend, ismyround)
             if self.isTuto then
                 self:playTutoStory()
             end
-        end, self.transform
+        end, true, false), self.transform
     )
 end
 
@@ -9813,9 +9875,9 @@ function BattleScene:refreshPVPLeftTime(_lefttime)
     if self.updatePvpTimeCo == nil then
         self.updatePvpTimeCo =
             coroutine.start(
-            function()
+            AsyncUI.action(function()
                 while true do
-                    coroutine.wait(0.1)
+                    if not AsyncUI.wait(0.1) then return end
                     if self.pvpLeftTime > 0 then
                         local pvpLeftTime = self.pvpLeftMax - (os.time() - self.lastResetTime)
                         if self.pvpLeftTime ~= pvpLeftTime then
@@ -9827,12 +9889,13 @@ function BattleScene:refreshPVPLeftTime(_lefttime)
                     self.sliderVal = self.sliderVal  - 0.1
                     self.sdPvpTime.value = self.sliderVal  / self.pvpLeftMax
                 end
-            end, self.transform
+            end, true, false), self.transform
         ) 
     end
 end
 
 function BattleScene:playTutoStory()
+    return AsyncUI.run(function()
     if self.tuto_stage == 1 then
         if self.battleLogic.round == 1 then
             --self.tuto_step = self.tuto_step + 1;
@@ -9882,7 +9945,7 @@ function BattleScene:playTutoStory()
             LG.GB.LockUINum = LG.GB.LockUINum + 1
             self.ts:AddStepLua(
                 GetUITransTex(11081),
-                function()
+                AsyncUI.action(function()
 
                     
                     --local cfg = TutoConfig.instance():getCfgWithId(18)
@@ -9897,7 +9960,7 @@ function BattleScene:playTutoStory()
                     TutoBox:ShowCfg(cfg_auto);
                     LG.GB.LockUINum = LG.GB.LockUINum - 1
                     
-                    TutoBox:setBlankEvent(function()
+                    TutoBox:setBlankEvent(AsyncUI.action(function()
                     
                         TutoBox:CloseAllTuto()
                           
@@ -9917,7 +9980,7 @@ function BattleScene:playTutoStory()
 
                         
                         
-                    end)
+                    end, true, false))
 
                     --[[self:delayRunNextTuto( 5 , function()
                     end)]]
@@ -9926,7 +9989,7 @@ function BattleScene:playTutoStory()
 
                     
 
-                end
+                end, true, false)
             )
             
             local grid = self.ts.gameObject.transform:Find("grid")
@@ -9961,27 +10024,23 @@ function BattleScene:playTutoStory()
     elseif self.tuto_stage == 2 then
         if self.battleLogic.round == 1 then
             local storyConroller =
-                StoryControllerLayer:New(
-                self.cvs_transform,
-                function()
+                AsyncUI.new(StoryControllerLayer, self.cvs_transform, AsyncUI.action(function()
                     --print("on story end")
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     --print("on all story end")
                     self:SetBGM()
-                end
-            )
+                end, true, false))
             local cfg = TutoConfig.instance():getCfgWithId(31)
 
             EasyTouch.SetEnabled(false)
 
             storyConroller:PlayStory(
                 tonumber(cfg.var),
-                function()
+                AsyncUI.action(function()
                     EasyTouch.SetEnabled(true)
                     --self:playTutoMove()
                     self:playTutoStage2Attack()
-                end
+                end, true, false)
             )
         elseif self.battleLogic.round == 3 then
             local cfg = TutoConfig.instance():getCfgWithId(37)
@@ -10003,14 +10062,14 @@ function BattleScene:playTutoStory()
             self.ts = ts
             
             
-            self.hpRoot.gameObject:SetActive(false)
-            StoryScene:New(self.cvs_transform,"tutorial/StageTuto/stage-2",function ()
+
+            AsyncUI.new(StoryScene, self.cvs_transform, "tutorial/StageTuto/stage-2", AsyncUI.action(function ()
                 self.hpRoot.gameObject:SetActive(true)
                 ts:AddStepLua(
                     GetUITransTex(11082),
-                    function()
+                    AsyncUI.action(function()
                         
-                        TutoInfoBoxNew:showByCfgArr({4,5},function() --#3
+                        TutoInfoBoxNew:showByCfgArr({4,5},AsyncUI.action(function() --#3
                             
                             self:ShowSkip(true)
                             self:simpleFSM({cmd = "tutorial_end"})
@@ -10023,15 +10082,16 @@ function BattleScene:playTutoStory()
                             self.wait_stage3win = true --等到胜利
 
                             self:startStage3AttackTuto();
-                        end)
-                    end
+                        end, true, false))
+                    end, true, false)
                 )
                 local grid = self.ts.gameObject.transform:Find("grid")
                 local childCount = grid.childCount
                 local grid_step = grid:GetChild(childCount - 1)
                 Util.FixAnimationFrame(grid_step.gameObject:GetComponent("Animator"))
                 --print('local childCount = self.ts.gameObject.transform.childCount:'..childCount);
-            end)
+            end, true, false))
+    self.hpRoot.gameObject:SetActive(false)
 
             
 
@@ -10050,15 +10110,15 @@ function BattleScene:playTutoStory()
             
             ts:AddStepLua(
                 GetUITransTex(11084),
-                function()
+                AsyncUI.action(function()
                     
-                    TutoInfoBoxNew:showByCfgId(10,function() 
+                    TutoInfoBoxNew:showByCfgId(10,AsyncUI.action(function()
                         
 
                         local cfg = TutoConfig.instance():getCfgWithId(3706)
                         TutoBox:ShowCfg(cfg)
 
-                        TutoBox:setBlankEvent(function()
+                        TutoBox:setBlankEvent(AsyncUI.action(function()
                             TutoBox:CloseAllTuto()
                             self:ShowSkip(true)
                             self:simpleFSM({cmd = "tutorial_end"})
@@ -10093,32 +10153,32 @@ function BattleScene:playTutoStory()
                             LG.GB.LockUINum = LG.GB.LockUINum + 1
                             
                             local mzf = self.battleLogic:getHeroWithId(1);
-                            self.on_stage4_mzfattack_handler = EventDispatcher.instance():addEvent("OnBattleCmdStart",  function()
+                            self.on_stage4_mzfattack_handler = EventDispatcher.instance():addEvent("OnBattleCmdStart",  AsyncUI.action(function()
                                 TutoBox:CloseAllTuto()
-                            end )
-                            self.on_stage4_mzfattackend_handler = EventDispatcher.instance():addEvent("OnBattleCmdEnd",  function()
+                            end, true, false) )
+                            self.on_stage4_mzfattackend_handler = EventDispatcher.instance():addEvent("OnBattleCmdEnd",  AsyncUI.action(function()
                                 --TutoBox:CloseAllTuto()
                                 if #self.battleMsgs == 0 then
                                     if mzf.x ~= 3 or mzf.y ~= 4 then
                                         cfg = TutoConfig.instance():getCfgWithId(3708)
                                         TutoBox:ShowCfg(cfg)
                                         self:switchFSMToState("tutorial")
-                                        self:delayRunNextTuto(1.8,function()
+                                        self:delayRunNextTuto(1.8,AsyncUI.action(function()
 
                                             
 
                                             local _tile = self.tileManager:getTile(2,4)
-                                            mzf:moveToTile(_tile ,function()
+                                            mzf:moveToTile(_tile ,AsyncUI.action(function()
                                                 EasyTouch.SetEnabled(true)
                                                 mzf:setMove(true);
                                                 self:switchFSMToState("none")
                                                 
                                                 local cfg = TutoConfig.instance():getCfgWithId(3707)
                                                 TutoBox:ShowCfg(cfg);
-                                            end)
+                                            end, true, false))
                                             
                                             
-                                        end)
+                                        end, true, false))
 
                                     elseif mzf.x == 3 and mzf.y == 4 then
 
@@ -10130,10 +10190,10 @@ function BattleScene:playTutoStory()
                                             
                                             EventDispatcher.instance():removeEvent("OnBattleCmdStart", self.on_stage4_mzfattack_handler.el)
                                             EventDispatcher.instance():removeEvent("OnBattleCmdEnd", self.on_stage4_mzfattackend_handler.el)
-                                            self.on_stage4_mzfattack2_handler = EventDispatcher.instance():addEvent("OnBattleCmdStart",  function()
+                                            self.on_stage4_mzfattack2_handler = EventDispatcher.instance():addEvent("OnBattleCmdStart",  AsyncUI.action(function()
                                                 --TutoBox:CloseAllTuto()
-                                            end )
-                                            self.on_stage4_mzfattackend2_handler = EventDispatcher.instance():addEvent("OnBattleCmdEnd",  function()
+                                            end, true, false) )
+                                            self.on_stage4_mzfattackend2_handler = EventDispatcher.instance():addEvent("OnBattleCmdEnd",  AsyncUI.action(function()
                                                 if #self.battleMsgs == 0 then
                                                     local enemy_tile43 = self.tileManager:getTile(4,3)
                                                     if enemy_tile43.current:getHPPercent() ~= 100 then
@@ -10144,7 +10204,7 @@ function BattleScene:playTutoStory()
                                                         self:disableAllTiles()
                                                         local zy = self.battleLogic:getHeroWithId(2);
                                                         LG.GB.LockUINum = LG.GB.LockUINum - 1
-                                                        TutoBox:setBlankEvent(function()
+                                                        TutoBox:setBlankEvent(AsyncUI.action(function()
                                                             LG.GB.LockUINum = LG.GB.LockUINum + 1
                                                             TutoBox:CloseAllTuto()
                                                             
@@ -10156,10 +10216,10 @@ function BattleScene:playTutoStory()
                                                             EventDispatcher.instance():removeEvent("OnBattleCmdStart", self.on_stage4_mzfattack2_handler.el)
                                                             EventDispatcher.instance():removeEvent("OnBattleCmdEnd", self.on_stage4_mzfattackend2_handler.el)
 
-                                                            self.on_stage4_mzfattack3_handler = EventDispatcher.instance():addEvent("OnBattleCmdStart",  function()
+                                                            self.on_stage4_mzfattack3_handler = EventDispatcher.instance():addEvent("OnBattleCmdStart",  AsyncUI.action(function()
                                                                 TutoBox:CloseAllTuto()
-                                                            end )
-                                                            self.on_stage4_mzfattackend3_handler = EventDispatcher.instance():addEvent("OnBattleCmdEnd",  function()
+                                                            end, true, false) )
+                                                            self.on_stage4_mzfattackend3_handler = EventDispatcher.instance():addEvent("OnBattleCmdEnd",  AsyncUI.action(function()
                                                                 
                                                                 if #self.battleMsgs == 0 then
 
@@ -10167,10 +10227,10 @@ function BattleScene:playTutoStory()
                                                                     EventDispatcher.instance():removeEvent("OnBattleCmdEnd", self.on_stage4_mzfattackend3_handler.el)
                                                                     self:disableAllTiles()
 
-                                                                    self.on_stage4_mzfattack4_handler = EventDispatcher.instance():addEvent("OnBattleCmdStart",  function()
+                                                                    self.on_stage4_mzfattack4_handler = EventDispatcher.instance():addEvent("OnBattleCmdStart",  AsyncUI.action(function()
                                                                         TutoBox:CloseAllTuto()
-                                                                    end )
-                                                                    self.on_stage4_mzfattackend4_handler = EventDispatcher.instance():addEvent("OnBattleCmdEnd",  function()
+                                                                    end, true, false) )
+                                                                    self.on_stage4_mzfattackend4_handler = EventDispatcher.instance():addEvent("OnBattleCmdEnd",  AsyncUI.action(function()
                                                                         
                                                                         local enemy_tile41 = self.tileManager:getTile(4,1)
                                                                         if #self.battleMsgs == 0 and enemy_tile41.current:getHPPercent() < 100 then
@@ -10183,34 +10243,34 @@ function BattleScene:playTutoStory()
                                                                             cfg = TutoConfig.instance():getCfgWithId(3715)
                                                                             TutoBox:ShowCfg(cfg)
                                                                             LG.GB.LockUINum = LG.GB.LockUINum - 1
-                                                                            TutoBox:setBlankEvent(function()
+                                                                            TutoBox:setBlankEvent(AsyncUI.action(function()
                                                                                 LG.GB.LockUINum = LG.GB.LockUINum + 1
                                                                                 
                                                                                 TutoBox:CloseAllTuto()
-                                                                                mzf:attackTarget(enemy_tile43.current,function()
+                                                                                mzf:attackTarget(enemy_tile43.current,AsyncUI.action(function()
                                                                                     self:OnBattleCmdEndControl()
-                                                                                    zy:attackTarget(enemy_tile41.current,function()
+                                                                                    zy:attackTarget(enemy_tile41.current,AsyncUI.action(function()
                                                                                         self:OnBattleCmdEndControl()
                                                                                         self.ts:FinishStep()
                                                                                         EventDispatcher.instance():dispatchEvent("show_finish", GetUITransTex(11084))
-                                                                                        self:delayRunNextTuto(1,function()
+                                                                                        self:delayRunNextTuto(1,AsyncUI.action(function()
                                                                                             
                                                                                             
                                                                                             self:onTutoStage4Step1End()
                                                                                             LG.GB.LockUINum = LG.GB.LockUINum - 1
                                                                                             self:resetTutoCollider()
-                                                                                        end)
+                                                                                        end, true, false))
                                                                                         
-                                                                                    end)
-                                                                                end)
+                                                                                    end, true, false))
+                                                                                end, true, false))
 
-                                                                            end)
+                                                                            end, true, false))
 
 
                                                                         end
                                                                         --[[]]
 
-                                                                    end)
+                                                                    end, true, false))
                                                                     self:enableTutoCollider("tile:2_2")
                                                                     self:enableTutoCollider("tile:4_1")
                                                                     table.insert(self.event_listners,self.on_stage4_mzfattack4_handler)
@@ -10224,7 +10284,7 @@ function BattleScene:playTutoStory()
                                                                     TutoBox:ShowCfg(cfg)
                                                                 end
 
-                                                            end )
+                                                            end, true, false) )
 
                                                             table.insert(self.event_listners,self.on_stage4_mzfattack3_handler)
                                                             table.insert(self.event_listners,self.on_stage4_mzfattackend3_handler)
@@ -10233,7 +10293,7 @@ function BattleScene:playTutoStory()
                                                             cfg = TutoConfig.instance():getCfgWithId(3713)
                                                             TutoBox:ShowCfg(cfg)
                                                             
-                                                        end)
+                                                        end, true, false))
 
                                                     end
 
@@ -10245,7 +10305,7 @@ function BattleScene:playTutoStory()
                                                     TutoBox:CloseAllTuto()
                                                 end
                                                 
-                                            end)
+                                            end, true, false))
 
                                             
                                             table.insert(self.event_listners,self.on_stage4_mzfattack2_handler)
@@ -10259,12 +10319,12 @@ function BattleScene:playTutoStory()
                                             cfg = TutoConfig.instance():getCfgWithId(3710)
                                             TutoBox:ShowCfg(cfg)
                                             LG.GB.LockUINum = LG.GB.LockUINum - 1
-                                            TutoBox:setBlankEvent(function()
+                                            TutoBox:setBlankEvent(AsyncUI.action(function()
                                                 LG.GB.LockUINum = LG.GB.LockUINum + 1
                                                 mzf._isAttackTime = 1
                                                 cfg = TutoConfig.instance():getCfgWithId(3711)
                                                 TutoBox:ShowCfg(cfg)
-                                            end)
+                                            end, true, false))
                                         else
                                             --3709
                                             local cfg = TutoConfig.instance():getCfgWithId(3709)
@@ -10273,17 +10333,17 @@ function BattleScene:playTutoStory()
 
                                     end
                                 end
-                            end )
+                            end, true, false) )
 
                             table.insert(self.event_listners,self.on_stage4_mzfattack_handler)
                             table.insert(self.event_listners,self.on_stage4_mzfattackend_handler)
 
-                        end)
+                        end, true, false))
                         
 
                         
-                    end)
-                end
+                    end, true, false))
+                end, true, false)
             )
             local grid = self.ts.gameObject.transform:Find("grid")
             local childCount = grid.childCount
@@ -10292,6 +10352,8 @@ function BattleScene:playTutoStory()
         end
 
     end
+
+    end)
 end
 
 function BattleScene:startStage3AttackTuto()
@@ -10308,9 +10370,9 @@ function BattleScene:startStage3AttackTuto()
     TutoBox:ShowCfg(cfg);
 
     --60701
-    TutoBox:setBlankEvent(function()
+    TutoBox:setBlankEvent(AsyncUI.action(function()
         self:startStage3AttackTuto2()
-    end)
+    end, true, false))
 
 end
 
@@ -10349,18 +10411,18 @@ function BattleScene:OnStage3AutoAttackGuildCmdEnd()
             --LG.GB.LockUINum = LG.GB.LockUINum - 1
             EasyTouch.SetEnabled(false)
             --TutoBox:setBlankEvent(function()
-            self:delayRunNextTuto(1.8,function()
+            self:delayRunNextTuto(1.8,AsyncUI.action(function()
                 --LG.GB.LockUINum = LG.GB.LockUINum + 1
                 local _tile = self.tileManager:getTile(2,3)
-                mzf:moveToTile(_tile ,function()
+                mzf:moveToTile(_tile ,AsyncUI.action(function()
                     EasyTouch.SetEnabled(true)
                     mzf:setMove(true);
                     self:switchFSMToState("none")
                     
                     local cfg = TutoConfig.instance():getCfgWithId(608)
                     TutoBox:ShowCfg(cfg);
-                end)
-            end)
+                end, true, false))
+            end, true, false))
         elseif mzf.x == 3 and mzf.y == 3 then
             
             local enemy_tile = self.tileManager:getTile(4,3)
@@ -10397,7 +10459,7 @@ function BattleScene:startStage3AttackTuto3()
 
     --self:delayRunNextTuto(1.8,function()
     LG.GB.LockUINum = LG.GB.LockUINum - 1
-    TutoBox:setBlankEvent(function()
+    TutoBox:setBlankEvent(AsyncUI.action(function()
         
         local enemy_tile = self.tileManager:getTile(5,2)
         self:onHeroClick({hero = enemy_tile.current})
@@ -10405,11 +10467,11 @@ function BattleScene:startStage3AttackTuto3()
         TutoBox:ShowCfg(cfg);
         
 
-        TutoBox:setBlankEvent(function()
+        TutoBox:setBlankEvent(AsyncUI.action(function()
             LG.GB.LockUINum = LG.GB.LockUINum + 1
             self:startStage3AttackTuto4()
-        end)
-    end)
+        end, true, false))
+    end, true, false))
 
     --self:disableTutoCollider("tile:2_2")
     --LG.GB.LockUINum = LG.GB.LockUINum + 1
@@ -10458,17 +10520,17 @@ function BattleScene:OnStage3ZYAutoAttackGuildCmdEnd()
             
             EasyTouch.SetEnabled(false)
             --TutoBox:setBlankEvent(function()
-            self:delayRunNextTuto(1.8,function()
+            self:delayRunNextTuto(1.8,AsyncUI.action(function()
                 --LG.GB.LockUINum = LG.GB.LockUINum + 1
                 local _tile = self.tileManager:getTile(2,2)
-                zy:moveToTile(_tile ,function()
+                zy:moveToTile(_tile ,AsyncUI.action(function()
                     EasyTouch.SetEnabled(true)
                     zy:setMove(true);
                     self:switchFSMToState("none")
                     local cfg = TutoConfig.instance():getCfgWithId(613)
                     TutoBox:ShowCfg(cfg);
-                end)
-            end)
+                end, true, false))
+            end, true, false))
 
         elseif zy.x == 3 and zy.y == 2 then
 
@@ -10487,7 +10549,7 @@ function BattleScene:OnStage3ZYAutoAttackGuildCmdEnd()
                 TutoBox:ShowCfg(cfg);
                 --
                 LG.GB.LockUINum = LG.GB.LockUINum - 1
-                TutoBox:setBlankEvent(function()
+                TutoBox:setBlankEvent(AsyncUI.action(function()
                     LG.GB.LockUINum = LG.GB.LockUINum + 1
                     TutoBox:CloseAllTuto()
                     self:sendNewRound()
@@ -10505,7 +10567,7 @@ function BattleScene:OnStage3ZYAutoAttackGuildCmdEnd()
                     EventDispatcher.instance():dispatchEvent("show_finish", GetUITransTex(11082))
                     ]]
 
-                end)
+                end, true, false))
 
             end
 
@@ -10522,13 +10584,13 @@ function BattleScene:OnStage3CounterTutoEnd(msg)
     --UnityEngine.Debug.Log(msg.bcmd)
     if msg.hero_id == 4 and msg.bcmd == "attack" then
         EventDispatcher.instance():removeEvent("OnBattleCmdEnd", self.on_stage3_counterend_handler.el)
-        self:delayRunNextTuto(2.5 ,function()
+        self:delayRunNextTuto(2.5 ,AsyncUI.action(function()
             
             LG.GB.LockUINum = LG.GB.LockUINum - 1
 
             self:onStage3AttackTutoEnd();
 
-        end)
+        end, true, false))
     end
 
 end
@@ -10578,17 +10640,17 @@ function BattleScene:OnStage1AutoAttackGuildCmdEnd(msg)
             --LG.GB.LockUINum = LG.GB.LockUINum - 1
             EasyTouch.SetEnabled(false)
             --TutoBox:setBlankEvent(function()
-            self:delayRunNextTuto(1.8,function()
+            self:delayRunNextTuto(1.8,AsyncUI.action(function()
                 --LG.GB.LockUINum = LG.GB.LockUINum + 1
                 local _tile = self.tileManager:getTile(1,3)
-                mzf:moveToTile(_tile ,function()
+                mzf:moveToTile(_tile ,AsyncUI.action(function()
                     EasyTouch.SetEnabled(true)
                     mzf:setMove(true);
                     self:switchFSMToState("none")
                     local cfg = TutoConfig.instance():getCfgWithId(603)
                     TutoBox:ShowCfg(cfg);
-                end)
-            end)
+                end, true, false))
+            end, true, false))
         elseif mzf.x ==  1 and mzf.y == 3 then
 
         elseif mzf.x == 2 and mzf.y == 3 then
@@ -10654,16 +10716,16 @@ function BattleScene:OnStage1AutoAttackGuildZYCmdEnd()
             local cfg = TutoConfig.instance():getCfgWithId(607)
             TutoBox:ShowCfg(cfg);
 
-            self:delayRunNextTuto(1.8,function()
+            self:delayRunNextTuto(1.8,AsyncUI.action(function()
 
-                zy:moveToTile( self.tileManager:getTile(6,2) , function()
+                zy:moveToTile( self.tileManager:getTile(6,2) , AsyncUI.action(function()
                     zy:setMove(true)
                     local cfg = TutoConfig.instance():getCfgWithId(606)
                     TutoBox:ShowCfg(cfg);
 
-                end)
+                end, true, false))
 
-            end)
+            end, true, false))
         else
             
             EventDispatcher.instance():removeEvent("OnBattleCmdStart", self.on_stage1_zyattack_handler.el)
@@ -10749,11 +10811,12 @@ end
 
 
 function BattleScene:onTutoStage4Step1End()
+    return AsyncUI.run(function()
     
     self:switchFSMToState("tutorial_waiting")
 
-    self.hpRoot.gameObject:SetActive(false)
-    StoryScene:New(self.cvs_transform,"tutorial/StageTuto/stage-3",function ()
+
+    AsyncUI.new(StoryScene, self.cvs_transform, "tutorial/StageTuto/stage-3", AsyncUI.action(function ()
         self.hpRoot.gameObject:SetActive(true)
 
             
@@ -10811,24 +10874,24 @@ function BattleScene:onTutoStage4Step1End()
         
         
 
-        self:onNewHeroAnim(function()
+        self:onNewHeroAnim(AsyncUI.action(function()
         
             
             coroutine.start(
-                function()
+                AsyncUI.action(function()
                     -- body
                     coroutine.waitWhile(handler(self, self.waitUIDelegate))
                     self.ts:AddStepLua(
                         GetUITransTex(11085),
-                        function()
+                        AsyncUI.action(function()
                             --self:playTutoStage1NextTargetDialog()
                             
                             self.battleLogic:newSkillCards(1, 20083)
                             self.battleLogic:newSkillCards(1, 20044)
 
-                            self:delayRunNextTuto(1,function()
+                            self:delayRunNextTuto(1,AsyncUI.action(function()
                                 
-                                TutoInfoBoxNew:showByCfgArr({11,12},function() --#6
+                                TutoInfoBoxNew:showByCfgArr({11,12},AsyncUI.action(function() --#6
 
 
                                     local cfg = TutoConfig.instance():getCfgWithId(3703)
@@ -10840,32 +10903,35 @@ function BattleScene:onTutoStage4Step1End()
                                     
 
                                     --[[]]
-                                end)
-                            end)
-                        end
+                                end, true, false))
+                            end, true, false))
+                        end, true, false)
                     )
                     
                     local grid = self.ts.gameObject.transform:Find("grid")
                     local childCount = grid.childCount
                     local grid_step = grid:GetChild(childCount - 1)
                     Util.FixAnimationFrame(grid_step.gameObject:GetComponent("Animator"))
-                end
+                end, true, false)
             )
-        end,new_heros)
+        end, true, false),new_heros)
+
+    end, true, false))
+    self.hpRoot.gameObject:SetActive(false)
+
 
     end)
-
 end
 
 function BattleScene:onZyBJSJEnd()
     TutoBox:CloseAllTuto()
-    self:delayRunNextTuto( 8 , function()
+    self:delayRunNextTuto( 8 , AsyncUI.action(function()
         local cfg = TutoConfig.instance():getCfgWithId(3704)
         TutoBox:ShowCfg(cfg)
         self:switchFSMToState("none")
         self.tuto_state = "stage1dragemzfskillult"
         --self:onPJEnd()
-    end)
+    end, true, false))
     
 end
 
@@ -10874,7 +10940,7 @@ function BattleScene:onPJEnd()
     TutoBox:CloseAllTuto()
     self.ts:FinishStep()
     EventDispatcher.instance():dispatchEvent("show_finish", GetUITransTex(11086))
-    self:delayRunNextTuto( 9.5 , function()
+    self:delayRunNextTuto( 9.5 , AsyncUI.action(function()
         self:onWin();
         --3705
         --[[
@@ -10923,7 +10989,7 @@ function BattleScene:onPJEnd()
         end,new_heros)
             
         ]]
-    end)
+    end, true, false))
 end
 
 function BattleScene:onStage3AttackTutoEnd()
@@ -10989,16 +11055,16 @@ function BattleScene:onStage3AttackTutoEnd()
     
     
 
-    self:onNewHeroAnim(function()
+    self:onNewHeroAnim(AsyncUI.action(function()
     
         
         coroutine.start(
-            function()
+            AsyncUI.action(function()
                 -- body
                 coroutine.waitWhile(handler(self, self.waitUIDelegate))
                 self.ts:AddStepLua(
                     GetUITransTex(11083),
-                    function()
+                    AsyncUI.action(function()
                         --self:playTutoStage1NextTargetDialog()
 
                         local childCount = self.ts.gameObject.transform.childCount
@@ -11009,8 +11075,8 @@ function BattleScene:onStage3AttackTutoEnd()
                         self.battleLogic:newSkillCards(1, 20096)
                         self.battleLogic:newSkillCards(1, 20046)
                         
-                        self:delayRunNextTuto( 1.5 , function()
-                            TutoInfoBoxNew:showByCfgArr({6,7},function()  --#4
+                        self:delayRunNextTuto( 1.5 , AsyncUI.action(function()
+                            TutoInfoBoxNew:showByCfgArr({6,7},AsyncUI.action(function()  --#4
                                 
                                 local cfg = TutoConfig.instance():getCfgWithId(37)
                                 TutoBox:ShowCfg(cfg)
@@ -11037,20 +11103,20 @@ function BattleScene:onStage3AttackTutoEnd()
 
                                 UnityEngine.Debug.Log(skills_go.gameObject.name)
 
-                            end)
-                        end)
+                            end, true, false))
+                        end, true, false))
                         
                         
                         
-                    end
+                    end, true, false)
                 )
                 local grid = self.ts.gameObject.transform:Find("grid")
                 local childCount = grid.childCount
                 local grid_step = grid:GetChild(childCount - 1)
                 Util.FixAnimationFrame(grid_step.gameObject:GetComponent("Animator"))
-            end
+            end, true, false)
         )
-    end,new_heros)
+    end, true, false),new_heros)
 
 
 end
@@ -11062,7 +11128,7 @@ function BattleScene:onGuantongjianTutoEnd()
     end
     
     --TutoInfoBoxNew:showByCfgId(1,function() --#1
-    self:delayRunNextTuto( 0.5 , function()
+    self:delayRunNextTuto( 0.5 , AsyncUI.action(function()
         --TutoInfoBoxNew:showByCfgArr({8,9},function ()
         --TutoInfoBoxNew:showByCfgId(1,function() --#1
 
@@ -11079,7 +11145,7 @@ function BattleScene:onGuantongjianTutoEnd()
             self:simpleFSM({cmd = "tutorial_end"})
             self.tuto_state = "tuto_stage1dragemzfskill1" --放木子菲技能
         --end)
-    end)
+    end, true, false))
     
     
     
@@ -11104,7 +11170,7 @@ function BattleScene:onTutoJytjEnd()
 
     TutoBox:CloseAllTuto()
 
-    self:delayRunNextTuto( 3 , function()
+    self:delayRunNextTuto( 3 , AsyncUI.action(function()
         
         --self.ts:FinishStep()
         --EventDispatcher.instance():dispatchEvent("show_finish", GetUITransTex(11083))
@@ -11132,7 +11198,7 @@ function BattleScene:onTutoJytjEnd()
         end)
         ]]
 
-    end)
+    end, true, false))
 end
 
 function BattleScene:onTutoLxdjEnd()
@@ -11141,9 +11207,9 @@ function BattleScene:onTutoLxdjEnd()
 
     --onWin()
 
-    self:delayRunNextTuto( 3.5 , function()
+    self:delayRunNextTuto( 3.5 , AsyncUI.action(function()
         self:onWin()
-    end)
+    end, true, false))
 end
 
 function BattleScene:playTutoStage2Attack()
@@ -11153,6 +11219,7 @@ function BattleScene:playTutoStage2Attack()
 end
 
 function BattleScene:playTutoMove()
+    return AsyncUI.run(function()
     -- body
     EasyTouch.SetEnabled(false)
     local tuto_step = self.cvsGO.transform:Find("TutoStep").gameObject
@@ -11165,32 +11232,32 @@ function BattleScene:playTutoMove()
 
     ]]
     
-    self.hpRoot.gameObject:SetActive(false)
+
     local org_point = self.winPoint2.position
     self.winPoint2.position = Vector3(10000, 0, 0)
-    StoryScene:New(self.cvs_transform,"tutorial/StageTuto/stage-1",function ()
+    AsyncUI.new(StoryScene, self.cvs_transform, "tutorial/StageTuto/stage-1", AsyncUI.action(function ()
         self.hpRoot.gameObject:SetActive(true)
         self.winPoint2.position = org_point
 
         
         ts:AddStepLua(
             GetUITransTex(10538),
-            function()
-                TutoInfoBoxNew:showByCfgId(1,function() --#1
+            AsyncUI.action(function()
+                TutoInfoBoxNew:showByCfgId(1,AsyncUI.action(function() --#1
                 -- TutoInfoBoxNew:showByCfgArr({1,2},function()
                     local childCount = self.ts.gameObject.transform.childCount
 
                     local cfg = TutoConfig.instance():getCfgWithId(601)
                     TutoBox:ShowCfg(cfg);
 
-                    TutoBox:setBlankEvent(function()
+                    TutoBox:setBlankEvent(AsyncUI.action(function()
                         EasyTouch.SetEnabled(true)
                         local cfg_move = TutoConfig.instance():getCfgWithId(6)
                         TutoBox:ShowBox(cfg_move)
                         self:simpleFSM({cmd = "tutorial_waiting_end"})
-                    end)
-                end)
-            end
+                    end, true, false))
+                end, true, false))
+            end, true, false)
         )
         local grid = self.ts.gameObject.transform:Find("grid")
         local childCount = grid.childCount
@@ -11206,7 +11273,8 @@ function BattleScene:playTutoMove()
             end)
         end)
         ]]
-    end)
+    end, true, false))
+    self.hpRoot.gameObject:SetActive(false)
     --[[
     local cfg_auto = TutoConfig.instance():getCfgWithId(602)
     TutoBox:ShowCfg(cfg_auto);
@@ -11215,15 +11283,17 @@ function BattleScene:playTutoMove()
         
     end)
     ]]
+
+    end)
 end
 
 function BattleScene:playTutoAfterMoveTarget()
 
     self.ts:AddStepLua(
         GetUITransTex(10539),
-        function()
+        AsyncUI.action(function()
             self:playTutoStage1NextTargetDialog()
-        end
+        end, true, false)
     )
     
     local grid = self.ts.gameObject.transform:Find("grid")
@@ -11257,9 +11327,9 @@ end
 function BattleScene:playTutoStage1AttackGIF()
     
     -- TutoInfoBoxNew:showByCfgId(3,function()  --#2
-    TutoInfoBoxNew:showByCfgId(2,function()
+    TutoInfoBoxNew:showByCfgId(2,AsyncUI.action(function()
         self:playTutoStage1AttackCFG()
-    end)
+    end, true, false))
     --[[
     local cfg = TutoConfig.instance():getCfgWithId(12)
     TutoBox:ShowMovie(
@@ -11327,9 +11397,9 @@ function BattleScene:onTutoMoveEnd()
     
     self:simpleFSM({cmd = "tutorial_waiting_end"})
     --onTutorialSkipClick
-    self:delayRunNextTuto( 0.5 , function()
+    self:delayRunNextTuto( 0.5 , AsyncUI.action(function()
         self:onTutorialSkipClick()
-    end)
+    end, true, false))
 end
 
 function BattleScene:onTutoAttackEnd()
@@ -11338,14 +11408,14 @@ function BattleScene:onTutoAttackEnd()
     EasyTouch.SetEnabled(false)
     TutoBox:ShowMovie(
         cfg,
-        function()
+        AsyncUI.action(function()
             self:ShowSkip(true)
             EasyTouch.SetEnabled(true)
             local cfg_end = TutoConfig.instance():getCfgWithId(35)
             TutoBox:ShowCfg(cfg_end)
 
             self:simpleFSM({cmd = "tutorial_waiting_end"})
-        end
+        end, true, false)
     )
 
 
@@ -11373,12 +11443,12 @@ function BattleScene:onSanshejianTutoEnd()
     LG.GB.LockUINum = LG.GB.LockUINum + 1
     self.ts:AddStepLua(
         GetUITransTex(10544),
-        function()
+        AsyncUI.action(function()
             local cfg = TutoConfig.instance():getCfgWithId(22)
             TutoBox:ShowCfg(cfg)
             LG.GB.LockUINum = LG.GB.LockUINum - 1
             self:simpleFSM({cmd = "tutorial_waiting_end"})
-        end
+        end, true, false)
     )
     
     local grid = self.ts.gameObject.transform:Find("grid")
@@ -11388,19 +11458,16 @@ function BattleScene:onSanshejianTutoEnd()
 end
 
 function BattleScene:onBiaojishejiTutoEnd()
+    return AsyncUI.run(function()
     --onBiaojishejiTutoEnd
 
     local storyConroller =
-        StoryControllerLayer:New(
-        self.cvs_transform,
-        function()
+        AsyncUI.new(StoryControllerLayer, self.cvs_transform, AsyncUI.action(function()
             --print("on story end")
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             --print("on all story end")
             self:SetBGM()
-        end
-    )
+        end, true, false))
 
     local cfg = TutoConfig.instance():getCfgWithId(40)
 
@@ -11408,12 +11475,14 @@ function BattleScene:onBiaojishejiTutoEnd()
 
     storyConroller:PlayStory(
         tonumber(cfg.var),
-        function()
+        AsyncUI.action(function()
             EasyTouch.SetEnabled(true)
             --self:playTutoMove()
             self:onTutoStage2End()
-        end
+        end, true, false)
     )
+
+    end)
 end
 
 function BattleScene:SetBGM()
@@ -11430,12 +11499,12 @@ function BattleScene:onTutoStage2End()
     bhv.spin_anim.state:SetAnimation(0, "victory", true)
 
     coroutine.start(
-        function()
+        AsyncUI.action(function()
             -- body
-            coroutine.wait(0.5)
+            if not AsyncUI.wait(0.5) then return end
             self:simpleFSM({cmd = "tutorial_waiting_end"})
             self:onWin()
-        end, self.transform
+        end, true, false), self.transform
     )
 end
 --[[
@@ -11493,10 +11562,10 @@ function BattleScene:CritiCamera(time, per)
     tw =
         self.BGCam:DOFieldOfView(size * per, time / 4.0 * 1.0):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 local tw2 = self.BGCam:DOFieldOfView(Cam3DFieldOfView, time / 4.0 * 3.0)
                 table.insert(self.critiTws, tw2)
-            end
+            end, true, false)
         )
     )
     table.insert(self.critiTws, tw)
@@ -11506,10 +11575,10 @@ function BattleScene:CritiCamera(time, per)
     tw =
         self.UICam:DOOrthoSize(size2 * per, time / 4.0 * 1.0):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 local tw2 = self.UICam:DOOrthoSize(5, time / 4.0 * 3.0) 
                 table.insert(self.critiTws, tw2)
-            end
+            end, true, false)
         )
     )
     table.insert(self.critiTws, tw)
@@ -11531,7 +11600,7 @@ end
 function BattleScene:onSkillLongPressDown(heroid, sid, isFinal, isCom, skillid, skinid , skillcardview)
 
     if skillcardview ~= nil and skillcardview.isEnemyCard then
-        return;
+        return
     end
     local pms = {
         heroName = UnitConfig.instance():getUnitNameWithId(heroid),
@@ -11618,11 +11687,14 @@ function BattleScene:blurUI(b, oneFrame)
 end
 
 function BattleScene:ShowNewEnemy()
+    return AsyncUI.run(function()
     local stageID = self.battleLogic.stageID
     local stage = StageConfig.instance():getCfgWithId(stageID)
     if stage ~= nil and stage.new_npc_warning ~= nil then
-        NewEnemyWarning:New(self.popCvs, stage.new_npc_warning, NOP, handler(self, self.blurUI))
+        AsyncUI.new(NewEnemyWarning, self.popCvs, stage.new_npc_warning, NOP, handler(self, self.blurUI))
     end
+
+    end)
 end
 
 function BattleScene:OnRefreshBossHP()
@@ -11654,12 +11726,12 @@ end
 function BattleScene:delayRunNextTuto( _sec , next_func)
     -- body
     LG.GB.LockUINum = LG.GB.LockUINum + 1
-    coroutine.start(function ()
-        coroutine.wait(_sec);
+    coroutine.start(AsyncUI.action(function ()
+        if not AsyncUI.wait(_sec) then return end;
         LG.GB.LockUINum = LG.GB.LockUINum - 1
 
         next_func();
-    end, self.transform);--锁定UI1秒钟
+    end, true, false), self.transform);--锁定UI1秒钟
 
 end
 
@@ -11677,4 +11749,6 @@ function BattleScene:onRefreshRecord(tr, id)
     local sri = StatisticRecordItem:New(tr, self.recorder[id])
 end
 
+
+AsyncUI.install(BattleScene, "Scenes.BattleScene", 1, true)
 return BattleScene

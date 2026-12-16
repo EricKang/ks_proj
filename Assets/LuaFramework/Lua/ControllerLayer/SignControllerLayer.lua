@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local SignControllerLayer = {
 }
 
@@ -10,14 +11,33 @@ local ActiveConfig = require "Config.ActiveConfig"
 
 local SignItem = import (".Sign.SignItem");
 
-function SignControllerLayer:New(parentTransform, _Type,onfinished, onAllfinish) 
-    local self = {}; 
-    setmetatable(self, SignControllerLayer); 
+function SignControllerLayer:New(parentTransform, _Type, onfinished, onAllfinish, onloadcomplete)
+    local self = {}
+    setmetatable(self, SignControllerLayer)
+    self.parentTransform = parentTransform
+    self._Type = _Type
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self._uiClass = SignControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.SignControllerLayer", AsyncUI.pack(parentTransform, _Type, onfinished, onAllfinish), onloadcomplete)
+end
+
+function SignControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Sign/SignController",
+        "UI/Sign/SignItem"
+    }, oncomplete)
+end
+
+function SignControllerLayer:afterpreload(parentTransform, _Type, onfinished, onAllfinish)
+
+
     self.onfinished = onfinished;
     self.onAllfinish = onAllfinish;
     self.Type = _Type;
 
-    LuaResManager:loadRes("Sign",'SignController'  ,function ( _prefab )
+    LuaResManager:loadRes("Sign",'SignController'  ,AsyncUI.action(function ( _prefab )
     	local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform 
@@ -28,7 +48,7 @@ function SignControllerLayer:New(parentTransform, _Type,onfinished, onAllfinish)
 
         local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
         ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
-	end);
+	end, true, false));
 
     self.bg = self.transform:Find("box").gameObject
     self.bg2 = self.transform:Find("box2").gameObject
@@ -37,9 +57,9 @@ function SignControllerLayer:New(parentTransform, _Type,onfinished, onAllfinish)
 
     self.backBtn = self.transform:Find("box/backBtn"):GetComponent("JButton")
     if self.Type == 1 then
-        self.backBtn:SetOnClickLuaCallback(function ()
+        self.backBtn:SetOnClickLuaCallback(AsyncUI.action(function ()
             self:onBackBtnClick()
-        end);
+        end, true, false));
     end
     self.SignDic = ActiveConfig:getSignCfg() or {}
 
@@ -47,12 +67,12 @@ function SignControllerLayer:New(parentTransform, _Type,onfinished, onAllfinish)
     self.bagItems2 = {};
     self.tr_itemRoot = self.gameObject.transform:Find("box/GetItemList");
     self.tr_itemRoot2 = self.gameObject.transform:Find("box2/GetItemList");
-    LuaResManager:loadRes("Sign",'SignItem'  ,function ( _prefab )
+    LuaResManager:loadRes("Sign",'SignItem'  ,AsyncUI.action(function ( _prefab )
         self.go_item = newObject(_prefab);
         self.go_item.transform:SetParent(self.tr_itemRoot);
         self.go_item.transform.localPosition = Vector3.zero
         self.go_item.transform.localScale = Vector3.one
-    end);
+    end, true, false));
     for k,v in pairs(self.SignDic) do
         local go = GameObject.Instantiate(self.go_item)
         go.transform:SetParent(self.tr_itemRoot);
@@ -71,7 +91,8 @@ function SignControllerLayer:New(parentTransform, _Type,onfinished, onAllfinish)
 
     self:Show(true);
 
-    return self;  
+    return self
+
 end
 
 function SignControllerLayer:Show(bool)
@@ -88,9 +109,9 @@ function SignControllerLayer:Show(bool)
 
     if bool then
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:onBackBtnClick()
-        end);
+        end, true, false));
     else
         --删除一个返回键
         DD:DelOneBackBtn()
@@ -123,16 +144,16 @@ function SignControllerLayer:RefeshMoonCardItems()
     local index = 1
     
     for k,v in pairs(self.SignDic) do
-        self.bagItems[index] = SignItem:SetItem(self.bagItems[index].gameObject, index , v, function ()
+        self.bagItems[index] = SignItem:SetItem(self.bagItems[index].gameObject, index , v, AsyncUI.action(function ()
             
-        end,function (  )
+        end, true, false),AsyncUI.action(function (  )
             
-        end)
-        self.bagItems2[index] = SignItem:SetItem(self.bagItems2[index].gameObject, index , v, function ()
+        end, true, false))
+        self.bagItems2[index] = SignItem:SetItem(self.bagItems2[index].gameObject, index , v, AsyncUI.action(function ()
             
-        end,function (  )
+        end, true, false),AsyncUI.action(function (  )
             
-        end)
+        end, true, false))
          
         index = index + 1
     end
@@ -192,4 +213,6 @@ function SignControllerLayer:SetOtherInfo( )
     end
 end
 
+
+AsyncUI.install(SignControllerLayer, "ControllerLayer.SignControllerLayer", 5, true)
 return SignControllerLayer

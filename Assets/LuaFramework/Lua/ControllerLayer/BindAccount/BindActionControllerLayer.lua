@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local BindActionControllerLayer = {
 }
 
@@ -8,14 +9,30 @@ local SDKManager = require("Utils.SDKManager")
 
 
 local EventDispatcher = require("Common.EventDispatcher")
-function BindActionControllerLayer:New( data , parentTransform ,onfinished ) 
+function BindActionControllerLayer:New(data, parentTransform, onfinished, onloadcomplete)
+    local self = {}
+    setmetatable(self, BindActionControllerLayer)
+    self.data = data
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self._uiClass = BindActionControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.BindAccount.BindActionControllerLayer", AsyncUI.pack(data, parentTransform, onfinished), onloadcomplete)
+end
+
+function BindActionControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/BindActionControllerLayer/BindActionControllerLayer"
+    }, oncomplete)
+end
+
+function BindActionControllerLayer:afterpreload(data, parentTransform, onfinished)
 
 
-    local self = {}; 
-    setmetatable(self, BindActionControllerLayer); 
+
+
     self.onfinished = onfinished;
     self.data = data
-    LuaResManager:loadRes("BindActionControllerLayer",'BindActionControllerLayer'  ,function ( _prefab )
+    LuaResManager:loadRes("BindActionControllerLayer",'BindActionControllerLayer'  ,AsyncUI.action(function ( _prefab )
     	local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform
@@ -27,7 +44,7 @@ function BindActionControllerLayer:New( data , parentTransform ,onfinished )
         self.txt_id = self.transform:Find("txt_id"):GetComponent("Text")
 
 
-    end);
+    end, true, false));
 
     --解除
     --local btn_unbind = self.transform:Find("btn_unbind"):GetComponent("JButton")
@@ -87,7 +104,8 @@ function BindActionControllerLayer:New( data , parentTransform ,onfinished )
 
     --inherit
 
-    return self;  
+    return self
+
 end
 
 function BindActionControllerLayer:refreshUI( )
@@ -97,22 +115,22 @@ end
 --绑定
 function BindActionControllerLayer:onBindClick()
     --bindToPlatform
-    SDKManager.instance():bindToPlatform(self.data.account,0,self.data,function (data)
+    SDKManager.instance():bindToPlatform(self.data.account,0,self.data,AsyncUI.action(function (data)
         if data.code == 0 then
             self:doExit(1)    
         else
             EventDispatcher.instance():dispatchEvent("ShowErrorBox",data.code);
         end
-    end)
+    end, true, false))
 end
 
 
 --覆盖点击
 function BindActionControllerLayer:onCoverClick()
 
-    SDKManager.instance():bindToPlatform(self.data.account,1,self.data,function ()
+    SDKManager.instance():bindToPlatform(self.data.account,1,self.data,AsyncUI.action(function ()
         self:doExit(1)
-    end)
+    end, true, false))
     
 end
 
@@ -133,9 +151,9 @@ function BindActionControllerLayer:onInheritClick()
 
     end
     ]]
-    SDKManager.instance():inheritAccount(self.data.account,self.data,function ()
+    SDKManager.instance():inheritAccount(self.data.account,self.data,AsyncUI.action(function ()
         self:doExit(1)
-    end)
+    end, true, false))
 end
 
 function BindActionControllerLayer:onCancelClick( )
@@ -149,4 +167,6 @@ function BindActionControllerLayer:doExit(rs)
 end
 
 
+
+AsyncUI.install(BindActionControllerLayer, "ControllerLayer.BindAccount.BindActionControllerLayer", 4, true)
 return BindActionControllerLayer

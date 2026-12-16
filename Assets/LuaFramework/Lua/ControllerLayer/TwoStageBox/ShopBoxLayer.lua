@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local ShopBoxLayer = {
     isInited = false
 }
@@ -22,23 +23,37 @@ function ShopBoxLayer.instance()
     return ShopBoxLayer.__instance
 end
 
-function ShopBoxLayer:New(parentTransform) 
+function ShopBoxLayer:New(parentTransform, onloadcomplete)
+    local self = {}
+    setmetatable(self, ShopBoxLayer)
+    self.parentTransform = parentTransform
+    self._uiClass = ShopBoxLayer
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.ShopBoxLayer", AsyncUI.pack(parentTransform), onloadcomplete)
+end
+
+function ShopBoxLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/ShopBox"
+    }, oncomplete)
+end
+
+function ShopBoxLayer:afterpreload(parentTransform)
     if self.isInited then
         return
     end
     self.isInited = true
     
-    local self = {}; 
-    setmetatable(self, ShopBoxLayer); 
 
-    LuaResManager:loadRes("TwoStage",'ShopBox'  ,function ( _prefab )
+
+
+    LuaResManager:loadRes("TwoStage",'ShopBox'  ,AsyncUI.action(function ( _prefab )
     	local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform;
         _go.transform:SetParent(parentTransform);
         _go.transform.localScale = Vector3.one
         _go.transform.localPosition = Vector3(0,0,0)
-    end);
+    end, true, false));
 
     self.Small = Util.FindChild(self.transform,"small");
     self.Big = Util.FindChild(self.transform,"big");
@@ -66,24 +81,25 @@ function ShopBoxLayer:New(parentTransform)
         table.insert(self.items, Item)
     end
 
-    self.transform:Find("big/confirmBtn"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.transform:Find("big/confirmBtn"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onConfirmClick()
-    end);
-    self.transform:Find("small/confirmBtn"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    end, true, false));
+    self.transform:Find("small/confirmBtn"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onConfirmClick()
-    end);
-    self.transform:Find("big/cancelBtn"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    end, true, false));
+    self.transform:Find("big/cancelBtn"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onCancelClick()
-    end);
-    self.transform:Find("small/cancelBtn"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    end, true, false));
+    self.transform:Find("small/cancelBtn"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onCancelClick()
-    end);
+    end, true, false));
 
     self.ownNum = Util.FindChild(self.Small, "ownNum"):GetComponent("Text")
 
     self:Show(false)
     
-    return self;  
+    return self
+
 end
 
 function ShopBoxLayer:Show(b)
@@ -98,7 +114,7 @@ end
 function ShopBoxLayer:ShowContent(_ItemID,Type, onfinished,discount)
     self.ItemID = _ItemID;
     if _ItemID == 0 then
-        return;
+        return
     end
     self.onfinished = onfinished;
 
@@ -130,13 +146,13 @@ function ShopBoxLayer:ShowContent(_ItemID,Type, onfinished,discount)
                 v.gameObject:SetActive(false)
             end
             for k,v in pairs(_ItemID.rewards) do
-                local bi = SimpleItem:SetItem(self.items[index], v, tonumber(k),function (_bi)
+                local bi = SimpleItem:SetItem(self.items[index], v, tonumber(k),AsyncUI.action(function (_bi)
                     -- self.onClick(self)
-                end,function (_bi)
+                end, true, false),AsyncUI.action(function (_bi)
                     local itemJo = ItemDic.instance():getItemCfgWithId(tonumber(k))
                     local txt = "<color=#ff0>" .. itemJo.name .. ":</color>" .. itemJo.desc;             
                     InfoBox:ShowContent(txt, _bi.transform.position)
-                end);
+                end, true, false));
                 bi.gameObject:SetActive(true)  
                 index = index + 1
             end
@@ -206,13 +222,13 @@ function ShopBoxLayer:ShowContent(_ItemID,Type, onfinished,discount)
                 end
             end
             for i=1, #rewards do
-                local bi = SimpleItem:SetItem(self.items[i + 1], rewards[i].count, rewards[i].id,function (_bi)
+                local bi = SimpleItem:SetItem(self.items[i + 1], rewards[i].count, rewards[i].id,AsyncUI.action(function (_bi)
                     -- self.onClick(self)
-                end,function (_bi)
+                end, true, false),AsyncUI.action(function (_bi)
                     local itemJo = ItemDic.instance():getItemCfgWithId(rewards[i].id);
                     local txt = "<color=#ff0>" .. itemJo.name .. ":</color>" .. itemJo.desc;
                     InfoBox:ShowContent(txt, _bi.transform.position)
-                end);
+                end, true, false));
                 bi.gameObject:SetActive(true)
             end
         else
@@ -361,9 +377,9 @@ function ShopBoxLayer:ShowContent(_ItemID,Type, onfinished,discount)
     end
 
     --返回键注册
-    DD:AddBackBtn(function (  )
+    DD:AddBackBtn(AsyncUI.action(function (  )
         self:onCancelClick()
-    end);
+    end, true, false));
 
     self:Show(true)
 end
@@ -422,9 +438,9 @@ function ShopBoxLayer:BuyPhysics(onfinished)
     self.ownNum.text = ""
     
     --返回键注册
-    DD:AddBackBtn(function (  )
+    DD:AddBackBtn(AsyncUI.action(function (  )
         self:onCancelClick()
-    end);
+    end, true, false));
     
     self:Show(true)
 end
@@ -452,4 +468,6 @@ function ShopBoxLayer:Hide()
     self = nil;
 end
 
-return ShopBoxLayer;
+
+AsyncUI.install(ShopBoxLayer, "ControllerLayer.TwoStageBox.ShopBoxLayer", 2, true)
+return ShopBoxLayer

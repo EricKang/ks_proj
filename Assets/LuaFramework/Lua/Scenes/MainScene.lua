@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local MainScene = {}
 local GBLua = require("Entity.GBLua")
 
@@ -68,7 +69,48 @@ local SDKManager = require("Utils.SDKManager")
 local TutoLayer = import("ControllerLayer.TutoLayer")
 local SoundUtil = import("Utils.SoundUtil")
 
-function MainScene:New()
+function MainScene:New(onloadcomplete)
+    local self = {}
+    setmetatable(self, MainScene)
+
+    self._uiClass = MainScene
+    return AsyncUI.begin(self, "Scenes.MainScene", AsyncUI.pack(), onloadcomplete)
+end
+
+function MainScene:preload(oncomplete)
+    AsyncUI.preload(self, {
+        AsyncUI.atlas("atlas"),
+        AsyncUI.atlas("heroatlas"),
+        AsyncUI.atlas("skillatlas"),
+        "UI/Base/BaseController",
+        "UI/Cover/blankborder",
+        "UI/Cur/CurController",
+        "UI/Gacha/GachaController",
+        "UI/Pve/PveController",
+        "UI/TwoStage/BlackUI",
+        "UI/TwoStage/BulletinBox",
+        "UI/TwoStage/FinishBox",
+        "UI/TwoStage/FriendPvpPopBox",
+        "UI/TwoStage/InfoBox",
+        "UI/TwoStage/PopBox",
+        "UI/TwoStage/PopRewardBox",
+        "UI/TwoStage/PopTalkBox",
+        "UI/TwoStage/PvpWaitRoom",
+        "UI/TwoStage/RealPvpBox",
+        "UI/TwoStage/ShopBox",
+        "UI/TwoStage/SkillInfo",
+        "UI/TwoStage/TutoInfoBox",
+        "UI/TwoStage/TutoInfoBoxNew",
+        "UI/click/dianji",
+        "UI/home/HomeController",
+        "UI/home/eventBanner",
+        "UI/loadingview/LoadingView",
+        "UI/tuto_c/Tuto",
+        "UI/tuto_handcamera/tuto_handcamera"
+    }, oncomplete)
+end
+
+function MainScene:afterpreload()
     --[[if GameObject.Find("HomeController(Clone)") ~= nil then
         return;
     end]]
@@ -79,11 +121,11 @@ function MainScene:New()
     UnityEngine.Time.timeScale = 1
     LG.GB.LockUINum = 0
     self.LOCK_UIBUTTON = 0
-    TutoLayer.instance(GameObject.Find("CVS").transform)
+    AsyncUI.instance(TutoLayer, "instance", false, GameObject.Find("CVS").transform)
     TutoBox:setCurrentScene("MainScene")
-    local self = {}
-    setmetatable(self, MainScene)
-    DontDestroy.instance():resetUICam()
+
+
+    AsyncUI.instance(DontDestroy, "instance", false):resetUICam()
     self.CVS3D = GameObject.Find("3DCVS").transform
     local ld = self.CVS3D.gameObject:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
     ld:SetOnUpdateDelegate(handler(self, self.onMainSceneUpdate))
@@ -106,15 +148,17 @@ function MainScene:New()
     -- end
     -- TO_MAIN_COUNT = TO_MAIN_COUNT + 1
 
-    self:checkTotuBeforeInit(
-        function()
+    AsyncUI.await(function(done)
+        self:checkTotuBeforeInit(AsyncUI.action(function()
             self:init()
             self:checkTotuAfterInit()
-        end
-    )
+            done()
+        end, true, false))
+    end)
 
 
     return self --返回自身
+
 end
 
 function MainScene:onMainSceneUpdate()
@@ -198,7 +242,7 @@ function MainScene:onMainSceneUpdate()
 
                 GBIns:login(
                     {account = GBIns.account, password = GBIns.password, pre_succ = 1},
-                    function()
+                    AsyncUI.action(function()
                         self:checkScene()
                         if self.isHaveTuto == false and self.gameObject.activeSelf == true then
                             self:checkTotuAfterInit()
@@ -206,9 +250,9 @@ function MainScene:onMainSceneUpdate()
                         self.inRequest = false
                         EventDispatcher.instance():dispatchEvent("onSigleQuestChange")
                         EventDispatcher.instance():dispatchEvent("onPayRefeshUI")
-                    end,
-                    function()
-                    end,
+                    end, true, false),
+                    AsyncUI.action(function()
+                    end, true, false),
                     GBIns.sdk_data
                 )
             end
@@ -238,6 +282,7 @@ function MainScene:clearBattleJump()
 end
 
 function MainScene:checkTotuAfterInit()
+    return AsyncUI.run(function()
     DD.IsHaveTuto = true
     if not GBIns:isTutoEnd("Chest") then
         self.isHaveTuto = true
@@ -346,52 +391,42 @@ function MainScene:checkTotuAfterInit()
         self:startTowerTuto()
     elseif not GBIns:isCreateRoleSignToday() then
         self:clearBattleJump()
-        SignBox:New(
-            getRootPos(),
-            function()
+        AsyncUI.new(SignBox, getRootPos(), AsyncUI.action(function()
                 self:refreshEventBanner()
                 self:checkTotuAfterInit()
-            end,
-            true
-        )
+            end, true, false), true)
     elseif not GBIns:isEventSignToday() then
         self:clearBattleJump()
-        SignBox:New(
-            getRootPos(),
-            function()
+        AsyncUI.new(SignBox, getRootPos(), AsyncUI.action(function()
                 self:checkTotuAfterInit()
-            end
-        )
+            end, true, false))
     elseif GBIns:isMothSignEnable() then
         self:clearBattleJump()
         self:OpenSign(
-            function()
+            AsyncUI.action(function()
                 self:checkTotuAfterInit()
-            end
+            end, true, false)
         )
     elseif GBIns:isSpecialLetterEnable() then
         self:clearBattleJump()
         self:OpenSpecialLetter(
-            function()
+            AsyncUI.action(function()
                 self:checkTotuAfterInit()
-            end
+            end, true, false)
         )
     elseif GBIns:isRunningSubGift() then
         self:clearBattleJump()
-        AppointmentBox:New(
-            getRootPos(),
-            function()
+        AsyncUI.new(AppointmentBox, getRootPos(), AsyncUI.action(function()
                 --请求
                 GBIns:getSubscribeGiftRewards(
-                    function()
+                    AsyncUI.action(function()
                         self:checkTotuAfterInit()
-                    end,
-                    function()
+                    end, true, false),
+                    AsyncUI.action(function()
                         GBIns.subscribe_gift = 1
-                    end
+                    end, true, false)
                 )
-            end
-        )
+            end, true, false))
     --[[
     elseif GBIns:isRunningGuildTuto() then
         --教程问卷调查
@@ -431,6 +466,8 @@ function MainScene:checkTotuAfterInit()
         self.isHaveTuto = false
         self:checkJump()
     end
+
+    end)
 end
 
 --工会教程
@@ -448,26 +485,26 @@ function MainScene:afterGuildClick()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.2,
-        function()
+        AsyncUI.action(function()
             local cfg = TutoConfig.instance():getCfgWithId(302)
             TutoBox:ShowCfg(cfg)
 
             TutoBox:setBlankEvent(
-                function()
+                AsyncUI.action(function()
                     --self:enableAllJButton();
                     TutoBox:CloseAllTuto()
 
                     GBIns:saveTuto(
                         "guild",
-                        function()
-                        end,
-                        function()
-                        end,
+                        AsyncUI.action(function()
+                        end, true, false),
+                        AsyncUI.action(function()
+                        end, true, false),
                         1
                     )
-                end
+                end, true, false)
             )
-        end
+        end, true, false)
     )
 end
 
@@ -489,11 +526,9 @@ function MainScene:startDailyTutoAction()
 end
 
 function MainScene:startBaseTuto()
-    self:Show(false)
-    StoryScene:New(
-        getRootPos(),
-        "tutorial/BaseTuto/BaseTuto",
-        function()
+    return AsyncUI.run(function()
+
+    AsyncUI.new(StoryScene, getRootPos(), "tutorial/BaseTuto/BaseTuto", AsyncUI.action(function()
             self:Show(true)
 
             self:disableAllJButton()
@@ -505,8 +540,10 @@ function MainScene:startBaseTuto()
 
             TutoBox:ShowCfg(cfg, mask_obj, "MainScene")
             self:enableJButton(obj_name, handler(self, self.afterTutoBaseClick))
-        end
-    )
+        end, true, false))
+    self:Show(false)
+
+    end)
 end
 
 function MainScene:startBaseTutoCommandCenter()
@@ -516,7 +553,7 @@ function MainScene:startBaseTutoCommandCenter()
     TutoBox:ShowCfg(cfg)
 
     TutoBox:setBlankEvent(
-        function()
+        AsyncUI.action(function()
             local cfg = TutoConfig.instance():getCfgWithId(401)
 
             local obj_name = "3DCVS/HomeController(Clone)/btnBg/DormBtn"
@@ -524,7 +561,7 @@ function MainScene:startBaseTutoCommandCenter()
 
             TutoBox:ShowCfg(cfg, mask_obj, "MainScene")
             self:enableJButton(obj_name, handler(self, self.startCommandCenterTuto))
-        end
+        end, true, false)
     )
 end
 
@@ -534,18 +571,18 @@ function MainScene:afterTutoBaseClick()
 
     self:delayRunNextTuto(
         0.01,
-        function()
+        AsyncUI.action(function()
             local scroll_name = "CVS/BaseController(Clone)/Panel"
             local scroll_obj = GameObject.Find(scroll_name).gameObject
             local scroll_rect = scroll_obj:GetComponent("ScrollRect")
 
             Util.SetMonoState(scroll_rect, false)
-        end
+        end, true, false)
     )
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.8,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
 
             local obj_name = "CVS/BaseController(Clone)/Panel/bg/ParlorBtn"
@@ -555,7 +592,7 @@ function MainScene:afterTutoBaseClick()
             TutoBox:ShowCfg(cfg, mask_obj)
 
             self:enableJButton(obj_name .. "/sysLock", handler(self, self.afterTutoBaseActiveClick))
-        end
+        end, true, false)
     )
 end
 
@@ -572,7 +609,7 @@ function MainScene:afterTutoBaseActiveClick()
 
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
 
             local obj_name = "CVS/BaseController(Clone)/OpenFacilitiesBox(Clone)/confirmBtn"
@@ -585,11 +622,11 @@ function MainScene:afterTutoBaseActiveClick()
             self.newbuild_handler = EventDispatcher.instance():addEvent("OnNewBuildMsg", handler(self, self.OnNewBuildTutoEnd))
             self:enableJButton(
                 obj_name,
-                function()
+                AsyncUI.action(function()
                     TutoBox:CloseAllTuto()
-                end
+                end, true, false)
             )
-        end
+        end, true, false)
     )
 end
 
@@ -603,18 +640,18 @@ function MainScene:startCommandCenterTuto()
     self:enableAllJButton()
     self:delayRunNextTuto(
         0.01,
-        function()
+        AsyncUI.action(function()
             local scroll_name = "CVS/BaseController(Clone)/Panel"
             local scroll_obj = GameObject.Find(scroll_name).gameObject
             local scroll_rect = scroll_obj:GetComponent("ScrollRect")
 
             Util.SetMonoState(scroll_rect, false)
-        end
+        end, true, false)
     )
 
     self:delayRunNextTuto(
         0.8,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
 
             local obj_name = "CVS/BaseController(Clone)/Panel/bg/ParlorBtn"
@@ -626,7 +663,7 @@ function MainScene:startCommandCenterTuto()
             self.OnParlorRoomInitedMsgHandler = EventDispatcher.instance():addEvent("OnParlorRoomInitedMsg", handler(self, self.startCommandCenterTutoAfterInited))
 
             self:enableJButton(obj_name, handler(self, self.startCommandCenterTutoClick))
-        end
+        end, true, false)
     )
 end
 
@@ -652,7 +689,7 @@ function MainScene:startCommandCenterTutoAfterInited(obj)
     if #room_info[1].heros > 0 then
         self:delayRunNextTuto(
             1,
-            function()
+            AsyncUI.action(function()
                 self:disableAllJButton(self.parlor_tuto_root)
                 self:disableAllJButton(self.parlor_tuto_rootcvs)
 
@@ -661,18 +698,18 @@ function MainScene:startCommandCenterTutoAfterInited(obj)
 
                 self:enableJButton(
                     "ParlorControllerLayer(Clone)/CVS/title/backBtn",
-                    function()
+                    AsyncUI.action(function()
                         TutoBox:CloseAllTuto()
 
                         self:onCommandCenterTutoEnd()
-                    end
+                    end, true, false)
                 )
-            end
+            end, true, false)
         )
     else
         self:delayRunNextTuto(
             0.5,
-            function()
+            AsyncUI.action(function()
                 local obj_name = "ParlorControllerLayer(Clone)/CVS/btnbg/btnInfo"
                 local mask_obj = GameObject.Find(obj_name).gameObject
 
@@ -684,7 +721,7 @@ function MainScene:startCommandCenterTutoAfterInited(obj)
                 TutoBox:ShowCfg(cfg)
 
                 TutoBox:setBlankEvent(
-                    function()
+                    AsyncUI.action(function()
                         --self:enableAllJButton();
                         --TutoBox:CloseAllTuto();
 
@@ -696,18 +733,18 @@ function MainScene:startCommandCenterTutoAfterInited(obj)
 
                         self:enableJButton(
                             "ParlorControllerLayer(Clone)/CVS/btnbg/btnMgr",
-                            function()
+                            AsyncUI.action(function()
                                 self:enableAllJButton(self.parlor_tuto_root)
                                 self:enableAllJButton(self.parlor_tuto_rootcvs)
 
                                 TutoBox:CloseAllTuto()
                                 DD.UICam.enabled = uicamera
                                 self:startHeroupTuto()
-                            end
+                            end, true, false)
                         )
-                    end
+                    end, true, false)
                 )
-            end
+            end, true, false)
         )
     end
 end
@@ -720,7 +757,7 @@ function MainScene:startHeroupTuto()
 
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             self.tuto_parlor_closebtn = GameObject.Find("ParlorControllerLayer(Clone)/PopCVS/manager/page1/cover").gameObject:GetComponent(typeof(LG.JButton))
             local cfg = TutoConfig.instance():getCfgWithId(407)
             TutoBox:ShowCfg(cfg)
@@ -730,7 +767,7 @@ function MainScene:startHeroupTuto()
 
             self:enableJButton(
                 "ParlorControllerLayer(Clone)/PopCVS/manager/page1/Scroll/Mask/List/0",
-                function()
+                AsyncUI.action(function()
                     TutoBox:CloseAllTuto()
 
                     self:enableAllJButton(self.parlor_tuto_root)
@@ -738,7 +775,7 @@ function MainScene:startHeroupTuto()
 
                     self:delayRunNextTuto(
                         0.5,
-                        function()
+                        AsyncUI.action(function()
                             self:disableAllJButton(self.parlor_tuto_root)
                             self:disableAllJButton(self.parlor_tuto_rootcvs)
 
@@ -747,7 +784,7 @@ function MainScene:startHeroupTuto()
 
                             self:enableJButton(
                                 "ParlorControllerLayer(Clone)/PopCVS/manager/page2/Scroll/Mask/List/0",
-                                function()
+                                AsyncUI.action(function()
                                     --self:enableAllJButton(self.parlor_tuto_root)
                                     --self:enableAllJButton(self.parlor_tuto_rootcvs);
                                     local cfg = TutoConfig.instance():getCfgWithId(409)
@@ -755,19 +792,19 @@ function MainScene:startHeroupTuto()
 
                                     self:enableJButton(
                                         "ParlorControllerLayer(Clone)/PopCVS/manager/page2/Scroll/Mask/List/1",
-                                        function()
+                                        AsyncUI.action(function()
                                             self:disableAllJButton(self.parlor_tuto_root)
                                             self:disableAllJButton(self.parlor_tuto_rootcvs)
                                             TutoBox:CloseAllTuto()
 
                                             self:delayRunNextTuto(
                                                 0.5,
-                                                function()
+                                                AsyncUI.action(function()
                                                     local cfg = TutoConfig.instance():getCfgWithId(410)
                                                     TutoBox:ShowCfg(cfg)
                                                     self:enableJButton(
                                                         "ParlorControllerLayer(Clone)/PopCVS/manager/page2/btnconfirm",
-                                                        function()
+                                                        AsyncUI.action(function()
                                                             TutoBox:CloseAllTuto()
                                                             self:enableAllJButton(self.parlor_tuto_root)
                                                             self:enableAllJButton(self.parlor_tuto_rootcvs)
@@ -775,7 +812,7 @@ function MainScene:startHeroupTuto()
                                                             self.OnPlaceBuildRoomHerosEndHandler =
                                                                 EventDispatcher.instance():addEvent(
                                                                 "OnPlaceBuildRoomHerosEnd",
-                                                                function()
+                                                                AsyncUI.action(function()
                                                                     EventDispatcher.instance():removeEvent("OnPlaceBuildRoomHerosEnd", self.OnPlaceBuildRoomHerosEndHandler)
                                                                     self.tuto_parlor_closebtn:InvokeOnclick()
 
@@ -784,7 +821,7 @@ function MainScene:startHeroupTuto()
 
                                                                     self:delayRunNextTuto(
                                                                         1,
-                                                                        function()
+                                                                        AsyncUI.action(function()
                                                                             self:disableAllJButton(self.parlor_tuto_root)
                                                                             self:disableAllJButton(self.parlor_tuto_rootcvs)
 
@@ -793,40 +830,40 @@ function MainScene:startHeroupTuto()
 
                                                                             self:enableJButton(
                                                                                 "ParlorControllerLayer(Clone)/CVS/title/backBtn",
-                                                                                function()
+                                                                                AsyncUI.action(function()
                                                                                     TutoBox:CloseAllTuto()
 
                                                                                     self:onCommandCenterTutoEnd()
-                                                                                end
+                                                                                end, true, false)
                                                                             )
-                                                                        end
+                                                                        end, true, false)
                                                                     )
-                                                                end
+                                                                end, true, false)
                                                             )
 
                                                             --OnPlaceBuildRoomHerosEnd self.tuto_parlor_closebtn
-                                                        end
+                                                        end, true, false)
                                                     )
-                                                end
+                                                end, true, false)
                                             )
-                                        end
+                                        end, true, false)
                                     )
-                                end
+                                end, true, false)
                             )
-                        end
+                        end, true, false)
                     )
                     --DD.UICam.enabled = uicamera
                     --self:startHeroupTuto()
-                end
+                end, true, false)
             )
-        end
+        end, true, false)
     )
 end
 
 function MainScene:onCommandCenterTutoEnd()
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             --self:enableAllJButton();
 
             local obj_name = "CVS/BaseController(Clone)/btnCVS/btnInfo"
@@ -836,7 +873,7 @@ function MainScene:onCommandCenterTutoEnd()
             TutoBox:ShowCfg(cfg, mask_obj)
 
             TutoBox:setBlankEvent(
-                function()
+                AsyncUI.action(function()
                     local obj_name = "CVS/BaseController(Clone)/btnCVS/btnFriend"
                     local mask_obj = GameObject.Find(obj_name).gameObject
 
@@ -844,12 +881,12 @@ function MainScene:onCommandCenterTutoEnd()
                     TutoBox:ShowCfg(cfg, mask_obj)
 
                     TutoBox:setBlankEvent(
-                        function()
+                        AsyncUI.action(function()
                             local cfg = TutoConfig.instance():getCfgWithId(417)
                             TutoBox:showTalkWithCfg(cfg)
 
                             TutoBox:setBlankEvent(
-                                function()
+                                AsyncUI.action(function()
                                     --BathBtn EntrustBtn DormBtn GuideBtn TradeBtn
                                     local obj_name = "CVS/BaseController(Clone)/Panel/bg/ParlorBtn"
                                     local mask_obj = GameObject.Find(obj_name).gameObject
@@ -870,7 +907,7 @@ function MainScene:onCommandCenterTutoEnd()
                     TutoBox:ShowCfg(cfg,GameObject.Find("CVS/BaseController(Clone)/Panel/bg/TradeBtn").gameObject );]]
                                     self:delayRunNextTuto(
                                         5,
-                                        function()
+                                        AsyncUI.action(function()
                                             local obj_name = "CVS/BaseController(Clone)/title/RuleBtn"
                                             local mask_obj = GameObject.Find(obj_name).gameObject
 
@@ -878,35 +915,35 @@ function MainScene:onCommandCenterTutoEnd()
                                             TutoBox:ShowCfg(cfg, mask_obj)
 
                                             TutoBox:setBlankEvent(
-                                                function()
+                                                AsyncUI.action(function()
                                                     local cfg = TutoConfig.instance():getCfgWithId(416)
                                                     TutoBox:ShowCfg(cfg)
                                                     TutoBox:setBlankEvent(
-                                                        function()
+                                                        AsyncUI.action(function()
                                                             TutoBox:CloseAllTuto()
                                                             self:enableAllJButton()
 
                                                             GBIns:saveTuto(
                                                                 "Base",
-                                                                function()
-                                                                end,
-                                                                function()
-                                                                end,
+                                                                AsyncUI.action(function()
+                                                                end, true, false),
+                                                                AsyncUI.action(function()
+                                                                end, true, false),
                                                                 1
                                                             )
-                                                        end
+                                                        end, true, false)
                                                     )
-                                                end
+                                                end, true, false)
                                             )
-                                        end
+                                        end, true, false)
                                     )
-                                end
+                                end, true, false)
                             )
-                        end
+                        end, true, false)
                     )
-                end
+                end, true, false)
             )
-        end
+        end, true, false)
     )
 end
 
@@ -938,13 +975,13 @@ function MainScene:afterTutoEndlessStage()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.2,
-        function()
+        AsyncUI.action(function()
             --207
             self:disableAllJButton()
 
             self:delayRunNextTuto(
                 0.2,
-                function()
+                AsyncUI.action(function()
                     local cfg = TutoConfig.instance():getCfgWithId(208)
 
                     local obj_name = "CVS/PveController(Clone)/PveMenu/pveBtn5"
@@ -953,10 +990,10 @@ function MainScene:afterTutoEndlessStage()
                     TutoBox:ShowCfg(cfg, mask_obj)
 
                     self:enableJButton(obj_name, handler(self, self.afterEndstageClick))
-                end
+                end, true, false)
             )
             --rect.horizontalNormalizedPosition = 1;
-        end
+        end, true, false)
     )
 end
 
@@ -967,19 +1004,19 @@ function MainScene:afterEndstageClick()
     TutoBox:ShowCfg(cfg)
 
     TutoBox:setBlankEvent(
-        function()
+        AsyncUI.action(function()
             --self:enableAllJButton();
             TutoBox:CloseAllTuto()
 
             GBIns:saveTuto(
                 "EndlessStage",
-                function()
-                end,
-                function()
-                end,
+                AsyncUI.action(function()
+                end, true, false),
+                AsyncUI.action(function()
+                end, true, false),
                 1
             )
-        end
+        end, true, false)
     )
 end
 
@@ -1012,7 +1049,7 @@ function MainScene:afterTutoDCQuest()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.8,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
             local cfg = TutoConfig.instance():getCfgWithId(204)
 
@@ -1022,7 +1059,7 @@ function MainScene:afterTutoDCQuest()
             TutoBox:ShowCfg(cfg, mask_obj)
 
             self:enableJButton(obj_name, handler(self, self.afterDCQuestClick))
-        end
+        end, true, false)
     )
 end
 
@@ -1035,9 +1072,9 @@ function MainScene:afterDCQuestClick()
     TutoBox:ShowCfg(cfg)
 
     TutoBox:setBlankEvent(
-        function()
+        AsyncUI.action(function()
             TutoBox:CloseAllTuto()
-        end
+        end, true, false)
     )
 end
 
@@ -1047,14 +1084,14 @@ function MainScene:afterTutoRestaurant()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.8,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
 
             local cfg = TutoConfig.instance():getCfgWithId(202)
             TutoBox:ShowCfg(cfg)
 
             self:enableJButton("CVS/BaseController(Clone)/Panel/bg/ResaurentBtn", handler(self, self.afterRestaurantClick))
-        end
+        end, true, false)
     )
 end
 
@@ -1067,7 +1104,7 @@ function MainScene:afterRestaurantClick()
 
     self:delayRunNextTuto(
         0.3,
-        function()
+        AsyncUI.action(function()
             --[[local tg_btn = GameObject.Find("ResaurentControllerLayer(Clone)/CVS/title/RuleBtn");
         local _jb = tg_btn.gameObject:GetComponent(typeof(LG.JButton));
         
@@ -1078,40 +1115,40 @@ function MainScene:afterRestaurantClick()
 
             GBIns:saveTuto(
                 "Restaurant",
-                function()
-                end,
-                function()
-                end,
+                AsyncUI.action(function()
+                end, true, false),
+                AsyncUI.action(function()
+                end, true, false),
                 1
             )
             local cfg = TutoConfig.instance():getCfgWithId(205)
             TutoBox:ShowCfg(cfg)
 
             TutoBox:setBlankEvent(
-                function()
+                AsyncUI.action(function()
                     TutoBox:CloseAllTuto()
 
                     local tg_btn = GameObject.Find("ResaurentControllerLayer(Clone)/CVS/title/backHome")
                     local _jb_home = tg_btn.gameObject:GetComponent(typeof(LG.JButton))
 
                     _jb_home:ReplaceActionWithLuaFunc(
-                        function()
+                        AsyncUI.action(function()
                             tg_btn = GameObject.Find("ResaurentControllerLayer(Clone)/CVS/title/backBtn")
                             local _jb = tg_btn.gameObject:GetComponent(typeof(LG.JButton))
                             _jb:InvokeOnclick()
-                        end,
+                        end, true, false),
                         true
                     )
 
                     self:enableJButton(
                         "ResaurentControllerLayer(Clone)/CVS/title/backBtn",
-                        function()
+                        AsyncUI.action(function()
                             self:afterTutoDCQuest()
-                        end
+                        end, true, false)
                     )
-                end
+                end, true, false)
             )
-        end
+        end, true, false)
     )
     --[[]]
 end
@@ -1132,7 +1169,7 @@ function MainScene:afterTutoParlorClick()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.8,
-        function()
+        AsyncUI.action(function()
             --TutoInfoBox:ShowMultiTutoImg({39},function()
 
             self:disableAllJButton()
@@ -1142,7 +1179,7 @@ function MainScene:afterTutoParlorClick()
 
             self:enableJButton("CVS/BaseController(Clone)/Panel/bg/ParlorBtn", handler(self, self.afteroParlorClick))
             --end);
-        end
+        end, true, false)
     )
 end
 
@@ -1162,19 +1199,19 @@ function MainScene:afterTutoRoomClick()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.8,
-        function()
+        AsyncUI.action(function()
             TutoInfoBox:ShowMultiTutoImg(
                 {39},
-                function()
+                AsyncUI.action(function()
                     self:disableAllJButton()
 
                     local cfg = TutoConfig.instance():getCfgWithId(90)
                     TutoBox:ShowCfg(cfg)
 
                     self:enableJButton("CVS/BaseController(Clone)/Panel/bg/DormBtn", handler(self, self.afterSusheClick))
-                end
+                end, true, false)
             )
-        end
+        end, true, false)
     )
 end
 
@@ -1187,12 +1224,12 @@ function MainScene:afterSusheClick()
 
     self:delayRunNextTuto(
         0.3,
-        function()
+        AsyncUI.action(function()
             --self:enableJButton("CVS/DormController(Clone)/Canvas/title/backBtn",handler(self,self.onTutoDormBack) );
 
             TutoInfoBox:ShowMultiTutoImg(
                 {40},
-                function()
+                AsyncUI.action(function()
                     --GBIns:saveTuto('talent',function ()end,function()end,true);
                     --确保UI到教程里面来
                     self.OnDormUIEndHandler = EventDispatcher.instance():addEvent("OnDormUIEnd", handler(self, self.OnDormUIEnd))
@@ -1201,18 +1238,18 @@ function MainScene:afterSusheClick()
                     local _jb_home = tg_btn.gameObject:GetComponent(typeof(LG.JButton))
 
                     _jb_home:ReplaceActionWithLuaFunc(
-                        function()
+                        AsyncUI.action(function()
                             tg_btn = GameObject.Find("CVS/DormController(Clone)/Canvas/title/backBtn")
                             local _jb = tg_btn.gameObject:GetComponent(typeof(LG.JButton))
                             _jb:InvokeOnclick()
-                        end,
+                        end, true, false),
                         true
                     )
-                end
+                end, true, false)
             )
 
             --self:enableJButton("CVS/DormController(Clone)/Canvas/title/backHome",nil,handler(self,self.onTutoDormBack) );
-        end
+        end, true, false)
     )
 end
 
@@ -1226,14 +1263,14 @@ function MainScene:onTutoDormBack()
     print "onTutoDormBack"
     self:delayRunNextTuto(
         0.3,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
 
             local cfg = TutoConfig.instance():getCfgWithId(91)
             TutoBox:ShowCfg(cfg)
 
             self:enableJButton("CVS/BaseController(Clone)/Panel/bg/BathBtn", handler(self, self.onTutoBathClick))
-        end
+        end, true, false)
     )
 end
 
@@ -1244,21 +1281,21 @@ function MainScene:onTutoBathClick()
     --浴室红点
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             TutoInfoBox:ShowMultiTutoImg(
                 {46, 47},
-                function()
+                AsyncUI.action(function()
                     GBIns:saveTuto(
                         "room",
-                        function()
-                        end,
-                        function()
-                        end,
+                        AsyncUI.action(function()
+                        end, true, false),
+                        AsyncUI.action(function()
+                        end, true, false),
                         true
                     )
-                end
+                end, true, false)
             )
-        end
+        end, true, false)
     )
 end
 
@@ -1290,17 +1327,17 @@ function MainScene:afterTutoXinbingClick()
 
     TutoInfoBox:ShowMultiTutoImg(
         {72, 73},
-        function()
+        AsyncUI.action(function()
             --新兵存档
             GBIns:saveTuto(
                 "xingbing",
-                function()
-                end,
-                function()
-                end,
+                AsyncUI.action(function()
+                end, true, false),
+                AsyncUI.action(function()
+                end, true, false),
                 true
             )
-        end
+        end, true, false)
     )
 
     --OnNoviceEnd
@@ -1327,7 +1364,7 @@ function MainScene:afterTutoQuest()
 
     self:delayRunNextTuto(
         1,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
 
             local cfg = TutoConfig.instance():getCfgWithId(5802)
@@ -1337,7 +1374,7 @@ function MainScene:afterTutoQuest()
             TutoBox:ShowCfg(cfg, mask_obj)
 
             self:enableJButton(obj_name, handler(self, self.afterTutoQuestMainClick))
-        end
+        end, true, false)
     )
 end
 
@@ -1347,7 +1384,7 @@ function MainScene:afterTutoQuestMainClick()
 
     self:delayRunNextTuto(
         1,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
             --CVS/QuestController(Clone)/ShowList_Quest
             local slq = GameObject.Find("CVS/QuestController(Clone)/ShowList_Quest").gameObject
@@ -1360,7 +1397,7 @@ function MainScene:afterTutoQuestMainClick()
             TutoBox:ShowCfg(cfg, mask_obj)
 
             self:enableJButton(obj_name, handler(self, self.afterTutoQuestGetClick))
-        end
+        end, true, false)
     )
 end
 
@@ -1380,14 +1417,14 @@ function MainScene:afterTutoQuestGetEnd()
 
     self:delayRunNextTuto(
         1.0,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
 
             local cfg = TutoConfig.instance():getCfgWithId(5804)
             TutoBox:ShowCfg(cfg)
 
             self:enableJButton("CVS/QuestController(Clone)/title/backBtn", handler(self, self.afterTutoQuestBackClick))
-        end
+        end, true, false)
     )
 end
 
@@ -1396,16 +1433,16 @@ function MainScene:afterTutoQuestBackClick()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         1,
-        function()
+        AsyncUI.action(function()
             self:checkTotuAfterInit() --递归执行新的教程
-        end
+        end, true, false)
     )
 end
 
 function MainScene:startRoleLvupTuto()
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
             local cfg = TutoConfig.instance():getCfgWithId(77)
             local obj_name = "3DCVS/HomeController(Clone)/btnBg/upBtn"
@@ -1413,7 +1450,7 @@ function MainScene:startRoleLvupTuto()
 
             TutoBox:ShowCfg(cfg, mask_obj, "MainScene")
             self:enableJButton(obj_name, handler(self, self.onTutoTongganClick))
-        end
+        end, true, false)
     )
 end
 
@@ -1421,18 +1458,18 @@ function MainScene:onTutoTongganClick()
     local layer = self.upgradeLayer
     if layer and layer.isPreloading then
         local onloadcomplete = layer.onloadcomplete
-        layer.onloadcomplete = function(loadedLayer)
+        layer.onloadcomplete = AsyncUI.action(function(loadedLayer)
             if onloadcomplete then
                 onloadcomplete(loadedLayer)
             end
             self:onTutoTongganClick()
-        end
+        end, true, false)
         return
     end
     self:enableAllJButton()
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             print("同感者 点击后")
             self:disableAllJButton()
 
@@ -1453,12 +1490,12 @@ function MainScene:onTutoTongganClick()
                 TutoBox:ShowCfg(cfg, tg_btn.gameObject)
                 local _jb = tg_btn.gameObject:GetComponent(typeof(LG.JButton))
                 _jb:SetOnLongPressDownLuaCallback(
-                    function()
-                    end
+                    AsyncUI.action(function()
+                    end, true, false)
                 )
                 self:enableJButton("CVS/UpgradeController(Clone)/Hero/Mask/List/0", handler(self, self.onTutoTongganClick2))
             end
-        end
+        end, true, false)
     )
 end
 
@@ -1467,14 +1504,14 @@ function MainScene:onTutoDressLvupDressTagClick()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             print("点击纪年页签")
             self:disableAllJButton()
 
             local cfg = TutoConfig.instance():getCfgWithId(85)
             TutoBox:ShowCfg(cfg)
             self:enableJButton("CVS/UpgradeController(Clone)/Dress/Mask/List/0", handler(self, self.onTutoDressLvupDressClick))
-        end
+        end, true, false)
     )
 end
 
@@ -1483,12 +1520,12 @@ function MainScene:onTutoDressLvupDressClick()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
             local cfg = TutoConfig.instance():getCfgWithId(86)
             TutoBox:ShowCfg(cfg)
             self:enableJButton("CVS/DressController(Clone)/Up/menu/btns/Mask/List/TypeItems3", handler(self, self.onTutoDressLvupDressExpClick))
-        end
+        end, true, false)
     )
 end
 
@@ -1499,22 +1536,22 @@ function MainScene:onTutoDressLvupDressExpClick()
 
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             TutoInfoBox:ShowMultiTutoImg(
                 {33},
-                function()
+                AsyncUI.action(function()
                     self:delayRunNextTuto(
                         0.5,
-                        function()
+                        AsyncUI.action(function()
                             self:disableAllJButton()
                             local cfg = TutoConfig.instance():getCfgWithId(87)
                             TutoBox:ShowCfg(cfg)
                             self:enableJButton("CVS/DressController(Clone)/Up/menu/btns/Mask/List/TypeItems4", handler(self, self.onTutoDressLvupStarClick))
-                        end
+                        end, true, false)
                     )
-                end
+                end, true, false)
             )
-        end
+        end, true, false)
     )
 end
 
@@ -1525,21 +1562,21 @@ function MainScene:onTutoDressLvupStarClick()
     --保存教程进度
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             TutoInfoBox:ShowMultiTutoImg(
                 {34},
-                function()
+                AsyncUI.action(function()
                     GBIns:saveTuto(
                         "dresslvup",
-                        function()
-                        end,
-                        function()
-                        end,
+                        AsyncUI.action(function()
+                        end, true, false),
+                        AsyncUI.action(function()
+                        end, true, false),
                         true
                     )
-                end
+                end, true, false)
             )
-        end
+        end, true, false)
     )
 end
 
@@ -1551,7 +1588,7 @@ function MainScene:onTutoTongganClick2()
     LOCK_SCROLL_NUM = LOCK_SCROLL_NUM + 1 --锁定滑动
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             print("点击升级")
             self:disableAllJButton()
             if GBIns:isRunningTalent() then
@@ -1568,7 +1605,7 @@ function MainScene:onTutoTongganClick2()
                 TutoBox:ShowCfg(cfg, mask_obj)
                 self:enableJButton(obj_name, handler(self, self.onTutoTongganClick3))
             end
-        end
+        end, true, false)
     )
 end
 
@@ -1583,21 +1620,21 @@ function MainScene:onTutoTalentClick()
 
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             TutoInfoBox:ShowMultiTutoImg(
                 {31},
-                function()
+                AsyncUI.action(function()
                     GBIns:saveTuto(
                         "talent",
-                        function()
-                        end,
-                        function()
-                        end,
+                        AsyncUI.action(function()
+                        end, true, false),
+                        AsyncUI.action(function()
+                        end, true, false),
                         true
                     )
-                end
+                end, true, false)
             )
-        end
+        end, true, false)
     )
 end
 
@@ -1606,7 +1643,7 @@ function MainScene:onTutoTongganClick3()
     self:enableAllJButton()
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             print("点击经验")
             self:disableAllJButton()
 
@@ -1623,7 +1660,7 @@ function MainScene:onTutoTongganClick3()
             self.rolelvuptouchuphandler = EventDispatcher.instance():addEvent("OnLvupTouchUp", handler(self, self.onRoleTouchupTutoEvent))
             --OnLvupTouchUp
             self:enableJButton(obj_name)
-        end
+        end, true, false)
     )
 end
 
@@ -1638,9 +1675,9 @@ function MainScene:onRoleTouchupTutoEvent()
     self:enableAllJButton()
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             self:onRoleLvupExpTutoLvupBtnClick()
-        end
+        end, true, false)
     )
 end
 
@@ -1675,27 +1712,27 @@ function MainScene:OnLvupUITutoEnd()
 
     GBIns:saveTuto(
         "rolelv",
-        function()
+        AsyncUI.action(function()
             self:delayRunNextTuto(
                 0.5,
-                function()
+                AsyncUI.action(function()
                     self:disableAllJButton()
 
                     self:delayRunNextTuto(
                         0.5,
-                        function()
+                        AsyncUI.action(function()
                             TutoInfoBox:ShowMultiTutoImg(
                                 {29},
-                                function()
+                                AsyncUI.action(function()
                                     self:delayRunNextTuto(
                                         0.5,
-                                        function()
+                                        AsyncUI.action(function()
                                             self:onTutoTongganLvupStarClick()
-                                        end
+                                        end, true, false)
                                     )
-                                end
+                                end, true, false)
                             )
-                        end
+                        end, true, false)
                     )
 
                     --[[
@@ -1704,11 +1741,11 @@ function MainScene:OnLvupUITutoEnd()
             
             self:enableJButton("CVS/CharController(Clone)/menu/btns/Mask/List/TypeItems4",handler(self,self.onTutoTongganLvupStarClick) );
             ]]
-                end
+                end, true, false)
             )
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
 end
 
@@ -1719,18 +1756,18 @@ function MainScene:onTutoTongganLvupStarClick()
 
     self:delayRunNextTuto(
         1,
-        function()
+        AsyncUI.action(function()
             TutoInfoBox:ShowMultiTutoImg({30}, nil)
-        end
+        end, true, false)
     )
 end
 
 function MainScene:startBattleTutoStage2()
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             self:startBattleTuto()
-        end
+        end, true, false)
     )
 end
 
@@ -1754,12 +1791,12 @@ function MainScene:startTeam3EditTuto2()
     --print("afterTutoTeamBtnClick");
     self:delayRunNextTuto(
         1,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
             local cfg = TutoConfig.instance():getCfgWithId(73)
             TutoBox:ShowCfg(cfg)
             self:enableJButton("CVS/TeamController(Clone)/InTeam/cards/card_3", handler(self, self.afterTeam2Click))
-        end
+        end, true, false)
     )
 end
 
@@ -1771,7 +1808,7 @@ function MainScene:afterTeam2Click()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
             local cfg = TutoConfig.instance():getCfgWithId(74)
 
@@ -1783,12 +1820,12 @@ function MainScene:afterTeam2Click()
             _jb:TutoEnable()
 
             _jb:SetOnLongPressDownLuaCallback(
-                function()
-                end
+                AsyncUI.action(function()
+                end, true, false)
             )
 
             _jb:SetTutoCallback(handler(self, self.afterTeam2Click2))
-        end
+        end, true, false)
     )
 end
 
@@ -1797,12 +1834,12 @@ function MainScene:afterTeam2Click2()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
             local cfg = TutoConfig.instance():getCfgWithId(51)
             TutoBox:ShowCfg(cfg)
             self:enableJButton("CVS/TeamController(Clone)/TeamList/left/TeamConfirmBtn", handler(self, self.afterTeam2Click3))
-        end
+        end, true, false)
     )
 end
 
@@ -1812,7 +1849,7 @@ function MainScene:afterTeam2Click3()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
 
             local tg_btn = GameObject.Find("CVS/TeamController(Clone)/InTeam/autoteamBtn")
@@ -1821,7 +1858,7 @@ function MainScene:afterTeam2Click3()
             --onSaveAllTeamEnd
             self.onsaveAllequipDressHandler = EventDispatcher.instance():addEvent("saveAllequipDress", handler(self, self.afterTeam2Click4))
             _jb:InvokeOnclick()
-        end
+        end, true, false)
     )
 end
 
@@ -1836,21 +1873,21 @@ function MainScene:afterTeam2Click4()
 
     GBIns:saveTuto(
         "team3edt",
-        function()
+        AsyncUI.action(function()
             SDKManager.instance():onTotuEnd() --新手引导结束
 
             self:delayRunNextTuto(
                 0.5,
-                function()
+                AsyncUI.action(function()
                     local cfg = TutoConfig.instance():getCfgWithId(75)
                     TutoBox:ShowCfg(cfg)
                     self:enableJButton("CVS/TeamController(Clone)/Hometitle/backBtn", handler(self, self.onTeam3EdtEnd))
-                end
+                end, true, false)
             )
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:afterTeam2Click4()
-        end
+        end, true, false)
     )
     --[[
     self:delayRunNextTuto(2,function ()
@@ -1865,9 +1902,9 @@ function MainScene:onTeam3EdtEnd()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             self:checkTotuAfterInit()
-        end
+        end, true, false)
     )
 end
 
@@ -1884,8 +1921,8 @@ function MainScene:afterTutoClickMixArrow()
     self:enableAllJButton()
     LG.GB.LockUINum = LG.GB.LockUINum + 1
     coroutine.start(
-        function()
-            coroutine.wait(0.1)
+        AsyncUI.action(function()
+            if not AsyncUI.wait(0.1) then return end
             LG.GB.LockUINum = LG.GB.LockUINum - 1
             self:disableAllJButton()
 
@@ -1893,7 +1930,7 @@ function MainScene:afterTutoClickMixArrow()
             TutoBox:ShowCfg(cfg)
 
             self:enableJButton("3DCVS/HomeController(Clone)/otherMenu/btns/Tag1/ItemBtn", handler(self, self.afterTutoClickMixItemBag))
-        end,
+        end, true, false),
         self.transform
     )
 end
@@ -1903,8 +1940,8 @@ function MainScene:afterTutoClickMixItemBag()
     self:enableAllJButton()
     LG.GB.LockUINum = LG.GB.LockUINum + 1
     coroutine.start(
-        function()
-            coroutine.wait(0.1)
+        AsyncUI.action(function()
+            if not AsyncUI.wait(0.1) then return end
             LG.GB.LockUINum = LG.GB.LockUINum - 1
             self:disableAllJButton()
 
@@ -1913,7 +1950,7 @@ function MainScene:afterTutoClickMixItemBag()
 
             self:enableJButton("CVS/BagController(Clone)/Bag/Mask/List/0/content/btnHecheng", handler(self, self.afterTutoClickMixHecheng))
             --[[]]
-        end,
+        end, true, false),
         self.transform
     )
 end
@@ -1942,8 +1979,8 @@ function MainScene:afterTutoHechengSuccess()
     --self:enableAllJButton();
     LG.GB.LockUINum = LG.GB.LockUINum + 1
     coroutine.start(
-        function()
-            coroutine.wait(0.1)
+        AsyncUI.action(function()
+            if not AsyncUI.wait(0.1) then return end
             LG.GB.LockUINum = LG.GB.LockUINum - 1
             self:disableAllJButton()
 
@@ -1952,7 +1989,7 @@ function MainScene:afterTutoHechengSuccess()
 
             self:enableJButton("CVS/BagController(Clone)/title/backBtn", handler(self, self.afterHechengBackClick))
             --[[]]
-        end,
+        end, true, false),
         self.transform
     )
 
@@ -1968,13 +2005,13 @@ function MainScene:afterHechengBackClick() --教程点击返回
     LG.GB.LockUINum = LG.GB.LockUINum + 1
     TutoBox:CloseAllTuto()
     coroutine.start(
-        function()
-            coroutine.wait(0.3)
+        AsyncUI.action(function()
+            if not AsyncUI.wait(0.3) then return end
             LG.GB.LockUINum = LG.GB.LockUINum - 1
 
             self:checkTotuAfterInit()
          --递归检测教程
-        end,
+        end, true, false),
         self.transform
     )
 end
@@ -1996,8 +2033,8 @@ function MainScene:afterTutoClickPveMain()
 
     LG.GB.LockUINum = LG.GB.LockUINum + 1
     coroutine.start(
-        function()
-            coroutine.wait(0.1)
+        AsyncUI.action(function()
+            if not AsyncUI.wait(0.1) then return end
             LG.GB.LockUINum = LG.GB.LockUINum - 1
 
             self:disableAllJButton()
@@ -2035,7 +2072,7 @@ function MainScene:afterTutoClickPveMain()
                 TutoBox:ShowCfg(cfg, mask_obj)
                 self:enableJButton(obj_name, handler(self, self.afterTutoClickPve))
             end
-        end,
+        end, true, false),
         self.transform
     )
 end
@@ -2045,12 +2082,12 @@ function MainScene:afterTutoTowerTypeClick()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.8,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
             local cfg = TutoConfig.instance():getCfgWithId(97)
             TutoBox:ShowCfg(cfg)
             self:enableJButton("CVS/PveController(Clone)/Tower/EventStartBtn", handler(self, self.afterTowerStartClick))
-        end
+        end, true, false)
     )
     --print 'afterTutoTowerTypeClick';
 end
@@ -2062,10 +2099,10 @@ function MainScene:afterTowerStartClick()
     --爬塔红点
     GBIns:saveTuto(
         "Tower",
-        function()
-        end,
-        function()
-        end,
+        AsyncUI.action(function()
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false),
         true
     )
     --[[
@@ -2083,7 +2120,7 @@ function MainScene:afterTutoPvpTypeClick()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.8,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
             if GBIns:isRunningRealPVP() then
                 local cfg = TutoConfig.instance():getCfgWithId(95)
@@ -2096,7 +2133,7 @@ function MainScene:afterTutoPvpTypeClick()
 
                 self:enableJButton("CVS/PveController(Clone)/PvpMenu/pvpBtn3", handler(self, self.afterTutoPvpTypeClick2))
             end
-        end
+        end, true, false)
     )
     print "afterTutoPvpTypeClick"
 end
@@ -2115,21 +2152,21 @@ function MainScene:OnRealPVPUITutoShow()
 
     self:delayRunNextTuto(
         1,
-        function()
+        AsyncUI.action(function()
             TutoInfoBox:ShowMultiTutoImg(
                 {16},
-                function()
+                AsyncUI.action(function()
                     GBIns:saveTuto(
                         "RealPVP",
-                        function()
-                        end,
-                        function()
-                        end,
+                        AsyncUI.action(function()
+                        end, true, false),
+                        AsyncUI.action(function()
+                        end, true, false),
                         true
                     )
-                end
+                end, true, false)
             )
-        end
+        end, true, false)
     )
     --[[
     GBIns:saveTuto('RealPVP',function()
@@ -2152,21 +2189,21 @@ function MainScene:OnAsynPVPUITutoShow()
     --异步pvp 红点
     self:delayRunNextTuto(
         1,
-        function()
+        AsyncUI.action(function()
             TutoInfoBox:ShowMultiTutoImg(
                 {81, 82, 83},
-                function()
+                AsyncUI.action(function()
                     GBIns:saveTuto(
                         "AsynPVP",
-                        function()
-                        end,
-                        function()
-                        end,
+                        AsyncUI.action(function()
+                        end, true, false),
+                        AsyncUI.action(function()
+                        end, true, false),
                         true
                     )
-                end
+                end, true, false)
             )
-        end
+        end, true, false)
     )
 end
 
@@ -2184,21 +2221,21 @@ function MainScene:afterTutoDailyClick()
     ]]
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             TutoInfoBox:ShowMultiTutoImg(
                 {20},
-                function()
+                AsyncUI.action(function()
                     GBIns:saveTuto(
                         "DailyAction",
-                        function()
-                        end,
-                        function()
-                        end,
+                        AsyncUI.action(function()
+                        end, true, false),
+                        AsyncUI.action(function()
+                        end, true, false),
                         true
                     )
-                end
+                end, true, false)
             )
-        end
+        end, true, false)
     )
 end
 
@@ -2207,7 +2244,7 @@ function MainScene:afterTutoClickPve()
 
     self:delayRunNextTuto(
         0.1,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
             local cfg = TutoConfig.instance():getCfgWithId(59)
             --[[
@@ -2227,7 +2264,7 @@ function MainScene:afterTutoClickPve()
             TutoBox:ShowCfg(cfg, cd.gameObject)
             _jb:TutoEnable()
             _jb:SetTutoCallback(handler(self, self.afterTutoPveChapterClick)) --[[]]
-        end
+        end, true, false)
     )
 end
 
@@ -2238,7 +2275,7 @@ function MainScene:afterTutoPveChapterClick()
 
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
 
             if GBIns:isRunningStage2() then --第二关
@@ -2261,7 +2298,7 @@ function MainScene:afterTutoPveChapterClick()
             end
 
             --self:enableJButton("CVS/PveController(Clone)/Up/StageInfo/bg0/Stages",handler(self,self.afterTutoPveChapter1Stage1Click) );
-        end
+        end, true, false)
     )
 end
 
@@ -2272,14 +2309,14 @@ function MainScene:afterTutoPveChapter1StageClick()
 
     self:delayRunNextTuto(
         0.8,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
 
             local cfg = TutoConfig.instance():getCfgWithId(61)
             TutoBox:ShowCfg(cfg)
 
             self:enableJButton("CVS/PveController(Clone)/Up/StageInfo/RightInfo/startBtn", handler(self, self.afterTutoPveChapter1Stage1StartClick))
-        end
+        end, true, false)
     )
 end
 
@@ -2289,10 +2326,10 @@ function MainScene:afterTutoPveChapter1Stage1StartClick()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.8,
-        function()
+        AsyncUI.action(function()
             --self:disableAllJButton()
             print("aaaaaaaa")
-        end
+        end, true, false)
     )
 end
 
@@ -2312,14 +2349,14 @@ function MainScene:afterTutoTeamBtnClick()
     --print("afterTutoTeamBtnClick");
     self:delayRunNextTuto(
         1,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
             local obj_name = "CVS/TeamController(Clone)/InTeam/cards/card_1"
             local mask_obj = GameObject.Find(obj_name).gameObject
             local cfg = TutoConfig.instance():getCfgWithId(49)
             TutoBox:ShowCfg(cfg, mask_obj)
             self:enableJButton(obj_name, handler(self, self.afterTeam0Click))
-        end
+        end, true, false)
     )
 end
 
@@ -2329,7 +2366,7 @@ function MainScene:afterTeam0Click()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
             local sslist = GameObject.Find("CVS/TeamController(Clone)/TeamList/bg/TeamListHeros/Mask/List")
             local cd = sslist.transform:GetChild(1)
@@ -2341,12 +2378,12 @@ function MainScene:afterTeam0Click()
             _jb:TutoEnable()
 
             _jb:SetOnLongPressDownLuaCallback(
-                function()
-                end
+                AsyncUI.action(function()
+                end, true, false)
             )
 
             _jb:SetTutoCallback(handler(self, self.afterTeammate2Click))
-        end
+        end, true, false)
     )
 end
 
@@ -2356,12 +2393,12 @@ function MainScene:afterTeammate2Click()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
             local cfg = TutoConfig.instance():getCfgWithId(51)
             TutoBox:ShowCfg(cfg)
             self:enableJButton("CVS/TeamController(Clone)/TeamList/left/TeamConfirmBtn", handler(self, self.afterTeamRoleConfirmClick))
-        end
+        end, true, false)
     )
 end
 
@@ -2371,7 +2408,7 @@ function MainScene:afterTeamRoleConfirmClick()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.5,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
             local obj_name = "CVS/TeamController(Clone)/InTeam/cards/card_1/content/hide/equip2"
             local mask_obj = GameObject.Find(obj_name).gameObject
@@ -2383,13 +2420,13 @@ function MainScene:afterTeamRoleConfirmClick()
             TutoBox:ShowCfg(cfg, mask_obj)
             self:enableJButton(
                 obj_name,
-                function()
+                AsyncUI.action(function()
                     Util.SetMonoState(msk, true)
                     self:afterJinianEquipClick()
-                end
+                end, true, false)
             )
             --self:enableJButton("CVS/TeamController(Clone)/InTeam/cards/card_1/content/equip",handler(self,self.afterJinianEquipClick) );
-        end
+        end, true, false)
     )
 end
 
@@ -2398,7 +2435,7 @@ function MainScene:afterJinianEquipClick()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.2,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
             local cfg = TutoConfig.instance():getCfgWithId(53)
             TutoBox:ShowCfg(cfg)
@@ -2410,7 +2447,7 @@ function MainScene:afterJinianEquipClick()
             _jb:TutoEnable()
 
             _jb:SetTutoCallback(handler(self, self.onTutoJinianClick))
-        end
+        end, true, false)
     )
 end
 
@@ -2419,12 +2456,12 @@ function MainScene:onTutoJinianClick()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.2,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
             local cfg = TutoConfig.instance():getCfgWithId(54)
             TutoBox:ShowCfg(cfg)
             self:enableJButton("CVS/ChangeDressController(Clone)/left/confirmBtn", handler(self, self.onTutoJinianConfirm))
-        end
+        end, true, false)
     )
 end
 
@@ -2434,12 +2471,12 @@ function MainScene:onTutoJinianConfirm()
     TutoBox:CloseAllTuto()
     self:delayRunNextTuto(
         0.8,
-        function()
+        AsyncUI.action(function()
             self:disableAllJButton()
             local cfg = TutoConfig.instance():getCfgWithId(55)
             TutoBox:ShowCfg(cfg)
             self:delayRunNextTuto(0.8, handler(self, self.tutoAutoTeam))
-        end
+        end, true, false)
     )
 end
 
@@ -2460,11 +2497,11 @@ function MainScene:onTeamTutoEnd()
 
     self:delayRunNextTuto(
         2,
-        function()
+        AsyncUI.action(function()
             local cfg = TutoConfig.instance():getCfgWithId(56)
             TutoBox:ShowCfg(cfg)
             self:enableJButton("CVS/TeamController(Clone)/Hometitle/backBtn", handler(self, self.onTeamTutoEndBack))
-        end
+        end, true, false)
     )
 end
 
@@ -2475,7 +2512,7 @@ function MainScene:onTeamTutoEndBack()
 
     self:delayRunNextTuto(
         0.2,
-        function()
+        AsyncUI.action(function()
             --[[GBLua.Instance():saveTuto(57,function()
             --LG.GB.Instance:ReloadMain();
             --self:checkTutorial();
@@ -2483,7 +2520,7 @@ function MainScene:onTeamTutoEndBack()
             TutoBox:CloseAllTuto()
 
             self:checkTotuAfterInit()
-        end
+        end, true, false)
     )
 end
 
@@ -2513,14 +2550,14 @@ function MainScene:afterTongganTutoClick()
 
     self:delayRunNextTuto(
         1.0,
-        function()
+        AsyncUI.action(function()
             local obj_name = "CVS/GachaController(Clone)/gacha10Btn"
             local mask_obj = GameObject.Find(obj_name).gameObject
             TutoBox:ShowCfg(cfg, mask_obj)
             self:disableAllJButton()
 
             self:enableJButton(obj_name, handler(self, self.afterGacha10Btn))
-        end
+        end, true, false)
     )
 end
 
@@ -2533,7 +2570,7 @@ function MainScene:afterGacha10Btn()
 
     self:delayRunNextTuto(
         (cfg.delay / 1000.0) + 0.2,
-        function()
+        AsyncUI.action(function()
             TutoBox:ShowCfg(cfg)
             self:disableAllJButton()
 
@@ -2541,7 +2578,7 @@ function MainScene:afterGacha10Btn()
 
             self.gacha_handler = EventDispatcher.instance():addEvent("OnShowGachaList", handler(self, self.OnShowGachaListMsg))
             self:enableJButton("CVS/GachaMaskSearchPos(Clone)/SearchPos/UIObjs/gachaBtn", handler(self, self.beforeGachaTuto), nil)
-        end
+        end, true, false)
     ) --[[]]
 end
 
@@ -2571,7 +2608,7 @@ function MainScene:afterGacha()
     self:enableJButton(
         "CVS/GachaCardList(Clone)/backBtn3",
         handler(self, self.onGachaBackClick),
-        function()
+        AsyncUI.action(function()
             --MakeSwitchLuaFunc
 
             --LG.GB.TutoInfo.Tuto = 47;
@@ -2588,7 +2625,7 @@ function MainScene:afterGacha()
 
             --DestroyGachaList
             self:checkTotuAfterInit()
-        end
+        end, true, false)
     )
     --[[]]
 end
@@ -2603,12 +2640,12 @@ function MainScene:delayRunNextTuto(_sec, next_func)
     -- body
     LG.GB.LockUINum = LG.GB.LockUINum + 1
     coroutine.start(
-        function()
-            coroutine.wait(_sec)
+        AsyncUI.action(function()
+            if not AsyncUI.wait(_sec) then return end
             LG.GB.LockUINum = LG.GB.LockUINum - 1
 
             next_func()
-        end,
+        end, true, false),
         self.transform
     ) --锁定UI1秒钟
 end
@@ -2668,45 +2705,44 @@ function MainScene:onTestClick()
 end
 
 function MainScene:onGuildClick()
-    GuildControllerLayer:New(
-        getRootPos(),
-        function()
+    return AsyncUI.run(function()
+    AsyncUI.new(GuildControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(false)
-        end
-    )
+        end, true, false))
+
+    end)
 end
 
 function MainScene:openWeeklyTask()
+    return AsyncUI.run(function()
+
+    AsyncUI.new(WeeklyTaskControllerLayer, getRootPos(), AsyncUI.action(function()
+            self:Show(true)
+        end, true, false), AsyncUI.action(function()
+            self:Show(true)
+        end, true, false))
     self:Show(false)
-    WeeklyTaskControllerLayer:New(
-        getRootPos(),
-        function()
-            self:Show(true)
-        end,
-        function()
-            self:Show(true)
-        end
-    )
+
+    end)
 end
 
 function MainScene:startStartBattle()
+    return AsyncUI.run(function()
     LuaResManager:loadRes(
         "TwoStage",
         "BlackUI",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
             _go.transform:SetParent(getRootPos())
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     --[[
@@ -2750,14 +2786,12 @@ function MainScene:startStartBattle()
         --     end,true)
         -- end)
         local ss =
-            StoryScene:New(
-            getRootPos(),
-            "tutorial/StageTuto/Rename",
-            function()
+            AsyncUI.new(StoryScene, getRootPos(), "tutorial/StageTuto/Rename", AsyncUI.action(function()
                 self:onTutoStoryEnd()
-            end
-        )
+            end, true, false))
     end
+
+    end)
 end
 
 function MainScene:onTutoStoryEnd()
@@ -2785,13 +2819,14 @@ function MainScene:runStartBattle(cfg)
 end
 
 function MainScene:init()
+    return AsyncUI.run(function()
     -- LoadingViewLayer:createNode()
 
     --加载场景预制
     LuaResManager:loadRes(
         "home",
         "HomeController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             -- body
             -- LoadingViewLayer:removeNode();
             local _go = newObject(_prefab)
@@ -2824,7 +2859,7 @@ function MainScene:init()
             table.insert(self.eventHandlers, EventDispatcher.instance():addEvent("OnSurverFinishLogic", handler(self, self.CheckWenJuan)))
 
             --CheckWenJuan
-        end
+        end, true, false)
     )
 
     --红色点
@@ -2842,21 +2877,21 @@ function MainScene:init()
     LuaResManager:loadRes(
         "Gacha",
         "GachaController",
-        function()
-        end
+        AsyncUI.action(function()
+        end, true, false)
     )
     LuaResManager:loadRes(
         "Pve",
         "PveController",
-        function()
-        end
+        AsyncUI.action(function()
+        end, true, false)
     )
     --预加载基地
     LuaResManager:loadRes(
         "Base",
         "BaseController",
-        function()
-        end
+        AsyncUI.action(function()
+        end, true, false)
     )
 
     local gblua = GBLua.Instance()
@@ -2871,9 +2906,9 @@ function MainScene:init()
     self.dirt = self.transform:Find("btnBg/dirt")
     self.wenjuan = self.transform:Find("otherMenu/right/wenjuan")
     self.wenjuan:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:onWenJuanClick()
-        end
+        end, true, false)
     )
     self.wenjuan.gameObject:SetActive(false)
 
@@ -2886,9 +2921,9 @@ function MainScene:init()
     self.tex_name = self.transform:Find("TeamInfo/t"):GetComponent("Text")
     self.TeamInfoBtn = self.transform:Find("TeamInfo/TeamInfoBtn")
     self.TeamInfoBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             -- self:OnTeamInfoClick()
-        end
+        end, true, false)
     )
     self.HandIcon = self.transform:Find("TeamInfo/icon"):GetComponent("Image")
     self.HandblankIcon = self.transform:Find("TeamInfo/blank"):GetComponent("Image")
@@ -2907,49 +2942,49 @@ function MainScene:init()
         CurControllerLayer:New(
         GameObject.Instantiate(DD.Cur),
         self.transform:Find("title"),
-        function()
+        AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:Show(true)
-        end,
+        end, true, false),
         nil,
         14,
-        function()
+        AsyncUI.action(function()
             self:Show(false)
-        end
+        end, true, false)
     )
 
     local UpgradeBtn =
         self.transform:Find("btnBg/upBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:onUpgradeBtnClick()
-        end
+        end, true, false)
     )
 
     local PveBtn = self.transform:Find("btnBg/pveBtn"):GetComponent("JButton")
     PveBtn:SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             --SDKManager:pay( 20001  , "com.gg.test" ,{cost_pay = 120 , name = "test SDK"})
             self:onPveBtnClick()
             -- self:onTestClick()
-        end
+        end, true, false)
     )
 
     self.PveBtn = PveBtn
 
     local BagBtn =
         self.transform:Find("otherMenu/btns/Tag1/ItemBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:onBagBtnClick()
-        end
+        end, true, false)
     )
 
     local SpecialCommandBtn =
         self.transform:Find("LeftMenu/SpecialBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnSpecialCommandClick()
-        end
+        end, true, false)
     )
     self.specialCommandRedPoint = self.transform:Find("LeftMenu/SpecialBtn/redpoint").gameObject
     self.SpecialCommandGo = self.transform:Find("LeftMenu/SpecialBtn").gameObject
@@ -2962,44 +2997,44 @@ function MainScene:init()
     ]]
     local TeamBtn =
         self.transform:Find("btnBg/TeamBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:onTeamBtnClick()
             -- self:onTestClick()
-        end
+        end, true, false)
     )
 
     local TongganBtn =
         self.transform:Find("btnBg/tongganBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             -- self:onTestClick()
             self:onTongganBtnClick()
-        end
+        end, true, false)
     )
 
     local BaseBtn =
         self.transform:Find("btnBg/DormBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:onBaseBtnClick()
-        end
+        end, true, false)
     )
     local baseBtn = self.transform:Find("btnBg/DormBtn")
     SystemLock:New(baseBtn:Find("sysLock"), "base", baseBtn:GetComponent("JButton"))
 
     local FetterBtn =
         self.transform:Find("otherMenu/btns/Tag2/HomeFetterBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:onFetterBtnClick()
             --self:onInquiryBtnClick()
-        end
+        end, true, false)
     )
     SystemLock:New(self.transform:Find("otherMenu/btns/Tag2/HomeFetterBtn"):Find("sysLock"), "fetter", self.transform:Find("otherMenu/btns/Tag2/HomeFetterBtn"):GetComponent("JButton"))
 
     local FriendBtn = self.transform:Find("otherMenu/btns/Tag1/FriendBtn")
     FriendBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:onFriendBtnClick()
             --self:onInquiryBtnClick()
-        end
+        end, true, false)
     )
     SystemLock:New(self.transform:Find("otherMenu/btns/Tag1/FriendBtn"):Find("sysLock"), "friend", self.transform:Find("otherMenu/btns/Tag2/FriendBtn"):GetComponent("JButton"))
 
@@ -3015,37 +3050,37 @@ function MainScene:init()
 
     local ShopBtn =
         self.transform:Find("otherMenu/btns/Tag1/ShopBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:onShopBtnClick()
-        end
+        end, true, false)
     )
 
     local QuestBtn =
         self.transform:Find("otherMenu/btns/Tag1/QuestBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:onQuestBtnClick()
-        end
+        end, true, false)
     )
 
     local EmailBtn =
         self.transform:Find("otherMenu/btns/Tag1/EmailBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:onEmailBtnClick()
-        end
+        end, true, false)
     )
 
     local StoneBtn =
         self.transform:Find("otherMenu/btns/Tag1/StoneBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:onStoneBtnClick()
-        end
+        end, true, false)
     )
 
     local FristShopBtn =
         self.transform:Find("LeftMenu/btns/FristShopBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:onCashBtnClick(1)
-        end
+        end, true, false)
     )
     self.go_firstShopBtn = self.transform:Find("LeftMenu/btns/FristShopBtn").gameObject
     self.retpoint_firstShop = self.transform:Find("LeftMenu/btns/FristShopBtn/redPoint").gameObject
@@ -3085,18 +3120,18 @@ function MainScene:init()
 
     local InfoBtn =
         self.transform:Find("TeamInfo/TeamInfoBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:onInfoBtnClick()
-        end
+        end, true, false)
     )
 
     --新兵考核
     local noviceGo = self.transform:Find("otherMenu/right/NoviceBtn").gameObject
     local NoviceBtn =
         self.transform:Find("otherMenu/right/NoviceBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:onNoviceBtnClick()
-        end
+        end, true, false)
     )
     self.go_newNovice = noviceGo.transform:Find("new").gameObject
     SystemLock:New2(noviceGo.transform, "novice")
@@ -3105,9 +3140,9 @@ function MainScene:init()
     local lvupQuestGo = self.transform:Find("otherMenu/right/LvUpQuestBtn").gameObject
     local LvupQuestBtn =
         self.transform:Find("otherMenu/right/LvUpQuestBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:onLvupQuestBtnClick()
-        end
+        end, true, false)
     )
     self.go_newLvupQuest = lvupQuestGo.transform:Find("new").gameObject
     SystemLock:New2(lvupQuestGo.transform, "lvupQuest")
@@ -3117,9 +3152,9 @@ function MainScene:init()
     local lvupQuestGo = self.transform:Find("otherMenu/right/ToFaceBookBtn").gameObject
     local LvupQuestBtn =
         self.transform:Find("otherMenu/right/ToFaceBookBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:onToFaceBookBtnClick()
-        end
+        end, true, false)
     )
     if isENChannel() then
         lvupQuestGo:SetActive(true)
@@ -3131,9 +3166,9 @@ function MainScene:init()
     local pvpOpenBtnGo = self.transform:Find("otherMenu/right/PvpOpenBtn").gameObject
     local PvpOpenBtn =
         self.transform:Find("otherMenu/right/PvpOpenBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:onPvpOpenBtnClick()
-        end
+        end, true, false)
     )
     self.pvpOpenTimeGo = pvpOpenBtnGo
     self.pvpOpenTimeGo:SetActive(false)
@@ -3142,9 +3177,9 @@ function MainScene:init()
     --聊天框
     local BtnTalk =
         self.transform:Find("btnTalk"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnTalkClick()
-        end
+        end, true, false)
     )
     self.anim_sayBox = self.transform:Find("talkBox"):GetComponent("Animation")
     self.anim_sayBox.gameObject:SetActive(false)
@@ -3170,9 +3205,9 @@ function MainScene:init()
     LuaResManager:loadRes(
         "home",
         "eventBanner",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.bannerGo = _prefab
-        end
+        end, true, false)
     )
     self.Lunbo = {}
     self.eventBannerItems = {}
@@ -3182,9 +3217,9 @@ function MainScene:init()
     local GonggaoBtn = Util.FindChild(self.transform, "GonggaoBtn")
     if GonggaoBtn then
         GonggaoBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-            function(_jb)
+            AsyncUI.action(function(_jb)
                 self:OpenGonggao()
-            end
+            end, true, false)
         )
     end
 
@@ -3192,9 +3227,9 @@ function MainScene:init()
     local signBtn = Util.FindChild(self.transform, "SignBtn")
     if signBtn then
         signBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-            function(_jb)
+            AsyncUI.action(function(_jb)
                 self:OpenSign()
-            end
+            end, true, false)
         )
     end
 
@@ -3205,9 +3240,9 @@ function MainScene:init()
         self.giftTimeTxt = GiftBtn:Find("time"):GetComponent("Text")
         self.condGiftId = GBIns:getShowCondGiftId()
         GiftBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:openCondGift(self.condGiftId)
-            end
+            end, true, false)
         )
         self.giftBtn:SetActive(self.condGiftId ~= nil)
     end
@@ -3220,15 +3255,15 @@ function MainScene:init()
     self.changeAnim = false
     self.otherBtn = self.transform:Find("otherMenu/Arror")
     self.otherBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnOtherClick()
-        end
+        end, true, false)
     )
     self.otherBtn2 = self.transform:Find("otherMenu/Arror2")
     self.otherBtn2:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnOtherClick()
-        end
+        end, true, false)
     )
     self.go_Tag1 = self.transform:Find("otherMenu/btns/Tag1").gameObject
     self.go_Tag2 = self.transform:Find("otherMenu/btns/Tag2").gameObject
@@ -3258,9 +3293,9 @@ function MainScene:init()
     --地铁模式按钮
     self.ditieBtn = self.transform:Find("Ditie")
     self.ditieBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnDitieClick()
-        end
+        end, true, false)
     )
     self.go_selectDitie = self.transform:Find("Ditie/Background/Checkmark").gameObject
     self.isSelectDitie = UnityEngine.PlayerPrefs.GetInt("Ditie", 0)
@@ -3284,6 +3319,8 @@ function MainScene:init()
     -- GBIns:checkSpecialQuest()
     self:Show(true)
     -- snapshotLuaMemory()
+
+    end)
 end
 
 function MainScene:refreshEventBanner()
@@ -3337,9 +3374,9 @@ function MainScene:refreshEventBanner()
                     end
                     local evb = go:GetComponent("JButton")
                     evb:SetOnClickLuaCallback(
-                        function()
+                        AsyncUI.action(function()
                             self:onEventBtnClick(i)
-                        end
+                        end, true, false)
                     )
 
                     showBanner = true
@@ -3365,7 +3402,7 @@ function MainScene:getBulletinInfo(_pre_state, _channel_key, onsuccess, onfaild)
         GameConfig.BG_API_ADDRESS .. "/getBulletinInfo",
         {pre_state = _pre_state, channel_key = _channel_key},
         nil,
-        function(req, resp)
+        AsyncUI.action(function(req, resp)
             if resp == nil or resp.StatusCode ~= 200 then
                 if onfaild ~= nil then
                     onfaild()
@@ -3389,7 +3426,7 @@ function MainScene:getBulletinInfo(_pre_state, _channel_key, onsuccess, onfaild)
                     end
                 end
             end
-        end,
+        end, true, false),
         nil
     )
 end
@@ -3398,22 +3435,22 @@ function MainScene:OpenGonggao()
     self:getBulletinInfo(
         PRESTATE,
         CHANNELKEY,
-        function(gonggao)
+        AsyncUI.action(function(gonggao)
             --CHECK POINT 46
 
             if #gonggao > 0 then
                 --公告
                 BulletinBox:SetTonggao(
                     gonggao,
-                    function()
-                    end
+                    AsyncUI.action(function()
+                    end, true, false)
                 )
             else
             end
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:onBulletEnd()
-        end
+        end, true, false)
     )
 end
 
@@ -3490,21 +3527,21 @@ function MainScene:onBulletEnd()
 end
 
 function MainScene:OpenEventSign()
-    SignBox:New(
-        getRootPos(),
-        function()
+    return AsyncUI.run(function()
+    AsyncUI.new(SignBox, getRootPos(), AsyncUI.action(function()
             self:onEventSignEnd()
-        end
-    )
+        end, true, false))
+
+    end)
 end
 
 function MainScene:onEventSignEnd()
     if GBIns.is_today_login then
         self:OpenSign(
-            function()
+            AsyncUI.action(function()
                 GBIns.is_today_login = false
                 self:onSignEnd()
-            end
+            end, true, false)
         )
     else
         self:onSignEnd()
@@ -3512,22 +3549,23 @@ function MainScene:onEventSignEnd()
 end
 
 function MainScene:OpenSpecialLetter(onend)
-    LetterBox:New(
-        getRootPos(),
-        function()
+    return AsyncUI.run(function()
+    AsyncUI.new(LetterBox, getRootPos(), AsyncUI.action(function()
             onend()
-        end
-    )
+        end, true, false))
+
+    end)
 end
 
 function MainScene:onSignEnd()
+    return AsyncUI.run(function()
     if GBIns.repeatReward and table.length(GBIns.repeatReward) > 0 then
         coroutine.start(
-            function()
-                coroutine.step(1)
+            AsyncUI.action(function()
+                if not AsyncUI.step(1) then return end
                 PopRewardBox:ShowPopItems({items = GBIns.repeatReward}, nil, GetUITransTex(11123))
                 GBIns.repeatReward = nil
-            end
+            end, true, false)
         )
     end
 
@@ -3538,19 +3576,11 @@ function MainScene:onSignEnd()
         UpgradeFrom = nil
         self:clearBattleJump()
 
-        TeamControllerLayer:New(
-            getRootPos(),
-            function()
+        AsyncUI.new(TeamControllerLayer, getRootPos(), AsyncUI.action(function()
                 self:Show(true)
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:Show(true)
-            end,
-            nil,
-            nil,
-            nil,
-            true
-        )
+            end, true, false), nil, nil, nil, true)
         return
     end
     if TeamFrom ~= nil then
@@ -3560,16 +3590,11 @@ function MainScene:onSignEnd()
         UpgradeFrom = nil
 
         self:clearBattleJump()
-        TeamControllerLayer:New(
-            getRootPos(),
-            function()
+        AsyncUI.new(TeamControllerLayer, getRootPos(), AsyncUI.action(function()
                 self:Show(true)
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:Show(true)
-            end,
-            true
-        )
+            end, true, false), true)
         return
     end
     if DressUpFrom ~= nil then
@@ -3579,19 +3604,13 @@ function MainScene:onSignEnd()
         UpgradeFrom = nil
 
         self:clearBattleJump()
-        UpgradeControllerLayer:New(
-            getRootPos(),
-            function()
+        AsyncUI.new(UpgradeControllerLayer, getRootPos(), AsyncUI.action(function()
                 self:Show(true)
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:Show(true)
-            end,
-            true,
-            function()
+            end, true, false), true, AsyncUI.action(function()
                 self:Show(false)
-            end
-        )
+            end, true, false))
         return
     end
     if UpgradeFrom ~= nil then
@@ -3600,21 +3619,15 @@ function MainScene:onSignEnd()
         DressUpFrom = nil
         UpgradeFrom = nil
 
-        local loadEnd = function()
+        local loadEnd = AsyncUI.action(function()
             self:Show(false)
-        end
+        end, true, false)
         self:clearBattleJump()
-        UpgradeControllerLayer:New(
-            getRootPos(),
-            function()
+        AsyncUI.new(UpgradeControllerLayer, getRootPos(), AsyncUI.action(function()
                 self:Show(true)
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:Show(true)
-            end,
-            nil,
-            loadEnd
-        )
+            end, true, false), nil, loadEnd)
         return
     end
 
@@ -3625,26 +3638,21 @@ function MainScene:onSignEnd()
         UpgradeFrom = nil
         InfinityFrom = nil
         FavorFrom = nil
-        local loadEnd = function()
+        local loadEnd = AsyncUI.action(function()
             self:Show(false)
-        end
+        end, true, false)
 
-        InfinityControllerLayer:New(
-            getRootPos(),
-            function()
+        AsyncUI.new(InfinityControllerLayer, getRootPos(), AsyncUI.action(function()
                 self:Show(true)
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:Show(true)
-            end,
-            loadEnd
-        )
+            end, true, false), loadEnd)
         return
     end
 
     --宿舍
     if FavorFrom ~= nil then
-        local funcAllFinish = function()
+        local funcAllFinish = AsyncUI.action(function()
             TeamSkillFrom = nil
             TeamFrom = nil
             DressUpFrom = nil
@@ -3652,7 +3660,7 @@ function MainScene:onSignEnd()
             InfinityFrom = nil
             FavorFrom = nil
             self:Show(true)
-        end
+        end, true, false)
         local returnIndex = 0
 
         local arr = string.split(FavorFrom, "|")
@@ -3660,19 +3668,15 @@ function MainScene:onSignEnd()
             local heroid = tonumber(arr[1]) or 0
             if heroid ~= 0 then
                 returnIndex = 1
-                funcFinish = function()
+                funcFinish = AsyncUI.action(function()
                     FavorFrom = nil
                     local dorm =
-                        DormControllerLayer:New(
-                        getRootPos(),
-                        function()
+                        AsyncUI.new(DormControllerLayer, getRootPos(), AsyncUI.action(function()
                             self:onBaseBtnClick()
-                        end,
-                        funcAllFinish
-                    )
+                        end, true, false), funcAllFinish)
                     dorm:JumpToHeroRoom(heroid)
                     return
-                end
+                end, true, false)
             end
         end
     end
@@ -3718,6 +3722,8 @@ function MainScene:onSignEnd()
     --WebSocket.Instance():send({cmd = "CheckReconnect"})--断线重连检测
 
     --CheckReconnect
+
+    end)
 end
 
 function MainScene:checkCondGift()
@@ -3752,7 +3758,7 @@ end
 function MainScene:OnPVPReconnectReq(_data)
     PopTalkBox:ShowContentWc(
         10042,
-        function()
+        AsyncUI.action(function()
             --print 'reconnect';
 
             local data = _data.battledata
@@ -3766,13 +3772,13 @@ function MainScene:OnPVPReconnectReq(_data)
             --{cmd:"start_pvp", isEnemy:false, roomid:room_id, data:p1_msg_data}
             --EventDispatcher.instance():removeEvent(v.ename, v.el)
             EventDispatcher.instance():dispatchEvent("start_pvp", {isEnemy = _isEnemy, roomid = _roomid, data = data, cache_msg = _data.cache_msg})
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             --print 'cancel reconnect';
             WebSocket.Instance():send({cmd = "cancel_reconnect"})
              --取消断线重连
             --cancel_reconnect
-        end
+        end, true, false)
     )
 end
 
@@ -4042,9 +4048,9 @@ function MainScene:Show(_bool)
         DD:EmptyBackBtn()
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onExitClick()
-            end
+            end, true, false)
         )
     else
     end
@@ -4179,10 +4185,10 @@ function MainScene:onExitClick()
     PopTalkBox:ShowContentTex(
         GetUITransTex(10775),
         GetUITransTex(10776),
-        function()
+        AsyncUI.action(function()
             logError("quit game")
             UnityEngine.Application.Quit()
-        end
+        end, true, false)
     )
 end
 
@@ -4247,9 +4253,9 @@ function MainScene:ShowLunbo(txt, times)
     self.tx_lunbo_txt.text = txt
     self.tr_lunbo_txt.localPosition = Vector3(217, 0, 0)
     self.tr_lunbo_txt:DOLocalMoveX(-500, 20):SetLoops(times):OnComplete(
-        function()
+        AsyncUI.action(function()
             self.go_lunbo:SetActive(false)
-        end
+        end, true, false)
     )
 end
 
@@ -4286,11 +4292,11 @@ function MainScene:OnSpineClick()
         te.Complete =
             te.Complete +
             Util.ToSpineEntryDelegate(
-                function(_te)
+                AsyncUI.action(function(_te)
                     -- body
                     self:BackToIdle()
                     te:ClearComplete()
-                end
+                end, true, false)
             )
     end
 end
@@ -4302,6 +4308,7 @@ function MainScene:BackToIdle()
 end
 
 function MainScene:OpenSign(onfinished)
+    return AsyncUI.run(function()
     if GBIns.isMonthSignOpen == false then
         if onfinished ~= nil then
             onfinished()
@@ -4327,41 +4334,38 @@ function MainScene:OpenSign(onfinished)
     end
 
     local sl =
-        NewSignControllerLayer:New(
-        getRootPos(),
-        isNeedPs,
-        function()
+        AsyncUI.new(NewSignControllerLayer, getRootPos(), isNeedPs, AsyncUI.action(function()
             if onfinished ~= nil then
                 onfinished()
             end
-        end,
-        function()
-        end
-    )
+        end, true, false), AsyncUI.action(function()
+        end, true, false))
 
     if t1 > t2 then
         self.CVS3D:DOScaleZ(1, 0):SetDelay(0.5):OnComplete(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     GBIns:mothSign(
-                        function(_obj)
+                        AsyncUI.action(function(_obj)
                             sl:RefeshSign(false)
                             PopRewardBox:ShowPopItems(
                                 _obj,
-                                function()
+                                AsyncUI.action(function()
                                     --enableUICameraBlur(true)
-                                end
+                                end, true, false)
                             )
-                        end,
-                        function()
+                        end, true, false),
+                        AsyncUI.action(function()
                             sl:onBackBtnClick()
                          --失败直接关掉
-                        end
+                        end, true, false)
                     )
-                end
+                end, true, false)
             )
         )
     end
+
+    end)
 end
 
 --刷新头像/头像框/看板娘
@@ -4434,18 +4438,19 @@ end
 
 --右边大按钮
 function MainScene:onPveBtnClick()
+    return AsyncUI.run(function()
     --[[if true then
         NativeCenter.Instance:LoadBilibiliCustomerPage()
         return
     end]]
-    self:Show(false)
-    local funcFinish = function()
+
+    local funcFinish = AsyncUI.action(function()
         self:Show(true)
-    end
-    local funcAllFinish = function()
+    end, true, false)
+    local funcAllFinish = AsyncUI.action(function()
         FavorFrom = nil
         self:Show(true)
-    end
+    end, true, false)
     local returnIndex = 0
     if FavorFrom ~= nil then
         local arr = string.split(FavorFrom, "|")
@@ -4453,18 +4458,14 @@ function MainScene:onPveBtnClick()
             local heroid = tonumber(arr[1]) or 0
             if heroid ~= 0 then
                 returnIndex = 1
-                funcFinish = function()
+                funcFinish = AsyncUI.action(function()
                     FavorFrom = nil
                     local dorm =
-                        DormControllerLayer:New(
-                        getRootPos(),
-                        function()
+                        AsyncUI.new(DormControllerLayer, getRootPos(), AsyncUI.action(function()
                             self:onBaseBtnClick()
-                        end,
-                        funcAllFinish
-                    )
+                        end, true, false), funcAllFinish)
                     dorm:JumpToHeroRoom(heroid)
-                end
+                end, true, false)
             end
         end
     end
@@ -4473,36 +4474,36 @@ function MainScene:onPveBtnClick()
         InfinityFrom = nil
     end
 
-    local pcl = PveControllerLayer:New(getRootPos(), returnIndex, funcFinish, funcAllFinish)
+    local pcl = AsyncUI.new(PveControllerLayer, getRootPos(), returnIndex, funcFinish, funcAllFinish)
+    self:Show(false)
+
+    end)
 end
 
 function MainScene:onDropShopBtnClick()
-    self:Show(false)
+    return AsyncUI.run(function()
+
     local bcl =
-        DropShopControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(DropShopControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
-        end
-    )
+        end, true, false))
+    self:Show(false)
+
+    end)
 end
 
 function MainScene:OnBossClick()
-    self:Show(false)
+    return AsyncUI.run(function()
+
     local bcl =
-        BossBattleControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(BossBattleControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
-        end,
-        nil
-    )
+        end, true, false), nil)
+    self:Show(false)
 
     --[[
     GBIns:getInfo(function (data)
@@ -4520,21 +4521,23 @@ function MainScene:OnBossClick()
     end)
 
     ]]
+
+    end)
 end
 
 function MainScene:OnSpecialCommandClick()
-    SpecialCommandLayer:New(
-        getRootPos(),
-        function()
+    return AsyncUI.run(function()
+    AsyncUI.new(SpecialCommandLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
-        end
-    )
+        end, true, false))
+
+    end)
 end
 
 function MainScene:onBagBtnClick()
+    return AsyncUI.run(function()
     --[[
     -- StoryScene:New(getRootPos() ,"first",function (  )
     --     self:Show(false);
@@ -4547,21 +4550,21 @@ function MainScene:onBagBtnClick()
 
     -- do return end
     ]]
-    self:Show(false)
+
 
     local bcl =
-        BagControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(BagControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
-        end
-    )
+        end, true, false))
+    self:Show(false)
+
+    end)
 end
 
 function MainScene:onEventBtnClick(idx)
+    return AsyncUI.run(function()
     -- if  self.isHaveTuto then
     --     do return; end
     -- end
@@ -4581,252 +4584,237 @@ function MainScene:onEventBtnClick(idx)
     --其他
     local index = bannerE.id
     if index then
-        self:Show(false)
+
         local bcl =
-            EventControllerLayer:New(
-            getRootPos(),
-            index,
-            function()
+            AsyncUI.new(EventControllerLayer, getRootPos(), index, AsyncUI.action(function()
                 self:Show(true)
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:Show(true)
-            end
-        )
+            end, true, false))
+    self:Show(false)
     end
+
+    end)
 end
 
 function MainScene:onUpgradeBtnClick()
-    self.upgradeLayer = UpgradeControllerLayer:New(
-        getRootPos(),
-        function()
+    return AsyncUI.run(function()
+    self.upgradeLayer = AsyncUI.new(UpgradeControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
-        end,
-        nil,
-        function()
+        end, true, false), nil, AsyncUI.action(function()
             self:Show(false)
-        end
-    )
+        end, true, false))
+
+    end)
 end
 
 function MainScene:onGuideBtnClick()
-    self:Show(false)
+    return AsyncUI.run(function()
+
     local gl =
-        GuideControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(GuideControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
-        end
-    )
+        end, true, false))
+    self:Show(false)
+
+    end)
 end
 
 function MainScene:onTeamBtnClick(index)
-    self:Show(false)
+    return AsyncUI.run(function()
+
     local tl =
-        TeamControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(TeamControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
-        end,
-        true
-    )
+        end, true, false), true)
+    self:Show(false)
     if index ~= nil then
         tl:MakeSelect(index)
     end
+
+    end)
 end
 
 function MainScene:onTongganBtnClick()
-    self:Show(false)
+    return AsyncUI.run(function()
+
     self.glLayer =
-        GachaControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(GachaControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
-        end
-    )
+        end, true, false))
+    self:Show(false)
+
+    end)
 end
 
 function MainScene:onBaseBtnClick()
-    self:Show(false)
+    return AsyncUI.run(function()
+
     local dl =
-        BaseControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(BaseControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
             self:checkTotuAfterInit()
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
-        end
-    )
+        end, true, false))
+    self:Show(false)
+
+    end)
 end
 
 function MainScene:onCashBtnClick(type)
+    return AsyncUI.run(function()
     local cl =
-        CashControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(CashControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
-        end
-    )
+        end, true, false))
     self:Show(false)
 
     if type ~= 0 then
         cl:MakeSelect(type)
     end
+
+    end)
 end
 
 function MainScene:onInfoBtnClick()
+    return AsyncUI.run(function()
     local oldFg = self.NowFg
     local cl =
-        InfoControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(InfoControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
             if oldFg ~= self.NowFg then
                 self:OnTalkClick()
             end
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
             if oldFg ~= self.NowFg then
                 self:OnTalkClick()
             end
-        end
-    )
+        end, true, false))
     self.anim_sayBox.gameObject:SetActive(false)
     self:Show(false)
+
+    end)
 end
 
 function MainScene:onEmailBtnClick()
+    return AsyncUI.run(function()
     local cl =
-        EmailControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(EmailControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
-        end
-    )
+        end, true, false))
     self:Show(false)
+
+    end)
 end
 
 function MainScene:onQuestBtnClick()
+    return AsyncUI.run(function()
     local cl =
-        QuestControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(QuestControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
-        end
-    )
+        end, true, false))
     self:Show(false)
+
+    end)
 end
 
 function MainScene:onShopBtnClick()
     --local layer = NewShopControllerLayer
     local layer = ShopControllerLayer
 
-    self:Show(false)
+
     local cl =
-        layer:New(
+        AsyncUI.new(layer,
         getRootPos(),
-        function()
+        AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:Show(true)
-        end
+        end, true, false)
     )
+    self:Show(false)
 end
 
 function MainScene:onRealPvpBtnClick()
-    self:Show(false)
+    return AsyncUI.run(function()
+
     local sl =
-        RealtimePvpController:New(
-        GameObject.Find("CVS").transform,
-        function()
+        AsyncUI.new(RealtimePvpController, GameObject.Find("CVS").transform, AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
-        end,
-        nil,
-        nil
-    )
+        end, true, false), nil, nil)
+    self:Show(false)
     --local npb = NextPvpBox:New()
     --]]
+
+    end)
 end
 
 function MainScene:onFriendBtnClick()
+    return AsyncUI.run(function()
     --PopBox:ShowPopID(20070);
     --do return; end
 
     local sl =
-        FriendControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(FriendControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(false)
-        end
-    )
+        end, true, false))
     --self:Show(false);
+
+    end)
 end
 
 function MainScene:onStoneBtnClick()
+    return AsyncUI.run(function()
     -- EventDispatcher.instance():dispatchEvent("ShowErrorBox", 9017);
     -- PopBox:ShowPopID(20070);
     -- do return; end
 
     local sl =
-        StoneControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(StoneControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(false)
-        end
-    )
+        end, true, false))
+
+    end)
 end
 
 function MainScene:onLvupQuestBtnClick()
+    return AsyncUI.run(function()
+
+    AsyncUI.new(LvUpTaskControllerLayer, getRootPos(), AsyncUI.action(function()
+            self:Show(true)
+        end, true, false), AsyncUI.action(function()
+            self:Show(true)
+        end, true, false))
     self:Show(false)
-    LvUpTaskControllerLayer:New(
-        getRootPos(),
-        function()
-            self:Show(true)
-        end,
-        function()
-            self:Show(true)
-        end
-    )
+
+    end)
 end
 
 function MainScene:onToFaceBookBtnClick()
@@ -4834,6 +4822,7 @@ function MainScene:onToFaceBookBtnClick()
 end
 
 function MainScene:onNoviceBtnClick()
+    return AsyncUI.run(function()
     if NoviceEventControllerLayer.checkActive() then
         local pintuName = "Novice5"
         local openEvent = ActiveConfig:getAllOpenBanner()
@@ -4844,21 +4833,17 @@ function MainScene:onNoviceBtnClick()
             end
         end
 
-        self:Show(false)
-        NoviceEventControllerLayer:New(
-            getRootPos(),
-            function()
+
+        AsyncUI.new(NoviceEventControllerLayer, getRootPos(), AsyncUI.action(function()
                 self:Show(true)
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:Show(true)
-            end,
-            function()
-            end,
-            101,
-            pintuName
-        )
+            end, true, false), AsyncUI.action(function()
+            end, true, false), 101, pintuName)
+    self:Show(false)
     end
+
+    end)
 end
 
 --检查轮播图红点
@@ -5073,60 +5058,60 @@ function MainScene:CheckPvpOpenTime()
 end
 
 function MainScene:onPvpOpenBtnClick()
+    return AsyncUI.run(function()
     if GBIns:getLv() >= SYSLOCK["RTA"] then
-        self:Show(false)
+
         local pcl =
-            PveControllerLayer:New(
-            getRootPos(),
-            0,
-            function()
+            AsyncUI.new(PveControllerLayer, getRootPos(), 0, AsyncUI.action(function()
                 self:Show(true)
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:Show(true)
-            end
-        )
+            end, true, false))
+    self:Show(false)
         pcl:MakeSelectBattleType(2)
         pcl:OnPvpClick()
     else
         PopBox:ShowPopTex(string.format(GetUITransTex(10551), tostring(SYSLOCK["RTA"])))
     end
+
+    end)
 end
 
 function MainScene:onInquiryBtnClick(index, tag)
+    return AsyncUI.run(function()
     -- PopBox:ShowPopID(20070);
     -- do return; end
 
-    self:Show(false)
+
     local dl =
-        InquiryControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(InquiryControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
-        end,
-        tonumber(index)
-    )
+        end, true, false), tonumber(index))
+    self:Show(false)
     -- dl:MakeSelect(tonumber(index));
     if tag ~= nil and tag ~= "" then
         dl:ClickTag(tonumber(tag))
     end
+
+    end)
 end
 
 function MainScene:onFetterBtnClick()
-    self:Show(false)
+    return AsyncUI.run(function()
+
     local dl =
-        FetterControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(FetterControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
-        end
-    )
+        end, true, false))
+    self:Show(false)
+
+    end)
 end
 
+
+AsyncUI.install(MainScene, "Scenes.MainScene", 1, true)
 return MainScene

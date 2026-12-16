@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local ResetControllerLayer = {}
 
 ResetControllerLayer.__index = ResetControllerLayer
@@ -13,9 +14,29 @@ local ShowRewardBox = import(".TwoStageBox.ShowRewardBox")
 local EventDispatcher = import("Common.EventDispatcher")
 local CurControllerLayer = import("ControllerLayer.CurControllerLayer")
 
-function ResetControllerLayer:New(parent, onfinished, onAllfinish, hid, idx, hlist)
+function ResetControllerLayer:New(parent, onfinished, onAllfinish, hid, idx, hlist, onloadcomplete)
     local self = {}
     setmetatable(self, ResetControllerLayer)
+    self.parent = parent
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.hid = hid
+    self.idx = idx
+    self.hlist = hlist
+    self._uiClass = ResetControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.ResetControllerLayer", AsyncUI.pack(parent, onfinished, onAllfinish, hid, idx, hlist), onloadcomplete)
+end
+
+function ResetControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Char/ResetController",
+        "UI/Cover/blankborder"
+    }, oncomplete)
+end
+
+function ResetControllerLayer:afterpreload(parent, onfinished, onAllfinish, hid, idx, hlist)
+
+
 
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
@@ -35,7 +56,7 @@ function ResetControllerLayer:New(parent, onfinished, onAllfinish, hid, idx, hli
     LuaResManager:loadRes(
         "Char",
         "ResetController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -47,44 +68,44 @@ function ResetControllerLayer:New(parent, onfinished, onAllfinish, hid, idx, hli
 
             -- local ld = self.gameObject:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             -- ld:SetOnUpdateDelegate(handler(self, self.onUpdate))
-        end
+        end, true, false)
     )
 
     --标题栏货币
     self.Cur = CurControllerLayer:New(GameObject.Instantiate(DD.Cur),self.transform:Find("title"),
-    function ()
+    AsyncUI.action(function ()
         self.Cur:RefeshTitle()
         self.gameObject:SetActive(true)
-    end,function ()
+    end, true, false),AsyncUI.action(function ()
         self:onBackHomeBtnClick()
-    end,nil,5,function (  )
+    end, true, false),nil,5,AsyncUI.action(function (  )
         self.gameObject:SetActive(false)
-    end)
+    end, true, false))
 
     --返回按钮
     local backBtn =
         Util.FindChild(self.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     Util.FindChild(self.transform, "freeBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:openBox(0)
-        end
+        end, true, false)
     )
 
     Util.FindChild(self.transform, "costBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:openBox(1)
-        end
+        end, true, false)
     )
 
     local costImg = Util.FindChild(self.transform, "costImg"):GetComponent("Image")
@@ -118,6 +139,7 @@ function ResetControllerLayer:New(parent, onfinished, onAllfinish, hid, idx, hli
     self:Show(true)
 
     return self
+
 end
 
 function ResetControllerLayer:refreshMe(hero)
@@ -210,9 +232,9 @@ function ResetControllerLayer:calcReMat()
 
     table.sort(
         self.reMat,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             return a.id < b.id
-        end
+        end, true, false)
     )
 
     self:getFreeReMat()
@@ -282,7 +304,7 @@ function ResetControllerLayer:LoadHeroFg(sid)
     --加载spine
     resMgr:LoadFgHeroSelectAysn(
         fgName,
-        function(go)
+        AsyncUI.action(function(go)
             self.Spine = go.transform
             go:SetActive(true)
             self.Spine:SetParent(self.roleRoot)
@@ -293,7 +315,7 @@ function ResetControllerLayer:LoadHeroFg(sid)
             self.Spine.localScale = Vector3(1, 1, 1) * 0.8
             local a = self.Spine:GetComponent("Image")
             self.Spine:GetComponent("Image").raycastTarget = false
-        end
+        end, true, false)
     )
 end
 
@@ -322,6 +344,7 @@ function ResetControllerLayer:Show(bool)
 end
 
 function ResetControllerLayer:openBox(uiType)
+    return AsyncUI.run(function()
     if not CANCLICK then
         return
     end
@@ -330,27 +353,24 @@ function ResetControllerLayer:openBox(uiType)
     self.doCost = uiType
     if self.rewardBox == nil then
         self.rewardBox =
-            ShowRewardBox:New(
-            function()
+            AsyncUI.new(ShowRewardBox, AsyncUI.action(function()
                 self:confirmReset()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self.canDrag = true
-            end,
-            (uiType == 0 and {self.freeReMat} or {self.reMat})[1],
-            uiType
-        )
+            end, true, false), (uiType == 0 and {self.freeReMat} or {self.reMat})[1], uiType)
     else
         self.rewardBox:Show(true)
         self.rewardBox:refreshMe((uiType == 0 and {self.freeReMat} or {self.reMat})[1], uiType)
     end
+
+    end)
 end
 
 function ResetControllerLayer:confirmReset()
     GBIns:remodelingRole(
         self.hero.hid,
         self.doCost,
-        function(data)
+        AsyncUI.action(function(data)
             local rewards = data.rewards or {}
             if table.length(rewards) > 0 then
                 EventDispatcher.instance():dispatchEvent("ShowRewards", data)
@@ -367,7 +387,7 @@ function ResetControllerLayer:confirmReset()
                     table.remove(self.hlist, k)
                 end
             end
-        end,
+        end, true, false),
         NOP
     )
 end
@@ -486,4 +506,6 @@ function ResetControllerLayer:toNext(num)
     end
 end
 
+
+AsyncUI.install(ResetControllerLayer, "ControllerLayer.ResetControllerLayer", 7, true)
 return ResetControllerLayer

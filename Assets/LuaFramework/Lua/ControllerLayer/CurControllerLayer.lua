@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local CurControllerLayer = {}
 
 CurControllerLayer.__index = CurControllerLayer
@@ -195,6 +196,7 @@ function CurControllerLayer:refreshPhyScroll()
 end
 
 function CurControllerLayer:onPhyGetClick(pp)
+    return AsyncUI.run(function()
     local id = pp.ItemID
     if id == 5001 then
         if self.ExJump ~= nil then
@@ -206,21 +208,19 @@ function CurControllerLayer:onPhyGetClick(pp)
             --local layer = import("ControllerLayer.NewShopControllerLayer")
             local layer = import("ControllerLayer.ShopControllerLayer")
             local si =
-                layer:New(
-                getRootPos(),
-                function()
+                AsyncUI.new(layer, getRootPos(), function()
                     self:onBack()
-                end,
-                function()
+                end, function()
                     self:ReSetInfo()
                     self:onBackHome()
-                end
-            )
+                end)
             si:MakeSelect(2)
         end
     else
         self:Jump(id)
     end
+
+    end)
 end
 
 --设置标题栏
@@ -320,7 +320,7 @@ function CurControllerLayer:OnCurItemClick(_ci)
         end
         self:openTiliInfo()
     elseif _ci.ItemID == 2 or _ci.ItemID == 32 then
-        local tempFunc = function()
+        local tempFunc = AsyncUI.action(function()
             if not self.isInShop then
                 if type(self.ExJump) == "function" then
                     self.ExJump()
@@ -329,23 +329,19 @@ function CurControllerLayer:OnCurItemClick(_ci)
                 local layer = import("ControllerLayer.ShopControllerLayer")
 
                 local si =
-                    layer:New(
-                    getRootPos(),
-                    function()
+                    AsyncUI.new(layer, getRootPos(), function()
                         self:onBack()
-                    end,
-                    function()
+                    end, function()
                         self:ReSetInfo()
                         self:onBackHome()
-                    end
-                )
+                    end)
                 si:MakeSelect(2)
             else
                 if self.toGem then
                     self.toGem()
                 end
             end
-        end
+        end, true, false)
         -- 万能密钥 back
         if exchangeCoreOpen() and _ci.ItemID == 2 and GBIns:getItemCountById(32) > 0 then
             CoreExchange:Show(true, 2)

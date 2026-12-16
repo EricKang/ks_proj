@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local BindSelectControllerLayer = {
 }
 
@@ -9,14 +10,29 @@ local BindActionControllerLayer = import ".BindActionControllerLayer"
 local JPAccountControllerLayer = import("ControllerLayer.TwoStageBox.JPAccountControllerLayer")
 
 
-function BindSelectControllerLayer:New(parentTransform  ,onfinished ) 
+function BindSelectControllerLayer:New(parentTransform, onfinished, onloadcomplete)
+    local self = {}
+    setmetatable(self, BindSelectControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self._uiClass = BindSelectControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.BindAccount.BindSelectControllerLayer", AsyncUI.pack(parentTransform, onfinished), onloadcomplete)
+end
+
+function BindSelectControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/BindSelectAccount/BindSelectControllerLayer"
+    }, oncomplete)
+end
+
+function BindSelectControllerLayer:afterpreload(parentTransform, onfinished)
 
 
-    local self = {}; 
-    setmetatable(self, BindSelectControllerLayer); 
+
+
     self.onfinished = onfinished;
     self.parentTransform = parentTransform
-    LuaResManager:loadRes("BindSelectAccount",'BindSelectControllerLayer'  ,function ( _prefab )
+    LuaResManager:loadRes("BindSelectAccount",'BindSelectControllerLayer'  ,AsyncUI.action(function ( _prefab )
     	local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform
@@ -25,14 +41,14 @@ function BindSelectControllerLayer:New(parentTransform  ,onfinished )
         _go.transform.localPosition = Vector3.zero
         _go.transform.localScale = Vector3.one
 
-    end);
+    end, true, false));
 
     local btn_bind = self.transform:Find("btn_bind"):GetComponent("JButton")
 
-    btn_bind:SetOnClickLuaCallback(function ( )
+    btn_bind:SetOnClickLuaCallback(AsyncUI.action(function ( )
         local _bindplatform = SDKManager.instance():GetDefaultJPSDKPlatForm()
         self:onBindClick(_bindplatform)
-    end)
+    end, true, false))
 
     --JP_ACCOUNTSYSTEM == "GooglePlay"
     local _platform = Util.GetRunningPlatform()
@@ -49,10 +65,10 @@ function BindSelectControllerLayer:New(parentTransform  ,onfinished )
     btn_yj:SetOnClickLuaCallback(handler(self,self.onYJClick))
 
     local btn_sub = self.transform:Find("btn_bind_subchannel"):GetComponent("JButton")
-    btn_sub:SetOnClickLuaCallback(function ()
+    btn_sub:SetOnClickLuaCallback(AsyncUI.action(function ()
         local _bindplatform = SDKManager.instance():GetModuleName()
         self:onBindClick(_bindplatform)
-    end)
+    end, true, false))
 
     if SDKManager.instance():isSubMarketEnable() then
         local _bindplatform = SDKManager.instance():GetModuleName()
@@ -76,21 +92,25 @@ function BindSelectControllerLayer:New(parentTransform  ,onfinished )
     
 
 
-    return self;  
+    return self
+
 end
 
 
 
 function BindSelectControllerLayer:onYJClick()
+    return AsyncUI.run(function()
 
-    JPAccountControllerLayer:New(getRootPos(), function()
+    AsyncUI.new(JPAccountControllerLayer, getRootPos(), AsyncUI.action(function()
         SwitchToScene("LoginScene")
-    end, function()
+    end, true, false), AsyncUI.action(function()
         --self.pwd_input.text = UnityEngine.PlayerPrefs.GetString("password", "");
         EventDispatcher.instance():dispatchEvent("ResetPassword") --修改密码
+    end, true, false))
+
+
+
     end)
-
-
 end
 
 
@@ -99,7 +119,7 @@ function BindSelectControllerLayer:onBindClick(_bindplatform)
 
     
 
-    SDKManager.instance():LoginToPlatform(_bindplatform, function (code,rs)
+    SDKManager.instance():LoginToPlatform(_bindplatform, AsyncUI.action(function (code,rs)
         if code == 0 then
             local json_rs = json.decode(rs)
             print('rs:'..rs)
@@ -111,10 +131,10 @@ function BindSelectControllerLayer:onBindClick(_bindplatform)
 
             if account == _account then
                 PopBox:ShowPopID("20235")
-                return;
+                return
             end
 
-            SDKManager.instance():getAccountBindState(account,function (info)
+            SDKManager.instance():getAccountBindState(account,AsyncUI.action(function (info)
                 
                 --[[
 
@@ -134,8 +154,8 @@ function BindSelectControllerLayer:onBindClick(_bindplatform)
                 else
                         
 
-                    self:Show(false)
-                    BindActionControllerLayer:New({rs = json_rs ,bind = info.obj.bind , account = account } , self.parentTransform , function (rs)
+
+                    AsyncUI.new(BindActionControllerLayer, {rs = json_rs ,bind = info.obj.bind , account = account }, self.parentTransform, AsyncUI.action(function (rs)
                         if rs == 1 then
                             
                             destroy(self.gameObject);
@@ -144,7 +164,8 @@ function BindSelectControllerLayer:onBindClick(_bindplatform)
                             self:Show(true)
                         end
                         
-                    end)
+                    end, true, false))
+    self:Show(false)
                 end
                 print ('info obj bind:'..info.obj.bind)
                 --[[if info.obj.bind == 0 then
@@ -152,13 +173,13 @@ function BindSelectControllerLayer:onBindClick(_bindplatform)
                 else
                     
                 end]]
-            end)
+            end, true, false))
         
         else
             print('sdk login code:'..code)
             print('sdk login msg:'..rs)
         end
-    end)
+    end, true, false))
 
 
 end
@@ -174,4 +195,6 @@ function BindSelectControllerLayer:onCancelClick( )
 end
 
 
+
+AsyncUI.install(BindSelectControllerLayer, "ControllerLayer.BindAccount.BindSelectControllerLayer", 3, true)
 return BindSelectControllerLayer

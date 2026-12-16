@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local TileView = {}
 
 TileView.__index = TileView;
@@ -8,6 +9,7 @@ local GameManager = import "Common.GameManager"
 
 
 function TileView:New(tileLogic,tile_root,isBigMap)
+    return AsyncUI.run(function()
 	-- body
 	local self = {};
     setmetatable(self, TileView);
@@ -77,7 +79,9 @@ function TileView:New(tileLogic,tile_root,isBigMap)
     self:initPosition();
 
 
-    return self;
+    return self
+
+    end)
 end
 
 --set obs
@@ -186,9 +190,9 @@ end
 function TileView:playPrewarningAnim(onhurt, onend)
     local function play()
         coroutine.start(function()
-            coroutine.wait(1)
+            if not AsyncUI.wait(1) then return end
             onhurt()
-            coroutine.wait(1)
+            if not AsyncUI.wait(1) then return end
             onend()
         end, self.transform)
     end
@@ -247,7 +251,7 @@ function TileView:setBuffPosition(g,g2)
 end
 function TileView:delayDestroy(g, time)
 	coroutine.start(function()
-		coroutine.wait(time)
+		if not AsyncUI.wait(time) then return end
 		if g then
 			destroy(g)
 		end
@@ -669,7 +673,7 @@ function TileView:lightMe()
 end
 
 function TileView:getPosition()
-	return self.gameObject.transform.position;
+	return self.gameObject.transform.position
 end
 
-return TileView;
+return TileView

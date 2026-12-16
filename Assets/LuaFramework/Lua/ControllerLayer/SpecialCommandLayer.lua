@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local SpecialCommandLayer = {}
 
 SpecialCommandLayer.__index = SpecialCommandLayer
@@ -13,9 +14,27 @@ local SpecialCmdItem = import(".SpecialCommand.SpecialCmdItem")
 local PurchaseConfig = import("Config.PurchaseConfig")
 local SkinConfig = import("Config.SkinConfig")
 
-function SpecialCommandLayer:New(parentTransform, onfinished, onAllfinish, defaultIndex)
+function SpecialCommandLayer:New(parentTransform, onfinished, onAllfinish, defaultIndex, onloadcomplete)
     local self = {}
     setmetatable(self, SpecialCommandLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.defaultIndex = defaultIndex
+    self._uiClass = SpecialCommandLayer
+    return AsyncUI.begin(self, "ControllerLayer.SpecialCommandLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish, defaultIndex), onloadcomplete)
+end
+
+function SpecialCommandLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Inquiry/SpecialCommand"
+    }, oncomplete)
+end
+
+function SpecialCommandLayer:afterpreload(parentTransform, onfinished, onAllfinish, defaultIndex)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
     if defaultIndex == nil then
@@ -25,7 +44,7 @@ function SpecialCommandLayer:New(parentTransform, onfinished, onAllfinish, defau
     LuaResManager:loadRes(
         "Inquiry",
         "SpecialCommand",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -35,22 +54,22 @@ function SpecialCommandLayer:New(parentTransform, onfinished, onAllfinish, defau
             _go.transform.localScale = Vector3.one
             local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
-        end
+        end, true, false)
     )
 
     --返回
     local backBtn =
         Util.FindChild(self.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
 
     --rule
     Util.FindChild(self.transform, "ruleBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRuleBtnClick()
-        end
+        end, true, false)
     )
 
 
@@ -72,9 +91,9 @@ function SpecialCommandLayer:New(parentTransform, onfinished, onAllfinish, defau
     local tag1 = MenuTagItem:SetItem(self.rewardBtn.gameObject)
     table.insert(self.MenuTags, tag1)
     self.rewardBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(1)
-        end
+        end, true, false)
     )
     self.slider=self.transform:Find("Rewards/Scroll View/Viewport/Slider"):GetComponent("Slider");
     self.rect_slider= self.slider:GetComponent("RectTransform");
@@ -88,9 +107,9 @@ function SpecialCommandLayer:New(parentTransform, onfinished, onAllfinish, defau
 
     self.gainAllBtn2 = self.transform:Find("Rewards/btnGetAll")
     self.gainAllBtn2:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onGainAllRewardBtnClick()
-        end
+        end, true, false)
     )
     self.redPoint_reward=self.transform:Find("btns/Mask/List/Btn1/redpoint").gameObject
 
@@ -105,15 +124,15 @@ function SpecialCommandLayer:New(parentTransform, onfinished, onAllfinish, defau
     local tag2 = MenuTagItem:SetItem(self.questBtn.gameObject)
     table.insert(self.MenuTags, tag2)
     self.questBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(2)
-        end
+        end, true, false)
     )
     self.gainAllBtn = self.transform:Find("Quest/btnGetAll")
     self.gainAllBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onGainAllBtnClick()
-        end
+        end, true, false)
     )
     self.redPoint_quest=self.transform:Find("btns/Mask/List/Btn2/redpoint").gameObject
 
@@ -124,9 +143,9 @@ function SpecialCommandLayer:New(parentTransform, onfinished, onAllfinish, defau
     --是否购买了这个通行证
     self.go_BuyBtn=self.transform:Find("Rewards/buyBtn").gameObject;
     self.go_BuyBtn.transform:Find("btn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnBuyClick();
-        end
+        end, true, false)
     )
     self.buyMoney=self.transform:Find("Rewards/buyBtn/btn/money"):GetComponent("Text");
     
@@ -145,6 +164,7 @@ function SpecialCommandLayer:New(parentTransform, onfinished, onAllfinish, defau
     self:MakeSelect(defaultIndex)
 
     return self
+
 end
 
 
@@ -158,13 +178,13 @@ function SpecialCommandLayer:OnBuyClick()
     
 
 
-    PopTalkBox:ShowContentTex("","是否购买特殊指令",function (  )
+    PopTalkBox:ShowContentTex("","是否购买特殊指令",AsyncUI.action(function (  )
         GBIns:buyRMBItem(
             self.stockId,
-            function()
-            end
+            AsyncUI.action(function()
+            end, true, false)
         )
-    end)
+    end, true, false))
 
 
 end
@@ -209,9 +229,9 @@ function SpecialCommandLayer:PlayPs()
     self.get_ps:SetActive(true);
     self.transform:DOScaleZ(1, 0):SetDelay(1):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.get_ps:SetActive(false);
-            end
+            end, true, false)
         )
     )
 end
@@ -234,7 +254,7 @@ function SpecialCommandLayer:onGainAllBtnClick()
 
     GBIns:completeAllQuest(
         21,
-        function(obj)
+        AsyncUI.action(function(obj)
             self:RefeshQuest()
 
             --播放特效
@@ -243,12 +263,12 @@ function SpecialCommandLayer:onGainAllBtnClick()
 
             PopRewardBox:ShowPopItems(
                 obj,
-                function()
-                end
+                AsyncUI.action(function()
+                end, true, false)
             )
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
 end
 --点击一键领取奖励
@@ -267,11 +287,11 @@ function SpecialCommandLayer:onGainAllRewardBtnClick()
 end
 
 function SpecialCommandLayer:GetReward(rew_id,idx)
-    GBIns:getProgressRewards(rew_id,idx,function (  )
+    GBIns:getProgressRewards(rew_id,idx,AsyncUI.action(function (  )
         self:RefeshRewards()
-    end , function (  )
+    end, true, false) , AsyncUI.action(function (  )
         
-    end )
+    end, true, false) )
 end
 
 function SpecialCommandLayer:Init()
@@ -313,13 +333,13 @@ function SpecialCommandLayer:Init()
         go.transform:SetParent(self.go_rewardItem.transform.parent);
         go.transform.localScale=Vector3(1,1,1)
         go.transform.localPosition=Vector3(0,0,0)
-        local sci=SpecialCmdItem:New(go.transform,huodong.rewards[i],function ( rew_id )
+        local sci=SpecialCmdItem:New(go.transform,huodong.rewards[i],AsyncUI.action(function ( rew_id )
             --点击领取
             self:GetReward(rew_id,1)
-        end,function (rew_id  )
+        end, true, false),AsyncUI.action(function (rew_id  )
             --点击领取
             self:GetReward(rew_id,2)
-        end);
+        end, true, false));
         table.insert( self.rewardItems,sci)
     end
 
@@ -334,10 +354,10 @@ function SpecialCommandLayer:Init()
         _go.transform:SetParent(self.go_questItem.transform.parent)
         _go.transform.localPosition = Vector3(0, 0, 0)
         _go.transform.localScale = Vector3(1, 1, 1)
-        local questItem = QuestItem:New(_go, handler(self,function (  )
+        local questItem = QuestItem:New(_go, handler(self,AsyncUI.action(function (  )
             self:PlayPs()
             self:RefeshQuest();
-        end))
+        end, true, false)))
         
         questItem:SetItem(gbQuest, cfg)
         table.insert(self.questItems, questItem)
@@ -405,8 +425,8 @@ function SpecialCommandLayer:getQuestList()
 
     table.sort(
         list,
-        function(a, b)
-            local getPriority = function(state)
+        AsyncUI.action(function(a, b)
+            local getPriority = AsyncUI.action(function(state)
                 if state == 0 then
                     return 1
                 elseif state == 1 then
@@ -414,12 +434,12 @@ function SpecialCommandLayer:getQuestList()
                 else
                     return 2
                 end
-            end
+            end, true, false)
 
             local aPrio = getPriority(a.gbQuest.state)
             local bPrio = getPriority(b.gbQuest.state)
             return aPrio < bPrio
-        end
+        end, true, false)
     )
 
     return list
@@ -494,9 +514,9 @@ function SpecialCommandLayer:Show(bool)
 
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
         
         self:loadSkin(ActiveConfig.specialCommander.skinStr)
@@ -547,4 +567,6 @@ end
 
 
 
+
+AsyncUI.install(SpecialCommandLayer, "ControllerLayer.SpecialCommandLayer", 5, true)
 return SpecialCommandLayer

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local FetterControllerLayer = {
 
 }
@@ -12,14 +13,31 @@ local GuideFetterItem = import("ControllerLayer.Guide.GuideFetterItem")
 local RuleBoxLayer = import (".TwoStageBox.RuleBoxLayer");
 local Relation2Config = import("Config.Relation2Config")
 
-function FetterControllerLayer:New(parentTransform  ,onfinished, onAllfinish) 
-    local self = {}; 
-    setmetatable(self, FetterControllerLayer); 
+function FetterControllerLayer:New(parentTransform, onfinished, onAllfinish, onloadcomplete)
+    local self = {}
+    setmetatable(self, FetterControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self._uiClass = FetterControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.FetterControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish), onloadcomplete)
+end
+
+function FetterControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Fetter/FetterController"
+    }, oncomplete)
+end
+
+function FetterControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish)
+
+
     self.onfinished = onfinished;
     self.onAllfinish = onAllfinish;
 
 
-    LuaResManager:loadRes("Fetter",'FetterController'  ,function ( _prefab )
+    LuaResManager:loadRes("Fetter",'FetterController'  ,AsyncUI.action(function ( _prefab )
     	local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform;
@@ -27,21 +45,21 @@ function FetterControllerLayer:New(parentTransform  ,onfinished, onAllfinish)
         _go.transform:SetParent(parentTransform);
         _go.transform.localPosition = Vector3.zero
         _go.transform.localScale = Vector3.one
-    end);
+    end, true, false));
 
     --返回
-    local backBtn = Util.FindChild(self.transform,"backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    local backBtn = Util.FindChild(self.transform,"backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onBackBtnClick()
-    end);
-    local backHomeBtn = Util.FindChild(self.transform,"backHome"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    end, true, false));
+    local backHomeBtn = Util.FindChild(self.transform,"backHome"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onBackHomeBtnClick()
-    end);
+    end, true, false));
 
     --系统规则
     self.RuleBtn = Util.FindChild(self.gameObject.transform,"RuleBtn"):GetComponent("JButton")
-    self.RuleBtn:SetOnClickLuaCallback(function ()
+    self.RuleBtn:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onRuleBtnClick()
-    end);
+    end, true, false));
 
     --羁绊
 
@@ -63,12 +81,12 @@ function FetterControllerLayer:New(parentTransform  ,onfinished, onAllfinish)
     --按钮
     self.fetterBtn = self.transform:Find("Type").gameObject
     -- self.fetterBtn:SetActive(false)
-    local btn_fetter=self.transform:Find("Type/fetterbtn"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    local btn_fetter=self.transform:Find("Type/fetterbtn"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:ShowFetter();
-    end);
-    local btn_power=self.transform:Find("Type/powerbtn"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    end, true, false));
+    local btn_power=self.transform:Find("Type/powerbtn"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:ShowPower();
-    end);
+    end, true, false));
     self.btn_fetter_go1=self.transform:Find("Type/fetterbtn/select").gameObject;
     self.btn_fetter_go2=self.transform:Find("Type/fetterbtn/not").gameObject;
     self.btn_power_go1=self.transform:Find("Type/powerbtn/select").gameObject;
@@ -79,7 +97,8 @@ function FetterControllerLayer:New(parentTransform  ,onfinished, onAllfinish)
 
     self:Show(true);
 
-    return self;  
+    return self
+
 end
 
 --显示系统规则
@@ -104,7 +123,7 @@ function FetterControllerLayer:InitPower()
         self.coroutine= nil
     end
     self.continue=coroutine.start(
-        function()
+        AsyncUI.action(function()
             local cfgs = Relation2Config.instance():getConfigs()
             for k, v in pairs(cfgs) do
                 local itemk = v.id
@@ -121,12 +140,12 @@ function FetterControllerLayer:InitPower()
                         local fi= PowerFetterItem:New(_go);
                         fi:SetItem(itemk);
                         table.insert(self.poweritems , fi);
-                        coroutine.wait(0.01)
+                        if not AsyncUI.wait(0.01) then return end
                     end
                 end
             end
 
-        end, self.transform
+        end, true, false), self.transform
     )
 
 end
@@ -148,18 +167,18 @@ function FetterControllerLayer:InitFetter()
         
     end
 
-    local fetterUnlock = function(rjo)
+    local fetterUnlock = AsyncUI.action(function(rjo)
         local fetter = GBIns:getShiliWithId(rjo.id)
         if fetter then
             return true
         end
         return false
-    end
+    end, true, false)
    -- self:SortList(FetterList)
     
     table.sort(
         FetterList,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             local ta=0;
             if GBIns:CheckShiliReward(a.id) then
                 ta=1;
@@ -184,7 +203,7 @@ function FetterControllerLayer:InitFetter()
             else
                 return ta > tb
             end
-        end
+        end, true, false)
     )
 
 
@@ -209,7 +228,7 @@ function FetterControllerLayer:InitFetter()
 
 
     self.continue2=coroutine.start(
-        function()
+        AsyncUI.action(function()
             
             for k, v in pairs(FetterList) do
                 --local itemk = v.id
@@ -224,25 +243,25 @@ function FetterControllerLayer:InitFetter()
                         _go.transform.localPosition = Vector3( 0, 0, 0);
                         _go.transform.localScale = Vector3( 1, 1, 1);
                         table.insert(self.go_fetterlist,_go)
-                        local fi= GuideFetterItem:SetItem(_go,v, function(_pi)
+                        local fi= GuideFetterItem:SetItem(_go,v, AsyncUI.action(function(_pi)
                             --[[for k, v in pairs(self.fetteritems) do
                                 v:refreshNum()
                             end--]]
                             self:OnFetterItemCkick(_pi)
-                        end,function ()
+                        end, true, false),AsyncUI.action(function ()
                            self:ClearItem()
                            self:InitFetter()      
                            --self.continue2 = nil
-                        end);
+                        end, true, false));
                         --fi:SetItem(itemk);
                         --fi:RefeshItem();
                         table.insert(self.fetteritems , fi);
-                        coroutine.wait(0.01)
+                        if not AsyncUI.wait(0.01) then return end
                     --end
                 end
             end
 
-        end, self.transform
+        end, true, false), self.transform
     )
 
 
@@ -357,9 +376,9 @@ function FetterControllerLayer:Show(bool)
 
     if bool then
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:onBackBtnClick()
-        end);
+        end, true, false));
     else
         --删除一个返回键
         DD:DelOneBackBtn()
@@ -390,4 +409,6 @@ function FetterControllerLayer:ClearGC()
 
 end
 
+
+AsyncUI.install(FetterControllerLayer, "ControllerLayer.FetterControllerLayer", 4, true)
 return FetterControllerLayer

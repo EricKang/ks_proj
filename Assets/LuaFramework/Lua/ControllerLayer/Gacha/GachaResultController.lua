@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local GachaResultController = {}
 
 GachaResultController.__index = GachaResultController
@@ -10,16 +11,33 @@ local ItemDic = require "Config.ItemDic"
 local RoleCvJoDic = require "Config.RoleCvConfig"
 local ShareBoxLayer = import("..TwoStageBox.ShareBoxLayer")
 
-function GachaResultController:New(parentTransform, onfinished, onSkipClick)
+function GachaResultController:New(parentTransform, onfinished, onSkipClick, onloadcomplete)
     local self = {}
     setmetatable(self, GachaResultController)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onSkipClick = onSkipClick
+    self._uiClass = GachaResultController
+    return AsyncUI.begin(self, "ControllerLayer.Gacha.GachaResultController", AsyncUI.pack(parentTransform, onfinished, onSkipClick), onloadcomplete)
+end
+
+function GachaResultController:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Gacha/GachaResultController"
+    }, oncomplete)
+end
+
+function GachaResultController:afterpreload(parentTransform, onfinished, onSkipClick)
+
+
     self.onfinished = onfinished
     self.onSkipClick = onSkipClick
 
     LuaResManager:loadRes(
         "Gacha",
         "GachaResultController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -30,24 +48,24 @@ function GachaResultController:New(parentTransform, onfinished, onSkipClick)
 
             local ld = self.gameObject:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
-        end
+        end, true, false)
     )
 
     self.anim = self.transform:GetComponent("Animator")
 
     self.nextBtn = self.transform:Find("bg")
     self.nextBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             --self:OnClose()
             self:GoToEnd()
-        end
+        end, true, false)
     )
 
     self.skipBtn = self.transform:Find("skipBtn")
     self.skipBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnSkipClick()
-        end
+        end, true, false)
     )
 
     self.go_bg1 = self.transform:Find("bg1").gameObject
@@ -99,9 +117,9 @@ function GachaResultController:New(parentTransform, onfinished, onSkipClick)
 
     self.getBtn = self.transform:Find("HeroBase/suipian/out/btn"):GetComponent("JButton")
     self.getBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             -- self:OnGetClick()
-        end
+        end, true, false)
     )
     self.tex_get_num = self.transform:Find("HeroBase/suipian/out/num"):GetComponent("Text")
 
@@ -140,9 +158,9 @@ function GachaResultController:New(parentTransform, onfinished, onSkipClick)
 
     local shareBtn = self.transform:Find("shareBtn")
     shareBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
-            ShareBoxLayer:New(getRootPos())
-        end
+        AsyncUI.action(function()
+            AsyncUI.new(ShareBoxLayer, getRootPos())
+        end, true, false)
     )
     shareBtn.gameObject:SetActive(isBiliBiliChannel())
     shareBtn.gameObject:SetActive(false)
@@ -155,12 +173,13 @@ function GachaResultController:New(parentTransform, onfinished, onSkipClick)
 
     --返回键注册
     DD:AddBackBtn(
-        function()
+        AsyncUI.action(function()
             self:OnClose()
-        end
+        end, true, false)
     )
 
     return self
+
 end
 
 --强制结束
@@ -199,9 +218,9 @@ function GachaResultController:ForceToEnd(time)
     self.tw_end =
         self.transform:DOScaleZ(1, time):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.isend = true
-            end
+            end, true, false)
         )
     )
 end
@@ -301,9 +320,9 @@ function GachaResultController:ShowHero()
         self.anim:Update(0)
         DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.anim.enabled = true
-                end
+                end, true, false)
             )
         ):Play()
     else
@@ -312,7 +331,7 @@ function GachaResultController:ShowHero()
         self.tw_danim =
             self.transform:DOScaleZ(1, 0.2):OnComplete(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.Spine.gameObject:SetActive(true)
                     local cvStr = hJo.id .. "_get"
                     local cvGetCfg = self.RoleCvJoDic:getCfgWithId(cvStr)
@@ -327,12 +346,12 @@ function GachaResultController:ShowHero()
                     self.anim:Update(0)
                     DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                         funcToTweenAction(
-                            function()
+                            AsyncUI.action(function()
                                 self.anim.enabled = true
-                            end
+                            end, true, false)
                         )
                     ):Play()
-                end
+                end, true, false)
             )
         )
     end
@@ -400,9 +419,9 @@ function GachaResultController:PlayPs(Gr)
             self.anim:Update(0)
             DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                 funcToTweenAction(
-                    function()
+                    AsyncUI.action(function()
                         self.anim.enabled = true
-                    end
+                    end, true, false)
                 )
             ):Play()
 
@@ -416,22 +435,22 @@ function GachaResultController:PlayPs(Gr)
             self.tw =
                 self.transform:DOScaleZ(1, 0):OnComplete(
                 funcToTweenAction(
-                    function()
+                    AsyncUI.action(function()
                         self.go_dress:SetActive(true)
                         self.anim:SetInteger("state", 2)
                         self.anim.enabled = false
                         self.anim:Update(0)
                         DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                             funcToTweenAction(
-                                function()
+                                AsyncUI.action(function()
                                     self.anim.enabled = true
-                                end
+                                end, true, false)
                             )
                         ):Play()
 
                         --强行停止
                         self:ForceToEnd(2)
-                    end
+                    end, true, false)
                 )
             )
         end
@@ -497,14 +516,14 @@ function GachaResultController:PlayPs(Gr)
             self.tw_danim2 =
                 self.transform:DOScaleZ(1, 2):OnComplete(
                 funcToTweenAction(
-                    function()
+                    AsyncUI.action(function()
                         --self.go_before:SetActive(false);
 
                         --强行停止
                         self:ForceToEnd(2)
 
                         self:ShowHero()
-                    end
+                    end, true, false)
                 )
             )
         else
@@ -515,9 +534,9 @@ function GachaResultController:PlayPs(Gr)
             self.anim:Update(0)
             DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                 funcToTweenAction(
-                    function()
+                    AsyncUI.action(function()
                         self.anim.enabled = true
-                    end
+                    end, true, false)
                 )
             ):Play()
 
@@ -629,4 +648,6 @@ function GachaResultController:onDestroy()
     end
 end
 
+
+AsyncUI.install(GachaResultController, "ControllerLayer.Gacha.GachaResultController", 4, true)
 return GachaResultController

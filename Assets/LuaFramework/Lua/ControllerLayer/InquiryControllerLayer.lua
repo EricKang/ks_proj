@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local InquiryControllerLayer = {}
 
 InquiryControllerLayer.__index = InquiryControllerLayer
@@ -26,9 +27,27 @@ local InquiryEventDropInfo = import("ControllerLayer.TwoStageBox.InquiryEventDro
 local InquiryEventDropDress = import("ControllerLayer.TwoStageBox.InquiryEventDropDress")
 local DressJoConfig = require "Config.DressConfig"
 local ItemDic = import("Config.ItemDic")
-function InquiryControllerLayer:New(parentTransform, onfinished, onAllfinish, defaultIndex)
+function InquiryControllerLayer:New(parentTransform, onfinished, onAllfinish, defaultIndex, onloadcomplete)
     local self = {}
     setmetatable(self, InquiryControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.defaultIndex = defaultIndex
+    self._uiClass = InquiryControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.InquiryControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish, defaultIndex), onloadcomplete)
+end
+
+function InquiryControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Inquiry/InquiryController"
+    }, oncomplete)
+end
+
+function InquiryControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish, defaultIndex)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
     if defaultIndex == nil then
@@ -40,7 +59,7 @@ function InquiryControllerLayer:New(parentTransform, onfinished, onAllfinish, de
     LuaResManager:loadRes(
         "Inquiry",
         "InquiryController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -50,21 +69,21 @@ function InquiryControllerLayer:New(parentTransform, onfinished, onAllfinish, de
             _go.transform.localScale = Vector3.one
             local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
-        end
+        end, true, false)
     )
 
     --返回
     local backBtn =
         Util.FindChild(self.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     --二级页面
@@ -75,9 +94,9 @@ function InquiryControllerLayer:New(parentTransform, onfinished, onAllfinish, de
     --规则
     local ruleBtn = self.transform:Find("title/RuleBtn"):GetComponent("JButton")
     ruleBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRuleBtnClick()
-        end
+        end, true, false)
     )
 
     --选中箭头
@@ -114,9 +133,9 @@ function InquiryControllerLayer:New(parentTransform, onfinished, onAllfinish, de
     local tag1 = MenuTagItem:SetItem(self.DiaochaBtn.gameObject)
     table.insert(self.MenuTags, tag1)
     self.DiaochaBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(1)
-        end
+        end, true, false)
     )
 
     --创建3个
@@ -141,10 +160,10 @@ function InquiryControllerLayer:New(parentTransform, onfinished, onAllfinish, de
     --掉落加成详情
     local infoBtn =
         self.tr_main:Find("Team/buffBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             --InquiryEventDropInfo:New()
-            InquiryEventDropDress:New()
-        end
+            AsyncUI.new(InquiryEventDropDress)
+        end, true, false)
     )
 
     
@@ -158,9 +177,9 @@ function InquiryControllerLayer:New(parentTransform, onfinished, onAllfinish, de
     local tag2 = MenuTagItem:SetItem(self.JimiBtn.gameObject)
     table.insert(self.MenuTags, tag2)
     self.JimiBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(2)
-        end
+        end, true, false)
     )
 
     --调查任务
@@ -171,15 +190,15 @@ function InquiryControllerLayer:New(parentTransform, onfinished, onAllfinish, de
     local tag3 = MenuTagItem:SetItem(self.questBtn.gameObject)
     table.insert(self.MenuTags, tag3)
     self.questBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(3)
-        end
+        end, true, false)
     )
     self.gainAllBtn = self.tr_main:Find("Quest/btnGetAll")
     self.gainAllBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onGainAllBtnClick()
-        end
+        end, true, false)
     )
 
     --调查补给
@@ -190,9 +209,9 @@ function InquiryControllerLayer:New(parentTransform, onfinished, onAllfinish, de
     local tag4 = MenuTagItem:SetItem(self.ShopBtn.gameObject)
     table.insert(self.MenuTags, tag4)
     self.ShopBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(4)
-        end
+        end, true, false)
     )
     self.shopid = 0
 
@@ -203,9 +222,9 @@ function InquiryControllerLayer:New(parentTransform, onfinished, onAllfinish, de
     --编队
     local teamBtn =
         self.tr_main:Find("Team/teamBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnTeamClick()
-        end
+        end, true, false)
     )
 
     self.team = {}
@@ -223,16 +242,16 @@ function InquiryControllerLayer:New(parentTransform, onfinished, onAllfinish, de
     --开始战斗
     self.startBtn = self.tr_main:Find("ReadyGo/BtnStart")
     self.startBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onStartBtnClick()
-        end
+        end, true, false)
     )
     self.cost = self.tr_main:Find("ReadyGo/cost"):GetComponent("Text")
     
     --重复战斗
     self.repeatBtn = self.tr_main:Find("ReadyGo/BtnRepeat")
     self.repeatBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             --[[
             if GBIns:IsStageDone(110) then
                 PopBox:ShowPopTex(string.format(GetUITransTex(10744), "1-10"))
@@ -255,9 +274,9 @@ function InquiryControllerLayer:New(parentTransform, onfinished, onAllfinish, de
                 return
             end
         
-            RepeatBattleBox:New(self.selectStageId,1)
+            AsyncUI.new(RepeatBattleBox, self.selectStageId, 1)
             
-        end
+        end, true, false)
     )
     self.LockRepeat1=self.tr_main:Find("ReadyGo/BtnRepeat/lock");
     self.LockRepeat2=self.tr_main:Find("ReadyGo/RepeatLock");
@@ -294,6 +313,7 @@ function InquiryControllerLayer:New(parentTransform, onfinished, onAllfinish, de
     self:MakeSelect(defaultIndex)
 
     return self
+
 end
 
 function InquiryControllerLayer:onRuleBtnClick()
@@ -454,16 +474,16 @@ function InquiryControllerLayer:onGainAllBtnClick()
 
     GBIns:completeAllQuest(
         13,
-        function(obj)
+        AsyncUI.action(function(obj)
             self:RefeshDangan()
             PopRewardBox:ShowPopItems(
                 obj,
-                function()
-                end
+                AsyncUI.action(function()
+                end, true, false)
             )
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
 end
 
@@ -490,15 +510,15 @@ function InquiryControllerLayer:onStartBtnClick()
         GBIns:startBattle(
             GBIns.cur_team,
             self.selectStageId,
-            function(data)
+            AsyncUI.action(function(data)
                 -- body
                 BattleSceneFrom = "inquiry" .. "|" .. self.selectedIndex .. "|" .. self.selectedTag
                 BattleData.pms = data
                 SwitchToScene("BattleScene") --跳转到战斗场景
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 -- body
-            end
+            end, true, false)
             ,0
         )
     end
@@ -569,18 +589,18 @@ function InquiryControllerLayer:InitInquiry()
         CurControllerLayer:New(
         GameObject.Instantiate(DD.Cur),
         self.transform:Find("title"),
-        function()
+        AsyncUI.action(function()
             self.Cur:RefeshTitle()
             self.gameObject:SetActive(true)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
+        end, true, false),
         show_items,
         5,
-        function()
+        AsyncUI.action(function()
             self.gameObject:SetActive(false)
-        end
+        end, true, false)
     )
     self.Cur:setScale(Vector3(0.9, 0.9, 1))
     -- self.Cur:ShowAddBtn(false)
@@ -608,9 +628,9 @@ function InquiryControllerLayer:InitInquiry()
             _go,
             handler(self, self.ClearAllSelect),
             idx,
-            function(index)
+            AsyncUI.action(function(index)
                 self.selectedTag = index
-            end
+            end, true, false)
         )
         inquiryItem:SetItem(name, zoneStart)
         table.insert(self.inquiryItems, inquiryItem)
@@ -619,9 +639,9 @@ function InquiryControllerLayer:InitInquiry()
 
         table.sort(
             stages,
-            function(a, b)
+            AsyncUI.action(function(a, b)
                 return a.id < b.id
-            end
+            end, true, false)
         )
 
         for j, stage in ipairs(stages) do
@@ -708,14 +728,14 @@ function InquiryControllerLayer:InitInquiry()
 
     table.sort(
         shop,
-        function(a, b)
+        AsyncUI.action(function(a, b)
 
             if a.sort == b.sort then
                 return a.id < b.id
             else
                 return a.sort > b.sort
             end
-        end
+        end, true, false)
     )
 
 
@@ -766,8 +786,8 @@ function InquiryControllerLayer:getQuestList()
 
     table.sort(
         list,
-        function(a, b)
-            local getPriority = function(state)
+        AsyncUI.action(function(a, b)
+            local getPriority = AsyncUI.action(function(state)
                 if state == 0 then
                     return 1
                 elseif state == 1 then
@@ -775,12 +795,12 @@ function InquiryControllerLayer:getQuestList()
                 else
                     return 2
                 end
-            end
+            end, true, false)
 
             local aPrio = getPriority(a.gbQuest.state)
             local bPrio = getPriority(b.gbQuest.state)
             return aPrio < bPrio
-        end
+        end, true, false)
     )
 
     return list
@@ -851,6 +871,7 @@ end
 
 --刷新队伍
 function InquiryControllerLayer:OnTeamClick()
+    return AsyncUI.run(function()
     -- LG.TeamController.Instance:SetLuaFunction(
     --     function()
     --
@@ -858,22 +879,20 @@ function InquiryControllerLayer:OnTeamClick()
     --     end
     -- )
     -- LG.TeamController.Instance:Show(true, 3)
-    self:Show(false)
+
     DD.isFromEvent=true;--是否是从调查活动进来的
-    TeamControllerLayer:New(
-        getRootPos(),
-        function()
+    AsyncUI.new(TeamControllerLayer, getRootPos(), AsyncUI.action(function()
             DD.isFromEvent=false;--是否是从调查活动进来的
             self:Show(true)
             -- LG.GB.PveFrom = 99
             self:RefeshTeam()
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             DD.isFromEvent=false;--是否是从调查活动进来的
             self:onBackHomeBtnClick()
-        end,
-        true
-    )
+        end, true, false), true)
+    self:Show(false)
+
+    end)
 end
 
 --刷新队伍
@@ -917,9 +936,9 @@ function InquiryControllerLayer:Show(bool)
     if bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -965,7 +984,7 @@ function InquiryControllerLayer:LoadHeroFg(sid)
     --加载spine
     resMgr:LoadFgHeroSelectAysn(
         fgName,
-        function(go)
+        AsyncUI.action(function(go)
             self.Spine = go
             self.Spine:SetActive(true)
             self.Spine.transform:SetParent(self.roleRoot)
@@ -976,7 +995,7 @@ function InquiryControllerLayer:LoadHeroFg(sid)
             self.Spine.transform.localScale = Vector3(1, 1, 1) * 0.8
             local a = self.Spine:GetComponent("Image")
             self.Spine:GetComponent("Image").raycastTarget = false
-        end
+        end, true, false)
     )
 end
 
@@ -997,4 +1016,6 @@ function InquiryControllerLayer:UnLoadHeroFg(sid)
     self.Spine = nil
 end
 
+
+AsyncUI.install(InquiryControllerLayer, "ControllerLayer.InquiryControllerLayer", 5, true)
 return InquiryControllerLayer

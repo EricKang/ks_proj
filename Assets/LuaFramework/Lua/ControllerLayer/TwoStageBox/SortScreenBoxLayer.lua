@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local SortScreenBoxLayer = {
 }
 
@@ -10,14 +11,30 @@ local ScreenListLayer= import (".SortScreen.ScreenListLayer");
 local UIDropDownLayer = import (".SortScreen.UIDropDownLayer");
 -- local BagItem = import (".Bag.BagItem");
 
-function SortScreenBoxLayer:New(_ShowType, parentTransform, onfinished) 
-    local self = {}; 
-    setmetatable(self, SortScreenBoxLayer); 
+function SortScreenBoxLayer:New(_ShowType, parentTransform, onfinished, onloadcomplete)
+    local self = {}
+    setmetatable(self, SortScreenBoxLayer)
+    self._ShowType = _ShowType
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self._uiClass = SortScreenBoxLayer
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.SortScreenBoxLayer", AsyncUI.pack(_ShowType, parentTransform, onfinished), onloadcomplete)
+end
+
+function SortScreenBoxLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/SortScreenBox"
+    }, oncomplete)
+end
+
+function SortScreenBoxLayer:afterpreload(_ShowType, parentTransform, onfinished)
+
+
     self.onfinished = onfinished;
 
     self.ShowType = _ShowType
 
-    LuaResManager:loadRes("TwoStage",'SortScreenBox'  ,function ( _prefab )
+    LuaResManager:loadRes("TwoStage",'SortScreenBox'  ,AsyncUI.action(function ( _prefab )
     	local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform;
@@ -25,14 +42,14 @@ function SortScreenBoxLayer:New(_ShowType, parentTransform, onfinished)
         _go.transform.localPosition = Vector3.zero
         _go.transform.localScale = Vector3.one
         _go.transform.localPosition = Vector3(0,0,0)
-    end);
+    end, true, false));
     
-    local confirmBtn = Util.FindChild(self.gameObject.transform,"confirmBtn"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    local confirmBtn = Util.FindChild(self.gameObject.transform,"confirmBtn"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onConfirmBtnClick()
-    end);
-    local cancelBtn = Util.FindChild(self.gameObject.transform,"cancelBtn"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    end, true, false));
+    local cancelBtn = Util.FindChild(self.gameObject.transform,"cancelBtn"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onCancelBtnClick()
-    end);
+    end, true, false));
 
 
     self.tr_HeroScreen = Util.FindChild(self.gameObject.transform,"HeroScreenDown")
@@ -46,48 +63,48 @@ function SortScreenBoxLayer:New(_ShowType, parentTransform, onfinished)
     local DropUpDownTable = {GetUITransTex(10052), GetUITransTex(10053)}
 
     self.HeroDropDown = Util.FindChild(self.gameObject.transform,"HeroDropDown")
-    self.HeroDropDownLayer = UIDropDownLayer:Init(HeroDressDropDownTable, self.HeroDropDown, function (index)
+    self.HeroDropDownLayer = UIDropDownLayer:Init(HeroDressDropDownTable, self.HeroDropDown, AsyncUI.action(function (index)
         self:ChangeSortScreen(3,index)
         self:RefeshSortItem(1)
-    end)
+    end, true, false))
     self.DressDropDown = Util.FindChild(self.gameObject.transform,"DressDropDown")
-    self.DressDropDownLayer =UIDropDownLayer:Init(HeroDressDropDownTable, self.DressDropDown, function (index)
+    self.DressDropDownLayer =UIDropDownLayer:Init(HeroDressDropDownTable, self.DressDropDown, AsyncUI.action(function (index)
         self:ChangeSortScreen(4,index)
         self:RefeshSortItem(1)
-    end)
+    end, true, false))
     self.StoneDropDown = Util.FindChild(self.gameObject.transform,"StoneDropDown")
-    self.StoneDropDownLayer =UIDropDownLayer:Init(StoneDropDownTable, self.StoneDropDown, function (index)
+    self.StoneDropDownLayer =UIDropDownLayer:Init(StoneDropDownTable, self.StoneDropDown, AsyncUI.action(function (index)
         self:ChangeSortScreen(6,index)
         self:RefeshSortItem(3)
-    end)
+    end, true, false))
     self.DropUpDown = Util.FindChild(self.gameObject.transform,"DropUpDown")
-    self.DropUpDownLayer =UIDropDownLayer:Init(DropUpDownTable, self.DropUpDown, function (index)
+    self.DropUpDownLayer =UIDropDownLayer:Init(DropUpDownTable, self.DropUpDown, AsyncUI.action(function (index)
         self:ChangeSortScreen(5,index)
         self:RefeshSortItem(1)
-    end)
+    end, true, false))
 
     self.HeroscreenList = {};
     self.DressscreenList = {};
     self.StonescreenList = {};
     for i=0,self.tr_HeroScreen.childCount - 1 do
-        local ScreenListL = ScreenListLayer:Init(self.tr_HeroScreen:GetChild(i), function (index)
+        local ScreenListL = ScreenListLayer:Init(self.tr_HeroScreen:GetChild(i), AsyncUI.action(function (index)
             self:ChangeSortScreen(1,index)
             self:RefeshSortItem(1)
-        end)
+        end, true, false))
         table.insert( self.HeroscreenList, ScreenListL )
     end
     for i=0,self.tr_DressScreen.childCount - 1 do
-        local ScreenListL = ScreenListLayer:Init(self.tr_DressScreen:GetChild(i), function (index)
+        local ScreenListL = ScreenListLayer:Init(self.tr_DressScreen:GetChild(i), AsyncUI.action(function (index)
             self:ChangeSortScreen(2,index)   
             self:RefeshSortItem(2)
-        end)
+        end, true, false))
         table.insert( self.DressscreenList, ScreenListL )
     end
     for i=0,self.tr_StoneScreen.childCount - 1 do
-        local ScreenListL = ScreenListLayer:Init(self.tr_StoneScreen:GetChild(i), function (index)
+        local ScreenListL = ScreenListLayer:Init(self.tr_StoneScreen:GetChild(i), AsyncUI.action(function (index)
             self:ChangeSortScreen(1,index)   
             self:RefeshSortItem(3)
-        end)
+        end, true, false))
         table.insert( self.StonescreenList, ScreenListL )
     end
 
@@ -106,7 +123,8 @@ function SortScreenBoxLayer:New(_ShowType, parentTransform, onfinished)
 
     self:Show(true);
 
-    return self;  
+    return self
+
 end
 
 function SortScreenBoxLayer:Show(bool)
@@ -130,9 +148,9 @@ function SortScreenBoxLayer:Show(bool)
         end
 
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:onCancelBtnClick();
-        end);
+        end, true, false));
     end
     if not(bool) then
         -- if condition then
@@ -319,7 +337,7 @@ function SortScreenBoxLayer:ChangeSortScreen(type, index)
                 end
                 
                 In = true;
-                return;
+                return
             end
         end
 
@@ -335,4 +353,6 @@ function SortScreenBoxLayer:ChangeSortScreen(type, index)
     end
 end
 
+
+AsyncUI.install(SortScreenBoxLayer, "ControllerLayer.TwoStageBox.SortScreenBoxLayer", 4, true)
 return SortScreenBoxLayer

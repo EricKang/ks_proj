@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local battleTestLayer = {}
 
 battleTestLayer.__index = battleTestLayer
@@ -66,6 +67,7 @@ function getHeroByHid(hid, isMe)
 end
 
 function battleTestLayer:New(tr)
+    return AsyncUI.run(function()
     local self = {}
     setmetatable(self, battleTestLayer)
 
@@ -73,7 +75,7 @@ function battleTestLayer:New(tr)
     self.gameObject = tr.gameObject
 
     local teamTr = self.transform:Find("TeamList")
-    self.charSelect = TestCharSelectLayer:New(teamTr)
+    self.charSelect = AsyncUI.new(TestCharSelectLayer, teamTr)
     self.charSelect:Show(false)
 
     self.skillUp = SkillSetLayer:New(self.transform:Find("SkillUp"), nil, NOP, NOP)
@@ -184,6 +186,8 @@ function battleTestLayer:New(tr)
     self:loadData()
 
     return self
+
+    end)
 end
 
 function battleTestLayer:Show(b)
@@ -207,6 +211,7 @@ function battleTestLayer:switchPage()
 end
 
 function battleTestLayer:openAIManual(id)
+    return AsyncUI.run(function()
     self:saveData()
     local teamRoles = nil
     local commonSkillTxt = nil
@@ -232,16 +237,11 @@ function battleTestLayer:openAIManual(id)
     for itemstr in string.gmatch(str2, "%d+") do
         table.insert(teamData.skill, tonumber(itemstr))
     end
-    TeamAIManual:New(
-        self.transform.parent,
-        function(data)
+    AsyncUI.new(TeamAIManual, self.transform.parent, function(data)
             self:saveAIData(data, id)
-        end,
-        NOP,
-        nil,
-        self:getAIData(id),
-        teamData
-    )
+        end, NOP, nil, self:getAIData(id), teamData)
+
+    end)
 end
 
 function battleTestLayer:getAIData(id)
@@ -435,7 +435,7 @@ function battleTestLayer:onQuickBattle()
                 luaIdePrintWarn("BattleData.pms.seed " .. BattleData.pms.seed)
 
                 self:VerifyBattle(cmds, BattleData.pms, onVerifyEnd)
-                coroutine.step(2)
+                if not AsyncUI.step(2) then return end
             end
             local finishTime = os.time()
 

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local SkillInfoLayer = {}
 
 SkillInfoLayer.__index = SkillInfoLayer
@@ -18,14 +19,28 @@ function SkillInfoLayer.instance()
     return SkillInfoLayer._instance
 end
 
-function SkillInfoLayer:New(parent)
+function SkillInfoLayer:New(parent, onloadcomplete)
     local self = {}
     setmetatable(self, SkillInfoLayer)
+    self.parent = parent
+    self._uiClass = SkillInfoLayer
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.SkillInfoLayer", AsyncUI.pack(parent), onloadcomplete)
+end
+
+function SkillInfoLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/SkillInfo"
+    }, oncomplete)
+end
+
+function SkillInfoLayer:afterpreload(parent)
+
+
 
     LuaResManager:loadRes(
         "TwoStage",
         "SkillInfo",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -33,14 +48,15 @@ function SkillInfoLayer:New(parent)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
-    self.skillInfo = SkillInfo:New(nil, self.transform,function (  )
+    self.skillInfo = SkillInfo:New(nil, self.transform,AsyncUI.action(function (  )
         self:hideSelf()
-    end)
+    end, true, false))
 
     return self
+
 end
 
 function SkillInfoLayer:Show(heroid, skillid)
@@ -63,9 +79,9 @@ function SkillInfoLayer:Show(heroid, skillid)
 
     --返回键注册
     DD:AddBackBtn(
-        function()
+        AsyncUI.action(function()
             self:hideSelf()
-        end
+        end, true, false)
     )
     enableUICameraBlur(true)
 end
@@ -98,9 +114,9 @@ function SkillInfoLayer:Show2(heroid, skillid1, skillid2)
 
     --返回键注册
     DD:AddBackBtn(
-        function()
+        AsyncUI.action(function()
             self:hideSelf()
-        end
+        end, true, false)
     )
     enableUICameraBlur(true)
 end
@@ -123,4 +139,6 @@ function SkillInfoLayer:IsOpen()
     return self.skillInfo:IsOpen()
 end
 
+
+AsyncUI.install(SkillInfoLayer, "ControllerLayer.TwoStageBox.SkillInfoLayer", 2, true)
 return SkillInfoLayer

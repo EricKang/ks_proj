@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local FriendControllerLayer = {
     --Tag页
     MenuTags = {},
@@ -19,9 +20,28 @@ local EventDispatcher = require("Common.EventDispatcher")
 local CommandCenter = require "ControllerLayer.NewBase.CommandCenter"
 local GameConfig = require "Config.data.GameConfig"
 
-function FriendControllerLayer:New(parentTransform, onfinished, onAllfinish, afterInit)
+function FriendControllerLayer:New(parentTransform, onfinished, onAllfinish, afterInit, onloadcomplete)
     local self = {}
     setmetatable(self, FriendControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.afterInit = afterInit
+    self._uiClass = FriendControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.FriendControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish, afterInit), onloadcomplete)
+end
+
+function FriendControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Friend/FriendController",
+        "UI/Friend/FriendItem"
+    }, oncomplete)
+end
+
+function FriendControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish, afterInit)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
     self.parentTransform = parentTransform
@@ -33,7 +53,7 @@ function FriendControllerLayer:New(parentTransform, onfinished, onAllfinish, aft
     GBIns:getFriendList(
         nil,
         0,
-        function(data)
+        AsyncUI.action(function(data)
             -- self:AfertPullPvpRank()
             local lst = data.list --好友列表 state 状态：（0.待确认，1.已添加，2.已拒绝，3.删除好友）
             self.pushlist = data.push --推荐列表
@@ -54,19 +74,21 @@ function FriendControllerLayer:New(parentTransform, onfinished, onAllfinish, aft
             self.friendNum = #self.friendlist
 
             self:Init()
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             --logError("拉取好友列表")
             self.onfinished()
-        end
+        end, true, false)
     )
+
 end
 
 function FriendControllerLayer:Init()
+    return AsyncUI.run(function()
     LuaResManager:loadRes(
         "Friend",
         "FriendController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -82,7 +104,7 @@ function FriendControllerLayer:Init()
             if self.afterInit ~= nil then
                 self.afterInit()
             end
-        end
+        end, true, false)
     )
 
     --Tag页
@@ -91,24 +113,24 @@ function FriendControllerLayer:Init()
     local Tag_Recommend = MenuTagItem:SetItem(Util.FindChild(self.gameObject.transform, "Tag_Recommend").gameObject)
     local Tag_Blank = MenuTagItem:SetItem(Util.FindChild(self.gameObject.transform, "Tag_Blank").gameObject)
     Tag_Friend.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(1)
-        end
+        end, true, false)
     )
     Tag_Request.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(2)
-        end
+        end, true, false)
     )
     Tag_Recommend.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(3)
-        end
+        end, true, false)
     )
     Tag_Blank.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(4)
-        end
+        end, true, false)
     )
     self.MenuTags = {}
     table.insert(self.MenuTags, Tag_Friend)
@@ -126,15 +148,15 @@ function FriendControllerLayer:Init()
     --返回
     local backBtn =
         Util.FindChild(self.gameObject.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.gameObject.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     --好友
@@ -142,9 +164,9 @@ function FriendControllerLayer:Init()
     LuaResManager:loadRes(
         "Friend",
         "FriendItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.Friend_item = newObject(_prefab)
-        end
+        end, true, false)
     )
     self.Friend_item.transform:SetParent(self.tr_FriendRoot.transform)
     self.Friend_item:SetActive(false)
@@ -154,9 +176,9 @@ function FriendControllerLayer:Init()
     self.SCView:NewScroll(
         self.Friend_item,
         0,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshFriend(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
     self.ShowList_Friend = {}
 
@@ -165,49 +187,49 @@ function FriendControllerLayer:Init()
 
     self.srerchBtn = Util.FindChild(self.srerchFriend.transform, "searchBtn")
     self.srerchBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnSrerchFriendClick()
-        end
+        end, true, false)
     )
     self.allrejectBtn = Util.FindChild(self.transform, "allrejectBtn")
     self.allrejectBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnAllRejectClick()
-        end
+        end, true, false)
     )
     self.allconfirmBtn = Util.FindChild(self.transform, "allconfirmBtn")
     self.allconfirmBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnAllConfirmClick()
-        end
+        end, true, false)
     )
     self.refeshBtn = Util.FindChild(self.transform, "refeshBtn")
     self.refeshBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnRefeshRecommondClick()
-        end
+        end, true, false)
     )
     self.refesh_tex = self.refeshBtn.transform:Find("title"):GetComponent("Text")
     self.refesh_tex.text = GetUITransTex(10170)
 
     self.alladdBtn = Util.FindChild(self.transform, "alladdBtn")
     self.alladdBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnAllAddClick()
-        end
+        end, true, false)
     )
 
     self.allgetBtn = Util.FindChild(self.transform, "allgetBtn")
     self.allgetBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnAllGetClick()
-        end
+        end, true, false)
     )
     self.allgiveBtn = Util.FindChild(self.transform, "allgiveBtn")
     self.allgiveBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnAllGiveClick()
-        end
+        end, true, false)
     )
 
     --信息
@@ -215,12 +237,12 @@ function FriendControllerLayer:Init()
     self.friendInfo =
         FriendInfo:New(
         finfo_tr,
-        function(it)
+        AsyncUI.action(function(it)
             self:OnClickItem(it)
-        end,
-        function(it)
+        end, true, false),
+        AsyncUI.action(function(it)
             self:OnClickItem(it)
-        end
+        end, true, false)
     )
 
     self.tex_FriendNum = self.transform:Find("FriendNum/num"):GetComponent("Text")
@@ -231,9 +253,9 @@ function FriendControllerLayer:Init()
     --是否允许邀请
     self.inviteBtn = Util.FindChild(self.transform, "inviteBtn")
     self.inviteBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnInviteStateClick()
-        end
+        end, true, false)
     )
     self.inviteSelect = self.transform:Find("inviteBtn/inviteGo/select").gameObject
 
@@ -246,19 +268,19 @@ function FriendControllerLayer:Init()
     --系统规则
     self.RuleBtn = Util.FindChild(self.gameObject.transform, "RuleBtn"):GetComponent("JButton")
     self.RuleBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRuleBtnClick()
-        end
+        end, true, false)
     )
 
     if not GBIns:isTutoEnd("FriendLayer") then
         TutoInfoBox:ShowMultiTutoImg({9, 10, 11}, nil)
         GBIns:saveTuto(
             "FriendLayer",
-            function()
-            end,
-            function()
-            end,
+            AsyncUI.action(function()
+            end, true, false),
+            AsyncUI.action(function()
+            end, true, false),
             true
         )
     end
@@ -275,6 +297,8 @@ function FriendControllerLayer:Init()
     self:Show(true)
 
     return self
+
+    end)
 end
 
 function FriendControllerLayer:onSortClick()
@@ -292,12 +316,12 @@ function FriendControllerLayer:OnInviteStateClick()
     end
     GBIns:changeFriendInvite(
         invite,
-        function()
+        AsyncUI.action(function()
             self:setInviteState()
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             logError("改变状态失败")
-        end
+        end, true, false)
     )
 end
 
@@ -319,16 +343,16 @@ function FriendControllerLayer:StartCD()
 
     self.continue =
         coroutine.start(
-        function()
+        AsyncUI.action(function()
             self.refesh_tex.text = self.CD
             for i = 1, math.ceil(self.CD) do
                 self.refesh_tex.text = self.CD
-                coroutine.wait(1)
+                if not AsyncUI.wait(1) then return end
                 self.CD = self.CD - 1
             end
 
             self.refesh_tex.text = GetUITransTex(10170)
-        end,
+        end, true, false),
         self.transform
     )
 end
@@ -353,7 +377,7 @@ function FriendControllerLayer:OnRefeshRecommondClick()
     GBIns:getFriendList(
         nil,
         1,
-        function(data)
+        AsyncUI.action(function(data)
             -- self:AfertPullPvpRank()
             local lst = data.list --好友列表 state 状态：（0.待确认，1.已添加，2.已拒绝，3.删除好友）
             self.pushlist = data.push --推荐列表
@@ -372,10 +396,10 @@ function FriendControllerLayer:OnRefeshRecommondClick()
             end
 
             self:RefeshFriend(self.NowSelectTagIndex)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             logError("拉取好友列表失败")
-        end
+        end, true, false)
     )
     --logError("刷新推荐")
 end
@@ -399,9 +423,9 @@ function FriendControllerLayer:Show(bool)
     if bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -533,9 +557,9 @@ function FriendControllerLayer:OnRefeshFriend(_transform, ID)
         self.index,
         _transform,
         self.ShowList_Friend[ID],
-        function(_qi)
+        AsyncUI.action(function(_qi)
             self:OnClickItem(_qi)
-        end
+        end, true, false)
     )
 end
 
@@ -642,6 +666,7 @@ end
 
 --点击回调
 function FriendControllerLayer:OnClickItem(info)
+    return AsyncUI.run(function()
     --申请单个好友
     if info.type == "addfriend" then
         --同意单个好友
@@ -655,12 +680,12 @@ function FriendControllerLayer:OnClickItem(info)
         table.insert(ids, info.uid)
         GBIns:applyFriend(
             ids,
-            function(data)
+            AsyncUI.action(function(data)
                 self:addFriend(data.add)
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 logError("申请好友失败")
-            end
+            end, true, false)
         )
     elseif info.type == "confirmfriend" then
         --拒绝单个好友
@@ -675,12 +700,12 @@ function FriendControllerLayer:OnClickItem(info)
         GBIns:setFriendApply(
             ids,
             1,
-            function(data)
+            AsyncUI.action(function(data)
                 self:refeshFriendState(data.list)
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 logError("同意好友失败")
-            end
+            end, true, false)
         )
     elseif info.type == "rejectfriend" then
         --删除单个好友
@@ -689,12 +714,12 @@ function FriendControllerLayer:OnClickItem(info)
         GBIns:setFriendApply(
             ids,
             2,
-            function(data)
+            AsyncUI.action(function(data)
                 self:refeshFriendDelState(data.list)
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 logError("拒绝好友失败")
-            end
+            end, true, false)
         )
     elseif info.type == "delfriend" then
         PopTalkBox:ShowContentWithIdAndItemifno4(
@@ -703,18 +728,18 @@ function FriendControllerLayer:OnClickItem(info)
             "",
             "",
             "",
-            function()
+            AsyncUI.action(function()
                 -- body
                 GBIns:deleteFriend(
                     info.id,
-                    function(data)
+                    AsyncUI.action(function(data)
                         self:refeshFriendDelState(data)
-                    end,
-                    function()
+                    end, true, false),
+                    AsyncUI.action(function()
                         logError("删除好友失败")
-                    end
+                    end, true, false)
                 )
-            end
+            end, true, false)
         )
     end
 
@@ -732,12 +757,12 @@ function FriendControllerLayer:OnClickItem(info)
         table.insert(ids, info.id)
         GBIns:giveFriendShipPoint(
             ids,
-            function(data)
+            AsyncUI.action(function(data)
                 self:refeshFriendState(data.list)
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 logError("赠送友情点失败")
-            end
+            end, true, false)
         )
     elseif info.type == "receivepoint" then
         --点击pvp
@@ -748,12 +773,12 @@ function FriendControllerLayer:OnClickItem(info)
             table.insert(ids, info.id)
             GBIns:gainFriendShipPoint(
                 ids,
-                function(data)
+                AsyncUI.action(function(data)
                     self:refeshFriendState(data.list)
-                end,
-                function()
+                end, true, false),
+                AsyncUI.action(function()
                     logError("领取友情点失败")
-                end
+                end, true, false)
             )
         end
     elseif info.type == "makepvp" then
@@ -761,12 +786,12 @@ function FriendControllerLayer:OnClickItem(info)
         BattleSceneFrom = "pvpcontroller" .. "|" .. 3
         GBIns:inviteFriendPvp(
             info.id,
-            function(data)
+            AsyncUI.action(function(data)
                 FriendPvpPopBox:Show(true, 1, data)
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 logError("邀请pvp失败")
-            end
+            end, true, false)
         )
     elseif info.type == "visitroom" then
         local fList = {}
@@ -776,21 +801,18 @@ function FriendControllerLayer:OnClickItem(info)
             end
         end
 
-        self:Show(false)
-        CommandCenter:New(
-            info.id,
-            self.uiroot,
-            function()
+
+        AsyncUI.new(CommandCenter, info.id, self.uiroot, AsyncUI.action(function()
                 --self.gameObject:SetActive(true)
                 self:Show(true)
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 --self.gameObject:SetActive(true)
                 self:Show(true)
-            end,
-            fList
-        )
+            end, true, false), fList)
+    self:Show(false)
     end
+
+    end)
 end
 
 --从表里拿好友
@@ -849,7 +871,7 @@ end
 function FriendControllerLayer:sortList()
     table.sort(
         self.ShowList_Friend,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             if self.sortType == 0 then
                 if a.lv == b.lv then
                     return a.login_time > b.login_time
@@ -870,7 +892,7 @@ function FriendControllerLayer:sortList()
             end
 
             return a.lv > b.lv
-        end
+        end, true, false)
     )
 end
 
@@ -887,7 +909,7 @@ function FriendControllerLayer:OnSrerchFriendClick()
     GBIns:getFriendList(
         content,
         0,
-        function(data)
+        AsyncUI.action(function(data)
             -- self:AfertPullPvpRank()
             local lst = data.push --好友列表 state 状态：（0.待确认，1.已添加，2.已拒绝，3.删除好友）
 
@@ -900,10 +922,10 @@ function FriendControllerLayer:OnSrerchFriendClick()
             else
                 PopBox:ShowPopID(20100)
             end
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             logError("查找好友失败")
-        end
+        end, true, false)
     )
 end
 --移除所有按钮
@@ -929,12 +951,12 @@ function FriendControllerLayer:OnAllAddClick()
     if #ids > 0 then
         GBIns:applyFriend(
             ids,
-            function(data)
+            AsyncUI.action(function(data)
                 self:addFriend(data.add)
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 logError("一键申请好友失败")
-            end
+            end, true, false)
         )
     end
 end
@@ -956,12 +978,12 @@ function FriendControllerLayer:OnAllConfirmClick()
         GBIns:setFriendApply(
             ids,
             1,
-            function(data)
+            AsyncUI.action(function(data)
                 self:refeshFriendState(data.list)
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 logError("一键同意好友失败")
-            end
+            end, true, false)
         )
     end
 end
@@ -977,12 +999,12 @@ function FriendControllerLayer:OnAllRejectClick()
         GBIns:setFriendApply(
             ids,
             2,
-            function(data)
+            AsyncUI.action(function(data)
                 self:refeshFriendDelState(data.list)
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 logError("一键拒绝好友失败")
-            end
+            end, true, false)
         )
     end
 end
@@ -1007,12 +1029,12 @@ function FriendControllerLayer:OnAllGetClick()
     if #ids > 0 then
         GBIns:gainFriendShipPoint(
             ids,
-            function(data)
+            AsyncUI.action(function(data)
                 self:refeshFriendState(data.list)
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 logError("领取友情点失败")
-            end
+            end, true, false)
         )
     end
 end
@@ -1029,14 +1051,16 @@ function FriendControllerLayer:OnAllGiveClick()
     if #ids > 0 then
         GBIns:giveFriendShipPoint(
             ids,
-            function(data)
+            AsyncUI.action(function(data)
                 self:refeshFriendState(data.list)
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 logError("赠送友情点失败")
-            end
+            end, true, false)
         )
     end
 end
 
+
+AsyncUI.install(FriendControllerLayer, "ControllerLayer.FriendControllerLayer", 5, true)
 return FriendControllerLayer

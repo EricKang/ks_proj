@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local CommonListener = {}
 
 local EventDispatcher = require("Common.EventDispatcher")
@@ -60,7 +61,7 @@ function CommonListener:New(parent)
 
     self.timerCo = coroutine.start(function()
         while true do
-            coroutine.wait(60 * UnityEngine.Time.timeScale)
+            if not AsyncUI.wait(60 * UnityEngine.Time.timeScale) then return end
             if GBIns then
                 requestEnd = false
                 GBIns:addOnlineTime(function()
@@ -83,7 +84,10 @@ function CommonListener:New(parent)
 end
 
 function CommonListener:ShowPuppetNewRecord(data)
-    PuppetNewRecordBox:New(data)
+    return AsyncUI.run(function()
+    AsyncUI.new(PuppetNewRecordBox, data)
+
+    end)
 end
 
 --刷新

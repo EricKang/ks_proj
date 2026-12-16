@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local CharFetter = {}
 
 
@@ -21,7 +22,7 @@ function CharFetter:New(go,onfinished,onAllFinish,showfinish)
     self:InitUI();
 
     self:Show(false);
-    return self;
+    return self
 end
 
 
@@ -45,15 +46,15 @@ function CharFetter:InitUI()
     self.fetter_redPoint = self.transform:Find("bot/redpoint").gameObject
 
     self.fetterBtn = self.transform:Find("bot"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function ()
+        AsyncUI.action(function ()
             self.ShowFinish()
-            local dl = FetterControllerLayer:New(getRootPos() ,function()
+            local dl = AsyncUI.new(FetterControllerLayer, getRootPos(), function()
             self:onfinished() 
             self:CheckRedPoint()
-            end,function()
+            end, function()
                 self:onAllFinish();
             end);
-        end
+        end, true, false)
     )
     self:CheckRedPoint()
 

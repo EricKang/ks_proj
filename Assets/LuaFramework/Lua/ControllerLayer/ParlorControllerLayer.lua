@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local ParlorControllerLayer = {}
 
 ParlorControllerLayer.__index = ParlorControllerLayer
@@ -15,9 +16,28 @@ local EventDispatcher = import("..Common.EventDispatcher")
 local GameConfig = require "Config.data.GameConfig"
 local RuleBoxLayer = import(".TwoStageBox.RuleBoxLayer")
 
-function ParlorControllerLayer:New(uid , parentTransform,onfinished, onAllfinish,friendList)
+function ParlorControllerLayer:New(uid, parentTransform, onfinished, onAllfinish, friendList, onloadcomplete)
     local self = {}
     setmetatable(self, ParlorControllerLayer)
+    self.uid = uid
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.friendList = friendList
+    self._uiClass = ParlorControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.ParlorControllerLayer", AsyncUI.pack(uid, parentTransform, onfinished, onAllfinish, friendList), onloadcomplete)
+end
+
+function ParlorControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/ParlorController/ParlorControllerLayer"
+    }, oncomplete)
+end
+
+function ParlorControllerLayer:afterpreload(uid, parentTransform, onfinished, onAllfinish, friendList)
+
+
 
 
     --ParlorController
@@ -26,7 +46,7 @@ function ParlorControllerLayer:New(uid , parentTransform,onfinished, onAllfinish
     LuaResManager:loadRes(
         "ParlorController",
         "ParlorControllerLayer",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -41,7 +61,7 @@ function ParlorControllerLayer:New(uid , parentTransform,onfinished, onAllfinish
             ld:SetOnUpdateDelegate(handler(self, self.onUpdate)) 
             
             self.luadelegate = ld
-        end
+        end, true, false)
     )
 
 
@@ -81,38 +101,38 @@ function ParlorControllerLayer:New(uid , parentTransform,onfinished, onAllfinish
     --当前进度开始
     self.Progress=ParlorProgress:New(self.transform:Find("CVS/progress").gameObject,self);
     --管理角色
-    self.Manager=ParlorManager:New(self.transform:Find("CVS/manager").gameObject,function (  )
+    self.Manager=ParlorManager:New(self.transform:Find("CVS/manager").gameObject,AsyncUI.action(function (  )
         self.Progress:Show(true);
-    end,function ( data )
+    end, true, false),AsyncUI.action(function ( data )
         self:RefeshRoomHeros(data);
-    end,function (  )
+    end, true, false),AsyncUI.action(function (  )
         EasyTouch.SetEnabled(true)
         self.CanDrag=true;
-    end);
+    end, true, false));
     --进入管理的按钮
     self.MgrBtnGo=self.transform:Find("CVS/btnMgr").gameObject;
     self.transform:Find("CVS/btnMgr"):GetComponent("JButton"):SetOnClickLuaCallback(
-    function()
+    AsyncUI.action(function()
         EasyTouch.SetEnabled(false)
         self.Manager:Show(true);
         self.CanDrag=false;
-    end
+    end, true, false)
     )
 
     --上一个好友的按钮
     self.PreBtnGo=self.transform:Find("CVS/btnPre").gameObject;
     self.PreBtnGo:GetComponent("JButton"):SetOnClickLuaCallback(
-    function()
+    AsyncUI.action(function()
         self:OnFriendClick(-1)
-    end
+    end, true, false)
     )
     self.PreBtnGo:SetActive( GBIns.id~=self.uid)
     --下一个好友的按钮
     self.NextBtnGo=self.transform:Find("CVS/btnNext").gameObject;
     self.NextBtnGo:GetComponent("JButton"):SetOnClickLuaCallback(
-    function()
+    AsyncUI.action(function()
         self:OnFriendClick(1)
-    end
+    end, true, false)
     )
     self.friendList=friendList;
     self.NextBtnGo:SetActive( GBIns.id~=self.uid)
@@ -138,21 +158,21 @@ function ParlorControllerLayer:New(uid , parentTransform,onfinished, onAllfinish
 
     local backBtn =
     Util.FindChild(self.gameObject.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-    function()
+    AsyncUI.action(function()
         self:onBackBtnClick()
-    end
+    end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.gameObject.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     self.RuleBtn = Util.FindChild(self.gameObject.transform,"RuleBtn"):GetComponent("JButton")
-    self.RuleBtn:SetOnClickLuaCallback(function ()
+    self.RuleBtn:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onRuleBtnClick()
-    end);
+    end, true, false));
     self.RuleBtn.gameObject:SetActive(true)
 
 
@@ -166,6 +186,7 @@ function ParlorControllerLayer:New(uid , parentTransform,onfinished, onAllfinish
     self:Show(true)
     DD.UICam.enabled=false;
     return self
+
 end
 
 --刷新好友的信息
@@ -259,22 +280,22 @@ function ParlorControllerLayer:RefeshMyHeros(data)
             self.heros[pr.gameObject.name]=pr;
 
             if data.data~= nil and data.data.id ~= nil then
-                pr:SetUserId(data.data.id,data.click,function (  )
+                pr:SetUserId(data.data.id,data.click,AsyncUI.action(function (  )
                     self:RefeshClickTimes();
                     for k3,v3 in pairs(self.heros) do
                         --所有的该好友角色不能再点击了
                         v3:RefeshCanClick(false);
                     end
-                end);
+                end, true, false));
             --新上的人
             else
-                pr:SetUserId(GBIns.id,false,function (  )
+                pr:SetUserId(GBIns.id,false,AsyncUI.action(function (  )
                     self:RefeshClickTimes();
                     for k3,v3 in pairs(self.heros) do
                         --所有的该好友角色不能再点击了
                         v3:RefeshCanClick(false);
                     end
-                end);
+                end, true, false));
             end
         end
     end
@@ -330,13 +351,13 @@ function ParlorControllerLayer:RefeshFriendHeros(data)
         pr.gameObject.name="hero_"..v.hid
         self.heros[pr.gameObject.name]=pr;
 
-        pr:SetUserId(data.data.id,data.click,function (  )
+        pr:SetUserId(data.data.id,data.click,AsyncUI.action(function (  )
             self:RefeshClickTimes();
             for k3,v3 in pairs(self.heros) do
                 --所有的该好友角色不能再点击了
                 v3:RefeshCanClick(false);
             end
-        end);
+        end, true, false));
 
     end
 
@@ -373,7 +394,7 @@ end
 --刷新房间
 function ParlorControllerLayer:GetRoomInfo()
     
-    GBIns:getParlorRoomData(self.uid,function(data)
+    GBIns:getParlorRoomData(self.uid,AsyncUI.action(function(data)
 
 
         self.ParlorList=data;
@@ -387,9 +408,9 @@ function ParlorControllerLayer:GetRoomInfo()
         self:RefeshClickTimes();
 
 
-    end,function ()
+    end, true, false),AsyncUI.action(function ()
         
-    end)
+    end, true, false))
 
 end
 
@@ -499,9 +520,9 @@ function ParlorControllerLayer:Show(bool)
 
     if bool then
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:onBackBtnClick()
-        end);
+        end, true, false));
     else
         --删除一个返回键
         DD:DelOneBackBtn()
@@ -538,4 +559,6 @@ function ParlorControllerLayer:onRuleBtnClick()
     TutoInfoBox:ShowMultiTutoImg2({"center1","center2","center3"}, nil)
 end
 
+
+AsyncUI.install(ParlorControllerLayer, "ControllerLayer.ParlorControllerLayer", 6, true)
 return ParlorControllerLayer

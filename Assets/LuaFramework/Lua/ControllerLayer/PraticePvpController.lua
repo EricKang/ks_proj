@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local PraticePvpController = {
     frameCounter = 1800,
     lastMin = 61
@@ -28,30 +29,50 @@ local GameConfig = import("Config.data.GameConfig")
 local EventDispatcher = require("Common.EventDispatcher")
 local ActiveConfig = import("Config.ActiveConfig")
 
-function PraticePvpController:New(parentTransform, onfinished, onAllfinish, beforeInit)
+function PraticePvpController:New(parentTransform, onfinished, onAllfinish, beforeInit, onloadcomplete)
     local self = {}
     setmetatable(self, PraticePvpController)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.beforeInit = beforeInit
+    self._uiClass = PraticePvpController
+    return AsyncUI.begin(self, "ControllerLayer.PraticePvpController", AsyncUI.pack(parentTransform, onfinished, onAllfinish, beforeInit), onloadcomplete)
+end
+
+function PraticePvpController:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Pvp/PraticePvpController"
+    }, oncomplete)
+end
+
+function PraticePvpController:afterpreload(parentTransform, onfinished, onAllfinish, beforeInit)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
     self.parentTransform = parentTransform
     self.beforeInit = beforeInit
 
     GBIns:getAsynPVPInfo(
-        function(data)
+        AsyncUI.action(function(data)
             self.AsynPVPInfo = data
             self:Init()
             -- self:AfertPullPvpRank()
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             logError("拉取匹配的敌人失败")
             self.onfinished()
-        end
+        end, true, false)
     )
 
     return self
+
 end
 
 function PraticePvpController:Init()
+    return AsyncUI.run(function()
     if self.beforeInit ~= nil then
         self.beforeInit()
     end
@@ -59,7 +80,7 @@ function PraticePvpController:Init()
     LuaResManager:loadRes(
         "Pvp",
         "PraticePvpController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -71,7 +92,7 @@ function PraticePvpController:Init()
             local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
             ld:SetOnUpdateDelegate(handler(self, self.onUpdate))
-        end
+        end, true, false)
     )
 
     --Info
@@ -94,24 +115,24 @@ function PraticePvpController:Init()
     local infoTags3 = MenuTagItem:SetItem(trTag:Find("TypeItems3").gameObject)
     local infoTags4 = MenuTagItem:SetItem(trTag:Find("TypeItems4").gameObject)
     infoTags1.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(1)
-        end
+        end, true, false)
     )
     infoTags2.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(2)
-        end
+        end, true, false)
     )
     infoTags3.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(3)
-        end
+        end, true, false)
     )
     infoTags4.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(4)
-        end
+        end, true, false)
     )
     self.MenuTags = {}
     table.insert(self.MenuTags, infoTags1)
@@ -133,9 +154,9 @@ function PraticePvpController:Init()
         local pi =
             PvpEnemyItem:New(
             tr,
-            function(item)
+            AsyncUI.action(function(item)
                 self:ShowReady(true, item)
-            end
+            end, true, false)
         )
         table.insert(self.pvpItems, pi)
     end
@@ -177,9 +198,9 @@ function PraticePvpController:Init()
     self.PvpRecord =
         PraticePvpRecord:New(
         self.go_record.transform,
-        function(enemy)
+        AsyncUI.action(function(enemy)
             self:OnRevengeClick(enemy)
-        end
+        end, true, false)
     )
 
     --排名
@@ -195,60 +216,61 @@ function PraticePvpController:Init()
     self.PvpReady =
         PraticePvpReady:New(
         self.go_ready.transform,
-        function()
+        AsyncUI.action(function()
             self:OnMaketeamClick()
-        end
+        end, true, false)
     )
     self.go_ready:SetActive(false)
 
     --商店
     local shopBtn =
         self.transform:Find("Battle/shopBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             -- self:onShopBtnClick()
             self:onReformationClick()
-        end
+        end, true, false)
     )
 
     --返回
     local backBtn =
         self.transform:Find("title/backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         self.transform:Find("title/backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     --系统规则
     self.RuleBtn = Util.FindChild(self.gameObject.transform,"RuleBtn"):GetComponent("JButton")
-    self.RuleBtn:SetOnClickLuaCallback(function ()
+    self.RuleBtn:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onRuleBtnClick()
-    end);
+    end, true, false));
     
 
     self:Show(true)
 
     EventDispatcher.instance():dispatchEvent("OnAsynPVPUIShow");
+
+    end)
 end
 
 function PraticePvpController:onReformationClick()
-    self.gameObject:SetActive(false)
+    return AsyncUI.run(function()
+
     local tl =
-        TeamControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(TeamControllerLayer, getRootPos(), AsyncUI.action(function()
             self.gameObject:SetActive(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
-        false, true
-    )
+        end, true, false), false, true)
+    self.gameObject:SetActive(false)
+
+    end)
 end
 
 --显示系统规则
@@ -267,15 +289,15 @@ function PraticePvpController:onAddCountClick()
 
     local costs = JS2Items(GameConfig.AsyncPVP_Cost)
     local cost = costs[GBIns.asyncBuyCount + 1]
-    local onYesClick = function()
+    local onYesClick = AsyncUI.action(function()
         GBIns:buyChallengeCount(
-            function()
+            AsyncUI.action(function()
                 self:refreshChanllengeNum()
-            end,
-            function()
-            end
+            end, true, false),
+            AsyncUI.action(function()
+            end, true, false)
         )
-    end
+    end, true, false)
 
     local itemJo = ItemDic.instance():getItemCfgWithId(cost.id)
     if GBIns:isItemEnough(cost.id, cost.count) then
@@ -284,26 +306,25 @@ function PraticePvpController:onAddCountClick()
 end
 
 function PraticePvpController:onShopBtnClick( )
+    return AsyncUI.run(function()
 
     --判断商店是否开启
     if not ActiveConfig:checkPvpShopOpen() then
         PopBox:ShowPopID(20066);
-        do return; end
+        do return end
     end
 
 
     local gl =
-    PvpShopController:New(
-    self.parentTransform,
-    function()
+    AsyncUI.new(PvpShopController, self.parentTransform, AsyncUI.action(function()
         self:Show(true)
-    end,
-    function()
+    end, true, false), AsyncUI.action(function()
         self:onBackHomeBtnClick()
-    end,
-    function()
+    end, true, false), AsyncUI.action(function()
         self:Show(false)
-    end);
+    end, true, false));
+
+    end)
 end
 
 
@@ -329,19 +350,18 @@ function PraticePvpController:refreshChanllengeNum()
 end
 
 function PraticePvpController:OnMaketeamClick()
-    self:Show(false)
+    return AsyncUI.run(function()
+
     local tl =
-        TeamControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(TeamControllerLayer, getRootPos(), AsyncUI.action(function()
             self:MakeShow()
             self.PvpReady:RefeshMyTeam()
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
-        true
-    )
+        end, true, false), true)
+    self:Show(false)
+
+    end)
 end
 
 function PraticePvpController:OnRevengeClick(enemy)
@@ -415,9 +435,9 @@ function PraticePvpController:MakeShow()
     --队伍等级
     self:RefeshTeamInfo()
     --返回键注册
-    DD:AddBackBtn(function (  )
+    DD:AddBackBtn(AsyncUI.action(function (  )
         self:onBackBtnClick()
-    end);
+    end, true, false));
 end
 function PraticePvpController:Show(bool, doUpdate)
     self.gameObject:SetActive(bool)
@@ -435,9 +455,9 @@ function PraticePvpController:Show(bool, doUpdate)
 
     if bool then
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:onBackBtnClick()
-        end);
+        end, true, false));
     else
         --删除一个返回键
         DD:DelOneBackBtn()
@@ -520,14 +540,14 @@ function PraticePvpController:MakeSelect(index)
         if not self.recordInited then
             --历史记录
             GBIns:getAsyncPVPRecord(
-                function(data)
+                AsyncUI.action(function(data)
                     self.recordInited = true
                     self.PvpRecord:SetItems(data)
                     self.go_record:SetActive(true)
-                end,
-                function()
+                end, true, false),
+                AsyncUI.action(function()
                     logError("获取录像失败")
-                end
+                end, true, false)
             )
         else
             self.go_record:SetActive(true)
@@ -537,14 +557,14 @@ function PraticePvpController:MakeSelect(index)
             --排行榜
             GBIns:getAsyncPVPRank(
                 1,
-                function(data)
+                AsyncUI.action(function(data)
                     self.rankInited = true
                     self.RankList:SetItems(data)
                     self.go_rank:SetActive(true)
-                end,
-                function()
+                end, true, false),
+                AsyncUI.action(function()
                     logError("获取排行失败")
-                end
+                end, true, false)
             )
         else
             self.go_rank:SetActive(true)
@@ -577,13 +597,13 @@ function PraticePvpController:onUpdate()
             end
         else
             GBIns:getAsynPVPInfo(
-                function(data)
+                AsyncUI.action(function(data)
                     self.AsynPVPInfo = data
                     self:Show(true, true)
                     -- self:AfertPullPvpRank()
-                end,
-                function()
-                end
+                end, true, false),
+                AsyncUI.action(function()
+                end, true, false)
             )
         end
     else
@@ -591,4 +611,6 @@ function PraticePvpController:onUpdate()
     end
 end
 
+
+AsyncUI.install(PraticePvpController, "ControllerLayer.PraticePvpController", 5, true)
 return PraticePvpController

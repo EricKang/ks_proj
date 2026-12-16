@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local InfoControllerLayer = {}
 
 InfoControllerLayer.__index = InfoControllerLayer
@@ -21,16 +22,36 @@ local ItemDic = require "Config.ItemDic"
 local GameConfig = require "Config.GameConfig"
 local LanSelectControllerLayer = require("ControllerLayer.LanSelectControllerLayer")
 
-function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
+function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish, onloadcomplete)
     local self = {}
     setmetatable(self, InfoControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self._uiClass = InfoControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.InfoControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish), onloadcomplete)
+end
+
+function InfoControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Info/BoardHeroItem",
+        "UI/Info/DesignItem",
+        "UI/Info/HandItem",
+        "UI/Info/InfoController"
+    }, oncomplete)
+end
+
+function InfoControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
 
     LuaResManager:loadRes(
         "Info",
         "InfoController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -39,7 +60,7 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3.one
-        end
+        end, true, false)
     )
 
     --Tag页
@@ -47,9 +68,9 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
     for i = 1, 5 do
         local Tag = MenuTagItem:SetItem(Util.FindChild(self.gameObject.transform, "MenuTag_" .. i).gameObject)
         Tag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:MakeSelect(i)
-            end
+            end, true, false)
         )
         table.insert(self.MenuTags, Tag)
     end
@@ -57,15 +78,15 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
     --返回
     local backBtn =
         Util.FindChild(self.gameObject.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.gameObject.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     self.tr_Account = Util.FindChild(self.gameObject.transform, "Account")
@@ -80,43 +101,43 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.ChangeNameBG = Util.FindChild(self.tr_Account, "usernamebg").gameObject
     self.ChoseDesignBtn = Util.FindChild(self.tr_Account, "designation"):GetComponent("JButton")
     self.ChoseDesignBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnChoseDesignClick()
-        end
+        end, true, false)
     )
     self.ChangeNameBtn = Util.FindChild(self.tr_Account, "username"):GetComponent("JButton")
     self.ChangeNameBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnChangeNameClick()
-        end
+        end, true, false)
     )
     self.ChangiconBtn = Util.FindChild(self.tr_Account, "icon"):GetComponent("JButton")
     self.ChangiconBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnChangHandClick()
-        end
+        end, true, false)
     )
 
     self.HandblankIcon = self.transform:Find("Account/icon/blank"):GetComponent("Image")
     self.HandIcon = self.transform:Find("Account/icon/handicon"):GetComponent("Image")
     self.btn_head = Util.FindChild(self.tr_Account, "btn_head"):GetComponent("JButton")
     self.btn_head:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnChangHandClick()
-        end
+        end, true, false)
     )
     self.btn_headBlank = Util.FindChild(self.tr_Account, "btn_headBlank"):GetComponent("JButton")
     self.btn_headBlank:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnChangHandBlankClick()
-        end
+        end, true, false)
     )
 
     self.btn_Copy = Util.FindChild(self.tr_Account, "copyBtn"):GetComponent("JButton")
     self.btn_Copy:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnCopyClick()
-        end
+        end, true, false)
     )
 
     self.tr_ChoseDesign = Util.FindChild(self.tr_Account, "ChoseDesign").gameObject
@@ -133,29 +154,29 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
         UIDorp:New(
         self.tr_Changicon.transform:Find("UISort"),
         table,
-        function(_bi)
+        AsyncUI.action(function(_bi)
             self:OnSortHandClick(_bi.IndexNow)
-        end
+        end, true, false)
     )
 
     self.SortHandBlank =
         UIDorp:New(
         self.tr_Changiconblank.transform:Find("UISort"),
         table,
-        function(_bi)
+        AsyncUI.action(function(_bi)
             self:OnSortHandClick(_bi.IndexNow)
-        end
+        end, true, false)
     )
 
     self.DesignCofBtn = Util.FindChild(self.tr_ChoseDesign.transform, "confirmBtn"):GetComponent("JButton")
     self.DesignCofBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnDesignCofClick()
-        end
+        end, true, false)
     )
     local designCancel = self.tr_ChoseDesign.transform:Find("bg"):GetComponent("JButton")
     if designCancel then
-        designCancel:SetOnClickLuaCallback(function()
+        designCancel:SetOnClickLuaCallback(AsyncUI.action(function()
             self.ChoseDesignBG:SetActive(true)
             self.designname.color = Color(255, 255, 255, 255)
             self.tr_ChoseDesign.gameObject:SetActive(false)
@@ -163,53 +184,53 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
                 self.Spine:SetActive(true)
             end
 
-        end)
+        end, true, false))
     end
     self.NameCofBtn = Util.FindChild(self.tr_ChangeName.transform, "confirmBtn"):GetComponent("JButton")
     self.NameCofBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnNameCofClick()
-        end
+        end, true, false)
     )
     self.NameCancelBtn = Util.FindChild(self.tr_ChangeName.transform, "cancelBtn"):GetComponent("JButton")
     self.NameCancelBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnNameCancelClick()
-        end
+        end, true, false)
     )
 
     local IconCofBtn = Util.FindChild(self.tr_Changicon.transform, "confirmBtn"):GetComponent("JButton")
     IconCofBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnHandCofClick()
-        end
+        end, true, false)
     )
 
     self.IconBlankCofBtn = Util.FindChild(self.tr_Changiconblank.transform, "confirmBtn"):GetComponent("JButton")
     self.IconBlankCofBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnHandBlankCofClick()
-        end
+        end, true, false)
     )
 
     self.BoardCofBtn = Util.FindChild(self.tr_Board, "confirmBtn"):GetComponent("JButton")
     self.BoardCofBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnBoardCofClick()
-        end
+        end, true, false)
     )
 
     self.chineseBtn = Util.FindChild(self.tr_Voice, "chineseBtn"):GetComponent("JButton")
     self.chineseBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnChineseClick()
-        end
+        end, true, false)
     )
     self.japaneseBtn = Util.FindChild(self.tr_Voice, "JapaneseBtn"):GetComponent("JButton")
     self.japaneseBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnJapaneseClick()
-        end
+        end, true, false)
     )
 
     self.tex_chinese_on = Util.FindChild(self.chineseBtn.transform, "title"):GetComponent("Text")
@@ -228,18 +249,18 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.go_Req:SetActive(false)
     self.FaqBtn = Util.FindChild(self.tr_Help, "FAQbtn"):GetComponent("JButton")
     self.FaqBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnFaqBtnClick()
-        end
+        end, true, false)
     )
     self.ReqBtn = Util.FindChild(self.tr_Help, "REQbtn"):GetComponent("JButton")
 
     self.go_ReqBtn = Util.FindChild(self.tr_Help, "REQbtn").gameObject
 
     self.ReqBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnReqBtnClick()
-        end
+        end, true, false)
     )
 
 
@@ -247,16 +268,16 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
 
 
     self.QQBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnQQBtnClick()
-        end
+        end, true, false)
     )
 
     self.ReqCofBtn = Util.FindChild(self.go_Req.transform, "confirmBtn"):GetComponent("JButton")
     self.ReqCofBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnReqCofClick()
-        end
+        end, true, false)
     )
 
 
@@ -307,17 +328,17 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
         self.go_selectLanBtn:SetActive(true)
         self.selectLanBtn = Util.FindChild(self.tr_Others.transform, "selectLanBtn"):GetComponent("JButton")
         self.selectLanBtn:SetOnClickLuaCallback(
-            function ()
+            AsyncUI.action(function ()
                 self:onSelectLanBtnClick()
-            end
+            end, true, false)
         )
     end
  
     self.logoutBtn = Util.FindChild(self.tr_Others.transform, "OutBtn"):GetComponent("JButton")
     self.logoutBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnLogoutClick()
-        end
+        end, true, false)
     )
 
 
@@ -342,36 +363,36 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.CDK = Util.FindChild(self.tr_Others.transform, "CDK"):GetComponent("InputField")
     self.btn_CDK = Util.FindChild(self.tr_Others.transform, "SDKBtn"):GetComponent("JButton")
     self.btn_CDK:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnCDKClick()
-        end
+        end, true, false)
     )
 
     self.btn_info = Util.FindChild(self.tr_Others.transform, "GonggaoBtn"):GetComponent("JButton")
     self.btn_info:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnInfoClick()
-        end
+        end, true, false)
     )
 
     self.btn_download = Util.FindChild(self.tr_Others.transform, "DownloadBtn"):GetComponent("JButton")
     self.btn_download:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnDownloadClick()
-        end
+        end, true, false)
     )
 
     --韩国绑定账号
     self.btn_link = Util.FindChild(self.tr_Others.transform, "KR/LinkBtn"):GetComponent("JButton")
     self.btn_link:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             --GBLua:isGuest()  --判断是不是游客，  
             --SDK绑定账号弹出
             if not UnityEngine.Application.isEditor then
                 --NativeCenter.Instance:BindUser() --绑定账号 
                 SDKManager.instance():bindUser()
             end
-        end
+        end, true, false)
     )
 
     local ld = self.gameObject:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
@@ -389,7 +410,7 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
     local btnSelect1=self.tr_Others.transform:Find("KR/Toggle1"):GetComponent("JButton");
     
     btnSelect1:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             if self.isSelect1==0 then
                 self.isSelect1=1;
             else
@@ -401,7 +422,7 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
             end
             self.go_select1:SetActive(self.isSelect1==1);
             SDKManager:setLocalNotificationEnable(self.isSelect1)  --设置本地推送是否可用 
-        end
+        end, true, false)
     )
     
     local btnFrameRate = self.tr_Others.transform:Find("frameToggle"):GetComponent("JButton")
@@ -409,7 +430,7 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
     local highFR = UnityEngine.PlayerPrefs.GetInt("framerate_60", 0)
     go_frameSelect:SetActive(highFR ~= 0)
     btnFrameRate:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             local nowHighFR = UnityEngine.PlayerPrefs.GetInt("framerate_60", 0)
             nowHighFR = (nowHighFR + 1)% 2
             UnityEngine.PlayerPrefs.SetInt("framerate_60", nowHighFR)
@@ -419,15 +440,15 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
             else
                 UnityEngine.Application.targetFrameRate = 60;
             end
-        end
+        end, true, false)
     )
 
 
     --地铁模式按钮
     self.ditieBtn =self.tr_Others.transform:Find("Ditie")
-    self.ditieBtn:GetComponent("JButton"):SetOnClickLuaCallback(function ( _jb )
+    self.ditieBtn:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ( _jb )
         self:OnDitieClick()
-    end);
+    end, true, false));
     self.go_selectDitie=self.tr_Others.transform:Find("Ditie/Background/Checkmark").gameObject;
     self.isSelectDitie = UnityEngine.PlayerPrefs.GetInt("Ditie", 0);
     if isBiliBiliChannel() then
@@ -445,7 +466,7 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.go_select2:SetActive(self.isSelect2==1);
     local btnSelect2=self.tr_Others.transform:Find("KR/Toggle2"):GetComponent("JButton");
     btnSelect2:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             if self.isSelect2==0 then
                 self.isSelect2=1;
                 --白天推送也打开
@@ -457,7 +478,7 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
             end
             self.go_select2:SetActive(self.isSelect2==1);
             SDKManager:setNightLocalNotificationEnable(self.isSelect2) --设置夜间本地推送是否可用
-        end
+        end, true, false)
     )
 
 
@@ -467,9 +488,9 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
     LuaResManager:loadRes(
         "Info",
         "BoardHeroItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.Hero_Item = newObject(_prefab)
-        end
+        end, true, false)
     )
     self.Hero_Item.transform:SetParent(self.tr_HeroRoot.transform)
     self.Hero_Item:SetActive(false)
@@ -479,9 +500,9 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
     LuaResManager:loadRes(
         "Info",
         "HandItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.Hand_Item = newObject(_prefab)
-        end
+        end, true, false)
     )
     self.Hand_Item.transform:SetParent(self.tr_HandRoot.transform)
     self.Hand_Item:SetActive(false)
@@ -497,9 +518,9 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
     LuaResManager:loadRes(
         "Info",
         "DesignItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.Design_Item = newObject(_prefab)
-        end
+        end, true, false)
     )
     self.Design_Item.transform:SetParent(self.tr_DesignRoot.transform)
     self.Design_Item:SetActive(false)
@@ -539,9 +560,9 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
 
     self.BtnInfo = self.transform:Find("title/RuleBtn")
     self.BtnInfo:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnRuleClick()
-        end
+        end, true, false)
     )
 
 
@@ -587,10 +608,14 @@ function InfoControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self:Show(true)
 
     return self
+
 end
 
 function InfoControllerLayer:onSelectLanBtnClick(  )
-    LanSelectControllerLayer:New(self.transform,function ()
+    return AsyncUI.run(function()
+    AsyncUI.new(LanSelectControllerLayer, self.transform, AsyncUI.action(function ()
+    end, true, false))
+
     end)
 end
 
@@ -652,9 +677,9 @@ function InfoControllerLayer:Show(bool)
 
     if bool then
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:onBackBtnClick()
-        end);
+        end, true, false));
     else
         --删除一个返回键
         DD:DelOneBackBtn()
@@ -781,12 +806,12 @@ function InfoControllerLayer:OnLogoutClick()
             else
                 EventDispatcher.instance():dispatchEvent("OnLogoutSuccess")
                 if isCnChannel() then
-                    coroutine.start(function()
-                        coroutine.wait(2)
+                    coroutine.start(AsyncUI.action(function()
+                        if not AsyncUI.wait(2) then return end
                         --UnityEngine.Debug.Log('WWWW');
                         --self.aiguild_cor = nil;
                         SDKManager.instance():Logout() --登出
-                    end);
+                    end, true, false));
                     
                 end
             end
@@ -877,9 +902,9 @@ function InfoControllerLayer:RefeshHand()
     self.SCView_Hand:NewScroll(
         self.Hand_Item,
         #self.ShowListHand,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshHand(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 end
 
@@ -899,9 +924,9 @@ function InfoControllerLayer:OnRefeshHand(_transform, ID)
             HandItem:SetItem(
             _transform,
             self.ShowListHand[ID],
-            function(_hi)
+            AsyncUI.action(function(_hi)
                 self:OnHandItemCkick(_hi)
-            end
+            end, true, false)
         )
         table.insert(self.HandItems, hi)
     end
@@ -927,7 +952,7 @@ function InfoControllerLayer:GetHeroList()
 
     table.sort(
         self.ShowListHand,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             local havea = a.id
             local haveb = b.id
 
@@ -940,7 +965,7 @@ function InfoControllerLayer:GetHeroList()
             end
 
             return havea > haveb
-        end
+        end, true, false)
     )
 end
 
@@ -964,7 +989,7 @@ function InfoControllerLayer:OnHandCofClick()
     --发送切换头像
     GBIns:resetHead(
         self.HandNowID,
-        function()
+        AsyncUI.action(function()
             -- self.blur_bg.gameObject:SetActive(false)
             self.tr_Changicon.gameObject:SetActive(false)
             if self.Spine ~= nil then
@@ -975,9 +1000,9 @@ function InfoControllerLayer:OnHandCofClick()
             local questJo = PortraitConfig.instance():getCfgWithId(self.HandID)
             self.HandIcon.sprite = DD.HeroAtlas[questJo.icon]
             self.HandIcon:SetNativeSize()
-        end,
-        function(msg)
-        end
+        end, true, false),
+        AsyncUI.action(function(msg)
+        end, true, false)
     )
 end
 
@@ -1057,9 +1082,9 @@ function InfoControllerLayer:RefeshHandBlank()
     self.SCView_HandBlank:NewScroll(
         self.Hand_Item,
         #self.ShowListHandBlank,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshHandBlank(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 
     --获取当前头像框
@@ -1084,9 +1109,9 @@ function InfoControllerLayer:OnRefeshHandBlank(_transform, ID)
             HandItem:SetItem(
             _transform,
             self.ShowListHandBlank[ID],
-            function(_hi)
+            AsyncUI.action(function(_hi)
                 self:OnHandBlankItemCkick(_hi)
-            end
+            end, true, false)
         )
         table.insert(self.HandBlankItems, hi)
     end
@@ -1110,7 +1135,7 @@ function InfoControllerLayer:GetHandBlankList()
 
     table.sort(
         self.ShowListHandBlank,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             local havea = a.id
             local haveb = b.id
 
@@ -1123,7 +1148,7 @@ function InfoControllerLayer:GetHandBlankList()
             end
 
             return havea > haveb
-        end
+        end, true, false)
     )
 end
 
@@ -1146,7 +1171,7 @@ function InfoControllerLayer:OnHandBlankCofClick(_hi)
     --发送切换头像框
     GBIns:resetFhead(
         self.HandBlankNow.HandID,
-        function()
+        AsyncUI.action(function()
             
             -- self.blur_bg.gameObject:SetActive(false)
             self.tr_Changiconblank.gameObject:SetActive(false)
@@ -1157,9 +1182,9 @@ function InfoControllerLayer:OnHandBlankCofClick(_hi)
             local questJo = PortraitConfig.instance():getCfgWithId(self.HandBlankNow.HandID)
             self.HandblankIcon.sprite = DD.HeroAtlas[questJo.icon]
             self.HandblankIcon:SetNativeSize()
-        end,
-        function(msg)
-        end
+        end, true, false),
+        AsyncUI.action(function(msg)
+        end, true, false)
     )
 end
 
@@ -1205,9 +1230,9 @@ function InfoControllerLayer:RefeshDesign()
     self.SCView_Design:NewScroll(
         self.Design_Item,
         #self.ShowList_Design,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshDesign(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 
 
@@ -1229,9 +1254,9 @@ function InfoControllerLayer:OnRefeshDesign(_transform, ID)
             DesignListItem:SetItem(
             _transform,
             self.ShowList_Design[ID],
-            function(_hi)
+            AsyncUI.action(function(_hi)
                 self:OnDesigClick(_hi)
-            end
+            end, true, false)
         )
         table.insert(self.DesignItems, hi)
     end
@@ -1257,7 +1282,7 @@ function InfoControllerLayer:GetDesignList()
 
     table.sort(
         self.ShowList_Design,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             local Qa = GBIns:getPortraitWithId(a.id)
             local Qb = GBIns:getPortraitWithId(b.id)
 
@@ -1265,7 +1290,7 @@ function InfoControllerLayer:GetDesignList()
             local haveb = (Qb ~= nil and 10000 + b.id or b.id)
 
             return havea > haveb
-        end
+        end, true, false)
     )
 end
 
@@ -1293,7 +1318,7 @@ function InfoControllerLayer:OnDesignCofClick()
         -- 发送更换称号
         GBIns:resetTitle(
             self.TitleNow.DesignID,
-            function()
+            AsyncUI.action(function()
                 self.tr_ChoseDesign.gameObject:SetActive(false)
                 -- self.blur_bg.gameObject:SetActive(false)
                 self.ChoseDesignBG:SetActive(true)
@@ -1303,9 +1328,9 @@ function InfoControllerLayer:OnDesignCofClick()
 
                 self.designname.color = Color(255, 255, 255, 255)
                 self.designname.text = self.TitleNow.QJO.name
-            end,
-            function(msg)
-            end
+            end, true, false),
+            AsyncUI.action(function(msg)
+            end, true, false)
         )
     else
         self.tr_ChoseDesign:SetActive(false)
@@ -1329,9 +1354,9 @@ function InfoControllerLayer:RefeshBoardHero()
     self.SCView_Hero:NewScroll(
         self.Hero_Item,
         #self.ShowList_Hero,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshBoardHero(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 end
 
@@ -1351,9 +1376,9 @@ function InfoControllerLayer:OnRefeshBoardHero(_transform, ID)
             BoardHeroItem:SetItem(
             _transform,
             self.ShowList_Hero[ID],
-            function(_hi)
+            AsyncUI.action(function(_hi)
                 self:OnBoardHeroClick(_hi)
-            end
+            end, true, false)
         )
         table.insert(self.DesignItems, hi)
     end
@@ -1379,7 +1404,7 @@ function InfoControllerLayer:GetBoardHeroList()
 
     table.sort(
         self.ShowList_Hero,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             local havea = a.hid
             local haveb = b.hid
 
@@ -1392,7 +1417,7 @@ function InfoControllerLayer:GetBoardHeroList()
             end
 
             return havea < haveb
-        end
+        end, true, false)
     )
 end
 
@@ -1419,12 +1444,12 @@ function InfoControllerLayer:OnBoardCofClick()
     --发送切换看板娘
     GBIns:resetPanelHero(
         self.BoardNow.HeroID,
-        function()
+        AsyncUI.action(function()
             self.BoardHeroID = self.BoardNow.HeroID
             self:LoadHeroFg(self.BoardNow.HeroID)
-        end,
-        function(msg)
-        end
+        end, true, false),
+        AsyncUI.action(function(msg)
+        end, true, false)
     )
 end
 
@@ -1447,7 +1472,7 @@ function InfoControllerLayer:LoadHeroFg(sid)
     --加载spine
     resMgr:LoadFgHeroSelectAysn(
         fgName,
-        function(go)
+        AsyncUI.action(function(go)
             if self.tr_Board~= nil then
                 self.Spine = go
                 self.Spine:SetActive(true)
@@ -1479,7 +1504,7 @@ function InfoControllerLayer:LoadHeroFg(sid)
                 self.Spine2:GetComponent("Image").raycastTarget = false
                 --self.Spine2:GetComponent("Image").material = nil
             end
-        end
+        end, true, false)
     )
 end
 
@@ -1528,28 +1553,28 @@ function InfoControllerLayer:OnNameCofClick()
         return
     end
 
-    local changeNameRequest = function()
+    local changeNameRequest = AsyncUI.action(function()
         --发送新昵称
         GBIns:resetNickName(
             txt,
-            function()
+            AsyncUI.action(function()
                 self.username.text = txt
                 self.heroname.text = txt
                 self:AfterChangeNickName()
 
                 self.ChangeNameBG:SetActive(true)
                 self.username.fontSize = 20
-            end,
-            function(msg)
-            end
+            end, true, false),
+            AsyncUI.action(function(msg)
+            end, true, false)
         )
-    end
+    end, true, false)
 
     local nickName_num=GBIns.nickname_num;
     if nickName_num==1 then
         --免费次数
         PopTalkBox:ShowContent(10039, changeNameRequest);
-        return;
+        return
     elseif nickName_num>1 then
         --付费次数
         local NicknamePrice=GameConfig.instance().NicknamePrice;
@@ -1557,7 +1582,7 @@ function InfoControllerLayer:OnNameCofClick()
         local tex_name= ItemDic.instance():getItemCfgWithId(NicknamePrice.id).name;
         if GBIns:isItemEnough(NicknamePrice.id, NicknamePrice.count) then
             PopTalkBox:ShowContentWithIdAndItemifno(10040, num_use, tex_name, changeNameRequest);
-            return;
+            return
         end
     end
 
@@ -1693,12 +1718,12 @@ function InfoControllerLayer:OnReqCofClick()
         return
     end
 
-    GBIns:feedbackReq(content, function()
+    GBIns:feedbackReq(content, AsyncUI.action(function()
         self.ques.text = ""
         -- PopBox:ShowPopTex("submit success!")
         PopBox:ShowPopID(20188)
-    end, function()
-    end)
+    end, true, false), AsyncUI.action(function()
+    end, true, false))
     -- GB.FeedbackReq(phone,qq, content);
 end
 
@@ -1710,12 +1735,12 @@ function InfoControllerLayer:OnCDKClick()
     end
     GBIns:CDKeyReq(
         cdk,
-        function(_rewards)
+        AsyncUI.action(function(_rewards)
             PopRewardBox:ShowPopItems({rewards = _rewards})
             self.CDK.text = ""
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
     -- GB.CDKeyReq(CDK.text);
 end
@@ -1736,11 +1761,14 @@ function InfoControllerLayer:OnDownloadClick()
 end
 
 function InfoControllerLayer:onJPClick()
-    JPAccountControllerLayer:New(getRootPos(), function()
-        GBIns:logout(function()
+    return AsyncUI.run(function()
+    AsyncUI.new(JPAccountControllerLayer, getRootPos(), AsyncUI.action(function()
+        GBIns:logout(AsyncUI.action(function()
             SwitchToScene("LoginScene")
-        end, function()
-        end)
+        end, true, false), AsyncUI.action(function()
+        end, true, false))
+    end, true, false))
+
     end)
 end
 
@@ -1749,4 +1777,6 @@ function InfoControllerLayer:onDestroy( )
     EventDispatcher.instance():removeEvent(self.onlogoutsuccess.ename, self.onlogoutsuccess.el)
     EventDispatcher.instance():removeEvent(self.onbindsuccess.ename, self.onbindsuccess.el)
 end
+
+AsyncUI.install(InfoControllerLayer, "ControllerLayer.InfoControllerLayer", 4, true)
 return InfoControllerLayer

@@ -1,18 +1,33 @@
+local AsyncUI = require("Utils.AsyncUI")
 local ServerListLayer = {}
 ServerListLayer.__index = ServerListLayer
 local LuaResManager = require("Utils.LuaResManager")
 local GameConfig = require("Common.GameConfig")
 
-function ServerListLayer:New(onend)
+function ServerListLayer:New(onend, onloadcomplete)
     local self = {}
     setmetatable(self, ServerListLayer)
+    self.onend = onend
+    self._uiClass = ServerListLayer
+    return AsyncUI.begin(self, "ControllerLayer.ServerListLayer", AsyncUI.pack(onend), onloadcomplete)
+end
+
+function ServerListLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/ServerListPanel/ServerListPanel"
+    }, oncomplete)
+end
+
+function ServerListLayer:afterpreload(onend)
+
+
 
     self.onend = onend
 
     LuaResManager:loadRes(
         "ServerListPanel",
         "ServerListPanel",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             _go.transform:SetParent(getRootPos())
 
@@ -27,9 +42,9 @@ function ServerListLayer:New(onend)
             local btn_server = Util.FindChild(_go.transform, "btn_server")
             local closeBtn = Util.FindChild(_go.transform, "cover")
             closeBtn.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-                function(_jb)
+                AsyncUI.action(function(_jb)
                     self:closeMe()
-                end
+                end, true, false)
             )
 
             btn_server.gameObject:SetActive(false)
@@ -52,16 +67,17 @@ function ServerListLayer:New(onend)
         
 
                 btn:SetOnClickLuaCallback(
-                    function(_jb)
+                    AsyncUI.action(function(_jb)
                         self:onServerClick(v)
-                    end
+                    end, true, false)
                 )
                 
             end
-        end
+        end, true, false)
     )
 
     return self
+
 end
 
 function ServerListLayer:onServerClick(v)
@@ -77,4 +93,6 @@ function ServerListLayer:closeMe( )
     destroy(self.gameObject)
 end
 
+
+AsyncUI.install(ServerListLayer, "ControllerLayer.ServerListLayer", 2, true)
 return ServerListLayer

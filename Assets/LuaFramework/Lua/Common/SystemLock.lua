@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 SystemLock = {}
 
 local EventDispatcher = import(".EventDispatcher")
@@ -136,14 +137,15 @@ function SystemLock:New(tr, tag, jbutton, boxtr, antiTrs,playunlock)
 end
 
 function SystemLock:unlockBaseBuilding(bid)
+    return AsyncUI.run(function()
     local cost = NewBaseBuildConfig.instance():getUnlockCostByBidAndLv(bid, 1)
     local buildingCfg = NewBaseBuildConfig.instance():getCfgWithId(bid)
     if type(cost) == "string" then
         local item = JSToItem(cost)
         local itemCfg = ItemDic.instance():getItemCfgWithId(item.id)
-        local ofbox = UnlockRoomBox:New(self.boxtr,bid,self.tag,function()
+        local ofbox = AsyncUI.new(UnlockRoomBox, self.boxtr, bid, self.tag, function()
             self.checkFunc()
-        end,function (bid)
+        end, function (bid)
             self.playunlock(bid)
         end)
         ofbox:SetBox()
@@ -163,6 +165,8 @@ function SystemLock:unlockBaseBuilding(bid)
         )]]
      --
     end
+
+    end)
 end
 
 function SystemLock:Init(tr, tag)
@@ -240,7 +244,7 @@ function SystemLock:New2(tr, tag)
             self.coroutine =
                 coroutine.start(
                 function()
-                    coroutine.step(1)
+                    if not AsyncUI.step(1) then return end
                     self.gameObject:SetActive(false)
                 end,
                 self.transform

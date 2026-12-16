@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 
 local TutoInfoBoxLayerNew = {}
 
@@ -19,6 +20,7 @@ function TutoInfoBoxLayerNew:instance()
 end
 
 function TutoInfoBoxLayerNew:LoadMovieTuto(name)
+    return AsyncUI.run(function()
 
     if self.go_movie~= nil then
         destroy(self.go_movie);
@@ -26,30 +28,46 @@ function TutoInfoBoxLayerNew:LoadMovieTuto(name)
     end
 
     --Luaframework/ab_datas/prefabs 下
-    local _go = GameObject.Instantiate(LG.AssetMgr.LoadChangePrefab("TutoMov_"..name));
+    local _go = GameObject.Instantiate(AsyncUI.change("TutoMov_"..name));
     _go.transform:SetParent(self.content);
     _go.transform.localPosition = Vector3.zero
     _go.transform.localScale = Vector3.one
     _go.transform.localPosition = Vector3(0,6.5,0)
     self.go_movie=_go;
     
+
+    end)
 end
 
-function TutoInfoBoxLayerNew:New(root)
+function TutoInfoBoxLayerNew:New(root, onloadcomplete)
     local self = {}
     setmetatable(self, TutoInfoBoxLayerNew)
+    self.root = root
+    self._uiClass = TutoInfoBoxLayerNew
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.TutoInfoBoxLayerNew", AsyncUI.pack(root), onloadcomplete)
+end
+
+function TutoInfoBoxLayerNew:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/TutoInfoBoxNew"
+    }, oncomplete)
+end
+
+function TutoInfoBoxLayerNew:afterpreload(root)
+
+
 
     LuaResManager:loadRes(
         "TwoStage",
         "TutoInfoBoxNew",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
             _go.transform:SetParent(root)
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     self.btnCover = self.transform:Find("white"):GetComponent("JButton")
@@ -86,6 +104,7 @@ function TutoInfoBoxLayerNew:New(root)
     self:Show(false)
 
     return self
+
 end
 
 function TutoInfoBoxLayerNew:toPage(index)
@@ -172,9 +191,9 @@ function TutoInfoBoxLayerNew:ShowMultiTutoImg(idArr, onend)
 
     --返回键注册
     DD:AddBackBtn(
-        function()
+        AsyncUI.action(function()
             self:onCloseClick()
-        end
+        end, true, false)
     )
 end
 
@@ -191,7 +210,7 @@ function TutoInfoBoxLayerNew:showByCfgArrStep(onend)
     local cfgId = self.cfg_arr[self.cfg_index]
     self:showByCfgId(
         cfgId,
-        function()
+        AsyncUI.action(function()
             self.cfg_index = self.cfg_index + 1
             if #self.cfg_arr < self.cfg_index then
                 if onend ~= nil then
@@ -200,7 +219,7 @@ function TutoInfoBoxLayerNew:showByCfgArrStep(onend)
             else
                 self:showByCfgArrStep(onend)
             end
-        end
+        end, true, false)
     )
 end
 
@@ -280,4 +299,6 @@ function TutoInfoBoxLayerNew:setLRBtn()
     end
 end
 
+
+AsyncUI.install(TutoInfoBoxLayerNew, "ControllerLayer.TwoStageBox.TutoInfoBoxLayerNew", 2, true)
 return TutoInfoBoxLayerNew

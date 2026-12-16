@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local UpgradeControllerLayer = {
     ScreenType = 0,
     heroItems = {},
@@ -26,55 +27,24 @@ local GBLua = import("Entity.GBLua")
 function UpgradeControllerLayer:New(parentTransform, onfinished, onAllfinish, isToDress, onloadcomplete)
     local self = {}
     setmetatable(self, UpgradeControllerLayer)
+    self.parentTransform = parentTransform
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
-    self.parentTransform = parentTransform
     self.isToDress = isToDress
-    self.onloadcomplete = onloadcomplete
-
-    self:preload(function()
-        self:afterpreload()
-        local onloadcomplete = self.onloadcomplete
-        self.onloadcomplete = nil
-        if onloadcomplete then
-            onloadcomplete(self)
-        end
-        if self.gameObject.activeSelf then
-            self:registerBackButton()
-        end
-    end)
-    return self
+    self._uiClass = UpgradeControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.UpgradeControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish, isToDress), onloadcomplete)
 end
 
 function UpgradeControllerLayer:preload(oncomplete)
-    self.isPreloading = true
-    NetMgr:LockUI()
-    self.resources = AddressableResManager:New()
-    self.resources:preload(
-        self.parentTransform.gameObject,
-        {
-            "UI/Upgrade/UpgradeController",
-            "UI/Upgrade/UpgradeHeroItem",
-            "UI/Upgrade/UpgradeDressItem"
-        },
-        function(success, message)
-            self.isPreloading = false
-            NetMgr:UnLockUI()
-            if not success then
-                if message ~= "cancelled" then
-                    UnityEngine.Debug.LogError("UpgradeControllerLayer preload failed: " .. message)
-                    if type(self.onfinished) == "function" then
-                        self:onfinished()
-                    end
-                end
-                return
-            end
-            oncomplete()
-        end
-    )
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Upgrade/UpgradeController",
+        "UI/Upgrade/UpgradeDressItem",
+        "UI/Upgrade/UpgradeHeroItem"
+    }, oncomplete)
 end
 
-function UpgradeControllerLayer:afterpreload()
+function UpgradeControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish, isToDress)
     local parentTransform = self.parentTransform
     self.UnitJoDic = UnitJoConfig.instance()
     self.DressJoDic = DressJoConfig.instance()
@@ -98,18 +68,18 @@ function UpgradeControllerLayer:afterpreload()
         CurControllerLayer:New(
         GameObject.Instantiate(DD.Cur),
         self.transform:Find("title"),
-        function()
+        AsyncUI.action(function()
             self.Cur:RefeshTitle()
             self.gameObject:SetActive(true)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
+        end, true, false),
         nil,
         5,
-        function()
+        AsyncUI.action(function()
             self.gameObject:SetActive(false)
-        end
+        end, true, false)
     )
 
     --Tag页
@@ -117,19 +87,19 @@ function UpgradeControllerLayer:afterpreload()
     local DressTag = MenuTagItem:SetItem(Util.FindChild(self.gameObject.transform, "DressTag").gameObject)
     local ResetTag = MenuTagItem:SetItem(Util.FindChild(self.gameObject.transform, "ResetTag").gameObject)
     HeroTag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(1)
-        end
+        end, true, false)
     )
     DressTag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(2)
-        end
+        end, true, false)
     )
     ResetTag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(3)
-        end
+        end, true, false)
     )
     self.MenuTags = {}
     table.insert(self.MenuTags, HeroTag)
@@ -141,23 +111,23 @@ function UpgradeControllerLayer:afterpreload()
     --返回
     local backBtn =
         Util.FindChild(self.gameObject.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.gameObject.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     --分解纪念 GBLua:isRunningDressLvup
     self.ShowfenjieBtn = Util.FindChild(self.gameObject.transform, "fenjieBtn").gameObject
     self.ShowfenjieBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnFenjieCkick()
-        end
+        end, true, false)
     )
     self.tex_fenjie = Util.FindChild(self.ShowfenjieBtn.transform, "title"):GetComponent("Text")
     self.go_fenjie = Util.FindChild(self.gameObject.transform, "fenjie").gameObject
@@ -166,16 +136,16 @@ function UpgradeControllerLayer:afterpreload()
     self.fenjieNum = Util.FindChild(self.go_fenjie.transform, "num"):GetComponent("Text")
     local FJallBtn = Util.FindChild(self.gameObject.transform, "FJallBtn").gameObject
     FJallBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:SetAllFenjie()
-        end
+        end, true, false)
     )
 
     local fenjieGetBtn =
         self.transform:Find("fenjie/getBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnGetFenjieCkick()
-        end
+        end, true, false)
     )
 
     --角色
@@ -187,9 +157,9 @@ function UpgradeControllerLayer:afterpreload()
     self.SCViewHero:NewScroll(
         self.hero_item,
         0,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshHero(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 
     self.hero_item.transform:SetParent(self.tr_heroRoot.transform)
@@ -204,9 +174,9 @@ function UpgradeControllerLayer:afterpreload()
     self.SCViewDress:NewScroll(
         self.dress_item,
         0,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshDress(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 
     self.dress_item.transform:SetParent(self.tr_dressRoot.transform)
@@ -215,17 +185,17 @@ function UpgradeControllerLayer:afterpreload()
     --筛选
     local ShowScreenBtn =
         Util.FindChild(self.gameObject.transform, "SortBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:ShowScreen()
-        end
+        end, true, false)
     )
 
     --系统规则
     self.RuleBtn = Util.FindChild(self.gameObject.transform, "RuleBtn"):GetComponent("JButton")
     self.RuleBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRuleBtnClick()
-        end
+        end, true, false)
     )
 
     self:Show(true, true)
@@ -240,11 +210,17 @@ function UpgradeControllerLayer:afterpreload()
     end
 
     GBIns:getIsGetShiliReward(
-        function(obj)
-        end,
+        AsyncUI.action(function(obj)
+        end, true, false),
         NOP
     )
+
+    self:registerBackButton()
 end
+
+
+
+
 
 --显示系统规则
 function UpgradeControllerLayer:onRuleBtnClick()
@@ -258,9 +234,9 @@ function UpgradeControllerLayer:onDestroy()
 end
 
 function UpgradeControllerLayer:registerBackButton()
-    DD:AddBackBtn(function()
+    DD:AddBackBtn(AsyncUI.action(function()
         self:onBackBtnClick()
-    end)
+    end, true, false))
 end
 
 function UpgradeControllerLayer:Show(bool, deferBackButton)
@@ -368,9 +344,9 @@ function UpgradeControllerLayer:OnRefeshHero(_transform, ID)
         HeroItem:SetItem(
         _transform,
         self.ShowListHero[ID],
-        function(_hi)
+        AsyncUI.action(function(_hi)
             self:OnHeroClick(_hi)
-        end
+        end, true, false)
     )
     hi:MakeLineSelect(false)
     table.insert(self.heroItems, hi)
@@ -429,6 +405,7 @@ end
 
 --点击角色
 function UpgradeControllerLayer:OnHeroClick(_hi)
+    return AsyncUI.run(function()
     --local HeroID = _hi.HeroID
     --打开角色面板
     -- self.gameObject:SetActive(false)
@@ -444,46 +421,35 @@ function UpgradeControllerLayer:OnHeroClick(_hi)
     end
 
     if self.tag == 1 then
-        self.gameObject:SetActive(false)
+
         local ccl =
-            CharControllerLayerNew:New(
-            getRootPos(),
-            hlist,
-            idx,
-            function()
+            AsyncUI.new(CharControllerLayerNew, getRootPos(), hlist, idx, AsyncUI.action(function()
                 self.gameObject:SetActive(true)
                 self.Cur:RefeshTitle()
                 self:RefeshHero()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:Show(false)
                 destroy(self.gameObject)
                 self:onAllfinish()
-            end
-        )
+            end, true, false))
+    self.gameObject:SetActive(false)
     else
         local hero = _hi.Hero
 
-        local func = function()
-            self.gameObject:SetActive(false)
+        local func = AsyncUI.action(function()
+
             local re =
-                ResetControllerLayer:New(
-                getRootPos(),
-                function()
+                AsyncUI.new(ResetControllerLayer, getRootPos(), AsyncUI.action(function()
                     self.gameObject:SetActive(true)
                     self.Cur:RefeshTitle()
                     self:RefeshHero()
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:Show(false)
                     destroy(self.gameObject)
                     self:onAllfinish()
-                end,
-                _hi.Hero.hid,
-                idx,
-                hlist
-            )
-        end
+                end, true, false), _hi.Hero.hid, idx, hlist)
+    self.gameObject:SetActive(false)
+        end, true, false)
 
         if hero:isInTeam() then
             PopTalkBox:ShowContent(10056, func)
@@ -491,6 +457,8 @@ function UpgradeControllerLayer:OnHeroClick(_hi)
             func()
         end
     end
+
+    end)
 end
 
 ---------------------------------------------------------------------------纪年部分
@@ -527,9 +495,9 @@ function UpgradeControllerLayer:OnRefeshDress(_transform, ID)
             DressItem:SetItem(
             _transform,
             self.ShowListDress[ID],
-            function(_hi)
+            AsyncUI.action(function(_hi)
                 self:OnDressClick(_hi)
-            end
+            end, true, false)
         )
         table.insert(self.dressItems, hi)
     end
@@ -588,7 +556,7 @@ function UpgradeControllerLayer:SortDress()
     self.ShowListDress =
         SortScreenBox:sortDress(
         self.ShowListDress,
-        function(v)
+        AsyncUI.action(function(v)
             local equiped = false
             if v.towerHeroId ~= nil then
                 return true
@@ -601,12 +569,13 @@ function UpgradeControllerLayer:SortDress()
             end
 
             return false
-        end
+        end, true, false)
     )
 end
 
 --点击纪年
 function UpgradeControllerLayer:OnDressClick(_hi)
+    return AsyncUI.run(function()
     --local HeroID = _hi.HeroID
     if self.isShowFenjie then
         if _hi.lockimg.activeSelf then
@@ -667,19 +636,16 @@ function UpgradeControllerLayer:OnDressClick(_hi)
         self.fenjieNum.text = self.selectNum
     else
         --打开纪年面板
-        self.gameObject:SetActive(false)
+
         local ccl =
-            DressControllerLayer:New(
-            getRootPos(),
-            function()
+            AsyncUI.new(DressControllerLayer, getRootPos(), AsyncUI.action(function()
                 self.gameObject:SetActive(true)
                 self.Cur:RefeshTitle()
                 self:RefeshDress()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end
-        )
+            end, true, false))
+    self.gameObject:SetActive(false)
 
         local idx = 1
         for k, v in ipairs(self.ShowListDress) do
@@ -691,6 +657,8 @@ function UpgradeControllerLayer:OnDressClick(_hi)
         ccl:ShowInfo(self.ShowListDress, self.ShowListDress[idx], idx)
         ccl:onDescClick(nil)
     end
+
+    end)
 end
 
 ---------------------------------------------------------------------------分解部分
@@ -788,9 +756,9 @@ function UpgradeControllerLayer:ShowScreen()
     SortScreenBox:Show(
         true,
         screenType,
-        function()
+        AsyncUI.action(function()
             self:doScreenAndSort(screenType)
-        end
+        end, true, false)
     )
     --[[local ccl = SortScreenBoxLayer:New(getUICamera() ,function ()
 		self.gameObject:SetActive(true);
@@ -825,19 +793,19 @@ function UpgradeControllerLayer:OnGetFenjieCkick()
         showWarning = true
     end
 
-    local func = function()
+    local func = AsyncUI.action(function()
         GBIns:dressFenjie(
             fenjie,
-            function()
+            AsyncUI.action(function()
                 -- body
                 self:AfterDressReq()
-            end,
-            function(e)
+            end, true, false),
+            AsyncUI.action(function(e)
                 -- body
                 logError(e)
-            end
+            end, true, false)
         )
-    end
+    end, true, false)
 
     if showWarning then
         PopTalkBox:ShowContent(10070, func)
@@ -854,4 +822,6 @@ function UpgradeControllerLayer:AfterDressReq()
     self:RefeshDress()
 end
 
+
+AsyncUI.install(UpgradeControllerLayer, "ControllerLayer.UpgradeControllerLayer", 5, true)
 return UpgradeControllerLayer

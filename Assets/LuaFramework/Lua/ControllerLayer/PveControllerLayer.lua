@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local PveControllerLayer = {
     StageId = 0, --选择的关卡id
     InfoBoardIsShow = false,
@@ -55,9 +56,30 @@ local RuleBoxLayer = import(".TwoStageBox.RuleBoxLayer")
 local BossBattleControllerLayer = require "ControllerLayer.BossBattleControllerLayer"
 
 
-function PveControllerLayer:New(parentTransform, RetuenIndex, onfinished, onAllfinish, onLoadFinish)
+function PveControllerLayer:New(parentTransform, RetuenIndex, onfinished, onAllfinish, onLoadFinish, onloadcomplete)
     local self = {}
     setmetatable(self, PveControllerLayer)
+    self.parentTransform = parentTransform
+    self.RetuenIndex = RetuenIndex
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.onLoadFinish = onLoadFinish
+    self._uiClass = PveControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.PveControllerLayer", AsyncUI.pack(parentTransform, RetuenIndex, onfinished, onAllfinish, onLoadFinish), onloadcomplete)
+end
+
+function PveControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Pve/DailyChaptItem",
+        "UI/Pve/PveChaptItem",
+        "UI/Pve/PveController"
+    }, oncomplete)
+end
+
+function PveControllerLayer:afterpreload(parentTransform, RetuenIndex, onfinished, onAllfinish, onLoadFinish)
+
+
     self.RetuenIndex = RetuenIndex or 0
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
@@ -71,7 +93,7 @@ function PveControllerLayer:New(parentTransform, RetuenIndex, onfinished, onAllf
     LuaResManager:loadRes(
         "Pve",
         "PveController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -91,7 +113,7 @@ function PveControllerLayer:New(parentTransform, RetuenIndex, onfinished, onAllf
             if type(onLoadFinish) == "function" then
                 onLoadFinish()
             end
-        end
+        end, true, false)
     )
 
     self.bgGo = self.transform:Find("bg").gameObject
@@ -100,18 +122,18 @@ function PveControllerLayer:New(parentTransform, RetuenIndex, onfinished, onAllf
         CurControllerLayer:New(
         GameObject.Instantiate(DD.Cur),
         self.transform:Find("title"),
-        function()
+        AsyncUI.action(function()
             self:RefeshTitle()
             self.gameObject:SetActive(true)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
+        end, true, false),
         nil,
         5,
-        function()
+        AsyncUI.action(function()
             self.gameObject:SetActive(false)
-        end
+        end, true, false)
     )
 
     --Tag页
@@ -119,24 +141,24 @@ function PveControllerLayer:New(parentTransform, RetuenIndex, onfinished, onAllf
     --返回
     self.backBtn = self.transform:Find("title/backBtn"):GetComponent("JButton")
     self.backBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         self.transform:Find("title/backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     self.RuleBtnType = 1
 
     self.btn_info = self.transform:Find("title/RuleBtn2")
     self.btn_info:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnRuleClick()
-        end
+        end, true, false)
     )
 
     self.storyStageInfo=StoryStageInfo:New( self.transform:Find("Up/StageInfo/StoryBoard"))
@@ -150,9 +172,9 @@ function PveControllerLayer:New(parentTransform, RetuenIndex, onfinished, onAllf
         local _jbtn = btn.gameObject:GetComponent("JButton")
         table.insert(self.BattleTypeJButtons, _jbtn)
         _jbtn:SetOnClickLuaCallback(
-            function(_jb)
+            AsyncUI.action(function(_jb)
                 self:MakeSelectBattleType(i)
-            end
+            end, true, false)
         )
         table.insert(self.BattleTypes, btn)
         if i == 3 then
@@ -165,30 +187,30 @@ function PveControllerLayer:New(parentTransform, RetuenIndex, onfinished, onAllf
     self.pveMenu =
         PveMenu:New(
         tr_pveMenu,
-        function()
+        AsyncUI.action(function()
             --返回键注册
             DD:AddBackBtn(
-                function()
+                AsyncUI.action(function()
                     self:OnMainBackClick()
-                end
+                end, true, false)
             )
             self:AfterShowMain()
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             --返回键注册
             DD:AddBackBtn(
-                function()
+                AsyncUI.action(function()
                     self:OnDaliyBackClick()
-                end
+                end, true, false)
             )
             self:AfterShowDaily()
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:AfterShowInfinity() 
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:AfterShowTower()
-        end
+        end, true, false)
     )
     SystemLock:New(self.transform:Find("PvpMenu/pvpBtn1/sysLock"), "RTA", self.transform:Find("PvpMenu/pvpBtn1"):GetComponent("JButton"))
     SystemLock:New(self.transform:Find("PvpMenu/pvpBtn2/sysLock"), "none", self.transform:Find("PvpMenu/pvpBtn2"):GetComponent("JButton"))
@@ -197,25 +219,25 @@ function PveControllerLayer:New(parentTransform, RetuenIndex, onfinished, onAllf
     --pvp信息
     local pvpBtn1 =
         self.transform:Find("PvpMenu/pvpBtn1"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnPvpClick()
-        end
+        end, true, false)
     )
     self.pvpMenu = self.transform:Find("PvpMenu").gameObject
     self.pvpMenu:SetActive(false)
 
     local pvpBtn2 =
         self.transform:Find("PvpMenu/pvpBtn2"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnShopClick()
-        end
+        end, true, false)
     )
 
     local pvpBtn3 =
         self.transform:Find("PvpMenu/pvpBtn3"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnPraticePvpClick()
-        end
+        end, true, false)
     )
 
 
@@ -232,11 +254,11 @@ function PveControllerLayer:New(parentTransform, RetuenIndex, onfinished, onAllf
     LuaResManager:loadRes(
         "Pve",
         "PveChaptItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.go_chaptItem = newObject(_prefab)
             self.go_chaptItem.transform:SetParent(self.tr_chaptRoot)
             self.go_chaptItem:SetActive(false)
-        end
+        end, true, false)
     )
 
     --日常本
@@ -248,11 +270,11 @@ function PveControllerLayer:New(parentTransform, RetuenIndex, onfinished, onAllf
     LuaResManager:loadRes(
         "Pve",
         "DailyChaptItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.go_dailyItem = newObject(_prefab)
             self.go_dailyItem.transform:SetParent(self.tr_dailyRoot)
             self.go_dailyItem:SetActive(false)
-        end
+        end, true, false)
     )
 
     --关卡信息
@@ -290,9 +312,9 @@ function PveControllerLayer:New(parentTransform, RetuenIndex, onfinished, onAllf
 
     self.StageBgBtn = self.tr_stageInfo:Find("RightInfo/btn")
     self.StageBgBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:ShowInfoBoard(false)
-        end
+        end, true, false)
     )
 
     self.BottomInfo = self.tr_stageInfo:Find("BottomInfo").gameObject
@@ -300,16 +322,16 @@ function PveControllerLayer:New(parentTransform, RetuenIndex, onfinished, onAllf
 
     self.BtnL = self.tr_stageInfo:Find("BottomInfo/BtnL")
     self.BtnL:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnBtnLRClick(1)
-        end
+        end, true, false)
     )
 
     self.BtnR = self.tr_stageInfo:Find("BottomInfo/BtnR")
     self.BtnR:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnBtnLRClick(2)
-        end
+        end, true, false)
     )
 
     self.BtnL_t = self.tr_stageInfo:Find("BottomInfo/BtnL/t"):GetComponent("Text")
@@ -335,9 +357,9 @@ function PveControllerLayer:New(parentTransform, RetuenIndex, onfinished, onAllf
     self.select_redpoint.gameObject:SetActive(false)
     self.btnHard = MenuTagItem:SetItem(self.tr_stageInfo:Find("BtnHard").gameObject)
     self.btnHard.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnbtnHardClick(self.IsHard)
-        end
+        end, true, false)
     )
 
     self.tr_area_mov=self.tr_stageInfo:Find("bg0/Stages/Scroll View/Viewport/Content"):GetComponent("RectTransform");
@@ -362,9 +384,9 @@ function PveControllerLayer:New(parentTransform, RetuenIndex, onfinished, onAllf
     self.cleanIcon = self.tr_stageInfo:Find("RightInfo/cleanBtn/clean")
     self.cleanBtn =
         self.tr_stageInfo:Find("RightInfo/cleanBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onCleanModelClick()
-        end
+        end, true, false)
     )
 
     self.tex_recomend = self.tr_stageInfo:Find("RightInfo/recomend"):GetComponent("Text")
@@ -373,26 +395,26 @@ function PveControllerLayer:New(parentTransform, RetuenIndex, onfinished, onAllf
 
     self.teamBtn = self.tr_stageInfo:Find("RightInfo/teamBtn"):GetComponent("JButton")
     self.teamBtn:SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnTeamClick()
-        end
+        end, true, false)
     )
     self.startBtn =
         self.tr_stageInfo:Find("RightInfo/startBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnStartClick()
-        end
+        end, true, false)
     )
     self.sdBtn = self.tr_stageInfo:Find("RightInfo/sdBtn")
     self.sdBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnSDClick()
-        end
+        end, true, false)
     )
     self.repeatBtn = self.tr_stageInfo:Find("RightInfo/repeatBtn"):GetComponent("JButton")
     self.repeatLock = self.repeatBtn.transform:Find("lock").gameObject
     self.repeatBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             --[[
             if GBIns:IsStageDone(110) then
                 PopBox:ShowPopTex(string.format(GetUITransTex(10744), "1-10"))
@@ -420,14 +442,14 @@ function PveControllerLayer:New(parentTransform, RetuenIndex, onfinished, onAllf
             if stageJo~= nil then
                 chat=stageJo.chapter
             end
-            local rbb=RepeatBattleBox:New(self.StageId,chat)
-            rbb:OnFinish(function (  )
+            local rbb=AsyncUI.new(RepeatBattleBox, self.StageId, chat)
+            rbb:OnFinish(AsyncUI.action(function (  )
                 self:RefeshChapt(self.chaptType);--刷新章节
                 self:ShowMapItems();--刷新关卡
                 self:RefeshLoveChapt(  );--刷新好感度进度
                 self.btnHard.gameObject:SetActive(false)
-            end);
-        end
+            end, true, false));
+        end, true, false)
     )
 
     self.go_sStage = self.tr_stageInfo:Find("RightInfo/stage").gameObject
@@ -570,12 +592,13 @@ function PveControllerLayer:New(parentTransform, RetuenIndex, onfinished, onAllf
 
     --返回键注册
     DD:AddBackBtn(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
 
     return self
+
 end
 
 function PveControllerLayer:OnFinishPveChapter(  )
@@ -583,9 +606,9 @@ function PveControllerLayer:OnFinishPveChapter(  )
     local tw =
     self.transform:DOScaleZ(1, 0):SetDelay(3):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.go_finishChapter:SetActive(false);
-            end
+            end, true, false)
         )
     )
 end
@@ -598,14 +621,14 @@ end
 function PveControllerLayer:getChapterReward()
     GBIns:getChapterReward(
         self.ChapterId,
-        function()
+        AsyncUI.action(function()
             self.openBox:SetActive(true)
             self.canGetBox:SetActive(false)
             self.fullBar:SetActive(false)
             self.normalBar.gameObject:SetActive(true)
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
 end
 
@@ -625,17 +648,17 @@ function PveControllerLayer:ResetBack()
     self.RuleBtnType = 1
     self.pveMenu:Show(true)
     self.backBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
 end
 
 function PveControllerLayer:ResetJumpBack()
     self.backBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
 end
 
@@ -664,9 +687,9 @@ function PveControllerLayer:AfterShowMain()
     self.RuleBtnType = 4
 
     self.backBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnMainBackClick()
-        end
+        end, true, false)
     )
     self:RefreshPoint()
 end
@@ -681,9 +704,9 @@ function PveControllerLayer:AfterShowDaily()
 
 
     self.backBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnDaliyBackClick()
-        end
+        end, true, false)
     )
 end
 
@@ -700,23 +723,23 @@ function PveControllerLayer:OnTowerClick()
     DD:DelOneBackBtn()
 
     local rescue = UnityEngine.PlayerPrefs.GetInt("yingjiuxingdong")
-    local func = function()
-        local Il =  TowerControllerLayer:New(getRootPos(),function()
+    local func = AsyncUI.action(function()
+        local Il =  AsyncUI.new(TowerControllerLayer, getRootPos(), AsyncUI.action(function()
             --返回键注册
             DD:AddBackBtn(
-                function()
+                AsyncUI.action(function()
                     self:onBackBtnClick()
-                end
+                end, true, false)
             )
             self:Show(true);
-        end,function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end, function()
+        end, true, false), AsyncUI.action(function()
             self:Show(false);
-        end);
+        end, true, false));
         Il:Show(true)
         Il:ShowDetail()
-    end
+    end, true, false)
     if rescue > 0 then
         func()
     else
@@ -757,20 +780,20 @@ function PveControllerLayer:OnInfinityClick()
     --删除一个返回键
     DD:DelOneBackBtn()
 
-    local Il =  import("ControllerLayer.InfinityControllerLayer"):New(getRootPos(),function()
+    local Il =  import("ControllerLayer.InfinityControllerLayer"):New(getRootPos(),AsyncUI.action(function()
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
         self.pveMenu:Show(true)
         self:Show(true);
-    end,function()
+    end, true, false),AsyncUI.action(function()
         self:onBackHomeBtnClick()
-    end, function()
+    end, true, false), AsyncUI.action(function()
         self:Show(false);
-    end);
+    end, true, false));
 
 end
 
@@ -785,33 +808,29 @@ end
 --活动-boss战斗
 function PveControllerLayer:OnBossClick()
     GBIns:getInfo(
-        function(data)
+        AsyncUI.action(function(data)
             local info = data
 
-            self:Show(false)
+
             --删除一个返回键
             DD:DelOneBackBtn()
 
             local bcl =
-                BossBattleControllerLayer:New(
-                getRootPos(),
-                function()
+                AsyncUI.new(BossBattleControllerLayer, getRootPos(), AsyncUI.action(function()
                     --返回键注册
                     DD:AddBackBtn(
-                        function()
+                        AsyncUI.action(function()
                             self:onBackBtnClick()
-                        end
+                        end, true, false)
                     )
                     self:Show(true)
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end,
-                info
-            )
-        end,
-        function()
-        end
+                end, true, false), info)
+    self:Show(false)
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
 end
 
@@ -823,21 +842,20 @@ end
 
 --活动-调查任务
 function PveControllerLayer:OnDiaochaClick(tag)
+    return AsyncUI.run(function()
     local inv = UnityEngine.PlayerPrefs.GetInt("Investigation" .. INVSTORYID .. (GBIns.id or 0))
-    self:Show(false)
+    AsyncUI.deferHide(function() self:Show(false) end)
     --删除一个返回键
     DD:DelOneBackBtn()
 
-    local func = function()
+    local func = AsyncUI.action(function()
         local gl =
-            InquiryControllerLayer:New(
-            self.parentTransform,
-            function()
+            AsyncUI.new(InquiryControllerLayer, self.parentTransform, AsyncUI.action(function()
                 --返回键注册
                 DD:AddBackBtn(
-                    function()
+                    AsyncUI.action(function()
                         self:onBackBtnClick()
-                    end
+                    end, true, false)
                 )
                 if ActiveConfig:isHaveRedPointEventShop() or GBIns:InquiryEventQuestRedpoint() then
                     self.event_redpoint:SetActive(true);
@@ -845,16 +863,13 @@ function PveControllerLayer:OnDiaochaClick(tag)
                     self.event_redpoint:SetActive(false);
                 end
                 self:Show(true)
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end,
-            1
-        )
+            end, true, false), 1)
         if tag then
             gl:MakeSelect(tag)
         end
-    end
+    end, true, false)
 
     if inv > 0 then
         func()
@@ -863,20 +878,19 @@ function PveControllerLayer:OnDiaochaClick(tag)
         UnityEngine.PlayerPrefs.SetInt("Investigation" .. INVSTORYID .. (GBIns.id or 0), 1)
 
         local storyController =
-            StoryControllerLayer:New(
-            getRootPos(),
-            function()
-            end,
-            function()
-            end
-        )
+            AsyncUI.new(StoryControllerLayer, getRootPos(), AsyncUI.action(function()
+            end, true, false), AsyncUI.action(function()
+            end, true, false))
 
         storyController:PlayStory(INVSTORYID, func)
     end
+
+    end)
 end
 
 
 function PveControllerLayer:checkJump()
+    return AsyncUI.run(function()
     if FavorFrom ~= nil then
         local arr = string.split(FavorFrom, "|")
         if #arr == 2 then
@@ -901,28 +915,23 @@ function PveControllerLayer:checkJump()
         local arr = string.split(BattleSceneFrom, "|")
         if #arr >= 2 then
             if arr[1] == "bossbattle" then
-                self:Show(false)
+
                 --删除一个返回键
                 DD:DelOneBackBtn()
                 local bcl = nil
                 bcl =
-                    BossBattleControllerLayer:New(
-                    getRootPos(),
-                    function()
+                    AsyncUI.new(BossBattleControllerLayer, getRootPos(), AsyncUI.action(function()
                         --返回键注册
                         DD:AddBackBtn(
-                            function()
+                            AsyncUI.action(function()
                                 self:onBackBtnClick()
-                            end
+                            end, true, false)
                         )
                         self:Show(true)
-                    end,
-                    function()
+                    end, true, false), AsyncUI.action(function()
                         self:onBackHomeBtnClick()
-                    end,
-                    nil,
-                    tonumber(arr[2])
-                )
+                    end, true, false), nil, tonumber(arr[2]))
+    self:Show(false)
 
 
             --[[elseif arr[1] == "pvpcontroller" then
@@ -974,9 +983,9 @@ function PveControllerLayer:checkJump()
                             self:OnFinishPveChapter(  );
                             self.transform:DOScaleZ(1, 0):SetDelay(3):OnComplete(
                                 funcToTweenAction(
-                                    function()
+                                    AsyncUI.action(function()
                                         self:OnBackPveClick();
-                                    end
+                                    end, true, false)
                                 )
                             )
 
@@ -1008,9 +1017,9 @@ function PveControllerLayer:checkJump()
                             self:OnFinishPveChapter(  );
                             self.transform:DOScaleZ(1, 0):SetDelay(3):OnComplete(
                                 funcToTweenAction(
-                                    function()
+                                    AsyncUI.action(function()
                                         self:OnBackPveClick();
-                                    end
+                                    end, true, false)
                                 )
                             )
 
@@ -1074,20 +1083,22 @@ function PveControllerLayer:checkJump()
         if false then
             TutoInfoBox:ShowMultiTutoImg(
                 {14},
-                function()
+                AsyncUI.action(function()
                     GBIns:saveTuto(
                         "stg15",
-                        function()
-                        end,
-                        function()
-                        end,
+                        AsyncUI.action(function()
+                        end, true, false),
+                        AsyncUI.action(function()
+                        end, true, false),
                         true
                     )
-                end
+                end, true, false)
             )
         end
     else
     end
+
+    end)
 end
 
 
@@ -1234,6 +1245,7 @@ end
 
 --pvp商店
 function PveControllerLayer:OnShopClick()
+    return AsyncUI.run(function()
     --判断商店是否开启
     if not ActiveConfig:checkPvpShopOpen() then
         PopBox:ShowPopID(20066)
@@ -1244,22 +1256,19 @@ function PveControllerLayer:OnShopClick()
 
     local gl =
     --NewShopControllerLayer:New(
-    ShopControllerLayer:New(
-        self.parentTransform,
-        function()
+    AsyncUI.new(ShopControllerLayer, self.parentTransform, AsyncUI.action(function()
             self:Show(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(false)
-        end,
-        16
-    )
+        end, true, false), 16)
+
+    end)
 end
 
 function PveControllerLayer:OnPvpClick()
+    return AsyncUI.run(function()
 
     --暂时先不开
     PopBox:ShowPopID(20066);
@@ -1269,23 +1278,18 @@ function PveControllerLayer:OnPvpClick()
     local pvpUnlock = ActiveConfig:getPvpUnlockLevel()
     if userLv >= pvpUnlock then
         local gl =
-            RealtimePvpController:New(
-            self.parentTransform,
-            function()
+            AsyncUI.new(RealtimePvpController, self.parentTransform, AsyncUI.action(function()
                 self:Show(true)
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:Show(false)
-            end
-            
-            --RealPVPController:New()
-        )
+            end, true, false))
     else
        -- PopBox:ShowPopTex(string.format(GetUITransTex(10551), tostring(pvpUnlock)))
     end
+
+    end)
 end
 
 function PveControllerLayer:OnPraticePvpClick()
@@ -1297,17 +1301,17 @@ function PveControllerLayer:OnPraticePvpClick()
         --     layer = PuppetPvpControllerLayer
         -- end
         local gl =
-            layer:New(
+            AsyncUI.new(layer,
             self.parentTransform,
-            function()
+            AsyncUI.action(function()
                 self:Show(true)
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 self:Show(false)
-            end
+            end, true, false)
         )
     -- else
     --     PopBox:ShowPopTex(string.format(GetUITransTex(10551), tostring(pvpUnlock)))
@@ -1326,19 +1330,19 @@ function PveControllerLayer:RefeshChapt(index)
         self.SCView_Chapt:NewScroll(
             self.go_chaptItem,
             #self.ShowList_Chapt,
-            function(Tr_item, _ItemId)
+            AsyncUI.action(function(Tr_item, _ItemId)
                 self:OnRefeshChapt(Tr_item, _ItemId + 1)
            
-            end
+            end, true, false)
         )
     elseif index == 2 then
         self:GetChaptList(2)
         self.SCView_Daily:NewScroll(
             self.go_dailyItem,
             #self.ShowList_Daily,
-            function(Tr_item, _ItemId)
+            AsyncUI.action(function(Tr_item, _ItemId)
                 self:OnRefeshDaily(Tr_item, _ItemId + 1)
-            end
+            end, true, false)
         )
     end
 end
@@ -1368,12 +1372,12 @@ function PveControllerLayer:OnRefeshChapt(_transform, ID)
         PveChaptItem:SetItem(
         _transform,
         self.ShowList_Chapt[ID],
-        function(_qi)
+        AsyncUI.action(function(_qi)
             self:OnChaptClick(_qi.ChapterId)
-        end,
-        function(_qi)
+        end, true, false),
+        AsyncUI.action(function(_qi)
             self:OnChapterBotStageClick(_qi.newsStageId)
-        end
+        end, true, false)
     )
     table.insert(self.ChaptItems, qi)
     self:RefreshPoint()
@@ -1391,62 +1395,62 @@ function PveControllerLayer:BeforeOnChaptClick(ChapterId )
     if CJO.type == 4 or CJO.type == 9999 then
 
         self.backBtn:SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 DD:DelOneBackBtn();
                 self.dStageInfo:Show(false)
                 self.backBtn:SetOnClickLuaCallback(
-                    function()
+                    AsyncUI.action(function()
                         logError(11)
                         self:OnDaliyBackClick()
-                    end
+                    end, true, false)
                 )
-            end
+            end, true, false)
         )
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 DD:DelOneBackBtn();
                 self.dStageInfo:Show(false)
                 self.backBtn:SetOnClickLuaCallback(
-                    function()
+                    AsyncUI.action(function()
                         self:OnDaliyBackClick()
-                    end
+                    end, true, false)
                 )
-            end
+            end, true, false)
         )
 
-        self.dStageInfo:Show(true,ChapterId,function ( cId )
+        self.dStageInfo:Show(true,ChapterId,AsyncUI.action(function ( cId )
             self.dStageInfo:Show(false)
             self:OnChaptClick(cId);
             self.backBtn:SetOnClickLuaCallback(
-                function()
+                AsyncUI.action(function()
                     DD:DelOneBackBtn();
                     self.go_stageInfo:SetActive(false)
                     self.bgGo:SetActive(true)
                     self.dStageInfo:Show(true)
                     self.backBtn:SetOnClickLuaCallback(
-                        function()
+                        AsyncUI.action(function()
                             self.dStageInfo:Show(false)
                             self:AfterShowDaily()
-                        end
+                        end, true, false)
                     )
-                end
+                end, true, false)
             )
             DD:AddBackBtn(
-                function()
+                AsyncUI.action(function()
                     DD:DelOneBackBtn();
                     self.go_stageInfo:SetActive(false)
                     self.bgGo:SetActive(true)
                     self.dStageInfo:Show(true)
                     self.backBtn:SetOnClickLuaCallback(
-                        function()
+                        AsyncUI.action(function()
                             self.dStageInfo:Show(false)
                             self:AfterShowDaily()
-                        end
+                        end, true, false)
                     )
-                end
+                end, true, false)
             )
 
-        end)
+        end, true, false))
     else
         self:OnChaptClick(ChapterId)
     end
@@ -1467,11 +1471,11 @@ function PveControllerLayer:OnRefeshDaily(_transform, ID)
         DailyChaptItem:SetItem(
         _transform,
         self.ShowList_Daily[ID],
-        function(_qi)
+        AsyncUI.action(function(_qi)
 
             self:BeforeOnChaptClick(_qi.ChapterId) 
  
-        end
+        end, true, false)
     )
     table.insert(self.DailyItems, qi)
 end
@@ -1490,9 +1494,9 @@ function PveControllerLayer:GetChaptList(index)
 
         table.sort(
             self.ShowList_Chapt,
-            function(a, b)
+            AsyncUI.action(function(a, b)
                 return a.id < b.id
-            end
+            end, true, false)
         )
     elseif index == 2 then
         table.Clear(self.ShowList_Daily)
@@ -1506,9 +1510,9 @@ function PveControllerLayer:GetChaptList(index)
 
         table.sort(
             self.ShowList_Daily,
-            function(a, b)
+            AsyncUI.action(function(a, b)
                 return a.id < b.id
-            end
+            end, true, false)
         )
     end
 end
@@ -1606,9 +1610,9 @@ function PveControllerLayer:OnChaptClick(_chapterId)
     --刷新右侧关卡信息
     --返回键注册
     DD:AddBackBtn(
-        function()
+        AsyncUI.action(function()
             self:OnBackPveClick()
-        end
+        end, true, false)
     )
     self:ShowStageInfo(true)
 
@@ -1662,28 +1666,25 @@ end
 --点击故事
 function PveControllerLayer:OnStroyStageClick(stageIt,_si)
 
-    self.storyStageInfo:Show(_si.Cfg,function (  )
+    self.storyStageInfo:Show(_si.Cfg,AsyncUI.action(function (  )
         self.transform.position=Vector3(100000,0,0)
-        local storyConroller=StoryControllerLayer:New(getRootPos(),
-        function()
+        local storyConroller=AsyncUI.new(StoryControllerLayer, getRootPos(), AsyncUI.action(function()
             
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             -- self:SetBGM();
-        end
-        )
-        storyConroller:PlayStory(tonumber(_si.Cfg.story_id), function()
+        end, true, false))
+        storyConroller:PlayStory(tonumber(_si.Cfg.story_id), AsyncUI.action(function()
             self.transform.position=Vector3(0,0,0)
             --解锁当前关卡
             if not _si.isOpen then
-                GBIns:watchStageSubfieldStory(_si.Cfg.id, _si.Cfg.stage_id,function (  )
+                GBIns:watchStageSubfieldStory(_si.Cfg.id, _si.Cfg.stage_id,AsyncUI.action(function (  )
                     stageIt:refeshSubStages();
-                end , function (  )
+                end, true, false) , AsyncUI.action(function (  )
                     
-                end )
+                end, true, false) )
             end
-        end) 
-    end)
+        end, true, false))
+    end, true, false))
 
 
 
@@ -1759,24 +1760,24 @@ function PveControllerLayer:ShowStageInfo(_bool, notChangeBackFunc)
         self.anim_info:Update(0)
         DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.anim_info.enabled = true
-                end
+                end, true, false)
             )
         ):Play()
         self.IsShowStageDetial = false
         self.StageBgBtn.gameObject:SetActive(false)
         if not notChangeBackFunc then
             self.backBtn:SetOnClickLuaCallback(
-                function()
+                AsyncUI.action(function()
                     self:OnBackPveClick()
-                end
+                end, true, false)
             )
 
             DD:AddBackBtn(
-                function()
+                AsyncUI.action(function()
                     self:OnBackPveClick()
-                end
+                end, true, false)
             )
         end
     else
@@ -1789,11 +1790,11 @@ function PveControllerLayer:ShowStageInfo(_bool, notChangeBackFunc)
         self.bgGo:SetActive(true)
         self.tr_chaptRoot.gameObject:SetActive(true)
         self.backBtn:SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self.chaptMenu:SetActive(false)
                 self.DailyMenu:SetActive(false)
                 self:ResetBack()
-            end
+            end, true, false)
         )
     end
 end
@@ -1893,9 +1894,9 @@ function PveControllerLayer:RefeshStageInfo(SJO)
         self.finishStage.gameObject:SetActive(false)
         self.transform:DOScaleZ(1, 0):SetDelay(0.5):OnComplete(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.finishStage.gameObject:SetActive(true)
-                end
+                end, true, false)
             )
         )
 
@@ -2156,9 +2157,9 @@ function PveControllerLayer:ShowInfoBoard(_bool)
         self.anim_info:Update(0)
         DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.anim_info.enabled = true
-                end
+                end, true, false)
             )
         ):Play()
     else
@@ -2167,9 +2168,9 @@ function PveControllerLayer:ShowInfoBoard(_bool)
         self.anim_info:Update(0)
         DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.anim_info.enabled = true
-                end
+                end, true, false)
             )
         ):Play()
     end
@@ -2419,9 +2420,9 @@ function PveControllerLayer:ShowMapItems()
 
     self.tw = self.transform:DOScaleZ(0, 0):SetDelay(0.03):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self:SetMovePos( );
-            end));
+            end, true, false)));
 
     local ishavenew = false
     for i, v in ipairs(self.StageItems) do
@@ -2495,20 +2496,19 @@ function PveControllerLayer:RefeshTitle()
 end
 
 function PveControllerLayer:OnTeamClick()
-    self:Show(false)
+    return AsyncUI.run(function()
+
     local tl =
-        TeamControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(TeamControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
             self:refreshTeamInfo()
             self:checkRecomend()
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
-        true
-    )
+        end, true, false), true)
+    self:Show(false)
+
+    end)
 end
 
 --开始战斗
@@ -2536,15 +2536,15 @@ function PveControllerLayer:OnStartClick()
         GBIns:startBattle(
             GBIns.cur_team,
             self.StageId,
-            function(data)
+            AsyncUI.action(function(data)
                 -- body
                 BattleSceneFrom = "pvecontroller" .. "|" .. self.StageId.. "|" .. self.ChapterId
                 BattleData.pms = data
                 SwitchToScene("BattleScene") --跳转到战斗场景
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 -- body
-            end,
+            end, true, false),
             nil,
             nil,
             1
@@ -2561,16 +2561,16 @@ function PveControllerLayer:OnStartClick()
         GBIns:startBattle(
             GBIns.cur_team,
             self.StageId,
-            function(data)
+            AsyncUI.action(function(data)
                 -- body
 
                 BattleSceneFrom = "pvecontroller" .. "|" .. self.StageId.. "|" .. self.ChapterId
                 BattleData.pms = data
                 SwitchToScene("BattleScene") --跳转到战斗场景
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 -- body
-            end,
+            end, true, false),
             nil,
             nil,
             0
@@ -2579,6 +2579,7 @@ function PveControllerLayer:OnStartClick()
 end
 
 function PveControllerLayer:OnRuleClick()
+    return AsyncUI.run(function()
     if self.RuleBtnType == 1 then
         --pve
         TutoInfoBox:ShowMultiTutoImg({19}, nil)
@@ -2587,7 +2588,7 @@ function PveControllerLayer:OnRuleClick()
         TutoInfoBox:ShowMultiTutoImg({15}, nil)
     elseif self.RuleBtnType == 3 then
         --爬塔
-        local RuleBox = RuleBoxLayer:New(getRootPos())
+        local RuleBox = AsyncUI.new(RuleBoxLayer, getRootPos())
         RuleBox.gameObject.layer = 5
         RuleBox:showInfoByText(Rescue.rule_desc)
     elseif self.RuleBtnType == 4 then
@@ -2601,6 +2602,10 @@ function PveControllerLayer:OnRuleClick()
         --好感度剧情
         TutoInfoBox:ShowMultiTutoImg({45, 44}, nil)
     end
+
+    end)
 end
 
+
+AsyncUI.install(PveControllerLayer, "ControllerLayer.PveControllerLayer", 6, true)
 return PveControllerLayer

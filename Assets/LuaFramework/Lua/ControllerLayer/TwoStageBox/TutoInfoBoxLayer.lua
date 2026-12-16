@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local TutoInfoBoxLayer = {}
 
 TutoInfoBoxLayer.__index = TutoInfoBoxLayer
@@ -17,21 +18,35 @@ function TutoInfoBoxLayer:instance()
     return TutoInfoBoxLayer._Intance
 end
 
-function TutoInfoBoxLayer:New(root)
+function TutoInfoBoxLayer:New(root, onloadcomplete)
     local self = {}
     setmetatable(self, TutoInfoBoxLayer)
+    self.root = root
+    self._uiClass = TutoInfoBoxLayer
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.TutoInfoBoxLayer", AsyncUI.pack(root), onloadcomplete)
+end
+
+function TutoInfoBoxLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/TutoInfoBox"
+    }, oncomplete)
+end
+
+function TutoInfoBoxLayer:afterpreload(root)
+
+
 
     LuaResManager:loadRes(
         "TwoStage",
         "TutoInfoBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
             _go.transform:SetParent(root)
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     self.btnClose = self.transform:Find("cover"):GetComponent("JButton")
@@ -59,6 +74,7 @@ function TutoInfoBoxLayer:New(root)
     self:Show(false)
 
     return self
+
 end
 
 function TutoInfoBoxLayer:supportMultipleScreen()
@@ -115,9 +131,9 @@ function TutoInfoBoxLayer:ShowTutoImg(id, isauto)
 
     --返回键注册
     DD:AddBackBtn(
-        function()
+        AsyncUI.action(function()
             self:onCloseClick()
-        end
+        end, true, false)
     )
 
     self.lBtn.gameObject:SetActive(false)
@@ -185,9 +201,9 @@ function TutoInfoBoxLayer:ShowMultiTutoImg2(idArr, onend)
 
     --返回键注册
     DD:AddBackBtn(
-        function()
+        AsyncUI.action(function()
             self:onCloseClick()
-        end
+        end, true, false)
     )
 
     self:Show(true)
@@ -250,9 +266,9 @@ function TutoInfoBoxLayer:ShowMultiTutoImg(idArr, onend)
 
     --返回键注册
     DD:AddBackBtn(
-        function()
+        AsyncUI.action(function()
             self:onCloseClick()
-        end
+        end, true, false)
     )
 
     self:Show(true)
@@ -310,4 +326,6 @@ function TutoInfoBoxLayer:onPageChange(index)
     self.indicator:changeIndicator(index)
 end
 
+
+AsyncUI.install(TutoInfoBoxLayer, "ControllerLayer.TwoStageBox.TutoInfoBoxLayer", 2, true)
 return TutoInfoBoxLayer

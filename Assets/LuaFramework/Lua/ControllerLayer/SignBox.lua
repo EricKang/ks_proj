@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local SignBox = {}
 
 local QuestConfig = import("Config.QuestConfig")
@@ -10,16 +11,33 @@ local EventSignItem = import (".Sign.EventSignItem");
 local LuaResManager = require("Utils.LuaResManager");
 SignBox.__index = SignBox
 local ActiveConfig = import("Config.ActiveConfig")
-function SignBox:New(parentTransform,onFinish, isRegSign)
+function SignBox:New(parentTransform, onFinish, isRegSign, onloadcomplete)
     local self = {}
     setmetatable(self, SignBox)
+    self.parentTransform = parentTransform
+    self.onFinish = onFinish
+    self.isRegSign = isRegSign
+    self._uiClass = SignBox
+    return AsyncUI.begin(self, "ControllerLayer.SignBox", AsyncUI.pack(parentTransform, onFinish, isRegSign), onloadcomplete)
+end
+
+function SignBox:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/signbox/SignBox"
+    }, oncomplete)
+end
+
+function SignBox:afterpreload(parentTransform, onFinish, isRegSign)
+
+
 
     self.isRegSign = isRegSign
 
     LuaResManager:loadRes(
         "signbox",
         "SignBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -27,7 +45,7 @@ function SignBox:New(parentTransform,onFinish, isRegSign)
             _go.transform:SetParent(parentTransform)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
-        end
+        end, true, false)
     )
 
     local transform = self.transform
@@ -66,12 +84,13 @@ function SignBox:New(parentTransform,onFinish, isRegSign)
 
     DD.CanClickBackBtn=false;
     --返回键注册
-    DD:AddBackBtn(function (  )
+    DD:AddBackBtn(AsyncUI.action(function (  )
         self:OnCancelClick()
-    end);
+    end, true, false));
 
 
     return self
+
 end
 
 function SignBox:OnConfirmClick()
@@ -88,35 +107,35 @@ function SignBox:OnConfirmClick()
 
     self.transform:DOScaleZ(1, 0):SetDelay(1):OnComplete(
         funcToTweenAction(
-            function (  )
+            AsyncUI.action(function (  )
                 if self.isRegSign then
-                    GBIns:regSign( function (  )
+                    GBIns:regSign( AsyncUI.action(function (  )
     
                         DD.CanClickBackBtn=true;
                         self.btn_confirm.gameObject:SetActive(false);
                         self.btn_cancel.gameObject:SetActive(true);
                 
-                    end , function (  )
+                    end, true, false) , AsyncUI.action(function (  )
                         --删除一个返回键
                         DD:DelOneBackBtn()
                         self.gameObject:SetActive(false)
                         -- logError("签到失败");
-                    end )
+                    end, true, false) )
                 else
-                    GBIns:evenSign( function (  )
+                    GBIns:evenSign( AsyncUI.action(function (  )
     
                         DD.CanClickBackBtn=true;
                         self.btn_confirm.gameObject:SetActive(false);
                         self.btn_cancel.gameObject:SetActive(true);
                 
-                    end , function (  )
+                    end, true, false) , AsyncUI.action(function (  )
                         --删除一个返回键
                         DD:DelOneBackBtn()
                         self.gameObject:SetActive(false)
                         -- logError("签到失败");
-                    end )
+                    end, true, false) )
                 end
-            end
+            end, true, false)
         )
     );
 
@@ -155,10 +174,10 @@ function SignBox:InitSignItem()
     if act.panel_img~= nil then
         loadSprite(self.banner, "eventbanner_"..act.panel_img, act.panel_img, "EventBanner")
 
-        loadEventSprite(self.img_banner2, act.panel_img.."_2", function(image, sprite)
+        loadEventSprite(self.img_banner2, act.panel_img.."_2", AsyncUI.action(function(image, sprite)
 
             self.img_banner2.gameObject:SetActive(true);
-    end)
+    end, true, false))
     end
 
 
@@ -210,4 +229,6 @@ function SignBox:InitSignItem()
     end
 end
 
+
+AsyncUI.install(SignBox, "ControllerLayer.SignBox", 4, true)
 return SignBox

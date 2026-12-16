@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local AITuto = {}
 
 
@@ -6,9 +7,23 @@ local EventDispatcher = require("Common.EventDispatcher")
 local LuaResManager = require("Utils.LuaResManager")
 
 
-function AITuto:New(parentTransform) 
-    local self = {};    
-    setmetatable(self, AITuto);
+function AITuto:New(parentTransform, onloadcomplete)
+    local self = {}
+    setmetatable(self, AITuto)
+    self.parentTransform = parentTransform
+    self._uiClass = AITuto
+    return AsyncUI.begin(self, "Scenes.BattleScene.BattleSceneView.AITuto", AsyncUI.pack(parentTransform), onloadcomplete)
+end
+
+function AITuto:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/tuto_ai/AI_Tuto"
+    }, oncomplete)
+end
+
+function AITuto:afterpreload(parentTransform)
+
+
     
 
     
@@ -16,7 +31,7 @@ function AITuto:New(parentTransform)
     LuaResManager:loadRes(
             "tuto_ai",
             "AI_Tuto",
-            function(_prefab)
+            AsyncUI.action(function(_prefab)
                 
                 local _go = newObject(_prefab);
                 self.gameobject = _go;
@@ -27,13 +42,14 @@ function AITuto:New(parentTransform)
                 _go.transform.localScale = Vector3.one
                 _go.transform.localPosition = Vector3.one
 
-            end
+            end, true, false)
     );
 
     self:initHand();
 
     self.gameobject:SetActive(false);
-    return self;
+    return self
+
 end
 
 
@@ -92,18 +108,18 @@ function AITuto:MakeHandEvent( s,d)
     self.tutoHand.position = pos1;
     self.tutoHand_hand.sprite = DD.Atlas["hand1"];
     self.sq_hands:AppendInterval(0.167);
-    self.sq_hands:AppendCallback(funcToTweenAction(function()
+    self.sq_hands:AppendCallback(funcToTweenAction(AsyncUI.action(function()
         self.tutoHand_hand.sprite = DD.Atlas["hand2"];
-    end));
+    end, true, false)));
     self.sq_hands:AppendInterval(0.3);
     tw_hand = self.tutoHand:DOMove(pos2, 0.4);
     self.sq_hands:Append(tw_hand);
     
 
     self.sq_hands:AppendInterval(0.667);
-    self.sq_hands:AppendCallback(funcToTweenAction(function()
+    self.sq_hands:AppendCallback(funcToTweenAction(AsyncUI.action(function()
         self.tutoHand_hand.sprite = DD.Atlas["hand1"];
-    end));
+    end, true, false)));
     self.sq_hands:AppendInterval(1.167);
     tw_hand = self.tutoHand_hand:DOFade(0, 0.233);
     self.sq_hands:Append(tw_hand);
@@ -113,4 +129,6 @@ function AITuto:MakeHandEvent( s,d)
 
 end
 
+
+AsyncUI.install(AITuto, "Scenes.BattleScene.BattleSceneView.AITuto", 2, true)
 return AITuto

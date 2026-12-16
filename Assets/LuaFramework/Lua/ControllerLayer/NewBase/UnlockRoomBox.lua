@@ -1,19 +1,38 @@
+local AsyncUI = require("Utils.AsyncUI")
 local UnlockRoomBox = {}
 UnlockRoomBox.__index = UnlockRoomBox
 local LuaResManager = require("Utils.LuaResManager")
 local NewBaseBuildConfig = require "Config.NewBaseBuildConfig"
 local ItemDic = import("Config.ItemDic")
 
-function UnlockRoomBox:New(parent, bid, tag, check, playunlock)
+function UnlockRoomBox:New(parent, bid, tag, check, playunlock, onloadcomplete)
     local self = {}
     setmetatable(self, UnlockRoomBox)
+    self.parent = parent
+    self.bid = bid
+    self.tag = tag
+    self.check = check
+    self.playunlock = playunlock
+    self._uiClass = UnlockRoomBox
+    return AsyncUI.begin(self, "ControllerLayer.NewBase.UnlockRoomBox", AsyncUI.pack(parent, bid, tag, check, playunlock), onloadcomplete)
+end
+
+function UnlockRoomBox:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/OpenFacilitiesBox"
+    }, oncomplete)
+end
+
+function UnlockRoomBox:afterpreload(parent, bid, tag, check, playunlock)
+
+
     self.bid = bid
     self.tag = tag
     self.playunlock = playunlock
     LuaResManager:loadRes(
         "TwoStage",
         "OpenFacilitiesBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObjet = _go
             self.transform = _go.transform
@@ -21,14 +40,14 @@ function UnlockRoomBox:New(parent, bid, tag, check, playunlock)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
     self.checkFunc = check
     self.cover =
         self.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onDestroy()
-        end
+        end, true, false)
     )
     --介绍
     self.t_desc = self.transform:Find("t1"):GetComponent("Text")
@@ -45,15 +64,16 @@ function UnlockRoomBox:New(parent, bid, tag, check, playunlock)
     self.go_confirmBtn = self.transform:Find("confirmBtn").gameObject
     self.confirmBtn = self.transform:Find("confirmBtn"):GetComponent("JButton")
     self.confirmBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnConfirm()
-        end
+        end, true, false)
     )
     self.go_cancelBtn = self.transform:Find("cantunlock").gameObject
     self.go_cancelBtn:SetActive(false)
     self.go_confirmBtn:SetActive(false)
 
     return self
+
 end
 function UnlockRoomBox:SetBox()
     local itemCfg = ItemDic.instance():getItemCfgWithId(302)
@@ -123,11 +143,11 @@ end
 function UnlockRoomBox:OnConfirm()
     GBIns:unlockBuilding(
         self.bid,
-        function()
+        AsyncUI.action(function()
             self.checkFunc()
             self.playunlock(self.bid)
             self:onDestroy()
-        end,
+        end, true, false),
         NOP
     )
 end
@@ -136,4 +156,6 @@ function UnlockRoomBox:onDestroy()
     destroy(self.gameObjet)
 end
 
+
+AsyncUI.install(UnlockRoomBox, "ControllerLayer.NewBase.UnlockRoomBox", 6, true)
 return UnlockRoomBox

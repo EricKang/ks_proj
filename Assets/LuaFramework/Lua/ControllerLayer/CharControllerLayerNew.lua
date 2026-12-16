@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local CharControllerLayerNew = {}
 
 CharControllerLayerNew.__index = CharControllerLayerNew
@@ -19,16 +20,35 @@ local CharLvUp = import(".CharNew.CharLvUp")
 local CharSkillUp = import(".CharNew.CharSkillUp")
 local StarUpPanel = import(".Char.StarUpPanel")
 
-function CharControllerLayerNew:New(parentTransform, hlist, hidx, onfinished, onAllfinish)
+function CharControllerLayerNew:New(parentTransform, hlist, hidx, onfinished, onAllfinish, onloadcomplete)
     local self = {}
     setmetatable(self, CharControllerLayerNew)
+    self.parentTransform = parentTransform
+    self.hlist = hlist
+    self.hidx = hidx
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self._uiClass = CharControllerLayerNew
+    return AsyncUI.begin(self, "ControllerLayer.CharControllerLayerNew", AsyncUI.pack(parentTransform, hlist, hidx, onfinished, onAllfinish), onloadcomplete)
+end
+
+function CharControllerLayerNew:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Char/CharControllerNew",
+        "UI/Cover/blankborder"
+    }, oncomplete)
+end
+
+function CharControllerLayerNew:afterpreload(parentTransform, hlist, hidx, onfinished, onAllfinish)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
 
     LuaResManager:loadRes(
         "Char",
         "CharControllerNew",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -47,31 +67,31 @@ function CharControllerLayerNew:New(parentTransform, hlist, hidx, onfinished, on
             for i = 0, jbs.Length - 1 do
                 local jb = jbs:GetValue(i)
                 jb:SetOnTouchDownActionLuaCallback(
-                    function()
+                    AsyncUI.action(function()
                         self.DragEnable = false
-                    end
+                    end, true, false)
                 )
                 jb:SeOnTouchUpActionLuaCallback(
-                    function()
+                    AsyncUI.action(function()
                         self.DragEnable = true
-                    end
+                    end, true, false)
                 )
             end
-        end
+        end, true, false)
     )
 
     --返回按钮
     local backBtn =
         Util.FindChild(self.gameObject.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.gameObject.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     --标题栏货币
@@ -79,18 +99,18 @@ function CharControllerLayerNew:New(parentTransform, hlist, hidx, onfinished, on
         CurControllerLayer:New(
         GameObject.Instantiate(DD.Cur),
         self.transform:Find("title/curRoot"),
-        function()
+        AsyncUI.action(function()
             self.Cur:RefeshTitle()
             self.gameObject:SetActive(true)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
+        end, true, false),
         nil,
         5,
-        function()
+        AsyncUI.action(function()
             self.gameObject:SetActive(false)
-        end
+        end, true, false)
     )
 
     self.logoImg = self.transform:Find("logo"):GetComponent("Image")
@@ -102,9 +122,9 @@ function CharControllerLayerNew:New(parentTransform, hlist, hidx, onfinished, on
     --系统规则
     self.RuleBtn = Util.FindChild(self.gameObject.transform, "RuleBtn"):GetComponent("JButton")
     self.RuleBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRuleBtnClick()
-        end
+        end, true, false)
     )
 
     --角色spine预览
@@ -114,18 +134,18 @@ function CharControllerLayerNew:New(parentTransform, hlist, hidx, onfinished, on
     self.skinUI =
         SkinUI:New(
         self.transform:Find("SkinUI").gameObject,
-        function()
+        AsyncUI.action(function()
             -- body
             self:OnCloseSkinClick()
-        end,
-        function(id)
+        end, true, false),
+        AsyncUI.action(function(id)
             -- body
             self:ForceLoadHeroFg(id)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             -- body
             self:ReLoadHeroFg()
-        end
+        end, true, false)
     )
 
     --Tag页
@@ -136,38 +156,38 @@ function CharControllerLayerNew:New(parentTransform, hlist, hidx, onfinished, on
     local infoTags4 = MenuTagItem:SetItem(trTag:Find("TypeItems4").gameObject)
     local infoTags5 = MenuTagItem:SetItem(trTag:Find("TypeItems5").gameObject)
     infoTags1.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(1)
             self:ShowFg(false)
-        end
+        end, true, false)
     )
-    infoTags2:setRedPointCheckFunc(function ()
+    infoTags2:setRedPointCheckFunc(AsyncUI.action(function ()
        return GBIns:CheckShiliRewardRedPoint()
-    end)
+    end, true, false))
     infoTags2:checkRedPoint()
     infoTags2.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(2)
             self:ShowFg(false)
-        end
+        end, true, false)
     )
     infoTags3.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(3)
             self:ShowFg(false)
-        end
+        end, true, false)
     )
     infoTags4.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(4)
             self:ShowFg(false)
-        end
+        end, true, false)
     )
     infoTags5.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(5)
            
-        end
+        end, true, false)
     )
     SystemLock:New(infoTags2.transform:Find("sysLock"), "fetter", infoTags2.gameObject:GetComponent("JButton"))
     SystemLock:New(infoTags3.transform:Find("sysLock"), "roleLvUp", infoTags3.gameObject:GetComponent("JButton"))
@@ -203,25 +223,25 @@ function CharControllerLayerNew:New(parentTransform, hlist, hidx, onfinished, on
     self.charBase =
         CharBase:New(
         self.transform:Find("Up/Mask/INFO/Base").gameObject,
-        function(h)
+        AsyncUI.action(function(h)
             self:OnSkinClick(h)
-        end,
-        function(hid)
+        end, true, false),
+        AsyncUI.action(function(hid)
             self:onViewClick(hid)
-        end,
-        function(hid)
+        end, true, false),
+        AsyncUI.action(function(hid)
             self:onCharmClick(hid)
-        end
+        end, true, false)
     )
-    self.CharFetter = CharFetter:New(self.transform:Find("Up/Mask/INFO/Fetter").gameObject,function (  )
+    self.CharFetter = CharFetter:New(self.transform:Find("Up/Mask/INFO/Fetter").gameObject,AsyncUI.action(function (  )
         self.gameObject:SetActive(true)
         infoTags2:checkRedPoint()
-    end,function ()
+    end, true, false),AsyncUI.action(function ()
         --destroy(self.gameObject)
         self:onAllfinish()
-    end,function ()
+    end, true, false),AsyncUI.action(function ()
         self:Show(false)
-    end)
+    end, true, false))
     self.CharLvUp = CharLvUp:New(self.transform:Find("Up/Mask/INFO/LvUp").gameObject, self)
     self.CharStarUp = StarUpPanel:New(self.transform:Find("Up/Mask/INFO/StarUp"), self)
     self.CharSkillUp = CharSkillUp:New(self.transform:Find("Up/Mask/INFO/SkillUp").gameObject, self,handler(self,self.HideFg),handler(self,self.ShowFg))
@@ -261,6 +281,7 @@ function CharControllerLayerNew:New(parentTransform, hlist, hidx, onfinished, on
     self:Show(true)
 
     return self
+
 end
 
 --显示系统规则
@@ -368,10 +389,10 @@ function CharControllerLayerNew:ForceLoadHeroFg(skinid)
 
     resMgr:LoadFgHeroSelectAysn(
         fgName,
-        function(go)
+        AsyncUI.action(function(go)
             -- body
             self:AfterLoadSelectFg(go)
-        end
+        end, true, false)
     )
 end
 
@@ -450,10 +471,10 @@ function CharControllerLayerNew:LoadHeroFg(sid, isSwitch)
 
     resMgr:LoadFgHeroSelectAysn(
         fgName,
-        function(go)
+        AsyncUI.action(function(go)
             -- body
             self:AfterLoadSelectFg(go)
-        end
+        end, true, false)
     )
 end
 
@@ -516,9 +537,9 @@ function CharControllerLayerNew:Show(bool)
     if bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -538,12 +559,12 @@ function CharControllerLayerNew:onCharmClick(hid)
     self:IsView(false)
 
     self.gameObject:SetActive(false);
-    local dorm = import("ControllerLayer.DormControllerLayer"):New(getRootPos(), function()
+    local dorm = import("ControllerLayer.DormControllerLayer"):New(getRootPos(), AsyncUI.action(function()
         self.gameObject:SetActive(true);
         self:IsView(true)
-    end, function (  )
+    end, true, false), AsyncUI.action(function (  )
         self:onBackHomeBtnClick();
-    end)
+    end, true, false))
     dorm:ForceJumpToHeroRoom(hid)
 
 end
@@ -753,4 +774,6 @@ function CharControllerLayerNew:onUpdate()
     end
 end
 
+
+AsyncUI.install(CharControllerLayerNew, "ControllerLayer.CharControllerLayerNew", 6, true)
 return CharControllerLayerNew

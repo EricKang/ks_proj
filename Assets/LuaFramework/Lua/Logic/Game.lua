@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 
 
 --require "ServerEnd.json"
@@ -5,7 +6,7 @@
 json = {};
 json.encode = function ( obj )
     local cjson = require "cjson"
-    return cjson.encode(obj);
+    return cjson.encode(obj)
 end
 
 json.foreachObj = function ( obj )
@@ -88,11 +89,14 @@ function Game.onStartPVP(msg)
 end
 
 function Game.OnMainSceneInited( )
+    return AsyncUI.run(function()
     if GameObject.Find("CanvasLoading") ~= nil then
         destroy(GameObject.Find("CanvasLoading"))
     end
 
-    MainScene:New()
+    AsyncUI.new(MainScene)
+
+    end)
 end
 
 function Game.OnNativeMsg(msg)
@@ -104,6 +108,7 @@ function Game.OnNativeMsg(msg)
 end
 
 function Game.OnSceneStart( _scenename)
+    return AsyncUI.run(function()
     -- body
 
     print('_scenename:'.._scenename);
@@ -165,7 +170,7 @@ function Game.OnSceneStart( _scenename)
                 --随机加载图片
 
 
-                coroutine.wait(0.5);
+                if not AsyncUI.wait(0.5) then return end;
 
                 --_go.transform:GetComponent("Image").sprite=LG.AssetMgr.LoadAbSprite("eventbanner_"..imgName, imgName, "EventBanner");
                 if NEXT_SCENE == "BattleScene" then
@@ -248,7 +253,7 @@ function Game.OnSceneStart( _scenename)
                     end
                 end
 
-                coroutine.wait(0.5);
+                if not AsyncUI.wait(0.5) then return end;
 
                 SceneManager.LoadScene(NEXT_SCENE);
             end);
@@ -257,19 +262,21 @@ function Game.OnSceneStart( _scenename)
 
         
     elseif _scenename == "LoginScene" then
-        RUNNING_SCENE = LoginScene:New()
+        RUNNING_SCENE = AsyncUI.new(LoginScene)
     elseif _scenename == "MainScene" then
         --清空所有的返回键
         DD:EmptyBackBtn();
-        RUNNING_SCENE = MainScene:New()
+        RUNNING_SCENE = AsyncUI.new(MainScene)
     elseif _scenename == "BattleScene" then
         --清空所有的返回键
         DD:EmptyBackBtn();
-        RUNNING_SCENE = BattleScene:New()
+        RUNNING_SCENE = AsyncUI.new(BattleScene)
     elseif _scenename == "PVPTestScene" then
-        RUNNING_SCENE = PVPTestScene:New()
+        RUNNING_SCENE = AsyncUI.new(PVPTestScene)
     end
 
+
+    end)
 end
 
 --销毁--

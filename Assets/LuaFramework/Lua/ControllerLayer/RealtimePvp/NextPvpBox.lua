@@ -1,15 +1,31 @@
+local AsyncUI = require("Utils.AsyncUI")
 local NextPvpBox = {}
 NextPvpBox.__index = NextPvpBox
 
 local LuaResManager = require("Utils.LuaResManager")
 
-function NextPvpBox:New()
+function NextPvpBox:New(onloadcomplete)
     local self = {}
-    setmetatable(self,NextPvpBox)
+    setmetatable(self, NextPvpBox)
+
+    self._uiClass = NextPvpBox
+    return AsyncUI.begin(self, "ControllerLayer.RealtimePvp.NextPvpBox", AsyncUI.pack(), onloadcomplete)
+end
+
+function NextPvpBox:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/TwoStage/IsNextPvpBox"
+    }, oncomplete)
+end
+
+function NextPvpBox:afterpreload()
+
+
     LuaResManager:loadRes(
         "TwoStage",
         "IsNextPvpBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -19,29 +35,30 @@ function NextPvpBox:New()
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3.one
 
-        end
+        end, true, false)
     )
 
     self.cover = self.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onDestroy()
-        end
+        end, true, false)
       )
 
    
     self.tr_content = self.transform:Find("content")
     self.confirmBtn = self.tr_content:Find("GetBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onConfirmClick()
-        end
+        end, true, false)
       )
     self.cancelBtn = self.tr_content:Find("cancelBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onDestroy()
-        end
+        end, true, false)
       )
 
     return self
+
 end
 
 
@@ -56,4 +73,6 @@ function NextPvpBox:onDestroy()
 end
 
 
-return PvpCreateRoomBox
+
+AsyncUI.install(NextPvpBox, "ControllerLayer.RealtimePvp.NextPvpBox", 1, true)
+return NextPvpBox

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local RealtimePvpController = {}
 
 RealtimePvpController.__index = RealtimePvpController
@@ -27,9 +28,28 @@ local ActiveConfig = import("Config.ActiveConfig")
 local PVPRankConfig = import("Config.data.PVPRank")
 local EventDispatcher = require("Common.EventDispatcher")
 
-function RealtimePvpController:New(parentTransform, onfinished, onAllfinish, beforeInit, isFromWait)
+function RealtimePvpController:New(parentTransform, onfinished, onAllfinish, beforeInit, isFromWait, onloadcomplete)
     local self = {}
     setmetatable(self, RealtimePvpController)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.beforeInit = beforeInit
+    self.isFromWait = isFromWait
+    self._uiClass = RealtimePvpController
+    return AsyncUI.begin(self, "ControllerLayer.RealtimePvpController", AsyncUI.pack(parentTransform, onfinished, onAllfinish, beforeInit, isFromWait), onloadcomplete)
+end
+
+function RealtimePvpController:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Pvp/RealtimePvpController"
+    }, oncomplete)
+end
+
+function RealtimePvpController:afterpreload(parentTransform, onfinished, onAllfinish, beforeInit, isFromWait)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
     self.parentTransform = parentTransform
@@ -50,9 +70,11 @@ function RealtimePvpController:New(parentTransform, onfinished, onAllfinish, bef
     self:Init()
 
     return self
+
 end
 
 function RealtimePvpController:Init()
+    return AsyncUI.run(function()
     if self.beforeInit ~= nil then
         self.beforeInit()
     end
@@ -60,7 +82,7 @@ function RealtimePvpController:Init()
     LuaResManager:loadRes(
         "Pvp",
         "RealtimePvpController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -73,7 +95,7 @@ function RealtimePvpController:Init()
             local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
             ld:SetOnUpdateDelegate(handler(self, self.onUpdate))
-        end
+        end, true, false)
     )
 
     --Info
@@ -143,9 +165,9 @@ function RealtimePvpController:Init()
     self.txt_matching = self.tr_matchUI:Find("t"):GetComponent("Text")
     self.BtnCancelMatch = self.tr_matchUI:Find("cancelBtn"):GetComponent("JButton")
     self.BtnCancelMatch:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnClickCancelMatch()
-        end
+        end, true, false)
     )
     self.Matching = false
     self.line = self.transform:Find("PvpSearch/linebg/line"):GetComponent("RectTransform")
@@ -153,9 +175,9 @@ function RealtimePvpController:Init()
     --编队
     self.teamBtn = self.transform:Find("Battle/teamBtn"):GetComponent("JButton")
     self.teamBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnTeamClick()
-        end
+        end, true, false)
     )
     --编队
     self.heros = {}
@@ -198,10 +220,10 @@ function RealtimePvpController:Init()
     ]]
     self.btn_march2 = self.transform:Find("Battle/StartBtn2"):GetComponent("JButton")
     self.btn_march2:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self.type = 1
             self:OnMarchClick()
-        end
+        end, true, false)
     )
     self.goCant2 = self.btn_march2.transform:Find("cant").gameObject
     self.cantText2 = self.goCant2.transform:Find("t"):GetComponent("Text")
@@ -232,25 +254,25 @@ function RealtimePvpController:Init()
     --返回
     local backBtn =
         self.transform:Find("title/backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     self.go_backhomeBtn = self.transform:Find("title/backHome").gameObject
     self.go_backhomeBtn:SetActive(false)
     local backHomeBtn =
         self.transform:Find("title/backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     --系统规则
     self.RuleBtn = Util.FindChild(self.gameObject.transform, "RuleBtn"):GetComponent("JButton")
     self.RuleBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRuleBtnClick()
-        end
+        end, true, false)
     )
 
     self.playeritems = {}
@@ -264,16 +286,16 @@ function RealtimePvpController:Init()
     self.go_create = self.tr_Battle:Find("create").gameObject
     self.createRoomBtn =
         self.tr_Battle:Find("create/createRoomBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onCreateRoomClick()
-        end
+        end, true, false)
     )
     self.refeshBtn_com = self.tr_Battle:Find("create/refeshBtn"):GetComponent("JButton")
     self.refeshBtn =
         self.tr_Battle:Find("create/refeshBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRefreshClick()
-        end
+        end, true, false)
     )
     self.refeshBtnText = self.tr_Battle:Find("create/refeshBtn/t"):GetComponent("Text")
     self.go_create:SetActive(true)
@@ -281,18 +303,18 @@ function RealtimePvpController:Init()
     self.searchInput = self.tr_Battle:Find("create/search/searchInput"):GetComponent("InputField")
     self.searchBtn =
         self.tr_Battle:Find("create/search/searchBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onSeaserchClick()
-        end
+        end, true, false)
     )
     self.tr_Record = self.transform:Find("Record")
     self.go_Record = self.transform:Find("Record").gameObject
     self.go_Record:SetActive(false)
     self.obRecordBtn =
         self.tr_Battle:Find("obRecordBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:showRecord(true)
-        end
+        end, true, false)
     )
     self.recorditems = {}
     self.showlist_record = {}
@@ -335,6 +357,8 @@ function RealtimePvpController:Init()
             self:GetPlayerList()
         end
     end
+
+    end)
 end
 
 function RealtimePvpController:ContiRefeshRecordList()
@@ -345,12 +369,12 @@ function RealtimePvpController:GetRecordList()
     self.showlist_record = {}
     GBIns:getPvpRecordList(
         1,
-        function(data)
+        AsyncUI.action(function(data)
             self.showlist_record = data
             self:ContiRefeshRecordList()
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
 end
 
@@ -358,9 +382,9 @@ function RealtimePvpController:refreshRecordScroll()
     self.SCView_Record:NewScroll(
         self.recorditem,
         #self.showlist_record,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefreshRecordItem(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 end
 
@@ -420,7 +444,7 @@ function RealtimePvpController:LoadHeroFg(sid)
     --加载spine
     resMgr:LoadFgHeroSelectAysn(
         fgName,
-        function(go)
+        AsyncUI.action(function(go)
             self.Spine = go
             self.Spine:SetActive(true)
             self.Spine.transform:SetParent(self.panel_hero)
@@ -431,7 +455,7 @@ function RealtimePvpController:LoadHeroFg(sid)
             self.Spine.transform.localScale = Vector3(1, 1, 1) * 0.8
             local a = self.Spine:GetComponent("Image")
             self.Spine:GetComponent("Image").raycastTarget = false
-        end
+        end, true, false)
     )
 end
 
@@ -457,7 +481,7 @@ function RealtimePvpController:onSeaserchClick()
         end
         GBIns:searchRoom(
             content,
-            function(data)
+            AsyncUI.action(function(data)
                 --[[ for k,v in pairs(data) do
                     table.insert(self.showlist_player,v)
                 end
@@ -466,15 +490,15 @@ function RealtimePvpController:onSeaserchClick()
                 --]]
                 GBIns:invitePvp(
                     content,
-                    function(data)
+                    AsyncUI.action(function(data)
                         RealPvpBox:Show(true, 3, nil, data, content)
-                    end,
-                    function()
-                    end
+                    end, true, false),
+                    AsyncUI.action(function()
+                    end, true, false)
                 )
-            end,
-            function()
-            end
+            end, true, false),
+            AsyncUI.action(function()
+            end, true, false)
         )
     else
         PopBox:ShowPopID(20242)
@@ -493,17 +517,16 @@ function RealtimePvpController:isHavepeople()
 end
 
 function RealtimePvpController:onCreateRoomClick()
+    return AsyncUI.run(function()
     if self:isHavepeople() then
-        PvpCreateRoomBox:New(
-            self.transform,
-            self.tr_Battle,
-            function(a)
+        AsyncUI.new(PvpCreateRoomBox, self.transform, self.tr_Battle, AsyncUI.action(function(a)
                 self:CreateWait(a)
-            end
-        )
+            end, true, false))
     else
         PopBox:ShowPopID(20242)
     end
+
+    end)
 end
 
 function RealtimePvpController:onExitRoomClick()
@@ -513,9 +536,9 @@ function RealtimePvpController:refreshScroll()
     self.SCView:NewScroll(
         self.playeritem,
         #self.showlist_player,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefreshPlayerItem(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 end
 
@@ -528,7 +551,7 @@ function RealtimePvpController:GetPlayerList()
     self.roomindex = 0
     GBIns:searchRoom(
         nil,
-        function(data)
+        AsyncUI.action(function(data)
             if data ~= nil then
                 --[[for k,v in pairs(data) do
                   table.insert(self.showlist_player,v)
@@ -538,9 +561,9 @@ function RealtimePvpController:GetPlayerList()
                 self.roomindex = #self.showlist_player
             end
             self:ContiRefeshList()
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
     --self.showlist_player={10,11,12,13,14}
 end
@@ -569,11 +592,11 @@ function RealtimePvpController:CreateWait(state)
     GBIns:createRoom(
         state,
         1,
-        function(data)
+        AsyncUI.action(function(data)
             self:ShowWait(data, state)
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
 end
 
@@ -612,23 +635,18 @@ function RealtimePvpController:onRuleBtnClick()
 end
 
 function RealtimePvpController:OnMaketeamClick()
-    self:Show(false)
+    return AsyncUI.run(function()
+
     local tl =
-        TeamControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(TeamControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
             --self.PvpReady:RefeshMyTeam()
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
-        false,
-        false,
-        false,
-        false,
-        true
-    )
+        end, true, false), false, false, false, false, true)
+    self:Show(false)
+
+    end)
 end
 
 function RealtimePvpController:RefeshInfo()
@@ -750,9 +768,9 @@ function RealtimePvpController:Show(bool, doUpdate)
     if bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -782,10 +800,10 @@ function RealtimePvpController:ShowMatch(b)
         self.line.sizeDelta = Vector2(862, 183)
         self.tw_matchLine =
             self.line:DOSizeDelta(Vector2(159, 183), 80):SetEase(Ease.Linear):OnComplete(
-            function()
+            AsyncUI.action(function()
                 PopBox:ShowPopID(20072)
                 self:ShowMatch(false)
-            end
+            end, true, false)
         )
     else
         self.Matching = false
@@ -840,24 +858,20 @@ function RealtimePvpController:CheckPvpOpen()
 end
 
 function RealtimePvpController:OnTeamClick()
-    self:Show(false)
-    WaitRoom:Show(false)
+    return AsyncUI.run(function()
+
+
     local tl =
-        TeamControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(TeamControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
             --self.PvpReady:RefeshMyTeam()
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
-        false,
-        false,
-        false,
-        false,
-        true
-    )
+        end, true, false), false, false, false, false, true)
+    self:Show(false)
+    WaitRoom:Show(false)
+
+    end)
 end
 
 function RealtimePvpController:onBackBtnClick()
@@ -1012,4 +1026,6 @@ function RealtimePvpController:onDestroy()
     self.onBack_handler = nil
 end
 
+
+AsyncUI.install(RealtimePvpController, "ControllerLayer.RealtimePvpController", 6, true)
 return RealtimePvpController

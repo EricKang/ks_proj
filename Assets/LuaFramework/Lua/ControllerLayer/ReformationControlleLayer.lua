@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local ReformationControlleLayer = {}
 
 ReformationControlleLayer.__index = ReformationControlleLayer
@@ -7,9 +8,27 @@ local ReformationTile = import(".Reformation.ReformationTile")
 local PveHeroItem = import(".Pve.PveHeroItem")
 local UnitConfig = import("Config.UnitConfig")
 
-function ReformationControlleLayer:New(root, onfinished, onAllFinished, teamIndex)
+function ReformationControlleLayer:New(root, onfinished, onAllFinished, teamIndex, onloadcomplete)
     local self = {}
     setmetatable(self, ReformationControlleLayer)
+    self.root = root
+    self.onfinished = onfinished
+    self.onAllFinished = onAllFinished
+    self.teamIndex = teamIndex
+    self._uiClass = ReformationControlleLayer
+    return AsyncUI.begin(self, "ControllerLayer.ReformationControlleLayer", AsyncUI.pack(root, onfinished, onAllFinished, teamIndex), onloadcomplete)
+end
+
+function ReformationControlleLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Pvp/ReformationController"
+    }, oncomplete)
+end
+
+function ReformationControlleLayer:afterpreload(root, onfinished, onAllFinished, teamIndex)
+
+
 
     self.onFinish = onfinished
     self.onAllFinish = onAllFinished
@@ -18,7 +37,7 @@ function ReformationControlleLayer:New(root, onfinished, onAllFinished, teamInde
     LuaResManager:loadRes(
         "Pvp",
         "ReformationController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -31,7 +50,7 @@ function ReformationControlleLayer:New(root, onfinished, onAllFinished, teamInde
             -- local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             -- ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
             -- ld:SetOnUpdateDelegate(handler(self, self.onUpdate))
-        end
+        end, true, false)
     )
 
     local title = self.transform:Find("title")
@@ -103,6 +122,7 @@ function ReformationControlleLayer:New(root, onfinished, onAllFinished, teamInde
     -- self.dragHead.gameObject:SetActive(false)
 
     return self
+
 end
 
 function ReformationControlleLayer:loadHero(heroId)
@@ -266,23 +286,23 @@ end
 
 function ReformationControlleLayer:onBackClick()
     self:SaveTeam(
-        function()
+        AsyncUI.action(function()
             destroy(self.gameObject)
             if self.onFinish then
                 self:onFinish()
             end
-        end
+        end, true, false)
     )
 end
 
 function ReformationControlleLayer:onBackHomeClick()
     self:SaveTeam(
-        function()
+        AsyncUI.action(function()
             destroy(self.gameObject)
             if self.onAllFinish then
                 self:onFinish()
             end
-        end
+        end, true, false)
     )
 end
 
@@ -292,13 +312,15 @@ function ReformationControlleLayer:SaveTeam(onRequestEnd)
         teamPos[tostring(v.id)] = {v.x, v.y}
     end
     
-    GBIns:saveFormation(self.teamIndex, teamPos, function()
+    GBIns:saveFormation(self.teamIndex, teamPos, AsyncUI.action(function()
         onRequestEnd()
-    end, function()
-    end)
+    end, true, false), AsyncUI.action(function()
+    end, true, false))
 end
 
 function ReformationControlleLayer:onUpdate()
 end
 
+
+AsyncUI.install(ReformationControlleLayer, "ControllerLayer.ReformationControlleLayer", 5, true)
 return ReformationControlleLayer

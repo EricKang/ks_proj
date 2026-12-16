@@ -1,11 +1,27 @@
+local AsyncUI = require("Utils.AsyncUI")
 local TutoMgr = {}
 TutoMgr.__index = TutoMgr;
 local LuaResManager = require("Utils.LuaResManager");
 
 
-function TutoMgr:New( _go  ) 
-    local self = {}; 
-    setmetatable(self, TutoMgr);
+function TutoMgr:New(_go, onloadcomplete)
+    local self = {}
+    setmetatable(self, TutoMgr)
+    self._go = _go
+    self._uiClass = TutoMgr
+    return AsyncUI.begin(self, "ControllerLayer.TutoLayer.TutoMgr", AsyncUI.pack(_go), onloadcomplete)
+end
+
+function TutoMgr:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/tuto_handcamera/tuto_handcamera"
+    }, oncomplete)
+end
+
+function TutoMgr:afterpreload(_go)
+
+
 
     self.gameobject = _go
     self.go_movie = nil;
@@ -49,7 +65,8 @@ function TutoMgr:New( _go  )
     self:initHand();
     self:initMovie();
     self:initTalkBox();
-    return self;
+    return self
+
 end
 
 
@@ -218,6 +235,7 @@ function TutoMgr:function_name( )
 end
 
 function TutoMgr:initHand( )
+    return AsyncUI.run(function()
     self.tutoHand = self.gameobject.transform:Find("TutoTalkHand");
     self.tutoHand_hand = self.tutoHand:Find("img"):GetComponent("Image");
     self.tutoHand_handPoint1 = self.tutoHand:Find("img2"):GetComponent("Image");
@@ -227,18 +245,20 @@ function TutoMgr:initHand( )
     self.tutoDragGo:SetActive(false);
 
     --tuto_handcamera
-    LuaResManager:loadRes("tuto_handcamera","tuto_handcamera",function(_prefab)
+    LuaResManager:loadRes("tuto_handcamera","tuto_handcamera",AsyncUI.action(function(_prefab)
         local camerahand = newObject(_prefab)
         camerahand.transform.localPosition = Vector3.zero
         camerahand.transform.localScale = Vector3.one
 
         self.tutoHand.parent = camerahand.transform:Find("TutoHandCVS")
-    end)
+    end, true, false))
     --[[
     local scene_camera = GameObject.Find("UICam")
     local scene_camera = GameObject.Find("UICam")
 ]]
 
+
+    end)
 end
 
 function TutoMgr:initMovie( )
@@ -292,13 +312,13 @@ function TutoMgr:ShowMovie(_var , content , onend)
     end
     self.go_movie = nil;
 
-    newEffect("path", "Common/TutoAnim/anim_".._var,function ( effectRoot )
+    newEffect("path", "Common/TutoAnim/anim_".._var,AsyncUI.action(function ( effectRoot )
         local _go = effectRoot;
         self.go_movie = _go;
         self.go_movie.transform:SetParent(self.tr_movieRoot);
         self.go_movie.transform.localScale = Vector3(1,1,1)
         self.go_movie.transform.localPosition = Vector3(0,0,0)
-    end);
+    end, true, false));
 
     self.onMovieEnd = onend
 
@@ -346,9 +366,9 @@ function TutoMgr:MakeHandEvent( s,d, drag_mode, align)
         local tw_hand = nil;
         self.tutoHand_hand.sprite = DD.Atlas["hand1"];
         self.sq_hands:AppendInterval(0.167);
-        self.sq_hands:AppendCallback(funcToTweenAction(function ( )
+        self.sq_hands:AppendCallback(funcToTweenAction(AsyncUI.action(function ( )
             self.tutoHand_hand.sprite = DD.Atlas["hand2"];
-        end));
+        end, true, false)));
         self.sq_hands:AppendInterval(0.167);
         tw_hand = self.tutoHand_handPoint1:DOFade(1, 0.233);
         self.sq_hands:Append(tw_hand);
@@ -361,9 +381,9 @@ function TutoMgr:MakeHandEvent( s,d, drag_mode, align)
         tw_hand = self.tutoHand_handPoint2:DOFade(0, 0.333);
         self.sq_hands:Append(tw_hand);
         self.sq_hands:AppendInterval(0.1);
-        self.sq_hands:AppendCallback(funcToTweenAction(function ( )
+        self.sq_hands:AppendCallback(funcToTweenAction(AsyncUI.action(function ( )
             self.tutoHand_hand.sprite = DD.Atlas["hand1"];
-        end));
+        end, true, false)));
         self.sq_hands:AppendInterval(0.5);
         self.sq_hands:SetLoops(-1);
         --funcToTweenAction
@@ -404,9 +424,9 @@ function TutoMgr:MakeHandEvent( s,d, drag_mode, align)
         local tw_hand = null;
         self.tutoHand_hand.sprite = DD.Atlas["hand1"];
         self.sq_hands:AppendInterval(0.167);
-        self.sq_hands:AppendCallback(funcToTweenAction(function()
+        self.sq_hands:AppendCallback(funcToTweenAction(AsyncUI.action(function()
             self.tutoHand_hand.sprite = DD.Atlas["hand2"];
-        end));
+        end, true, false)));
         self.sq_hands:AppendInterval(0.3);
         tw_hand = self.tutoHand:DOLocalMove(pos2, 0.4);
         self.sq_hands:Append(tw_hand);
@@ -415,9 +435,9 @@ function TutoMgr:MakeHandEvent( s,d, drag_mode, align)
             self.sq_hands:Append(tw_hand);
         end
         self.sq_hands:AppendInterval(0.667);
-        self.sq_hands:AppendCallback(funcToTweenAction(function()
+        self.sq_hands:AppendCallback(funcToTweenAction(AsyncUI.action(function()
             self.tutoHand_hand.sprite = DD.Atlas["hand1"];
-        end));
+        end, true, false)));
         self.sq_hands:AppendInterval(1.167);
         self.sq_hands:SetLoops(-1);
     end
@@ -448,4 +468,6 @@ function TutoMgr:CloseAllTuto( )
 		    Showing = false;
 		    anyBtn.Image.raycastTarget = false;]]
 end
+
+AsyncUI.install(TutoMgr, "ControllerLayer.TutoLayer.TutoMgr", 2, true)
 return TutoMgr

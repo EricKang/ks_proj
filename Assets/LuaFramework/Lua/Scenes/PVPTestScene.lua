@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local PVPTestScene = {}
 PVPTestScene.__index = PVPTestScene
 local WebSocket = require("Utils.WebSocket")
@@ -19,14 +20,62 @@ local TeamLvupAnimLayer = require("ControllerLayer.TeamLvupAnimLayer")
 
 local SoundUtil = require("Utils.SoundUtil");
 
-function PVPTestScene:New()
+function PVPTestScene:New(onloadcomplete)
     local self = {}
     setmetatable(self, PVPTestScene)
+
+    self._uiClass = PVPTestScene
+    return AsyncUI.begin(self, "Scenes.PVPTestScene", AsyncUI.pack(), onloadcomplete)
+end
+
+function PVPTestScene:preload(oncomplete)
+    AsyncUI.preload(self, {
+        AsyncUI.atlas("atlas"),
+        AsyncUI.atlas("heroatlas"),
+        AsyncUI.atlas("skillatlas"),
+        "UI/Cover/blankborder",
+        "UI/Cur/CurController",
+        "UI/TwoStage/BulletinBox",
+        "UI/TwoStage/FinishBox",
+        "UI/TwoStage/FriendPvpPopBox",
+        "UI/TwoStage/InfoBox",
+        "UI/TwoStage/NewEnemyBox",
+        "UI/TwoStage/PopBox",
+        "UI/TwoStage/PopRewardBox",
+        "UI/TwoStage/PopTalkBox",
+        "UI/TwoStage/PvpWaitRoom",
+        "UI/TwoStage/RealPvpBox",
+        "UI/TwoStage/ShopBox",
+        "UI/TwoStage/SkillInfo",
+        "UI/TwoStage/TutoInfoBox",
+        "UI/TwoStage/TutoInfoBoxNew",
+        "UI/battle_info/BHInfo",
+        "UI/battle_test_skill/TestSkillPrefab",
+        "UI/battle_tile/TilePrefab",
+        "UI/click/dianji",
+        "UI/hero_buli/buli",
+        "UI/hero_chonneng/chongneng",
+        "UI/hero_commonrelease/tongyongshifang",
+        "UI/hero_fanji/fanji",
+        "UI/hero_gongji/gongji",
+        "UI/hero_intoStage/IntoStageEffect",
+        "UI/hero_move/jiaoxia",
+        "UI/hero_scenego/Scene",
+        "UI/hero_target/target",
+        "UI/hero_youli/youli",
+        "UI/loadingview/LoadingView",
+        "UI/tuto_ai/AI_Tuto"
+    }, oncomplete)
+end
+
+function PVPTestScene:afterpreload()
+
+
 
     self.bgmnames = {"main", "funny"}
     self.bgmIndex = 2
 
-    DontDestroy.instance():resetUICam()
+    AsyncUI.instance(DontDestroy, "instance", false):resetUICam()
 
     local canv = GameObject.Find("CVS")
     self.canv = canv
@@ -35,9 +84,9 @@ function PVPTestScene:New()
     local _jb = btn_pvp:GetComponent("JButton")
     _jb:SetOnClickLuaCallback(handler(self, self.onPVPClick))
     local ld = btn_pvp.gameObject:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
-    ld:SetOnDestroyDelegate(function()
+    ld:SetOnDestroyDelegate(AsyncUI.action(function()
         logError("lalalallalallalallalalalallala")
-    end)
+    end, true, false))
 
     local btn_rep = Util.FindChild(canv.transform, "Replay")
     local _jbrep = btn_rep:GetComponent("JButton")
@@ -162,9 +211,9 @@ function PVPTestScene:New()
     self.pvpTestLayer = battleTestLayer:New(canv.transform:Find("pvpTest"))
     self.pvpTestLayer:Show(false)
 
-    canv.transform:Find("puppetTestBtn"):GetComponent("JButton"):SetOnClickLuaCallback(function()
+    canv.transform:Find("puppetTestBtn"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function()
         self.pvpTestLayer:Show(true)
-    end)
+    end, true, false))
 	
     --[[local cfg = TutoConfig.instance():getCfgWithId(18)
     tl:ShowMovie(cfg,function ( )
@@ -176,6 +225,7 @@ function PVPTestScene:New()
     --tl.tuto_mgr:ShowTalkBox('依依:每个角色每回合只能<color=#daff00ff>攻击一次</color>',93,-56);
     --tl.tuto_mgr:ShowMask(0.711,0.192,0.194,0.167)
     return self
+
 end
 
 function PVPTestScene:testFunc()
@@ -184,7 +234,7 @@ end
 
 function PVPTestScene:VerifyBattle( opstr, _data )
 
-    local deepcopy = function(object)
+    local deepcopy = AsyncUI.action(function(object)
         local lookup_table = {}
         local function _copy(object)
             if type(object) ~= "table" then
@@ -201,7 +251,7 @@ function PVPTestScene:VerifyBattle( opstr, _data )
         end
     
         return _copy(object)
-    end
+    end, true, false)
     
     local data = deepcopy(_data);
 
@@ -209,11 +259,11 @@ function PVPTestScene:VerifyBattle( opstr, _data )
     data.isP1 = true
     local _battleLogic = BattleLogic:New(data);
     --_battleLogic.isP1 = true;
-    _battleLogic.debugServerStepDelegate = function(info,msg) 
+    _battleLogic.debugServerStepDelegate = AsyncUI.action(function(info,msg)
         if msg ~= nil then
         end
         --org_print(info)
-    end;
+    end, true, false);
 
     _battleLogic:startBattle();
     local cmds = opstr --json.decode(opstr);
@@ -269,26 +319,26 @@ function PVPTestScene:onRecordTestClick()
 
     --self.ipt_record_test_num.text
 
-    print=function() end;
+    print=AsyncUI.action(function() end, true, false);
 
     NetMgr:RequestAPI("BattleRecording/loadRecording",{
         inc_id = tonumber(self.ipt_record_test.text)
-    },function(resp)
+    },AsyncUI.action(function(resp)
         
 
     --开个携程
     coroutine.start(
-        function()
+        AsyncUI.action(function()
             self:SumBattle(resp);
-        end
+        end, true, false)
     )
 
 
 
         
-    end,function ()
+    end, true, false),AsyncUI.action(function ()
         
-    end);
+    end, true, false));
 
 
 end
@@ -326,7 +376,7 @@ function PVPTestScene:SumBattle(resp)
         else
             log("第" .. i.."次结果为失败,Seed为:"..pms.seed);
         end
-        coroutine.wait(0.01)
+        if not AsyncUI.wait(0.01) then return end
     end
 
     --打印胜率
@@ -339,31 +389,31 @@ end
 
 function PVPTestScene:onGetAllMailClick()
     -- body
-    GBLua.Instance():getAllMailRewards(function ()
+    GBLua.Instance():getAllMailRewards(AsyncUI.action(function ()
         print 'get all success'
-    end,function ()
+    end, true, false),AsyncUI.action(function ()
         print 'get all faild'
-    end)
+    end, true, false))
 end
 
 function PVPTestScene:onGetMailRewardClick()
     
-    GBLua.Instance():getMailRewards( self.Input_api.text , function ()
+    GBLua.Instance():getMailRewards( self.Input_api.text , AsyncUI.action(function ()
         print('on read mail success');
-    end,function (msg)
+    end, true, false),AsyncUI.action(function (msg)
         print('on read mail faild');
-    end)
+    end, true, false))
 end
 
 
 
 function PVPTestScene:onReadMailClick()
     
-    GBLua.Instance():readMail( self.Input_api.text , function ()
+    GBLua.Instance():readMail( self.Input_api.text , AsyncUI.action(function ()
         print('on read mail success');
-    end,function (msg)
+    end, true, false),AsyncUI.action(function (msg)
         print('on read mail faild');
-    end)
+    end, true, false))
 end
 
 
@@ -372,27 +422,27 @@ function PVPTestScene:onGachaClick()
     
     print("onQuestComplete");
 
-    GBLua.Instance():gacha( {type=10 ,pool = 2} , function ()
+    GBLua.Instance():gacha( {type=10 ,pool = 2} , AsyncUI.action(function ()
         
-    end,function (msg)
+    end, true, false),AsyncUI.action(function (msg)
 
-    end)
+    end, true, false))
 end
 
 function PVPTestScene:onQuestComplete(  )
     
     print("onQuestComplete");
 
-    GBLua.Instance():completeQuest(self.Input_api.text , function ()
+    GBLua.Instance():completeQuest(self.Input_api.text , AsyncUI.action(function ()
         
-    end,function (msg)
+    end, true, false),AsyncUI.action(function (msg)
 
-    end)
+    end, true, false))
 end
 
 function PVPTestScene:onAPIBattleClick( )
     -- body
-    GBLua.Instance():startBattle(1 , self.Input_api.text , function (data)
+    GBLua.Instance():startBattle(1 , self.Input_api.text , AsyncUI.action(function (data)
         -- body
         BattleData.pms=data;
 
@@ -400,10 +450,10 @@ function PVPTestScene:onAPIBattleClick( )
 
 
         SwitchToScene("BattleScene");--跳转到战斗场景
-    end , function ()
+    end, true, false) , AsyncUI.action(function ()
         -- body
         
-    end)
+    end, true, false))
 
 end
 
@@ -634,9 +684,9 @@ function PVPTestScene:onAPITestClick2( )
         return
     end]]
     org_print = print;
-    print = function ( )
+    print = AsyncUI.action(function ( )
         
-    end
+    end, true, false)
     function VerifyBattle( opstr, data )
         -- body
         -- print(opstr)
@@ -646,7 +696,7 @@ function PVPTestScene:onAPITestClick2( )
         
         self.debug_msgs = {}
 
-        _battleLogic.debugServerStepDelegate = function(_dginfo,__msg) 
+        _battleLogic.debugServerStepDelegate = AsyncUI.action(function(_dginfo,__msg)
             local _info = {}
             if __msg ~= nil then
                 --self.debug_msgs = self.debug_msgs .. json.encode(__msg)
@@ -659,7 +709,7 @@ function PVPTestScene:onAPITestClick2( )
             _info.dginfo = json.decode(_dginfo)
 
             table.insert( self.debug_msgs,_info )
-        end;
+        end, true, false);
 
         _battleLogic:startBattle();
         local cmds = opstr --json.decode(opstr);
@@ -726,16 +776,16 @@ function PVPTestScene:onLoginClick( )
     end)]]
     --getParlorRoomData
 
-    GBLua.Instance():getParlorRoomData(GBLua.Instance().id,function(data)
+    GBLua.Instance():getParlorRoomData(GBLua.Instance().id,AsyncUI.action(function(data)
 
         
-        GBLua.Instance():resetParlorHeros({10003 ,10001, 10006,10022 },function ( )
+        GBLua.Instance():resetParlorHeros({10003 ,10001, 10006,10022 },AsyncUI.action(function ( )
             
-            GBLua.Instance():getParlorExpItem(1,function ()
+            GBLua.Instance():getParlorExpItem(1,AsyncUI.action(function ()
                 
-            end ,function ()
+            end, true, false) ,AsyncUI.action(function ()
                 
-            end)
+            end, true, false))
             --[[
             GBLua.Instance():onParlorFriendClick(7200001 , 10001 , function ()
                 
@@ -743,12 +793,12 @@ function PVPTestScene:onLoginClick( )
                 
             end)]]
 
-        end,function ( )
+        end, true, false),AsyncUI.action(function ( )
             
-        end)
-    end,function ()
+        end, true, false))
+    end, true, false),AsyncUI.action(function ()
         
-    end)
+    end, true, false))
     
     --NetMgr:RequestAPI( api  , data , onsuccess , onfaild )
 
@@ -760,17 +810,17 @@ function PVPTestScene:onPVPClick()
     NetMgr:CommonReq(
         GameConfig.OP.PvpRequest,
         {},
-        function(resp)
+        AsyncUI.action(function(resp)
             local data = json.decode(resp.DataAsText)
             if data.code == "0" then
                 print("match success")
             elseif data.code == "1" then
                 print("Please Wait for Matching")
             end
-        end,
-        function(resp)
+        end, true, false),
+        AsyncUI.action(function(resp)
             print("Net ERROR or Parameters ERROR")
-        end
+        end, true, false)
     )
 end
 
@@ -808,7 +858,7 @@ function PVPTestScene:onReplayClick()
 
     NetMgr:RequestAPI("BattleRecording/loadRecording",{
         inc_id = tonumber(self.iptfiled.text)
-    },function(resp)
+    },AsyncUI.action(function(resp)
         
         --print("data_txt:"..resp.DataAsText);
         local data_txt = Util.Decompress(resp.Data);
@@ -816,9 +866,9 @@ function PVPTestScene:onReplayClick()
         --print("data_txt:"..data_txt)
         local data = json.decode(data_txt)
         self:onGetRecord({rs=data.obj})
-    end,function ()
+    end, true, false),AsyncUI.action(function ()
         
-    end);
+    end, true, false));
 
     --[[
     NetMgr:CommonReqApi(
@@ -854,7 +904,7 @@ function PVPTestScene:onKeyTestClick()
         -- GameConfig.OP.keyTest,
         GameConfig.BG_API_ADDRESS.."/getSkillDebugData",
         {key = testkey, stype = stype}, nil,
-        function(req, resp)
+        AsyncUI.action(function(req, resp)
             if resp == nil then
             else
                 print("key test data:" .. resp.DataAsText)
@@ -865,28 +915,27 @@ function PVPTestScene:onKeyTestClick()
                 else
                 end
             end
-        end,
+        end, true, false),
         nil
     )
 end
 
 function PVPTestScene:onStoryTest()
+    return AsyncUI.run(function()
     local storyid = 1
     if self.iptStory.text ~= "" then
         storyid = tonumber(self.iptStory.text)
     end
-    local storyConroller = StoryControllerLayer:New(
-        self.canv.transform,
-        function()
+    local storyConroller = AsyncUI.new(StoryControllerLayer, self.canv.transform, AsyncUI.action(function()
             print("on story end")
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             print("on all story end")
-        end
-    )
+        end, true, false))
 
-    storyConroller:PlayStory(storyid, function (  )
+    storyConroller:PlayStory(storyid, AsyncUI.action(function (  )
         print("no stroy on story end")
+    end, true, false))
+
     end)
 end
 
@@ -894,17 +943,17 @@ end
 
 function PVPTestScene:testBattle()
     local org_print = print
-    print = function() end
+    print = AsyncUI.action(function() end, true, false)
     local opstr = json.decode('[{"info":[{"y":3,"x":1,"id":1},{"y":2,"x":1,"id":2},{"y":2,"x":2,"id":3},{"y":1,"x":1,"id":4}],"flag":false,"cmd":"battleMsg","team":false,"bcmd":"reformation"},{"x":2,"bcmd":"release_skill","team":false,"y":2,"cmd":"battleMsg","ai":-1,"sk_no":9},{"x":2,"bcmd":"release_skill","team":false,"y":2,"cmd":"battleMsg","ai":-2,"sk_no":13},{"x":8,"bcmd":"release_skill","team":false,"y":3,"cmd":"battleMsg","ai":-3,"sk_no":12},{"x":4,"team":false,"hero_id":1,"y":3,"cmd":"battleMsg","ai":-4,"bcmd":"moveto"},{"x":1,"bcmd":"release_skill","team":false,"y":2,"cmd":"battleMsg","ai":-5,"sk_no":10},{"x":3,"team":false,"hero_id":2,"y":2,"cmd":"battleMsg","ai":-6,"bcmd":"moveto"},{"x":5,"team":false,"hero_id":3,"y":2,"cmd":"battleMsg","ai":-7,"bcmd":"moveto"},{"x":4,"team":false,"hero_id":4,"y":1,"cmd":"battleMsg","ai":-8,"bcmd":"moveto"},{"team":false,"cmd":"battleMsg","ai":-9,"bcmd":"roundend"},{"x":5,"bcmd":"release_skill","team":false,"y":2,"cmd":"battleMsg","ai":-10,"sk_no":14},{"x":5,"bcmd":"release_skill","team":false,"y":2,"cmd":"battleMsg","ai":-11,"sk_no":15},{"x":4,"team":false,"hero_id":1,"y":2,"cmd":"battleMsg","ai":-12,"bcmd":"moveto"},{"team":false,"hero_id":1,"tgt_id":8,"cmd":"battleMsg","ai":-13,"bcmd":"attack"},{"x":8,"bcmd":"release_skill","team":false,"y":2,"cmd":"battleMsg","ai":-14,"sk_no":16},{"team":false,"hero_id":2,"tgt_id":7,"cmd":"battleMsg","ai":-15,"bcmd":"attack"},{"x":7,"team":false,"hero_id":2,"y":3,"cmd":"battleMsg","ai":-16,"bcmd":"moveto"},{"x":5,"team":false,"hero_id":3,"y":0,"cmd":"battleMsg","ai":-17,"bcmd":"moveto"},{"x":6,"bcmd":"release_skill","team":false,"y":1,"cmd":"battleMsg","ai":-18,"sk_no":18},{"team":false,"hero_id":3,"tgt_id":8,"cmd":"battleMsg","ai":-19,"bcmd":"attack"},{"team":false,"hero_id":3,"tgt_id":10,"cmd":"battleMsg","ai":-20,"bcmd":"attack"},{"x":6,"team":false,"hero_id":3,"y":1,"cmd":"battleMsg","ai":-21,"bcmd":"moveto"},{"x":5,"team":false,"hero_id":4,"y":1,"cmd":"battleMsg","ai":-22,"bcmd":"moveto"},{"team":false,"hero_id":4,"tgt_id":5,"cmd":"battleMsg","ai":-23,"bcmd":"attack"},{"team":false,"cmd":"battleMsg","ai":-24,"bcmd":"roundend"},{"x":6,"bcmd":"release_skill","team":false,"y":2,"cmd":"battleMsg","ai":-25,"sk_no":24},{"x":7,"bcmd":"release_skill","team":false,"y":0,"cmd":"battleMsg","ai":-26,"sk_no":20},{"x":5,"bcmd":"release_skill","team":false,"y":2,"cmd":"battleMsg","ai":-27,"sk_no":22},{"x":4,"team":false,"hero_id":1,"y":1,"cmd":"battleMsg","ai":-28,"bcmd":"moveto"},{"team":false,"hero_id":1,"tgt_id":5,"cmd":"battleMsg","ai":-29,"bcmd":"attack"},{"x":6,"bcmd":"release_skill","team":false,"y":2,"cmd":"battleMsg","ai":-30,"sk_no":26},{"x":6,"team":false,"hero_id":2,"y":0,"cmd":"battleMsg","ai":-31,"bcmd":"moveto"},{"x":7,"bcmd":"release_skill","team":false,"y":0,"cmd":"battleMsg","ai":-32,"sk_no":28},{"team":false,"cmd":"battleMsg","ai":-33,"bcmd":"roundend"},{"x":6,"bcmd":"release_skill","team":false,"y":0,"cmd":"battleMsg","ai":-34,"sk_no":29},{"x":6,"bcmd":"release_skill","team":false,"y":0,"cmd":"battleMsg","ai":-35,"sk_no":30},{"x":4,"team":false,"hero_id":1,"y":4,"cmd":"battleMsg","ai":-36,"bcmd":"moveto"},{"x":8,"bcmd":"release_skill","team":false,"y":4,"cmd":"battleMsg","ai":-37,"sk_no":33},{"team":false,"hero_id":1,"tgt_id":11,"cmd":"battleMsg","ai":-38,"bcmd":"attack"},{"x":5,"team":false,"hero_id":1,"y":4,"cmd":"battleMsg","ai":-39,"bcmd":"moveto"},{"x":6,"team":false,"hero_id":2,"y":3,"cmd":"battleMsg","ai":-40,"bcmd":"moveto"},{"team":false,"hero_id":2,"tgt_id":11,"cmd":"battleMsg","ai":-41,"bcmd":"attack"},{"x":5,"team":false,"hero_id":3,"y":2,"cmd":"battleMsg","ai":-42,"bcmd":"moveto"},{"x":7,"team":false,"hero_id":4,"y":2,"cmd":"battleMsg","ai":-43,"bcmd":"moveto"},{"team":false,"hero_id":4,"tgt_id":12,"cmd":"battleMsg","ai":-44,"bcmd":"attack"},{"team":false,"cmd":"battleMsg","ai":-45,"bcmd":"roundend"},{"x":7,"bcmd":"release_skill","team":false,"y":2,"cmd":"battleMsg","ai":-46,"sk_no":38},{"x":7,"bcmd":"release_skill","team":false,"y":2,"cmd":"battleMsg","ai":-47,"sk_no":40},{"x":5,"bcmd":"release_skill","team":false,"y":4,"cmd":"battleMsg","ai":-48,"sk_no":37},{"x":4,"team":false,"hero_id":1,"y":3,"cmd":"battleMsg","ai":-49,"bcmd":"moveto"},{"team":false,"hero_id":1,"tgt_id":12,"cmd":"battleMsg","ai":-50,"bcmd":"attack"},{"x":5,"team":false,"hero_id":2,"y":3,"cmd":"battleMsg","ai":-51,"bcmd":"moveto"},{"team":false,"hero_id":2,"tgt_id":12,"cmd":"battleMsg","ai":-52,"bcmd":"attack"}]');
     local data = json.decode('{"isP1":true,"p1":55800001,"my_common_skills":[10001,10003,10004,10005],"map_max_y":4,"stageID":201,"win_cond":10008,"first":1,"p2":1,"map_max_x":8,"summon":1060,"my_team_pms":[{"lv":8,"avatarid":10016,"y":3,"hp":257,"def2":67,"attack_range":3,"luk":42,"attr":1,"cfg_id":10016,"manaup":180,"atk":124,"job":204,"x":1,"passive":[21027,40005],"move":3,"def1":130,"tower_hp":10000,"skills":[20011,20012,20013],"db_id":373800001,"tower_up":0,"name":"unit_name_10016","dressid":20067},{"lv":7,"avatarid":10012,"y":2,"hp":310,"def2":68,"attack_range":1,"luk":40,"attr":1,"cfg_id":10012,"manaup":180,"atk":105,"job":201,"x":1,"passive":[21023,40015],"move":2,"def1":156,"tower_hp":10000,"skills":[20104,20105,20106],"db_id":373300001,"tower_up":0,"name":"unit_name_10012","dressid":20061},{"lv":7,"avatarid":10006,"y":2,"hp":257,"def2":112,"attack_range":2,"luk":36,"attr":1,"cfg_id":10006,"manaup":140,"atk":119,"job":202,"x":2,"passive":[20028,40013],"move":2,"def1":129,"tower_hp":10000,"skills":[20096,20046,20044],"db_id":373200001,"tower_up":0,"name":"unit_name_10006","dressid":20028},{"lv":7,"avatarid":10001,"y":1,"hp":264,"def2":90,"attack_range":3,"luk":39,"attr":1,"cfg_id":10001,"manaup":140,"atk":123,"job":204,"x":1,"passive":[21020,40017],"move":3,"def1":116,"tower_hp":10000,"skills":[20082,20085,20083],"db_id":373100001,"tower_up":0,"name":"unit_name_10001","dressid":20059}],"enemy_team_pms":[{"def1":94,"avatarid":30008,"y":4,"hp":193,"def2":86,"isStand":0,"attack_range":1,"luk":35,"attr":1,"cfg_id":30022,"skills":[],"fix_skills":[],"passive":[],"move":2,"x":6,"id":30022,"lv":6,"isNPC":true,"atk":92,"name":"AAAA","job":202},{"def1":84,"avatarid":30007,"y":3,"hp":180,"def2":64,"isStand":0,"attack_range":3,"luk":39,"attr":1,"cfg_id":30023,"skills":[],"fix_skills":[],"passive":[],"move":2,"x":7,"id":30023,"lv":6,"isNPC":true,"atk":101,"name":"BBBB","job":204},{"def1":84,"avatarid":30007,"y":1,"hp":180,"def2":64,"isStand":0,"attack_range":3,"luk":39,"attr":1,"cfg_id":30023,"skills":[],"fix_skills":[],"passive":[],"move":2,"x":7,"id":30023,"lv":6,"isNPC":true,"atk":101,"name":"CCCC","job":204},{"def1":94,"avatarid":30008,"y":0,"hp":193,"def2":86,"isStand":0,"attack_range":1,"luk":35,"attr":1,"cfg_id":30022,"skills":[],"fix_skills":[],"passive":[],"move":2,"x":6,"id":30022,"lv":6,"isNPC":true,"atk":92,"name":"DDDD","job":202}],"NpcLv":6,"weather":1001,"p1_name":"WTTT","seed":177,"cond1":10002,"lineup_allow":195,"value_factor":4,"buff":[],"ball":3,"isPVP":false,"isEnemyAI":true}')
     data.isP1 = true
     local _battleLogic = BattleLogic:New(data);
     --_battleLogic.isP1 = true;
-    _battleLogic.debugServerStepDelegate = function(info,msg) 
+    _battleLogic.debugServerStepDelegate = AsyncUI.action(function(info,msg)
         if msg ~= nil then
         end
         org_print(info)
-    end;
+    end, true, false);
 
     _battleLogic:startBattle();
     local cmds = opstr --json.decode(opstr);
@@ -971,4 +1020,6 @@ function PVPTestScene:onBGMSlowOut()
 end
 
 
+
+AsyncUI.install(PVPTestScene, "Scenes.PVPTestScene", 1, true)
 return PVPTestScene

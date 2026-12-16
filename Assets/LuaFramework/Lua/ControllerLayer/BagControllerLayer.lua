@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local BagControllerLayer = {
 }
 
@@ -14,15 +15,33 @@ local MenuTagItem = import (".MenuTag.MenuTagItem");
 local BagItem = import (".Bag.BagItem");
 
 
-function BagControllerLayer:New(parentTransform  ,onfinished, onAllfinish) 
+function BagControllerLayer:New(parentTransform, onfinished, onAllfinish, onloadcomplete)
+    local self = {}
+    setmetatable(self, BagControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self._uiClass = BagControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.BagControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish), onloadcomplete)
+end
+
+function BagControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Bag/BagController",
+        "UI/Bag/BagItem",
+        "UI/Cover/blankborder"
+    }, oncomplete)
+end
+
+function BagControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish)
 
 
-    local self = {}; 
-    setmetatable(self, BagControllerLayer); 
+
+
     self.onfinished = onfinished;
     self.onAllfinish = onAllfinish;
 
-    LuaResManager:loadRes("Bag",'BagController'  ,function ( _prefab )
+    LuaResManager:loadRes("Bag",'BagController'  ,AsyncUI.action(function ( _prefab )
     	local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform
@@ -32,40 +51,40 @@ function BagControllerLayer:New(parentTransform  ,onfinished, onAllfinish)
         _go.transform.localScale = Vector3.one
         local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
         ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
-	end);
+	end, true, false));
 
     --标题栏货币
     self.Cur = CurControllerLayer:New(GameObject.Instantiate(DD.Cur),self.transform:Find("title"),
-    function ()
+    AsyncUI.action(function ()
         self.Cur:RefeshTitle()
         self.gameObject:SetActive(true)
-    end,function ()
+    end, true, false),AsyncUI.action(function ()
         self:onBackHomeBtnClick()
-    end,nil,5,function (  )
+    end, true, false),nil,5,AsyncUI.action(function (  )
         self.gameObject:SetActive(false)
-    end)
+    end, true, false))
 
-    local backBtn = Util.FindChild(self.gameObject.transform,"backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    local backBtn = Util.FindChild(self.gameObject.transform,"backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onBackBtnClick()
-    end);
-    local backHomeBtn = Util.FindChild(self.gameObject.transform,"backHome"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    end, true, false));
+    local backHomeBtn = Util.FindChild(self.gameObject.transform,"backHome"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onBackHomeBtnClick()
-    end);
+    end, true, false));
 
     --Tag页
     self.MenuTags = {};
     for i=1,5 do
         local Tag = MenuTagItem:SetItem(Util.FindChild(self.gameObject.transform,"TypeItems" .. i).gameObject);
-        Tag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+        Tag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
             self:MakeSelect(i)
-        end);
+        end, true, false));
         table.insert(self.MenuTags,Tag)
     end
 
     self.sellBtn = Util.FindChild(self.gameObject.transform,"btnSellAll");
-    self.sellBtn:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.sellBtn:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onSellAllClick();
-    end);
+    end, true, false));
 
     --是否又6星
     self:checkCanSell()
@@ -73,29 +92,30 @@ function BagControllerLayer:New(parentTransform  ,onfinished, onAllfinish)
 
     self.bagItems = {};
     self.tr_itemRoot = Util.FindChild(self.gameObject.transform,"Bag");
-    LuaResManager:loadRes("Bag",'BagItem'  ,function ( _prefab )
+    LuaResManager:loadRes("Bag",'BagItem'  ,AsyncUI.action(function ( _prefab )
         self.go_item = newObject(_prefab);
-    end);
+    end, true, false));
     self.go_item.transform:SetParent(self.tr_itemRoot.transform);
     self.go_item:SetActive(false);
     --系统规则
     self.RuleBtn = Util.FindChild(self.gameObject.transform,"RuleBtn"):GetComponent("JButton")
-    self.RuleBtn:SetOnClickLuaCallback(function ()
+    self.RuleBtn:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onRuleBtnClick()
-    end);
+    end, true, false));
     
 
     --返回键注册
-    DD:AddBackBtn(function (  )
+    DD:AddBackBtn(AsyncUI.action(function (  )
         self:onBackBtnClick();
-    end);
+    end, true, false));
 
     self:newScroll()
 
 
     self:Show(true);
 
-    return self;  
+    return self
+
 end
 
 function BagControllerLayer:checkCanSell()
@@ -126,14 +146,14 @@ end
 
 function BagControllerLayer:onSellAllClick()
 
-    PopTalkBox:ShowContent(10066,function (  )
-        GBIns:exchangeHeroPieceItem(function (  )
+    PopTalkBox:ShowContent(10066,AsyncUI.action(function (  )
+        GBIns:exchangeHeroPieceItem(AsyncUI.action(function (  )
             self:RefeshBag()
             self.sellBtn.gameObject:SetActive(false) ;
             --self:checkCanSell();
             --self:MakeSelect(6);
-        end)
-    end)
+        end, true, false))
+    end, true, false))
 end
 
 --显示系统规则
@@ -188,9 +208,9 @@ end
 
 function BagControllerLayer:newScroll( )
     self.SCView = self.tr_itemRoot:GetComponent("SuperScrollViewController");
-    self.SCView:NewScroll(self.go_item, 0 , function ( Tr_item , _ItemId)
+    self.SCView:NewScroll(self.go_item, 0 , AsyncUI.action(function ( Tr_item , _ItemId)
         self:_onRefesh(Tr_item, _ItemId)
-    end);
+    end, true, false));
 end
 
 --刷新背包
@@ -208,14 +228,14 @@ function BagControllerLayer:_onRefesh(_transform, ID)
         end
     end
 
-    local bi = BagItem:SetItem(_transform, self.ShowList[ID+1],function (_bi)
+    local bi = BagItem:SetItem(_transform, self.ShowList[ID+1],AsyncUI.action(function (_bi)
         self.gameObject:SetActive(true)
         self:RefeshBag()
-    end,function()
+    end, true, false),AsyncUI.action(function()
         self:onBackHomeBtnClick()
-    end,function (b)
+    end, true, false),AsyncUI.action(function (b)
         self.gameObject:SetActive(b)
-    end);
+    end, true, false));
 
     table.insert(self.bagItems, bi);
 end
@@ -250,7 +270,7 @@ function BagControllerLayer:GetBagList()
     end
 
     --排序
-    table.sort(self.ShowList, function(a,b)
+    table.sort(self.ShowList, AsyncUI.action(function(a,b)
         local IJOa = ItemDic.instance():getItemCfgWithId(a);
         local IJOb = ItemDic.instance():getItemCfgWithId(b);
         if IJOa.rarity == IJOb.rarity then
@@ -258,9 +278,11 @@ function BagControllerLayer:GetBagList()
         else
             return IJOa.rarity > IJOb.rarity
         end
-    end)
+    end, true, false))
 end
 
 
 
+
+AsyncUI.install(BagControllerLayer, "ControllerLayer.BagControllerLayer", 4, true)
 return BagControllerLayer

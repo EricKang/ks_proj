@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local ItemGetBoxLayer = {}
 
 ItemGetBoxLayer.__index = ItemGetBoxLayer
@@ -10,21 +11,35 @@ local ItemDic = require "Config.ItemDic"
 
 local ItemGet = import(".ItemGet.ItemGet")
 
-function ItemGetBoxLayer:New(parentTransform)
+function ItemGetBoxLayer:New(parentTransform, onloadcomplete)
     local self = {}
     setmetatable(self, ItemGetBoxLayer)
+    self.parentTransform = parentTransform
+    self._uiClass = ItemGetBoxLayer
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.ItemGetBoxLayer", AsyncUI.pack(parentTransform), onloadcomplete)
+end
+
+function ItemGetBoxLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/ItemGetBox"
+    }, oncomplete)
+end
+
+function ItemGetBoxLayer:afterpreload(parentTransform)
+
+
 
     LuaResManager:loadRes(
         "TwoStage",
         "ItemGetBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
             _go.transform:SetParent(parentTransform)
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     self.title = Util.FindChild(self.transform, "name"):GetComponent("Text")
@@ -39,15 +54,15 @@ function ItemGetBoxLayer:New(parentTransform)
 
     self.back = Util.FindChild(self.transform, "cancelBtn"):GetComponent("JButton")
     self.back:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnClickHideInfo()
-        end
+        end, true, false)
     )
     local white =
         Util.FindChild(self.transform, "white"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnClickHideInfo()
-        end
+        end, true, false)
     )
 
     self.scroll = Util.FindChild(self.transform, "List"):GetComponent("ScrollRect")
@@ -62,14 +77,15 @@ function ItemGetBoxLayer:New(parentTransform)
 
     --返回键注册
     DD:AddBackBtn(
-        function()
+        AsyncUI.action(function()
             self:OnClickHideInfo()
-        end
+        end, true, false)
     )
 
     -- self:Show(false)
 
     return self
+
 end
 
 function ItemGetBoxLayer:newItemGet()
@@ -84,10 +100,11 @@ end
 --onjump: 传入bool值, 控制controllerLayer and itemgetBox 的显示
 --hideJumpPms: 需要隐藏跳转按钮的位置数组, 解析规则与itemSource表相同
 function ItemGetBoxLayer:RefeshInfo(_ItemId, havenum, onfinished, onAllfinished, onjump, hideJumpPms)
+    return AsyncUI.run(function()
     if _ItemId == 0 then
         return
     end
-    self = ItemGetBoxLayer:New(GameObject.Find("GB/GBCVS").transform)
+    self = AsyncUI.new(ItemGetBoxLayer, GameObject.Find("GB/GBCVS").transform)
 
     self.onjump = onjump
     self.onfinished = onfinished
@@ -135,7 +152,7 @@ function ItemGetBoxLayer:RefeshInfo(_ItemId, havenum, onfinished, onAllfinished,
 
     table.sort(
         sourceCfgs,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             local aWeight = a.id
             local bWeight = b.id
             if ItemGet.checkCanJump(a) == true then
@@ -147,7 +164,7 @@ function ItemGetBoxLayer:RefeshInfo(_ItemId, havenum, onfinished, onAllfinished,
             end
 
             return aWeight < bWeight
-        end
+        end, true, false)
     )
 
     for i = #self.gitems + 1, #sourceCfgs do
@@ -159,7 +176,7 @@ function ItemGetBoxLayer:RefeshInfo(_ItemId, havenum, onfinished, onAllfinished,
             ItemGet:SetItem(
             self.gitems[index].transform,
             v,
-            function(_bool)
+            AsyncUI.action(function(_bool)
                 -- self.onfinished()
                 -- if _bool == true then
                 self.onjump(_bool)
@@ -173,14 +190,14 @@ function ItemGetBoxLayer:RefeshInfo(_ItemId, havenum, onfinished, onAllfinished,
                         self.num.text = GetUITransTex(10024) .. " " .. itemCount
                     end
                 end
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 self.onAllfinished()
                 destroy(self.gameObject)
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 -- self.onjump(false)
-            end,
+            end, true, false),
             hideJumpPms
         )
         self.gitems[index]:SetActive(true)
@@ -202,14 +219,17 @@ function ItemGetBoxLayer:RefeshInfo(_ItemId, havenum, onfinished, onAllfinished,
 
     self.scroll.verticalScrollbar.value = 1
 
+
+    end)
 end
 
 --铭文显示弹出字体
 function ItemGetBoxLayer:RefeshStoneInfo(_ItemId, _Lv, _Add, havenum, jumpFunc, onfinished, onAllfinished)
+    return AsyncUI.run(function()
     if _ItemId == 0 then
         return
     end
-    local self = ItemGetBoxLayer:New(GameObject.Find("GB/GBCVS").transform)
+    local self = AsyncUI.new(ItemGetBoxLayer, GameObject.Find("GB/GBCVS").transform)
 
     self.onjump = jumpFunc
     self.onfinished = onfinished
@@ -252,17 +272,17 @@ function ItemGetBoxLayer:RefeshStoneInfo(_ItemId, _Lv, _Add, havenum, jumpFunc, 
                 ItemGet:SetItem(
                 self.gitems[index].transform,
                 v,
-                function()
+                AsyncUI.action(function()
                     self.onfinished()
-                end,
-                function()
+                end, true, false),
+                AsyncUI.action(function()
                     self.onAllfinished()
-                end,
-                function()
+                end, true, false),
+                AsyncUI.action(function()
                     if self.onjump then
                         self.onjump()
                     end
-                end
+                end, true, false)
             )
             self.gitems[index]:SetActive(true)
             index = index + 1
@@ -270,6 +290,8 @@ function ItemGetBoxLayer:RefeshStoneInfo(_ItemId, _Lv, _Add, havenum, jumpFunc, 
     end
 
     self:Show(true)
+
+    end)
 end
 
 function ItemGetBoxLayer:OnClickHideInfo()
@@ -286,4 +308,6 @@ function ItemGetBoxLayer:Show(b)
     self.gameObject:SetActive(b)
 end
 
+
+AsyncUI.install(ItemGetBoxLayer, "ControllerLayer.TwoStageBox.ItemGetBoxLayer", 2, true)
 return ItemGetBoxLayer

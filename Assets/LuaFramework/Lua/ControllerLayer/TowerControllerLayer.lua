@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local TowerControllerLayer = {}
 
 TowerControllerLayer.__index = TowerControllerLayer
@@ -8,9 +9,27 @@ local ActiveConfig = import("Config.ActiveConfig")
 --local NewShopControllerLayer = import("ControllerLayer.NewShopControllerLayer")
 local ShopControllerLayer = import("ControllerLayer.ShopControllerLayer")
 
-function TowerControllerLayer:New(parent, onfinished, onAllfinish, onLoadFinish)
+function TowerControllerLayer:New(parent, onfinished, onAllfinish, onLoadFinish, onloadcomplete)
     local self = {}
     setmetatable(self, TowerControllerLayer)
+    self.parent = parent
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.onLoadFinish = onLoadFinish
+    self._uiClass = TowerControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.TowerControllerLayer", AsyncUI.pack(parent, onfinished, onAllfinish, onLoadFinish), onloadcomplete)
+end
+
+function TowerControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Tower/TowerController"
+    }, oncomplete)
+end
+
+function TowerControllerLayer:afterpreload(parent, onfinished, onAllfinish, onLoadFinish)
+
+
 
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
@@ -18,7 +37,7 @@ function TowerControllerLayer:New(parent, onfinished, onAllfinish, onLoadFinish)
     LuaResManager:loadRes(
         "Tower",
         "TowerController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -30,7 +49,7 @@ function TowerControllerLayer:New(parent, onfinished, onAllfinish, onLoadFinish)
             if type(onLoadFinish) == "function" then
                 onLoadFinish()
             end
-        end
+        end, true, false)
     )
 
     local tr = self.transform
@@ -40,15 +59,16 @@ function TowerControllerLayer:New(parent, onfinished, onAllfinish, onLoadFinish)
 
     self.btn_info = self.transform:Find("EventDetialPanel/title/RuleBtn2")
     self.btn_info:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnRuleClick()
-        end
+        end, true, false)
     )
 
     self:Show(false)
 
     self:decoratorFunc()
     return self
+
 end
 
 function TowerControllerLayer:OnRuleClick()
@@ -72,13 +92,14 @@ end
 
 function TowerControllerLayer:ShowTeamChange()
     --返回键注册
-    DD:AddBackBtn(function (  )
+    DD:AddBackBtn(AsyncUI.action(function (  )
         self.ETCPanel:onBackClick();
-    end);
+    end, true, false));
     self.ETCPanel:Show(true)
 end
 
 function TowerControllerLayer:ShowGift(isFromBase, requestEnd)
+    return AsyncUI.run(function()
 
     --判断爬塔商店是否开启
     local twCfg=ActiveConfig.tower;--爬塔配置
@@ -94,31 +115,33 @@ function TowerControllerLayer:ShowGift(isFromBase, requestEnd)
     if not isOpen then
         --商店暂未开放
         PopBox:ShowPopID(20066);
-        do return; end
+        do return end
     end
 
     --NewShopControllerLayer:New(getRootPos(), function()
-    ShopControllerLayer:New(getRootPos(), function()
+    AsyncUI.new(ShopControllerLayer, getRootPos(), AsyncUI.action(function()
         if not isFromBase then
             self:Show(true)
         else
 
         end
-    end, handler(self, self.onBackHomeClick), function()
+    end, true, false), handler(self, self.onBackHomeClick), AsyncUI.action(function()
         self:Show(false)
         if isFromBase then
 
         end
-    end, 17)
+    end, true, false), 17)
 
 
+
+    end)
 end
 
 function TowerControllerLayer:ShowDetail()
     --返回键注册
-    DD:AddBackBtn(function (  )
+    DD:AddBackBtn(AsyncUI.action(function (  )
         self.EDPanel:OnBackClick();
-    end);
+    end, true, false));
     self:HideAll()
     self:Show(true)
     self.EDPanel:Show(true)
@@ -136,11 +159,11 @@ function TowerControllerLayer:onBackHomeClick()
 end
 
 function TowerControllerLayer:decoratorFunc( )
-    self.baseCheck = function(func)
-        ActiveConfig.lvCheck(function()
+    self.baseCheck = AsyncUI.action(function(func)
+        ActiveConfig.lvCheck(AsyncUI.action(function()
             ActiveConfig.lvCheck(func)
-        end)
-    end
+        end, true, false))
+    end, true, false)
 end
 
 function TowerControllerLayer.onBackCheck(func)
@@ -153,4 +176,6 @@ end
 
 
 
+
+AsyncUI.install(TowerControllerLayer, "ControllerLayer.TowerControllerLayer", 5, true)
 return TowerControllerLayer

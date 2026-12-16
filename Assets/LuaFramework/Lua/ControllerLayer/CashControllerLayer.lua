@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local CashControllerLayer = {
 	--Tag页
         MenuTags = {},
@@ -32,13 +33,34 @@ local JunlingPanel = import(".Cash.JunlingPanel")
 
 local EventDispatcher = require("Common.EventDispatcher")
 
-function CashControllerLayer:New(parentTransform  ,onfinished, onAllfinish, onLoadFinish) 
-    local self = {}; 
-    setmetatable(self, CashControllerLayer); 
+function CashControllerLayer:New(parentTransform, onfinished, onAllfinish, onLoadFinish, onloadcomplete)
+    local self = {}
+    setmetatable(self, CashControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.onLoadFinish = onLoadFinish
+    self._uiClass = CashControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.CashControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish, onLoadFinish), onloadcomplete)
+end
+
+function CashControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cash/CashController",
+        "UI/Cash/LvUpFundItem",
+        "UI/Cash/MoonCardItem",
+        "UI/Cash/QiChengItem",
+        "UI/Cover/blankborder"
+    }, oncomplete)
+end
+
+function CashControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish, onLoadFinish)
+
+
     self.onfinished = onfinished;
     self.onAllfinish = onAllfinish;
 
-    LuaResManager:loadRes("Cash",'CashController'  ,function ( _prefab )
+    LuaResManager:loadRes("Cash",'CashController'  ,AsyncUI.action(function ( _prefab )
     	local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform;
@@ -53,28 +75,28 @@ function CashControllerLayer:New(parentTransform  ,onfinished, onAllfinish, onLo
         if type(onLoadFinish) == "function" then
             onLoadFinish()
         end
-    end);
+    end, true, false));
     
     --大页面
-    self.moonCardPanel = MoonCardPanel:New(Util.FindChild(self.transform,"MoonCard"))
+    self.moonCardPanel = AsyncUI.new(MoonCardPanel, Util.FindChild(self.transform,"MoonCard"))
     self.go_MoonCard = self.moonCardPanel.gameObject
     self.go_FirstShop = Util.FindChild(self.transform,"FirstShop").gameObject
-    self.lvUpPanel = LvupFundPanel:New(Util.FindChild(self.transform,"LvUpFund"))
+    self.lvUpPanel = AsyncUI.new(LvupFundPanel, Util.FindChild(self.transform,"LvUpFund"))
     self.go_LvUpFund = self.lvUpPanel.gameObject
     -- self.go_BigGift = Util.FindChild(self.transform,"Junling2").gameObject
-    self.startOffPanel = StartOffPanel:New(Util.FindChild(self.transform,"QiCheng"))
+    self.startOffPanel = AsyncUI.new(StartOffPanel, Util.FindChild(self.transform,"QiCheng"))
     self.go_QiCheng = self.startOffPanel.gameObject
 
     --标题栏货币
     self.Cur = CurControllerLayer:New(GameObject.Instantiate(DD.Cur),self.transform:Find("title"),
-    function ()
+    AsyncUI.action(function ()
         self.Cur:RefeshTitle()
         self.gameObject:SetActive(true)
-    end,function ()
+    end, true, false),AsyncUI.action(function ()
         self:onBackHomeBtnClick()
-    end,nil,5,function (  )
+    end, true, false),nil,5,AsyncUI.action(function (  )
         self.gameObject:SetActive(false)
-    end)
+    end, true, false))
 
     --Tag页
     self.MenuTag =  Util.FindChild(self.transform,"MenuTag").gameObject
@@ -88,24 +110,24 @@ function CashControllerLayer:New(parentTransform  ,onfinished, onAllfinish, onLo
     local Tag_Chengzhang= MenuTagItem:SetItem(Util.FindChild(self.transform,"ShopTag6").gameObject);--成长礼包
     self.redDotChengZhang = Tag_Chengzhang.transform:Find("notselect/redPoint").gameObject
 
-	Tag_Shouchong.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+	Tag_Shouchong.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:MakeSelect(1)
-    end);
-    Tag_Qicheng.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    end, true, false));
+    Tag_Qicheng.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:MakeSelect(2)
-    end);
-    Tag_Junlin.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    end, true, false));
+    Tag_Junlin.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:MakeSelect(3)
-    end);
-    Tag_Heishi.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    end, true, false));
+    Tag_Heishi.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:MakeSelect(4)
-    end);
-    Tag_Jijing.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    end, true, false));
+    Tag_Jijing.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:MakeSelect(5)
-    end);
-    Tag_Chengzhang.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    end, true, false));
+    Tag_Chengzhang.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:MakeSelect(6)
-    end);
+    end, true, false));
     self.MenuTags = {};
     table.insert(self.MenuTags,Tag_Shouchong)
     table.insert(self.MenuTags,Tag_Qicheng)
@@ -150,12 +172,12 @@ function CashControllerLayer:New(parentTransform  ,onfinished, onAllfinish, onLo
 
 
     --返回
-    local backBtn = Util.FindChild(self.transform,"backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    local backBtn = Util.FindChild(self.transform,"backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onBackBtnClick()
-    end);
-    local backHomeBtn = Util.FindChild(self.transform,"backHome"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    end, true, false));
+    local backHomeBtn = Util.FindChild(self.transform,"backHome"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onBackHomeBtnClick()
-    end);
+    end, true, false));
 
     --月卡红点
     self.redpoint_MoonCard=Tag_Heishi.transform:Find("notselect/redPoint").gameObject;
@@ -171,12 +193,12 @@ function CashControllerLayer:New(parentTransform  ,onfinished, onAllfinish, onLo
 
     self.BuyFirstShop = Util.FindChild(self.transform,"FirstShopBuyBtn")
     self.CantFristShopBtn = Util.FindChild(self.transform,"CantFristShopBtn")
-    self.BuyFirstShop:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.BuyFirstShop:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnFirstShopBuy()
-    end);
-    self.CantFristShopBtn:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    end, true, false));
+    self.CantFristShopBtn:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         PopBox:ShowPopID(20121)
-    end);
+    end, true, false));
     self.FirstShopText =  Util.FindChild(self.BuyFirstShop.transform,"t"):GetComponent("Text")
 
 
@@ -208,13 +230,13 @@ function CashControllerLayer:New(parentTransform  ,onfinished, onAllfinish, onLo
 
 
     self.btncashInfo1 = Util.FindChild(self.transform,"btncashInfo1");
-    self.btncashInfo1:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.btncashInfo1:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnBtncashInfo1Ckick()
-    end);
+    end, true, false));
     self.btncashInfo2 = Util.FindChild(self.transform,"btncashInfo2");
-    self.btncashInfo2:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.btncashInfo2:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnBtncashInfo2Ckick()
-    end);
+    end, true, false));
     self.btncashInfo1.gameObject:SetActive(true);
     self.btncashInfo2.gameObject:SetActive(true);
     self.Info1_ios= Util.FindChild(self.transform,"Info1_ios").gameObject;
@@ -223,15 +245,15 @@ function CashControllerLayer:New(parentTransform  ,onfinished, onAllfinish, onLo
     self.Info1_ios:SetActive(false);
     self.Info1_android:SetActive(false);
     self.Info2:SetActive(false);
-    self.Info1_ios.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.Info1_ios.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnBtnClosecashInfo1IosCkick()
-    end);
-    self.Info1_android.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    end, true, false));
+    self.Info1_android.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnBtnClosecashInfo1AndroidCkick()
-    end);
-    self.Info2.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    end, true, false));
+    self.Info2.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnBtnClosecashInfo2Ckick()
-    end);
+    end, true, false));
 
     self.btncashInfo1.gameObject:SetActive(isJPChannel());
     self.btncashInfo2.gameObject:SetActive(isJPChannel());
@@ -244,16 +266,17 @@ function CashControllerLayer:New(parentTransform  ,onfinished, onAllfinish, onLo
     --点击【概率情报】>跳转至官方社区H5页 面。
     self.btncashKr = Util.FindChild(self.transform,"btncashKr");
     self.btncashKr.gameObject:SetActive(false)
-    self.btncashKr:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.btncashKr:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         UnityEngine.Application.OpenURL("https://m.cafe.naver.com/kingsense/13749")
-    end);
+    end, true, false));
 
 
     self:Show(true);
 
     self.refresh_handler = EventDispatcher.instance():addEvent("onPayRefeshUI",handler(self,self.onPayServerMsg))
 
-    return self;  
+    return self
+
 end
 
 --刷新红点
@@ -304,9 +327,9 @@ function CashControllerLayer:Show(bool)
 
     if bool then
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:onBackBtnClick()
-        end);
+        end, true, false));
     else
         --删除一个返回键
         DD:DelOneBackBtn()
@@ -441,11 +464,11 @@ end
 
 --刷新单个首充
 function CashControllerLayer:OnRefeshFirstShop(_transform, Item)
-    local fi = SimpleItem:SetItem(_transform, Item.count, Item.id,nil,function( _bi )
+    local fi = SimpleItem:SetItem(_transform, Item.count, Item.id,nil,AsyncUI.action(function( _bi )
         local itemJo = ItemDic.instance():getItemCfgWithId(Item.id);
         local txt = "<color=#ff0>" .. itemJo.name .. ":</color>" .. itemJo.desc;
         InfoBox:ShowContent(txt, _bi.transform.position)
-    end);
+    end, true, false));
     fi.gameObject:SetActive(true);
 end
 
@@ -468,24 +491,25 @@ function CashControllerLayer:OnFirstShopBuy()
     local PayInfo = GBIns:GetShouChongInfo()
     if PayInfo == 0 then
         --跳转到充值页面
-        self.gameObject:SetActive(false);
+
         --local layer = NewShopControllerLayer
         local layer = ShopControllerLayer
-        local cl = layer:New(getRootPos() ,function()
+        local cl = AsyncUI.new(layer, getRootPos() ,AsyncUI.action(function()
             self.gameObject:SetActive(true);
             self:RefeshFirstShop()
-        end,function()
+        end, true, false),AsyncUI.action(function()
             self:onBackHomeBtnClick()
             -- LG.GB.GoHome(true)
-        end);
+        end, true, false))
+    self.gameObject:SetActive(false);
         cl:MakeSelect(2);
     elseif PayInfo == 1 then
-        GBIns:GetFirstPay(function ( )
+        GBIns:GetFirstPay(AsyncUI.action(function ( )
             self:RefeshFirstShop();
             self:RefeshTitle();
-        end,function (  )
+        end, true, false),AsyncUI.action(function (  )
             
-        end);  
+        end, true, false));
     elseif PayInfo == 2 then
         PopBox:ShowPopID(20121)
     end
@@ -565,32 +589,32 @@ function CashControllerLayer:GetBigGiftList()
     end
 
     --按ID排序
-    table.sort(self.ShowList_BigGift, function(a,b)
+    table.sort(self.ShowList_BigGift, AsyncUI.action(function(a,b)
         return a.id < b.id
-    end)
+    end, true, false))
 end
 
 --点击单个大礼包
 function CashControllerLayer:OnBigGiftItemClick(_bi)
     self.SelectBigGiftNow = _bi
     
-    ShopBox:ShowContent(self.SelectBigGiftNow.data,1,function ()
+    ShopBox:ShowContent(self.SelectBigGiftNow.data,1,AsyncUI.action(function ()
         self:OnBigGiftBuy()
-    end)
+    end, true, false))
 end
 
 --大礼包购买
 function CashControllerLayer:OnBigGiftBuy()
     if self.SelectBigGiftNow == nil then
-        return;
+        return
     end
     if self.SelectBigGiftNow:IsGet() then
         PopBox:ShowPopID(20159)--礼包已购买
         return
     else
-        GBIns:buyRMBItem(self.SelectBigGiftNow.ItemId,function (  )
+        GBIns:buyRMBItem(self.SelectBigGiftNow.ItemId,AsyncUI.action(function (  )
             self:BuyFail()  
-        end)
+        end, true, false))
     end
 end
 
@@ -617,4 +641,6 @@ function CashControllerLayer:checkActive(idx)
     return true
 end
 
+
+AsyncUI.install(CashControllerLayer, "ControllerLayer.CashControllerLayer", 5, true)
 return CashControllerLayer

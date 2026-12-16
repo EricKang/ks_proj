@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local GuildUpdateIconBox = {}
 
 GuildUpdateIconBox.__index = GuildUpdateIconBox
@@ -5,16 +6,30 @@ GuildUpdateIconBox.__index = GuildUpdateIconBox
 local LuaResManager = require("Utils.LuaResManager")
 local GuildIcon = import(".GuildIcon")
 
-function GuildUpdateIconBox:New(onend)
+function GuildUpdateIconBox:New(onend, onloadcomplete)
     local self = {}
     setmetatable(self, GuildUpdateIconBox)
+    self.onend = onend
+    self._uiClass = GuildUpdateIconBox
+    return AsyncUI.begin(self, "ControllerLayer.Guild.GuildUpdateIconBox", AsyncUI.pack(onend), onloadcomplete)
+end
+
+function GuildUpdateIconBox:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/guild/GuildIconUpdate"
+    }, oncomplete)
+end
+
+function GuildUpdateIconBox:afterpreload(onend)
+
+
 
     self.onend = onend
 
     LuaResManager:loadRes(
         "guild",
         "GuildIconUpdate",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -22,7 +37,7 @@ function GuildUpdateIconBox:New(onend)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     self.content = self.transform:Find("content")
@@ -39,9 +54,9 @@ function GuildUpdateIconBox:New(onend)
     self.scroll:NewScroll(
         item,
         0,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:onRefreshItem(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 
     self.idx = 1
@@ -56,6 +71,7 @@ function GuildUpdateIconBox:New(onend)
     self:Show(true)
 
     return self
+
 end
 
 function GuildUpdateIconBox:getIconIndex(index)
@@ -80,11 +96,11 @@ function GuildUpdateIconBox:onConfirmClick()
     if self.iconIdx ~= nil then
         GBIns:GuildUpdateIcon(
             self.iconIdx,
-            function(data)
+            AsyncUI.action(function(data)
                 --self.icon = data
                 self:onCloseClick()
                 self.onend()
-            end,
+            end, true, false),
             NOP
         )
     end
@@ -125,4 +141,6 @@ function GuildUpdateIconBox:onCloseClick()
     destroy(self.gameObject)
 end
 
+
+AsyncUI.install(GuildUpdateIconBox, "ControllerLayer.Guild.GuildUpdateIconBox", 2, true)
 return GuildUpdateIconBox

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 
 local DontDestroy = {
     isInited = false
@@ -40,23 +41,56 @@ function DontDestroy.instance()
     if DontDestroy.__instance == nil then
         DontDestroy.__instance = DontDestroy:New()
         DD = DontDestroy.__instance;
-        CoreExchangeBox.instance()
-        SortScreen.instance():Awake();
     end
 
-    return DontDestroy.__instance;
+    return DontDestroy.__instance
 end
 
 
-function DontDestroy:New() 
+function DontDestroy:New(onloadcomplete)
+    local self = {}
+    setmetatable(self, DontDestroy)
+
+    self._uiClass = DontDestroy
+    return AsyncUI.begin(self, "Scenes.DontDestroy", AsyncUI.pack(), onloadcomplete)
+end
+
+function DontDestroy:preload(oncomplete)
+    AsyncUI.preload(self, {
+        AsyncUI.atlas("atlas"),
+        AsyncUI.atlas("heroatlas"),
+        AsyncUI.atlas("skillatlas"),
+        "UI/change/StoryMovie",
+        "UI/Cover/blankborder",
+        "UI/Cur/CurController",
+        "UI/TwoStage/BulletinBox",
+        "UI/TwoStage/FinishBox",
+        "UI/TwoStage/FriendPvpPopBox",
+        "UI/TwoStage/InfoBox",
+        "UI/TwoStage/PopBox",
+        "UI/TwoStage/PopRewardBox",
+        "UI/TwoStage/PopTalkBox",
+        "UI/TwoStage/PvpWaitRoom",
+        "UI/TwoStage/RealPvpBox",
+        "UI/TwoStage/ShopBox",
+        "UI/TwoStage/SkillInfo",
+        "UI/TwoStage/TutoInfoBox",
+        "UI/TwoStage/TutoInfoBoxNew",
+        "UI/click/dianji",
+        "UI/loadingview/LoadingView"
+    }, oncomplete)
+end
+
+function DontDestroy:afterpreload()
     if self.isInited then
         return
     end
 
-    local self = {};    
-    setmetatable(self, DontDestroy);
+
+
 
     self.isInited = true
+    DD = self
 
     self.gameObject = UnityEngine.GameObject.New("DontDestroy");
     self.transform = self.gameObject.transform;
@@ -72,15 +106,15 @@ function DontDestroy:New()
     ]]
 
 
-    LuaResManager:loadRes("click", "dianji", function(_prefab) 
+    LuaResManager:loadRes("click", "dianji", AsyncUI.action(function(_prefab)
         local _go = newObject(_prefab);
         self.dianjiGo = _go;
 
         self.dianjiGo.transform:SetParent(GameObject.Find("GB/GBCVS").transform);
         self.dianjiGo.transform.localPosition=Vector3(0,0,0)
         self.dianjiGo:SetActive(false);
-    end)
-    LuaResManager:loadAtlas("atlas",function(_prefab) 
+    end, true, false))
+    LuaResManager:loadAtlas("atlas",AsyncUI.action(function(_prefab)
         local _go = newObject(_prefab);
         local childCount = _go.transform.childCount;
         self.Atlas = LuaDictionary:New();
@@ -90,9 +124,9 @@ function DontDestroy:New()
             self.Atlas[go.name] = go:GetComponent("Image").sprite;
         end
         --destroy(_go);
-    end)
+    end, true, false))
 
-    LuaResManager:loadAtlas("heroatlas",function(_prefab) 
+    LuaResManager:loadAtlas("heroatlas",AsyncUI.action(function(_prefab)
         local _go = newObject(_prefab);
         local childCount = _go.transform.childCount;
         self.HeroAtlas = LuaDictionary:New();
@@ -102,9 +136,9 @@ function DontDestroy:New()
             self.HeroAtlas[go.name] = go:GetComponent("Image").sprite;
         end
         --destroy(_go);
-    end)
+    end, true, false))
 
-    LuaResManager:loadAtlas("skillatlas",function(_prefab) 
+    LuaResManager:loadAtlas("skillatlas",AsyncUI.action(function(_prefab)
         local _go = newObject(_prefab);
         local childCount = _go.transform.childCount;
         self.SkillAtlas = LuaDictionary:New(); 
@@ -114,18 +148,18 @@ function DontDestroy:New()
             self.SkillAtlas[go.name] = go:GetComponent("Image").sprite;
         end
         --destroy(_go);
-    end)
+    end, true, false))
 
 
     --加载Title
-    LuaResManager:loadRes("Cur",'CurController' ,function ( _prefab )
+    LuaResManager:loadRes("Cur",'CurController' ,AsyncUI.action(function ( _prefab )
         local _go = newObject(_prefab);
         self.Cur = _go;
         self.Cur.gameObject:SetActive(false)
         self.Cur.transform:SetParent(GameObject.Find("GB/GBCVS").transform);
         self.Cur.transform.localScale = Vector3.one
         self.Cur.transform.localPosition = Vector3.zero
-    end)
+    end, true, false))
 
 
     --左右黑边
@@ -208,8 +242,14 @@ function DontDestroy:New()
     --是否活动跳转到编队
     self.isFromEvent = false--是否是从调查活动进来的
 
+    -- Shared panels read DD atlases during initialization.
+    -- Wait until the atlases and back-button state are ready.
+    AsyncUI.instance(CoreExchangeBox, "instance", false)
+    AsyncUI.instance(SortScreen, "instance", false):Awake()
 
-    return self;
+
+    return self
+
 end
 
 
@@ -225,6 +265,7 @@ function DontDestroy:InitComment()
 end
 
 function DontDestroy:openCondGiftBox(gid)
+    return AsyncUI.run(function()
     if gid == nil then
         return
     end
@@ -237,11 +278,13 @@ function DontDestroy:openCondGiftBox(gid)
     local ActiveConfig = import("Config.ActiveConfig")
     local cfg = ActiveConfig:getCondGiftCfgById(gid)
     if cfg ~= nil then
-        ConditionGiftBox:New(cfg, function()
-            GBIns:buyRMBItem(cfg.id, function()
-            end)
-        end)
+        AsyncUI.new(ConditionGiftBox, cfg, AsyncUI.action(function()
+            GBIns:buyRMBItem(cfg.id, AsyncUI.action(function()
+            end, true, false))
+        end, true, false))
     end
+
+    end)
 end
 
 function DontDestroy:OpenCover(b)
@@ -254,7 +297,7 @@ function DontDestroy:getBulletinInfo(_pre_state,_channel_key, onsuccess,onfaild)
 
     
     coroutine.start(
-        function ()
+        AsyncUI.action(function ()
             
             
             local wwwform = UnityEngine.WWWForm.New();
@@ -283,7 +326,7 @@ function DontDestroy:getBulletinInfo(_pre_state,_channel_key, onsuccess,onfaild)
                 end
             end
 
-        end)
+        end, true, false))
 
         
     --[[
@@ -316,21 +359,21 @@ end
 
 function DontDestroy:OpenGonggao()
 
-    self:getBulletinInfo(PRESTATE,CHANNELKEY, function(gonggao) 
+    self:getBulletinInfo(PRESTATE,CHANNELKEY, AsyncUI.action(function(gonggao)
         --CHECK POINT 46
 
         if #gonggao>0 then
             --??
-            BulletinBox:SetTonggao(gonggao,function() 
+            BulletinBox:SetTonggao(gonggao,AsyncUI.action(function()
                 
-            end);
+            end, true, false));
         else 
             
         end
 
-    end,function() 
+    end, true, false),AsyncUI.action(function()
         self:onBulletEnd();
-    end )
+    end, true, false) )
 end
 
 
@@ -361,9 +404,9 @@ function DontDestroy:ReadyToComment()
         PopTalkBox:ShowContentTex(
             "",
             GetUITransTex(10788),
-            function()
+            AsyncUI.action(function()
                 SDKManager:openResponds();
-            end
+            end, true, false)
         )
 
         --前往评论 GetUITransTex(10789)
@@ -372,6 +415,7 @@ end
 
 --注册返回键
 function DontDestroy:AddBackBtn(onclick)
+    if AsyncUI.captureBack(self, onclick) then return end
     -- logError("add");
     table.insert( self.BackBtnQueen, onclick);
 end
@@ -379,6 +423,7 @@ end
 
 --删除一个返回键
 function DontDestroy:DelOneBackBtn()
+    if AsyncUI.captureBackPop() then return end
     -- logError("del");
     if #self.BackBtnQueen>0 then
         table.remove( self.BackBtnQueen, #self.BackBtnQueen)
@@ -412,7 +457,7 @@ function DontDestroy:onUpdate()
             return
         end]]
         if self.UICam == nil then
-            return;
+            return
         end
         self.dianjiGo:SetActive(false)
         self.dianjiGo:SetActive(true)
@@ -445,10 +490,10 @@ function DontDestroy:resetUICam( )
     
 
     local ld = self.UICam.gameObject:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
-    ld:SetOnDestroyDelegate(function ( )
+    ld:SetOnDestroyDelegate(AsyncUI.action(function ( )
         self.UICam = nil;
         UnityEngine.Debug.Log("self.UICam nil");
-    end)
+    end, true, false))
 end
 
 
@@ -468,4 +513,6 @@ function DontDestroy:HideAllPopBox( )
     WaitRoom:Show(false)
 end
 
+
+AsyncUI.install(DontDestroy, "Scenes.DontDestroy", 1, true)
 return DontDestroy

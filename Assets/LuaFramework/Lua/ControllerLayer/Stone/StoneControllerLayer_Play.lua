@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local StoneControllerLayer_Play = {}
 
 StoneControllerLayer_Play.__index = StoneControllerLayer_Play
@@ -22,13 +23,31 @@ local XXL = import("..Stone.XXL")
 local SoundUtil = import("Utils.SoundUtil")
 
 StoneControllerLayer_Play._instance = nil
-function StoneControllerLayer_Play:New(parentTransform, onfinished, onAllfinish, afterLoad)
+function StoneControllerLayer_Play:New(parentTransform, onfinished, onAllfinish, afterLoad, onloadcomplete)
+    local self = {}
+    setmetatable(self, StoneControllerLayer_Play)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.afterLoad = afterLoad
+    self._uiClass = StoneControllerLayer_Play
+    return AsyncUI.begin(self, "ControllerLayer.Stone.StoneControllerLayer_Play", AsyncUI.pack(parentTransform, onfinished, onAllfinish, afterLoad), onloadcomplete)
+end
+
+function StoneControllerLayer_Play:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Stone/StoneController_Play",
+        "UI/Stone/StoneItemRight"
+    }, oncomplete)
+end
+
+function StoneControllerLayer_Play:afterpreload(parentTransform, onfinished, onAllfinish, afterLoad)
     if StoneControllerLayer_Play._instance ~= nil then
         return StoneControllerLayer_Play._instance
     end
 
-    local self = {}
-    setmetatable(self, StoneControllerLayer_Play)
+
+
     self.parent = parentTransform
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
@@ -36,21 +55,23 @@ function StoneControllerLayer_Play:New(parentTransform, onfinished, onAllfinish,
 
     GBIns:getXXLInfo(
         handler(self, self.init),
-        function()
+        AsyncUI.action(function()
             if self.onfinished ~= nil then
                 self.onfinished()
             end
-        end
+        end, true, false)
     )
 
     return self
+
 end
 
 function StoneControllerLayer_Play:init()
+    return AsyncUI.run(function()
     LuaResManager:loadRes(
         "Stone",
         "StoneController_Play",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -63,16 +84,16 @@ function StoneControllerLayer_Play:init()
             if self.afterLoad then
                 self.afterLoad()
             end
-        end
+        end, true, false)
     )
 
     --标题栏货币
 
     self.RuleBtn = Util.FindChild(self.transform, "RuleBtn"):GetComponent("LG.JButton")
     self.RuleBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRuleBtnClick()
-        end
+        end, true, false)
     )
 
     --Tag页
@@ -81,9 +102,9 @@ function StoneControllerLayer_Play:init()
     for i = 1, self.tr_DailyTags.childCount do
         local DailyTag = MenuTagItem:SetItem(Util.FindChild(self.tr_DailyTags, "TypeItems" .. i).gameObject)
         DailyTag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-            function(_di)
+            AsyncUI.action(function(_di)
                 self:MakeSelect(i)
-            end
+            end, true, false)
         )
         DailyTag:SetStoneMenu(200 + i)
         table.insert(self.DaliyTags, DailyTag)
@@ -104,10 +125,10 @@ function StoneControllerLayer_Play:init()
     LuaResManager:loadRes(
         "Stone",
         "StoneItemRight",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.Stone_Item_Right = newObject(_prefab)
             self.Stone_Item_Right.transform:SetParent(self.transform)
-        end
+        end, true, false)
     )
 
     --铭文获取
@@ -116,27 +137,27 @@ function StoneControllerLayer_Play:init()
     self.GetStoneBtn = Util.FindChild(self.transform, "GetStoneBtn").gameObject
     self.GetStoneBtn:SetActive(false)
     self.GetStoneBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:GetStoneBtnClick()
-        end
+        end, true, false)
     )
 
     --增加步数
     self.StepItem = Util.FindChild(self.transform, "StepItem").gameObject
     local AddStepBtn =
         Util.FindChild(self.transform, "AddStepBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnAddStepBtnClick()
-        end
+        end, true, false)
     )
 
     --重置游戏
     self.PlayNum = Util.FindChild(self.transform, "PlayNum"):GetComponent("Text")
     local RestartGameBtn =
         Util.FindChild(self.transform, "RestartGameBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnRestartGameBtnClick()
-        end
+        end, true, false)
     )
 
     --步数
@@ -151,9 +172,9 @@ function StoneControllerLayer_Play:init()
     --游戏设置
     local GoGameBtn =
         Util.FindChild(self.transform, "GoGameBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onGameGoClick()
-        end
+        end, true, false)
     )
 
     self.go_Game = Util.FindChild(self.transform, "GameCon").gameObject
@@ -168,35 +189,35 @@ function StoneControllerLayer_Play:init()
     --返回
     local backBtn =
         Util.FindChild(self.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     --小按钮
     local backBtn2 =
         Util.FindChild(self.transform, "backBtn2"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick2()
-        end
+        end, true, false)
     )
     self.ShowAddStepBtn = Util.FindChild(self.transform, "ShowAddStepBtn").gameObject
     self.ShowAddStepBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:ShowAddStepBtnClick()
-        end
+        end, true, false)
     )
     self.AutoBtn = Util.FindChild(self.transform, "AutoBtn").gameObject
     self.AutoBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onAutoBtnClick()
-        end
+        end, true, false)
     )
 
     self.ShowAddStepImg = Util.FindChild(self.ShowAddStepBtn.transform, "showimg").gameObject
@@ -213,6 +234,8 @@ function StoneControllerLayer_Play:init()
     self.cellPf:SetActive(false)
 
     self:Show(true)
+
+    end)
 end
 
 function StoneControllerLayer_Play:Show(bool)
@@ -249,10 +272,10 @@ function StoneControllerLayer_Play:onGameGoClick()
                 self.StepItem.transform,
                 Count,
                 311,
-                function()
-                end,
-                function()
-                end
+                AsyncUI.action(function()
+                end, true, false),
+                AsyncUI.action(function()
+                end, true, false)
             )
 
             local xxl = GBIns:getXXLByXid(self.NowIndex.OpenID)
@@ -331,8 +354,8 @@ function StoneControllerLayer_Play:onGameGoClick()
                 local si =
                     StoneGetItem:SetItem(
                     self.tr_StoneGetRoot:GetChild(i),
-                    function()
-                    end
+                    AsyncUI.action(function()
+                    end, true, false)
                 )
                 si.gameObject:SetActive(true)
                 si:SetLock(true)
@@ -348,10 +371,10 @@ function StoneControllerLayer_Play:onGameGoClick()
             for k, v in pairs(self.goinfos) do
                 local a = math.random(3, 10)
                 coroutine.start(
-                    function()
-                        coroutine.wait(a / 10)
+                    AsyncUI.action(function()
+                        if not AsyncUI.wait(a / 10) then return end
                         v.go:SetActive(true)
-                    end, self.transform
+                    end, true, false), self.transform
                 )
             end
 
@@ -405,9 +428,9 @@ function StoneControllerLayer_Play:SetShowStone(MingWenID)
         StoneItem:SetItem(
         _go.transform,
         {mid = MingWenID, lv = 1, add = 0, locked = 0},
-        function(_si)
+        AsyncUI.action(function(_si)
             -- self:ChangeStone(_si);
-        end
+        end, true, false)
     )
     si.transform:SetParent(self.tr_StoneRoot)
     si.transform.localPosition = Vector3.zero
@@ -429,12 +452,12 @@ function StoneControllerLayer_Play:SaveXXL()
         }
         GBIns:processXXL(
             pms,
-            function()
+            AsyncUI.action(function()
                 --logError("保存成功")
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 logError("保存失败")
-            end
+            end, true, false)
         )
     end
 end
@@ -473,19 +496,19 @@ function StoneControllerLayer_Play:GetStoneBtnClick()
                 steps = json.encode(self.StepRoads),
                 mw_rs = json.encode(Stones)
             }
-            local onYesClick = function()
+            local onYesClick = AsyncUI.action(function()
                 GBIns:processXXL(
                     pms,
-                    function()
+                    AsyncUI.action(function()
                         self:onGameGoClick()
                         PopBox:ShowPopID(20137)
                         return
-                    end,
-                    function()
+                    end, true, false),
+                    AsyncUI.action(function()
                         logError("保存失败")
-                    end
+                    end, true, false)
                 )
-            end
+            end, true, false)
 
             if #Stones < #self.GetStoneList then
                 PopTalkBox:ShowContent(10028, onYesClick)
@@ -510,13 +533,13 @@ function StoneControllerLayer_Play:onAutoBtnClick()
         self.AutoGame = false
         self.AutoGameImg:SetActive(false)
         coroutine.stop(self.continue1)
-        coroutine.start(function()
-            coroutine.waitWhile(function()
+        coroutine.start(AsyncUI.action(function()
+            coroutine.waitWhile(AsyncUI.action(function()
                 return self.coro2Complete == false
-            end)
+            end, true, false))
 
             coroutine.stop(self.continue2)
-        end, self.transform)
+        end, true, false), self.transform)
         return
     end
 
@@ -531,7 +554,7 @@ function StoneControllerLayer_Play:onAutoBtnClick()
 
     self.continue1 =
         coroutine.start(
-        function()
+        AsyncUI.action(function()
             local goList = {}
             for k, v in pairs(self.goMap) do
                 table.insert(goList, v)
@@ -598,7 +621,7 @@ function StoneControllerLayer_Play:onAutoBtnClick()
 
                 --减一步
                 self:ChangeStep(-1)
-                coroutine.wait(1.5)
+                if not AsyncUI.wait(1.5) then return end
             end
 
             for k, v in pairs(self.goMap) do
@@ -608,7 +631,7 @@ function StoneControllerLayer_Play:onAutoBtnClick()
 
             self.AutoGame = false
             self.AutoGameImg:SetActive(false)
-        end, self.transform
+        end, true, false), self.transform
     )
 end
 
@@ -646,18 +669,18 @@ function StoneControllerLayer_Play:OnRestartGameBtnClick()
     if (GameConfig.M3Restarts[self.weekNow + 1] - GBIns.xxlResetCnt) > 0 then
         PopTalkBox:ShowContent(
             10029,
-            function()
+            AsyncUI.action(function()
                 GBIns:resetXXL(
                     self.XXLID,
-                    function()
+                    AsyncUI.action(function()
                         --logError("重置成功")
                         self:onGameGoClick()
-                    end,
-                    function()
+                    end, true, false),
+                    AsyncUI.action(function()
                         logError("重置失败")
-                    end
+                    end, true, false)
                 )
-            end
+            end, true, false)
         )
     else
         PopBox:ShowPopID(20140)
@@ -680,7 +703,7 @@ function StoneControllerLayer_Play:OnAddStepBtnClick()
     end
     GBIns:useXXLItem(
         self.XXLID,
-        function()
+        AsyncUI.action(function()
             local ItemDic = ItemDic.instance()
             local IJO = ItemDic:getItemCfgWithId(311)
             self:ChangeStep(IJO.value)
@@ -691,10 +714,10 @@ function StoneControllerLayer_Play:OnAddStepBtnClick()
                 self.StepItem.transform,
                 Count,
                 311,
-                function()
-                end,
-                function()
-                end
+                AsyncUI.action(function()
+                end, true, false),
+                AsyncUI.action(function()
+                end, true, false)
             )
 
             local cfg = Match3Dic:getItemCfgWithId(self.NowIndex.OpenID)
@@ -705,10 +728,10 @@ function StoneControllerLayer_Play:OnAddStepBtnClick()
             if xxl.addCnt == cfg.addstep_times then
                 self.go_AddOut:SetActive(false)
             end
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             logError("购买失败")
-        end
+        end, true, false)
     )
 end
 
@@ -723,12 +746,9 @@ function StoneControllerLayer_Play:ChangeStep(index)
         else
             --延时1秒执行
             coroutine.start(
-                function()
-                    coroutine.wait(0.5)
-                    NewTipsBox:New(
-                        self.transform,
-                        "重构完成",
-                        function()
+                AsyncUI.action(function()
+                    if not AsyncUI.wait(0.5) then return end
+                    AsyncUI.new(NewTipsBox, self.transform, "重构完成", AsyncUI.action(function()
                             for i, v in ipairs(self.GetStoneList) do
                                 v:SetLock(false)
                             end
@@ -738,10 +758,9 @@ function StoneControllerLayer_Play:ChangeStep(index)
                             --     local cell = self.txxl.grid[v.x][v.y]
 
                             -- end
-                        end
-                    )
+                        end, true, false))
                     return
-                end, self.transform
+                end, true, false), self.transform
             )
         end
     else
@@ -794,7 +813,10 @@ end
 
 --显示系统规则
 function StoneControllerLayer_Play:onRuleBtnClick()
-    local RuleBox = RuleBoxLayer:New(self.transform, 9)
+    return AsyncUI.run(function()
+    local RuleBox = AsyncUI.new(RuleBoxLayer, self.transform, 9)
+
+    end)
 end
 
 function StoneControllerLayer_Play:onBackBtnClick2()
@@ -904,7 +926,7 @@ end
 function StoneControllerLayer_Play:playChanges(changes)
     self.continue2 =
         coroutine.start(
-        function()
+        AsyncUI.action(function()
             self.coro2Complete = false
             for _, change in ipairs(changes) do
                 if #change.swap == 2 then
@@ -920,7 +942,7 @@ function StoneControllerLayer_Play:playChanges(changes)
                     info2.rt:DOAnchorPos(info1.originPos, self.moveTime)
                     info1.rt:DOAnchorPos(info2.originPos, self.moveTime)
 
-                    coroutine.wait(self.WaitTime)
+                    if not AsyncUI.wait(self.WaitTime) then return end
 
                     self:syncCell(info1, c2)
                     self:syncCell(info2, c1)
@@ -941,7 +963,7 @@ function StoneControllerLayer_Play:playChanges(changes)
                     -- info.go:SetActive(false)
                 end
                 if change.destroy ~= nil then
-                    coroutine.wait(0.3)
+                    if not AsyncUI.wait(0.3) then return end
                     for _, c in pairs(change.destroy) do
                         local name = c.x .. "_" .. c.y
                         local info = self.goMap[name]
@@ -984,7 +1006,7 @@ function StoneControllerLayer_Play:playChanges(changes)
                 -- end
             end
             self.coro2Complete = true
-        end, self.transform
+        end, true, false), self.transform
     )
 end
 
@@ -1059,7 +1081,7 @@ function StoneControllerLayer_Play:newCellGo(cell)
     table.insert(self.goinfos, goInfo)
 
     btn:SetOnPressDownLuaCallback(
-        function()
+        AsyncUI.action(function()
             if self.State == 1 then
                 PopBox:ShowPopID(20134)
                 return
@@ -1074,10 +1096,10 @@ function StoneControllerLayer_Play:newCellGo(cell)
             self.screenPoint = self.MainCamera:WorldToScreenPoint(goInfo.transform.position)
             -- -- //按下鼠标时记录物体的世界坐标，和鼠标世界坐标的向量偏移
             self.offset = goInfo.transform.position - self.MainCamera:ScreenToWorldPoint(Vector3(UnityEngine.Input.mousePosition.x, UnityEngine.Input.mousePosition.y, self.screenPoint.z))
-        end
+        end, true, false)
     )
     btn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             if self.AutoGame then
                 return
             end
@@ -1096,8 +1118,8 @@ function StoneControllerLayer_Play:newCellGo(cell)
                             0,
                             0,
                             0,
-                            function()
-                            end
+                            AsyncUI.action(function()
+                            end, true, false)
                         )
                         goInfo.selected.gameObject:SetActive(false)
                         return
@@ -1124,28 +1146,28 @@ function StoneControllerLayer_Play:newCellGo(cell)
                             cell.type,
                             cell.lv,
                             cell.add,
-                            function()
+                            AsyncUI.action(function()
                                 v:SetInfo(
                                     nil,
                                     0,
                                     0,
                                     0,
-                                    function()
-                                    end
+                                    AsyncUI.action(function()
+                                    end, true, false)
                                 )
                                 goInfo.selected.gameObject:SetActive(false)
-                            end
+                            end, true, false)
                         )
                         goInfo.selected.gameObject:SetActive(true)
                         return
                     end
                 end
             end
-        end
+        end, true, false)
     )
 
     btn:SetOnDragingLuaCallback(
-        function()
+        AsyncUI.action(function()
             if self.State == 1 then
                 PopBox:ShowPopID(20134)
                 return
@@ -1162,11 +1184,11 @@ function StoneControllerLayer_Play:newCellGo(cell)
             if self.goMap[btn.name] ~= nil then
                 self:dragingCell(self.goMap[btn.name])
             end
-        end
+        end, true, false)
     )
 
     btn:SetOnDragStartLuaCallback(
-        function()
+        AsyncUI.action(function()
             if self.screenPoint == nil then
                 self.MainCamera = GameObject.Find("HomeCamera"):GetComponent("Camera")
                 -- //按下鼠标时获取自身当前坐标的屏幕坐标
@@ -1186,11 +1208,11 @@ function StoneControllerLayer_Play:newCellGo(cell)
             if self.goMap[btn.name] then
                 self:dragCellStart(self.goMap[btn.name])
             end
-        end
+        end, true, false)
     )
 
     btn:SetOnDragEndLuaCallback(
-        function()
+        AsyncUI.action(function()
             if self.AutoGame then
                 return
             end
@@ -1204,7 +1226,7 @@ function StoneControllerLayer_Play:newCellGo(cell)
                 self.Voice_Move:Play()
                 self:dragCellEnd(self.goMap[btn.name])
             end
-        end
+        end, true, false)
     )
 
     goInfo.originPos = self:getPos(cell.x, cell.y)
@@ -1234,4 +1256,6 @@ function StoneControllerLayer_Play:onDestroy()
     StoneControllerLayer_Play._instance = nil
 end
 
+
+AsyncUI.install(StoneControllerLayer_Play, "ControllerLayer.Stone.StoneControllerLayer_Play", 5, true)
 return StoneControllerLayer_Play

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local BathroomControllerLayer = {}
 
 BathroomControllerLayer.__index = BathroomControllerLayer
@@ -22,9 +23,30 @@ local EventDispatcher = import("Common.EventDispatcher")
 
 local BaseDecorateData = import("Config.data.BaseDecorate")
 
-function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish, uid, rid, list, initData)
+function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish, uid, rid, list, initData, onloadcomplete)
     local self = {}
     setmetatable(self, BathroomControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.uid = uid
+    self.rid = rid
+    self.list = list
+    self.initData = initData
+    self._uiClass = BathroomControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.NewBase.NewBathroomControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish, uid, rid, list, initData), onloadcomplete)
+end
+
+function BathroomControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Bathroom/NewBathroomController",
+        "UI/Cover/blankborder"
+    }, oncomplete)
+end
+
+function BathroomControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish, uid, rid, list, initData)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
 
@@ -42,7 +64,7 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish, u
     LuaResManager:loadRes(
         "Bathroom",
         "NewBathroomController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -54,7 +76,7 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish, u
             local ld = self.gameObject:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
             ld:SetOnUpdateDelegate(handler(self, self.onUpdate))
-        end
+        end, true, false)
     )
 
     self.lastBGM = SoundUtil.instance().curMusicName
@@ -62,14 +84,14 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish, u
     SoundUtil.instance():playBGM(ggc.bathroom_bgm)
 
     self.transform:Find("CVS/title/backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     self.transform:Find("CVS/title/backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     self.ambientEffect = {}
@@ -98,7 +120,7 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish, u
     self.pulldown.gameObject:SetActive(false)
     self.btn_pulldown =
         self.transform:Find("CVS/xiala/head"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             if self.pulldown.gameObject.activeSelf then
                 self.pulldown.gameObject:SetActive(false)
                 self.pullDownArrow1:SetActive(false)
@@ -108,7 +130,7 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish, u
                 self.pullDownArrow1:SetActive(true)
                 self.pullDownArrow2:SetActive(false)
             end
-        end
+        end, true, false)
     )
 
     self.roomIndexTxt = self.transform:Find("CVS/xiala/head/tbg/t"):GetComponent("Text")
@@ -121,38 +143,38 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish, u
     itemIcon.sprite = DD.SkillAtlas[itemCfg.icon]
     self.itemCount = self.transform:Find("CVS/contribution/count"):GetComponent("Text")
     self.transform:Find("CVS/contribution"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             InfoBox:ShowContentBig(302)
-        end
+        end, true, false)
     )
     self.itemCount.text = GBIns:getItemCountById(302)
 
     self.currencyListener =
         EventDispatcher.instance():addEvent(
         "RefreshCurrency",
-        function()
+        AsyncUI.action(function()
             self.itemCount.text = GBIns:getItemCountById(302)
-        end
+        end, true, false)
     )
 
     self.btnBg = self.transform:Find("CVS/btnbg").gameObject
     self.btnBg:SetActive(true)
     self.showMenuBtn = self.transform:Find("CVS/showBtn").gameObject
     self.showMenuBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             if self.btnBg.activeSelf then
                 self.btnBg:SetActive(false)
             else
                 self.btnBg:SetActive(true)
             end
-        end
+        end, true, false)
     )
 
     self.btnGetAll = self.transform:Find("CVS/btnbg/btnGetAll").gameObject
     self.btnGetAll:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:getReward(nil)
-        end
+        end, true, false)
     )
 
     self.clickTimesGo = self.transform:Find("CVS/clickTimes").gameObject
@@ -183,9 +205,9 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish, u
     --系统规则
     self.RuleBtn = Util.FindChild(self.gameObject.transform, "RuleBtn"):GetComponent("JButton")
     self.RuleBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRuleBtnClick()
-        end
+        end, true, false)
     )
 
     --管理角色
@@ -195,9 +217,9 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish, u
         104,
         10401,
         NOP,
-        function(data)
+        AsyncUI.action(function(data)
             self:refreshMyRoom(self.roomId)
-        end
+        end, true, false)
     )
     if isMe then
         self.Manager:setBuildingAndRoom(104, 10401)
@@ -221,17 +243,17 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish, u
     --上一个好友的按钮
     self.PreBtnGo = self.transform:Find("CVS/btnPre").gameObject
     self.PreBtnGo:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnFriendClick(-1)
-        end
+        end, true, false)
     )
     -- self.PreBtnGo:SetActive(GBIns.id ~= self.uid)
     --下一个好友的按钮
     self.NextBtnGo = self.transform:Find("CVS/btnNext").gameObject
     self.NextBtnGo:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnFriendClick(1)
-        end
+        end, true, false)
     )
     -- self.NextBtnGo:SetActive(GBIns.id ~= self.uid)
     if list ~= nil then
@@ -246,11 +268,11 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish, u
     --进入角色管理的按钮
     self.MgrBtnGo = self.transform:Find("CVS/btnbg/btnMgr").gameObject
     self.MgrBtnGo:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self.Manager:Show(true)
             self.Manager:setBuildingAndRoom(104, self.roomId)
             self.Manager:openPage(1)
-        end
+        end, true, false)
     )
 
     --升级管理
@@ -258,18 +280,18 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish, u
         BuildingUpPanel:New(
         self.transform:Find("Info"),
         104,
-        function()
-        end,
-        function()
+        AsyncUI.action(function()
+        end, true, false),
+        AsyncUI.action(function()
             self:refreshMyRoom(self.roomId)
             self:initDropDownBox()
-        end
+        end, true, false)
     )
     self.btnInfoGo = self.transform:Find("CVS/btnbg/btnInfo").gameObject
     self.btnInfoGo:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self.infoPanel:Show(true)
-        end
+        end, true, false)
     )
 
     self.lvTxt = self.btnInfoGo.transform:Find("lv"):GetComponent("Text")
@@ -280,8 +302,8 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish, u
         self.roomManager =
             BathRoomManager:New(
             self.transform:Find("roomManager"),
-            function()
-            end
+            AsyncUI.action(function()
+            end, true, false)
         )
     else
         self.roomManager = self.transform:Find("roomManager")
@@ -289,11 +311,11 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish, u
     self.roomManager.gameObject:SetActive(false)
     self.btnRoomGo = self.transform:Find("CVS/btnbg/btnRoom").gameObject
     self.btnRoomGo:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             if isMe then
                 self.roomManager:Show(true)
             end
-        end
+        end, true, false)
     )
 
     self.tr_xiala_head_t = self.transform:Find("CVS/xiala/head/t")
@@ -362,6 +384,7 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish, u
     self.gameObject:SetActive(true)
 
     return self
+
 end
 
 function BathroomControllerLayer:initDropDownBox()
@@ -376,12 +399,12 @@ function BathroomControllerLayer:initDropDownBox()
             btn.roomId = roomId
             btn.select = tr:Find("select").gameObject
             tr:GetComponent("JButton"):SetOnClickLuaCallback(
-                function()
+                AsyncUI.action(function()
                     self:changeRoom(roomId)
                     self.pulldown.gameObject:SetActive(false)
                     self.pullDownArrow1:SetActive(false)
                     self.pullDownArrow2:SetActive(true)
-                end
+                end, true, false)
             )
             table.insert(self.roomSelectBtns, btn)
         end
@@ -433,7 +456,7 @@ function BathroomControllerLayer:getReward(hid)
             hid,
             104,
             self.roomId,
-            function(data)
+            AsyncUI.action(function(data)
                 local hero_rewards = data.hero_rewards
                 if hero_rewards ~= nil then
                     for k, v in pairs(hero_rewards) do
@@ -444,7 +467,7 @@ function BathroomControllerLayer:getReward(hid)
                         end
                     end
                 end
-            end,
+            end, true, false),
             NOP
         )
     end
@@ -478,13 +501,13 @@ function BathroomControllerLayer:toFriendRoom(uid, rid)
     GBIns:getBuildInfo(
         uid,
         101,
-        function(data)
+        AsyncUI.action(function(data)
             --GBIns.click_time=data.data.click_time;
             self.uid = uid
             self:initRoomByData(data, rid)
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
 end
 
@@ -532,9 +555,9 @@ function BathroomControllerLayer:StopHappyAnim(go)
     local tw =
         self.transform:DOScaleZ(1, 0):SetDelay(1.5):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 go:SetActive(false)
-            end
+            end, true, false)
         )
     )
     table.insert(self.tw_happy, tw)
@@ -580,10 +603,10 @@ function BathroomControllerLayer:SetManagerBackBtn(b)
     if b then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:SetManagerBackBtn(false)
                 self.InBathMgr:Show(false)
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -596,9 +619,9 @@ function BathroomControllerLayer:SetSelectherosBackBtn(b)
     if b then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:SetSelectherosBackBtn(false)
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -625,14 +648,14 @@ function BathroomControllerLayer:onGirlClick(girl)
             girl.hid,
             self.visitRoom,
             self.uid,
-            function()
+            AsyncUI.action(function()
                 --这个好友不能再点击了
                 -- self.onFinishClick()
                 girl:setVisitItem(false)
                 self:RefeshClickTimes()
-            end,
-            function()
-            end
+            end, true, false),
+            AsyncUI.action(function()
+            end, true, false)
         )
     end
 end
@@ -673,9 +696,9 @@ function BathroomControllerLayer:resetDecorationByDtype(room, dtype)
             loadSprite(self.buildBg, "eventbanner_" .. img_name, img_name, "EventBanner")
         elseif dtype == 3 then
             self.isu.gameObject:SetActive(true)
-            loadSprite(self.isu, "eventbanner_" .. img_name, img_name, "EventBanner", function(image, sprite)
+            loadSprite(self.isu, "eventbanner_" .. img_name, img_name, "EventBanner", AsyncUI.action(function(image, sprite)
                 image:SetNativeSize()
-            end)
+            end, true, false))
             local posArr = string.split(cfg.pos, "|")
             self.isu.transform.localPosition = Vector3(tonumber(posArr[1]), tonumber(posArr[2]), 0)
             self.isu.transform.localScale = Vector3(tonumber(posArr[3]), tonumber(posArr[3]), 1)
@@ -803,9 +826,9 @@ function BathroomControllerLayer:Show(bool)
     if bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -914,4 +937,6 @@ function BathroomControllerLayer:onUpdate()
     end
 end
 
+
+AsyncUI.install(BathroomControllerLayer, "ControllerLayer.NewBase.NewBathroomControllerLayer", 8, true)
 return BathroomControllerLayer

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local EventShopItem = {}
 
 EventShopItem.__index = EventShopItem
@@ -145,6 +146,7 @@ function EventShopItem:SetItem(PJ)
 end
 
 function EventShopItem:onBuyBtnClick()
+    return AsyncUI.run(function()
     if self.go_clear.activeSelf then
         return
     end
@@ -161,7 +163,7 @@ function EventShopItem:onBuyBtnClick()
         cost.count = tonumber(v)
     end
 
-    local MultShopBox= MultShopBoxLayer:New();
+    local MultShopBox= AsyncUI.new(MultShopBoxLayer);
     MultShopBox:ShowContent({reward = reward, cost = cost},self.leftNum, function(buycount)
         if not GBIns:isItemEnough(cost.id, cost.count) then
             return
@@ -178,6 +180,8 @@ function EventShopItem:onBuyBtnClick()
             function()
             end
         )
+    end)
+
     end)
 end
 

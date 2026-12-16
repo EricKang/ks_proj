@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local CommandCenter = {}
 
 CommandCenter.__index = CommandCenter
@@ -17,9 +18,28 @@ local Building = import("Entity.Building")
 local ItemDic = import("Config.ItemDic")
 local NewBaseBuildConfig = import("Config.NewBaseBuildConfig")
 
-function CommandCenter:New(uid, parentTransform, onfinished, onAllfinish, friendList)
+function CommandCenter:New(uid, parentTransform, onfinished, onAllfinish, friendList, onloadcomplete)
     local self = {}
     setmetatable(self, CommandCenter)
+    self.uid = uid
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.friendList = friendList
+    self._uiClass = CommandCenter
+    return AsyncUI.begin(self, "ControllerLayer.NewBase.CommandCenter", AsyncUI.pack(uid, parentTransform, onfinished, onAllfinish, friendList), onloadcomplete)
+end
+
+function CommandCenter:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/ParlorController/ParlorControllerLayer"
+    }, oncomplete)
+end
+
+function CommandCenter:afterpreload(uid, parentTransform, onfinished, onAllfinish, friendList)
+
+
 
     --ParlorController
     self.onfinished = onfinished
@@ -29,7 +49,7 @@ function CommandCenter:New(uid, parentTransform, onfinished, onAllfinish, friend
     LuaResManager:loadRes(
         "ParlorController",
         "ParlorControllerLayer",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -44,7 +64,7 @@ function CommandCenter:New(uid, parentTransform, onfinished, onAllfinish, friend
             ld:SetOnUpdateDelegate(handler(self, self.onUpdate))
 
             self.luadelegate = ld
-        end
+        end, true, false)
     )
 
     --玩家id
@@ -55,9 +75,9 @@ function CommandCenter:New(uid, parentTransform, onfinished, onAllfinish, friend
     self.currencyListener =
         EventDispatcher.instance():addEvent(
         "RefreshCurrency",
-        function()
+        AsyncUI.action(function()
             self.itemCount.text = GBIns:getItemCountById(302)
-        end
+        end, true, false)
     )
 
     --移动区域
@@ -101,13 +121,13 @@ function CommandCenter:New(uid, parentTransform, onfinished, onAllfinish, friend
     self.btnbg:SetActive(true)
     self.showBtn = self.transform:Find("CVS/showBtn").gameObject
     self.showBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             if self.btnbg.activeSelf then
                 self.btnbg:SetActive(false)
             else
                 self.btnbg:SetActive(true)
             end
-        end
+        end, true, false)
     )
 
     local itemCfg = ItemDic.instance():getItemCfgWithId(302)
@@ -119,9 +139,9 @@ function CommandCenter:New(uid, parentTransform, onfinished, onAllfinish, friend
     self.lvTxt = self.btnbg.transform:Find("btnInfo/lv"):GetComponent("Text")
 
     self.transform:Find("CVS/contribution"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             InfoBox:ShowContentBig(302)
-        end
+        end, true, false)
     )
     --管理角色
     self.Manager =
@@ -129,14 +149,14 @@ function CommandCenter:New(uid, parentTransform, onfinished, onAllfinish, friend
         self.transform:Find("PopCVS/manager"),
         101,
         10101,
-        function()
+        AsyncUI.action(function()
             EasyTouch.SetEnabled(true)
             self.UICamBlur.enabled = false
             self.CanDrag = true
-        end,
-        function(data)
+        end, true, false),
+        AsyncUI.action(function(data)
             self:RefeshHeros(data)
-        end
+        end, true, false)
     )
 
     self.Manager.gameObject:SetActive(false)
@@ -144,13 +164,13 @@ function CommandCenter:New(uid, parentTransform, onfinished, onAllfinish, friend
     --进入角色管理的按钮
     self.MgrBtnGo = self.transform:Find("CVS/btnbg/btnMgr").gameObject
     self.transform:Find("CVS/btnbg/btnMgr"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             EasyTouch.SetEnabled(false)
             self.UICamBlur.enabled = true
             self.Manager:setBuildingAndRoom(101, 10101)
             self.Manager:Show(true)
             self.CanDrag = false
-        end
+        end, true, false)
     )
     --英文版适配
     if isENChannel() then
@@ -191,38 +211,38 @@ function CommandCenter:New(uid, parentTransform, onfinished, onAllfinish, friend
         BuildingUpPanel:New(
         self.transform:Find("PopCVS/Info"),
         101,
-        function()
+        AsyncUI.action(function()
             EasyTouch.SetEnabled(true)
             self.UICamBlur.enabled = false
             self.CanDrag = true
-        end,
+        end, true, false),
         handler(self, self.afterLvUp)
     )
     self.btnInfoGo = self.transform:Find("CVS/btnbg/btnInfo").gameObject
     self.btnInfoGo:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             EasyTouch.SetEnabled(false)
             self.infoPanel:Show(true)
             self.UICamBlur.enabled = true
             self.CanDrag = false
-        end
+        end, true, false)
     )
     self.infoPanel.gameObject:SetActive(false)
 
     --上一个好友的按钮
     self.PreBtnGo = self.transform:Find("CVS/btnPre").gameObject
     self.PreBtnGo:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnFriendClick(-1)
-        end
+        end, true, false)
     )
     self.PreBtnGo:SetActive(GBIns.id ~= self.uid)
     --下一个好友的按钮
     self.NextBtnGo = self.transform:Find("CVS/btnNext").gameObject
     self.NextBtnGo:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnFriendClick(1)
-        end
+        end, true, false)
     )
     self.friendList = friendList
     self.NextBtnGo:SetActive(GBIns.id ~= self.uid)
@@ -254,22 +274,22 @@ function CommandCenter:New(uid, parentTransform, onfinished, onAllfinish, friend
 
     local backBtn =
         Util.FindChild(self.gameObject.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.gameObject.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     self.RuleBtn = Util.FindChild(self.gameObject.transform, "RuleBtn"):GetComponent("JButton")
     self.RuleBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRuleBtnClick()
-        end
+        end, true, false)
     )
     self.RuleBtn.gameObject:SetActive(true)
 
@@ -285,6 +305,7 @@ function CommandCenter:New(uid, parentTransform, onfinished, onAllfinish, friend
     DD.UICam.enabled = false
 
     return self
+
 end
 
 function CommandCenter:getReward()
@@ -293,8 +314,8 @@ function CommandCenter:getReward()
             nil,
             101,
             10101,
-            function()
-            end,
+            AsyncUI.action(function()
+            end, true, false),
             NOP
         )
     end
@@ -393,13 +414,13 @@ function CommandCenter:refreshRoomGirls(data, isMe)
             pr:SetUserId(
                 data.uid,
                 canClick,
-                function()
+                AsyncUI.action(function()
                     self:RefeshClickTimes()
                     for k3, v3 in pairs(self.heros) do
                         --所有的该好友角色不能再点击了
                         v3:RefeshCanClick(false)
                     end
-                end
+                end, true, false)
             )
         else
             pr:SetUserId(GBIns.id, false, NOP)
@@ -436,14 +457,14 @@ function CommandCenter:GetRoomInfo()
     GBIns:getBuildInfo(
         self.uid,
         101,
-        function(data)
+        AsyncUI.action(function(data)
             --GBIns.click_time=data.data.click_time;
             self:refreshRoom(data)
 
             self:RefeshClickTimes()
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
     -- end
 end
@@ -608,9 +629,9 @@ function CommandCenter:Show(bool)
     if bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -648,4 +669,6 @@ function CommandCenter:onRuleBtnClick()
     TutoInfoBox:ShowMultiTutoImg2({"center1", "center2", "center3"}, nil)
 end
 
+
+AsyncUI.install(CommandCenter, "ControllerLayer.NewBase.CommandCenter", 6, true)
 return CommandCenter

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local researchLvupBox = {}
 
 researchLvupBox.__index = researchLvupBox
@@ -7,9 +8,24 @@ local CommonSkillConfig = import("Config.CommonSkillConfig")
 local SkillConfig = import("Config.SkillConfig")
 local ItemDic = import("Config.ItemDic")
 
-function researchLvupBox:New(mid, onConfirmClick)
+function researchLvupBox:New(mid, onConfirmClick, onloadcomplete)
     local self = {}
     setmetatable(self, researchLvupBox)
+    self.mid = mid
+    self.onConfirmClick = onConfirmClick
+    self._uiClass = researchLvupBox
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.researchLvupBox", AsyncUI.pack(mid, onConfirmClick), onloadcomplete)
+end
+
+function researchLvupBox:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/researchLvupBox"
+    }, oncomplete)
+end
+
+function researchLvupBox:afterpreload(mid, onConfirmClick)
+
+
 
     self.mid = mid
     self.onConfirmClick = onConfirmClick
@@ -22,7 +38,7 @@ function researchLvupBox:New(mid, onConfirmClick)
     LuaResManager:loadRes(
         "TwoStage",
         "researchLvupBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -30,7 +46,7 @@ function researchLvupBox:New(mid, onConfirmClick)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     self.transform:Find("btnClose"):GetComponent("JButton"):SetOnClickLuaCallback(handler(self, self.onCloseClick))
@@ -43,11 +59,11 @@ function researchLvupBox:New(mid, onConfirmClick)
     self.costGrid = self.transform:Find("content/costList/Viewport/grid")
 
     local btnBuy = self.transform:Find("content/btnConfirm"):GetComponent("JButton")
-    btnBuy:SetOnClickLuaCallback(function()
+    btnBuy:SetOnClickLuaCallback(AsyncUI.action(function()
         if self.onConfirmClick ~= nil then
             self.onConfirmClick(handler(self, self.onCloseClick))
         end
-    end)
+    end, true, false))
 
     local skillIcon = self.transform:Find("content/skill/icon"):GetComponent("Image")
     local skillLv = self.transform:Find("content/skill/lv"):GetComponent("Text")
@@ -83,6 +99,7 @@ function researchLvupBox:New(mid, onConfirmClick)
     self:Show(true)
 
     return self
+
 end
 
 function researchLvupBox:newItem(id, count, parent)
@@ -126,4 +143,6 @@ function researchLvupBox:onCloseClick()
     destroy(self.gameObject)
 end
 
+
+AsyncUI.install(researchLvupBox, "ControllerLayer.TwoStageBox.researchLvupBox", 3, true)
 return researchLvupBox

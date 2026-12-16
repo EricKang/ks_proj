@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local ShowRewardBox = {}
 
 ShowRewardBox.__index = ShowRewardBox
@@ -10,9 +11,26 @@ uiType:
     0:基础重塑
     1:深度重塑
 ]]
-function ShowRewardBox:New(onConfirm, onHide, list, uiType)
+function ShowRewardBox:New(onConfirm, onHide, list, uiType, onloadcomplete)
     local self = {}
     setmetatable(self, ShowRewardBox)
+    self.onConfirm = onConfirm
+    self.onHide = onHide
+    self.list = list
+    self.uiType = uiType
+    self._uiClass = ShowRewardBox
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.ShowRewardBox", AsyncUI.pack(onConfirm, onHide, list, uiType), onloadcomplete)
+end
+
+function ShowRewardBox:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/ShowRewardBox"
+    }, oncomplete)
+end
+
+function ShowRewardBox:afterpreload(onConfirm, onHide, list, uiType)
+
+
 
     self.onConfirm = onConfirm
     self.onHide = onHide
@@ -22,7 +40,7 @@ function ShowRewardBox:New(onConfirm, onHide, list, uiType)
     LuaResManager:loadRes(
         "TwoStage",
         "ShowRewardBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -30,7 +48,7 @@ function ShowRewardBox:New(onConfirm, onHide, list, uiType)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     self.transform:Find("white"):GetComponent("JButton"):SetOnClickLuaCallback(handler(self, self.close))
@@ -55,6 +73,7 @@ function ShowRewardBox:New(onConfirm, onHide, list, uiType)
     self:Show(true)
 
     return self
+
 end
 
 function ShowRewardBox:refreshMe(list, uiType)
@@ -105,9 +124,9 @@ function ShowRewardBox:Show(b)
     if b then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:close()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -128,4 +147,6 @@ function ShowRewardBox:destroyMe()
     destroy(self.gameObject)
 end
 
+
+AsyncUI.install(ShowRewardBox, "ControllerLayer.TwoStageBox.ShowRewardBox", 5, true)
 return ShowRewardBox

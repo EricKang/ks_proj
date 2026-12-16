@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local HeroAndDressItem = {}
 
 HeroAndDressItem.__index = HeroAndDressItem
@@ -136,11 +137,14 @@ function HeroAndDressItem:onClick()
 end
 
 function HeroAndDressItem:onLongPress( )
+    return AsyncUI.run(function()
     local dress = GBIns:getDressById(self.data.id)
     if dress then
-        local pp = DressInfoBox:New()
+        local pp = AsyncUI.new(DressInfoBox)
         pp:refreshMe(dress)
     end
+
+    end)
 end
 
 return HeroAndDressItem

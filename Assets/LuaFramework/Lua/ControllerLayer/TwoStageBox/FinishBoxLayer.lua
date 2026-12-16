@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local FinishBoxLayer = {
     isInited = false
 }
@@ -17,27 +18,41 @@ function FinishBoxLayer.instance()
         FinishBox = FinishBoxLayer.__instance;
     end
 
-    return FinishBoxLayer.__instance;
+    return FinishBoxLayer.__instance
 end
 
-function FinishBoxLayer:New(parentTransform) 
+function FinishBoxLayer:New(parentTransform, onloadcomplete)
+    local self = {}
+    setmetatable(self, FinishBoxLayer)
+    self.parentTransform = parentTransform
+    self._uiClass = FinishBoxLayer
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.FinishBoxLayer", AsyncUI.pack(parentTransform), onloadcomplete)
+end
+
+function FinishBoxLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/FinishBox"
+    }, oncomplete)
+end
+
+function FinishBoxLayer:afterpreload(parentTransform)
     if self.isInited then
         return
     end
     self.isInited = true
 
-    local self = {}; 
-    self.queue = {}
-    setmetatable(self, FinishBoxLayer); 
 
-    LuaResManager:loadRes("TwoStage",'FinishBox'  ,function ( _prefab )
+    self.queue = {}
+
+
+    LuaResManager:loadRes("TwoStage",'FinishBox'  ,AsyncUI.action(function ( _prefab )
     	local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform;
         _go.transform:SetParent(parentTransform);
         _go.transform.localScale = Vector3.one
         _go.transform.localPosition = Vector3(-450,200,0)
-    end);
+    end, true, false));
 
     local tr=self.transform;
     self.content = self.transform:Find("Text"):GetComponent("Text")
@@ -46,7 +61,8 @@ function FinishBoxLayer:New(parentTransform)
     self.gameObject:SetActive(false);
     self:openMe()
 
-    return self;  
+    return self
+
 end
 
 function FinishBoxLayer:ShowContent(Quests,index)
@@ -135,20 +151,20 @@ function FinishBoxLayer:ShowContent(Quests,index)
     self.anim:Update(0)
     DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.anim.enabled = true
-            end
+            end, true, false)
         )
     ):Play() 
     self.transform:DOScaleZ(1,0):SetDelay(2):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self:Hide()
                 index = index + 1
                 if Quests[index] ~= nil then
                     self:ShowContent(Quests,index)
                 end
-            end
+            end, true, false)
         )
     );
 end
@@ -163,16 +179,16 @@ function FinishBoxLayer:Show(_tex)
     self.anim:Update(0)
     DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.anim.enabled = true
-            end
+            end, true, false)
         )
     ):Play() 
     self.transform:DOScaleZ(1,0):SetDelay(2):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self:Hide()
-            end
+            end, true, false)
         )
     );
 end
@@ -194,4 +210,6 @@ end
 function FinishBoxLayer:Hide()
     self.gameObject:SetActive(false)
 end
-return FinishBoxLayer;
+
+AsyncUI.install(FinishBoxLayer, "ControllerLayer.TwoStageBox.FinishBoxLayer", 2, true)
+return FinishBoxLayer

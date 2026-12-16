@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local ComponentBase = import("Others.ComponentBase")
 
 local SortScreen = {
@@ -36,31 +37,45 @@ function SortScreen.instance()
     return SortScreen.__instance
 end
 
-function SortScreen:New(parentTransform)
+function SortScreen:New(parentTransform, onloadcomplete)
     local self = {}
+    setmetatable(self, SortScreen)
+    self.parentTransform = parentTransform
+    self._uiClass = SortScreen
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.SortScreen", AsyncUI.pack(parentTransform), onloadcomplete)
+end
+
+function SortScreen:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/SortScreenBox"
+    }, oncomplete)
+end
+
+function SortScreen:afterpreload(parentTransform)
+
     local transform = nil
     LuaResManager:loadRes(
         "TwoStage",
         "SortScreenBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             transform = _go.transform
-            self = ComponentBase:New(transform, "SortScreen")
+            AsyncUI.inherit(self, ComponentBase:New(transform, "SortScreen"))
 
             transform:SetParent(parentTransform)
             transform.localPosition = Vector3.zero
             transform.localScale = Vector3.one
             transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
-    local super_mt = getmetatable(self)
+    local super_mt = self._uiSuper
     -- 当方法在子类中查询不到时，再去父类中去查找。
     setmetatable(SortScreen, super_mt)
     -- 这样设置后，可以通过self.super.method(self, ...) 调用父类的已被覆盖的方法。
     self.super = setmetatable({}, super_mt)
 
-    setmetatable(self, SortScreen)
+
 
     self.GoSortBtn = Util.FindChild(self.transform, "confirmBtn"):GetComponent("JButton")
     local cancelBtn = self.transform:Find("cancelBtn"):GetComponent("JButton"):SetOnClickLuaCallback(handler(self, self.onClose))
@@ -129,6 +144,7 @@ function SortScreen:New(parentTransform)
     self.gameObject:SetActive(false)
 
     return self
+
 end
 
 function SortScreen:Awake()
@@ -170,9 +186,9 @@ function SortScreen:Show(_bool, _type, onFinished, sortByFavor, hideBelong)
         self.SortUpdown = self.DropUpDown.IndexNow
 
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:onClose();
-        end);
+        end, true, false));
 
         if hideBelong then
             self.dressBelongNode:SetActive(false)
@@ -443,12 +459,12 @@ function SortScreen:sortHero(srcList, checkFunc)
 
     table.sort(
         srcList,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             return a.CName < b.CName
-        end
+        end, true, false)
     )
 
-    local sortFunc = function(a, b)
+    local sortFunc = AsyncUI.action(function(a, b)
         if a["" .. sortType[by]] == b["" .. sortType[by]] then
             if by == 5 then
                 if a["love_exp"] == b["love_exp"] then
@@ -461,7 +477,7 @@ function SortScreen:sortHero(srcList, checkFunc)
             end
         end
         return a["" .. sortType[by]] < b["" .. sortType[by]]
-    end
+    end, true, false)
 
     if by ~= 1 then
         table.sort(
@@ -474,9 +490,9 @@ function SortScreen:sortHero(srcList, checkFunc)
     --默认排序方式
     --会把在队伍中的放前面
     if checkFunc == nil then
-        checkFunc = function(v)
+        checkFunc = AsyncUI.action(function(v)
             return v:isInTeam()
-        end
+        end, true, false)
     end
 
     for i, v in pairs(srcList) do
@@ -623,17 +639,17 @@ function SortScreen:sortDress(srcList, checkFunc, by)
 
     table.sort(
         srcList,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             return a.CName < b.CName
-        end
+        end, true, false)
     )
 
-    local sortFunc = function(a, b)
+    local sortFunc = AsyncUI.action(function(a, b)
         if a["" .. sortType[by]] == b["" .. sortType[by]] then
             return a.CName < b.CName
         end
         return a["" .. sortType[by]] < b["" .. sortType[by]]
-    end
+    end, true, false)
 
     if by ~= 1 then
         table.sort(
@@ -645,9 +661,9 @@ function SortScreen:sortDress(srcList, checkFunc, by)
     local list = {}
 
     if checkFunc == nil then
-        checkFunc = function(v)
+        checkFunc = AsyncUI.action(function(v)
             return v.heroid ~= nil
-        end
+        end, true, false)
     end
 
     for i, v in ipairs(srcList) do
@@ -694,7 +710,7 @@ function SortScreen:sortDress(srcList, checkFunc, by)
         if tutodress ~= nil then
             table.insert( tutodress_list,1 ,  tutodress )
         end
-        return tutodress_list;
+        return tutodress_list
     end
 
     return list
@@ -942,4 +958,6 @@ function SortScreen:onClose()
     -- destroy(self.gameObject)
 end
 
+
+AsyncUI.install(SortScreen, "ControllerLayer.TwoStageBox.SortScreen", 2, true)
 return SortScreen

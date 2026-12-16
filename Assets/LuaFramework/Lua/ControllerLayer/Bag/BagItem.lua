@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local BagItem = {}
 
 BagItem.__index = BagItem
@@ -202,14 +203,11 @@ function BagItem:ShowGetButtom()
             self.UseBtn:SetActive(true)
             self.tex_useBtn.text = GetUITransTex(10038)
             self.UseBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-                function()
-                    MultipleChoiceBox:New(
-                        self.ItemId,
-                        function()
+                AsyncUI.action(function()
+                    AsyncUI.new(MultipleChoiceBox, self.ItemId, function()
                             self.refeshed()
-                        end
-                    )
-                end
+                        end)
+                end, true, false)
             )
         else
             self.UseBtn:SetActive(false)

@@ -1,17 +1,35 @@
+local AsyncUI = require("Utils.AsyncUI")
 local TeamLvupAnimLayer = {}
 TeamLvupAnimLayer.__index = TeamLvupAnimLayer
 local LuaResManager = require("Utils.LuaResManager")
 
 local PortraitConfig = require "Config.PortraitConfig"
 
-function TeamLvupAnimLayer:New(parentTransform, data, onend)
+function TeamLvupAnimLayer:New(parentTransform, data, onend, onloadcomplete)
     local self = {}
     setmetatable(self, TeamLvupAnimLayer)
+    self.parentTransform = parentTransform
+    self.data = data
+    self.onend = onend
+    self._uiClass = TeamLvupAnimLayer
+    return AsyncUI.begin(self, "ControllerLayer.TeamLvupAnimLayer", AsyncUI.pack(parentTransform, data, onend), onloadcomplete)
+end
+
+function TeamLvupAnimLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/TeamLvupAnim/TeamLvupAnim"
+    }, oncomplete)
+end
+
+function TeamLvupAnimLayer:afterpreload(parentTransform, data, onend)
+
+
 
     LuaResManager:loadRes(
         "TeamLvupAnim",
         "TeamLvupAnim",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             -- body
 
             local _go = newObject(_prefab)
@@ -29,10 +47,10 @@ function TeamLvupAnimLayer:New(parentTransform, data, onend)
                 coroutine.stop(self.coroutine)
                 self.coroutine=nil;
             end
-            self.continue =coroutine.start(function()
-                coroutine.wait(1)
+            self.continue =coroutine.start(AsyncUI.action(function()
+                if not AsyncUI.wait(1) then return end
                 backbtn:SetOnClickLuaCallback(handler(self, self.onBackClick))
-            end, self.transform)
+            end, true, false), self.transform)
 
             local bg = self.transform:Find("bg")
 
@@ -57,18 +75,19 @@ function TeamLvupAnimLayer:New(parentTransform, data, onend)
             self.HandIcon = bg:Find("Head/handicon"):GetComponent("Image")
 
             self:showInfo(data)
-        end
+        end, true, false)
     )
 
     self.onend = onend
     --self:show(false);
 
             --返回键注册
-            DD:AddBackBtn(function (  )
+            DD:AddBackBtn(AsyncUI.action(function (  )
                 self:onBackClick()
-            end);
+            end, true, false));
 
     return self
+
 end
 
 function TeamLvupAnimLayer:showInfo(data)
@@ -167,4 +186,6 @@ function TeamLvupAnimLayer:onBackClick()
     end
 end
 
+
+AsyncUI.install(TeamLvupAnimLayer, "ControllerLayer.TeamLvupAnimLayer", 4, true)
 return TeamLvupAnimLayer

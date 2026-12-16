@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local BathroomControllerLayer = {}
 
 BathroomControllerLayer.__index = BathroomControllerLayer
@@ -14,16 +15,33 @@ local SelectBathHero = import(".Bathroom.SelectBathHero")
 local ItemDic = require "Config.ItemDic"
 local SoundUtil = import("Utils.SoundUtil")
 
-function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish)
+function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish, onloadcomplete)
     local self = {}
     setmetatable(self, BathroomControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self._uiClass = BathroomControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.BathroomControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish), onloadcomplete)
+end
+
+function BathroomControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Bathroom/BathroomController",
+        "UI/Cover/blankborder"
+    }, oncomplete)
+end
+
+function BathroomControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
 
     LuaResManager:loadRes(
         "Bathroom",
         "BathroomController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             _go.transform:SetParent(parentTransform)
@@ -33,7 +51,7 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish)
             copyBlackBorder(_go.transform);
             local ld = self.gameObject:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             ld:SetOnDestroyDelegate(handler( self, self.onDestroy))
-        end
+        end, true, false)
     )
 
     self.lastBGM = SoundUtil.instance().curMusicName
@@ -42,15 +60,15 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish)
 
     local backBtn =
         Util.FindChild(self.gameObject.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.gameObject.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     self.transform = self.gameObject.transform
@@ -66,9 +84,9 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.tr_build = self.go_build.transform
     self.gotoBtn = self.tr_build:Find("btngoto"):GetComponent("JButton")
     self.gotoBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onGotoBtnClick()
-        end
+        end, true, false)
     )
     self.builds = {}
     self.go_builditem = self.tr_build:Find("Builds/Mask/List/BuildItem").gameObject
@@ -76,9 +94,9 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.selectedBuild = nil
     self.lvupBtn = self.tr_build:Find("btnlvup"):GetComponent("JButton")
     self.lvupBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onLvUpBtnClick()
-        end
+        end, true, false)
     )
     self.lvupBtn.gameObject:SetActive(false)
     self.lvupBtnT = self.tr_build:Find("btnlvup/Text"):GetComponent("Text")
@@ -92,16 +110,16 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.tr_room = self.go_room.transform
     self.exitBtn = self.tr_room:Find("exitBtn"):GetComponent("JButton")
     self.exitBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onExitBtnClick()
-        end
+        end, true, false)
     )
     self.managerBtn = self.tr_room:Find("btnMgr"):GetComponent("JButton")
     self.managerBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:SetManagerBackBtn(true);
             self:onManagerBtnClick()
-        end
+        end, true, false)
     )
 
     self.go_selectheros = self.tr_room:Find("heros").gameObject 
@@ -110,9 +128,9 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish)
     --角色列表
     self.hidegirlsBtn = self.tr_room:Find("heros/cover"):GetComponent("JButton")
     self.hidegirlsBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onHideGirlClick()
-        end
+        end, true, false)
     )
     self.go_selectbathhero = self.tr_room:Find("heros/List/Mask/grid/SelectBathHero").gameObject
     self.go_selectbathhero:SetActive(false)
@@ -135,9 +153,9 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.ZengJia_eff:SetActive(false)
     --系统规则
     self.RuleBtn = Util.FindChild(self.gameObject.transform,"RuleBtn"):GetComponent("JButton")
-    self.RuleBtn:SetOnClickLuaCallback(function ()
+    self.RuleBtn:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onRuleBtnClick()
-    end);
+    end, true, false));
 
     --skin
     self.BathSkinMgr=BathSkinManager:New(self.transform:Find("room/skin_manager").gameObject,self);
@@ -153,6 +171,7 @@ function BathroomControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self:Show(true)
 
     return self
+
 end
 
 
@@ -168,9 +187,9 @@ function BathroomControllerLayer:StopHappyAnim(go)
     local tw =
         self.transform:DOScaleZ(1, 0):SetDelay(1.5):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 go:SetActive(false)
-            end
+            end, true, false)
         )
     )
     table.insert(self.tw_happy, tw)
@@ -202,9 +221,9 @@ end
 function BathroomControllerLayer:MakeGirlCancelBath(girl)
     PopTalkBox:ShowContent(
         10027,
-        function()
+        AsyncUI.action(function()
             self:cancelBathing(girl)
-        end
+        end, true, false)
     )
 end
 
@@ -213,7 +232,7 @@ function BathroomControllerLayer:cancelBathing(girl)
         self.selectedBuild.id,
         girl.Index,
         0,
-        function(obj)
+        AsyncUI.action(function(obj)
             --播放好感度动画
             for i = 1, #self.bathgirlitems do
                 local girl=self.bathgirlitems[i];
@@ -226,12 +245,12 @@ function BathroomControllerLayer:cancelBathing(girl)
                     break;
                 end
             end
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:RefeshRoom();
             self:onManagerBtnClick();
             print("取消洗澡失败")
-        end
+        end, true, false)
     )
 end
 
@@ -240,7 +259,7 @@ function BathroomControllerLayer:overBathing(girl)
         self.selectedBuild.id,
         girl.Index,
         girl.finishPriceNumNow,
-        function(obj)
+        AsyncUI.action(function(obj)
 
             --播放好感度动画
             for i = 1, #self.bathgirlitems do
@@ -256,11 +275,11 @@ function BathroomControllerLayer:overBathing(girl)
                     end
                     self.tw = self.transform:DOScaleZ(1, 0):SetDelay(1.5):OnComplete(
                         funcToTweenAction(
-                            function()
+                            AsyncUI.action(function()
                                 self:RefeshRoom()
                                 self:onManagerBtnClick()
                                 print("快速出浴成功")
-                            end
+                            end, true, false)
                         )
                     )
 
@@ -269,12 +288,12 @@ function BathroomControllerLayer:overBathing(girl)
             end
 
 
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:RefeshRoom();
             self:onManagerBtnClick();
             print("快速出浴失败")
-        end
+        end, true, false)
     )
 end
 
@@ -285,16 +304,16 @@ function BathroomControllerLayer:MakeGirlInBath(girl)
         girl.Jid,
         self.selectedBuild.id,
         self.selectIndex,
-        function()
+        AsyncUI.action(function()
             self:SetSelectherosBackBtn(false);
             self:RefeshRoom()
 
             self:RefeshBathTime()
             print("洗澡成功")
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             print("洗澡失败")
-        end
+        end, true, false)
     )
 end
 
@@ -302,10 +321,10 @@ end
 function BathroomControllerLayer:SetManagerBackBtn(b)
     if b then
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:SetManagerBackBtn(false)
             self.InBathMgr:Show(false)
-        end);
+        end, true, false));
     else
         --删除一个返回键
         DD:DelOneBackBtn()
@@ -317,10 +336,10 @@ end
 function BathroomControllerLayer:SetSelectherosBackBtn(b)
     if b then
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:SetSelectherosBackBtn(false)
             self.go_selectheros:SetActive(false)
-        end);
+        end, true, false));
     else
         --删除一个返回键
         DD:DelOneBackBtn()
@@ -403,20 +422,20 @@ function BathroomControllerLayer:onLvUpBtnClick()
                     name,
                     self.selectedBuild.title1.text,
                     "",
-                    function()
+                    AsyncUI.action(function()
                         GBIns:newRoom(
-                            function()
+                            AsyncUI.action(function()
                                 self:RefeshBuild()
                                 self:RefeshBuildTime()
                                 self:SelectBuild(self.selectedBuild)
                                 self.selectedBuild:MakeSelect(true)
                                 -- print("扩建成功")
-                            end,
-                            function()
+                            end, true, false),
+                            AsyncUI.action(function()
                                 -- print("扩建失败")
-                            end
+                            end, true, false)
                         )
-                    end
+                    end, true, false)
                 )
             else
                 local cfg = BaseBuildingDic.instance():getCfgWithId(arr[1])
@@ -444,20 +463,20 @@ function BathroomControllerLayer:onLvUpBtnClick()
             name,
             self.selectedBuild.title1.text,
             "",
-            function()
+            AsyncUI.action(function()
                 self.selectedBuild.Room:lvup(
-                    function()
+                    AsyncUI.action(function()
                         self:RefeshBuild()
                         self:RefeshBuildTime()
                         self:SelectBuild(self.selectedBuild)
                         self.selectedBuild:MakeSelect(true)
                         print("扩建成功")
-                    end,
-                    function()
+                    end, true, false),
+                    AsyncUI.action(function()
                         print("扩建失败")
-                    end
+                    end, true, false)
                 )
-            end
+            end, true, false)
         )
     end
 end
@@ -547,9 +566,9 @@ function BathroomControllerLayer:InitRoom()
     local HeroList = GBIns:getHeroList()
 
     --按好感度排序
-    table.sort(HeroList, function(a,b)
+    table.sort(HeroList, AsyncUI.action(function(a,b)
         return a.love_lv > b.love_lv
-    end)
+    end, true, false))
 
     --初始化选择角色
     for i = 1, #HeroList do
@@ -604,9 +623,9 @@ end
 function BathroomControllerLayer:onGotoBtnClick()
     
     --返回键注册
-    DD:AddBackBtn(function (  )
+    DD:AddBackBtn(AsyncUI.action(function (  )
         self:onExitBtnClick()
-    end);
+    end, true, false));
 
 
     self.go_room:SetActive(true)
@@ -756,9 +775,9 @@ function BathroomControllerLayer:Show(bool)
 
     if bool then
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:onBackBtnClick()
-        end);
+        end, true, false));
     else
         --删除一个返回键
         DD:DelOneBackBtn()
@@ -790,4 +809,6 @@ function BathroomControllerLayer:onDestroy( )
 
 end
 
+
+AsyncUI.install(BathroomControllerLayer, "ControllerLayer.BathroomControllerLayer", 4, true)
 return BathroomControllerLayer

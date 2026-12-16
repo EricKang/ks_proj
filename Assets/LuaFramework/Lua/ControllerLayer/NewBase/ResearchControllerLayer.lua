@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local ResearchControllerLayer = {}
 
 ResearchControllerLayer.__index = ResearchControllerLayer
@@ -5,9 +6,28 @@ ResearchControllerLayer.__index = ResearchControllerLayer
 local LuaResManager = require("Utils.LuaResManager")
 local CommonSkillEditPage = import("ControllerLayer.Team.CommonSkillEditPage")
 
-function ResearchControllerLayer:New(parentTransform, onback, onHomeBack, initTeams)
+function ResearchControllerLayer:New(parentTransform, onback, onHomeBack, initTeams, onloadcomplete)
     local self = {}
     setmetatable(self, ResearchControllerLayer)
+    self.parentTransform = parentTransform
+    self.onback = onback
+    self.onHomeBack = onHomeBack
+    self.initTeams = initTeams
+    self._uiClass = ResearchControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.NewBase.ResearchControllerLayer", AsyncUI.pack(parentTransform, onback, onHomeBack, initTeams), onloadcomplete)
+end
+
+function ResearchControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Base/SkillResearch",
+        "UI/Cover/blankborder",
+        "UI/Team/ModuleSkillItem"
+    }, oncomplete)
+end
+
+function ResearchControllerLayer:afterpreload(parentTransform, onback, onHomeBack, initTeams)
+
+
 
     self.onBack = onback
     self.onHomeBack = onHomeBack
@@ -15,7 +35,7 @@ function ResearchControllerLayer:New(parentTransform, onback, onHomeBack, initTe
     LuaResManager:loadRes(
         "Base",
         "SkillResearch",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -24,13 +44,14 @@ function ResearchControllerLayer:New(parentTransform, onback, onHomeBack, initTe
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3.one
-        end
+        end, true, false)
     )
 
 
-    self.page = CommonSkillEditPage:New(self.transform, handler(self, self.onBackClick), handler(self, self.onHomeBackClick), initTeams)
+    self.page = AsyncUI.new(CommonSkillEditPage, self.transform, handler(self, self.onBackClick), handler(self, self.onHomeBackClick), initTeams)
     
     return self
+
 end
 
 function ResearchControllerLayer:Show(b, teamIdx)
@@ -51,4 +72,6 @@ function ResearchControllerLayer:onHomeBackClick( )
     destroy(self.gameObject)
 end
 
+
+AsyncUI.install(ResearchControllerLayer, "ControllerLayer.NewBase.ResearchControllerLayer", 5, true)
 return ResearchControllerLayer

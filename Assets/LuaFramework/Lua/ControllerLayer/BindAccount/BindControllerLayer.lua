@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local BindControllerLayer = {
 }
 
@@ -6,14 +7,29 @@ BindControllerLayer.__index = BindControllerLayer;
 local LuaResManager = require("Utils.LuaResManager");
 local BindSelectControllerLayer = import(".BindSelectControllerLayer")
 
-function BindControllerLayer:New(parentTransform  ,onfinished ) 
+function BindControllerLayer:New(parentTransform, onfinished, onloadcomplete)
+    local self = {}
+    setmetatable(self, BindControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self._uiClass = BindControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.BindAccount.BindControllerLayer", AsyncUI.pack(parentTransform, onfinished), onloadcomplete)
+end
+
+function BindControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/BindAccount/BindControllerLayer"
+    }, oncomplete)
+end
+
+function BindControllerLayer:afterpreload(parentTransform, onfinished)
 
 
-    local self = {}; 
-    setmetatable(self, BindControllerLayer); 
+
+
     self.onfinished = onfinished;
     self.parentTransform = parentTransform
-    LuaResManager:loadRes("BindAccount",'BindControllerLayer'  ,function ( _prefab )
+    LuaResManager:loadRes("BindAccount",'BindControllerLayer'  ,AsyncUI.action(function ( _prefab )
     	local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform
@@ -22,7 +38,7 @@ function BindControllerLayer:New(parentTransform  ,onfinished )
         _go.transform.localPosition = Vector3.zero
         _go.transform.localScale = Vector3.one
 
-    end);
+    end, true, false));
 
     local btn_bind = self.transform:Find("btn_bind"):GetComponent("JButton")
 
@@ -38,18 +54,20 @@ function BindControllerLayer:New(parentTransform  ,onfinished )
     btn_cancel:SetOnClickLuaCallback(handler(self,self.onCancelClick))
 
 
-    return self;  
+    return self
+
 end
 
 function BindControllerLayer:onBindClick( )
+    return AsyncUI.run(function()
 
 
     local _account = UnityEngine.PlayerPrefs.GetString("account")
 
-    self.gameObject:SetActive(false)
+
     
 
-    BindSelectControllerLayer:New(self.parentTransform,function (rs)
+    AsyncUI.new(BindSelectControllerLayer, self.parentTransform, AsyncUI.action(function (rs)
 
 
     	self.gameObject:SetActive(true)
@@ -59,6 +77,9 @@ function BindControllerLayer:onBindClick( )
             destroy(self.gameObject);
             self.onfinished(rs)
         end
+    end, true, false))
+    self.gameObject:SetActive(false)
+
     end)
 end
 
@@ -69,4 +90,6 @@ function BindControllerLayer:onCancelClick( )
 end
 
 
+
+AsyncUI.install(BindControllerLayer, "ControllerLayer.BindAccount.BindControllerLayer", 3, true)
 return BindControllerLayer

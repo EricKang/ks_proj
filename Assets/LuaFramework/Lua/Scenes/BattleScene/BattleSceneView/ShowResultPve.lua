@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local ShowResultPve = {}
 ShowResultPve.__index = ShowResultPve
 local GConfig = require("Config.data.GameConfig")
@@ -242,7 +243,7 @@ function ShowResultPve:onAnimEnd()
     if BattleData.repeatCount > 0 then
         coroutine.start(
             function()
-                coroutine.wait(3)
+                if not AsyncUI.wait(3) then return end
 
                 if BattleData.repeatCount > 0 then
                     self:OnRestartClick()
@@ -254,26 +255,23 @@ function ShowResultPve:onAnimEnd()
 end
 
 function ShowResultPve:runTutoConfirm()
+    return AsyncUI.run(function()
     -- body
     --强制教程第一关结束
     if self.battleScene.tuto_stage == 1 then
         --强制教程第二关
         GBIns:saveTuto(
             "stg1",
-            function()
+            AsyncUI.action(function()
                 local st =
-                    StoryScene:New(
-                    self.transform,
-                    "tutorial/StageTuto/stage-1-end",
-                    function()
+                    AsyncUI.new(StoryScene, self.transform, "tutorial/StageTuto/stage-1-end", function()
                         --保存教程状态
                         BattleData.pms = {}
                         BattleData.pms.isTuto = true --教程关卡
                         BattleData.pms.tuto_stage = 3 --移动教学
                         BattleData.pms.from_forcetuto = true --是否是强制教程
                         SwitchToScene("BattleScene")
-                    end
-                )
+                    end)
 
                 -- st:registerFuncWithName(
                 --     "Continue",
@@ -303,7 +301,7 @@ function ShowResultPve:runTutoConfirm()
                 --         )
                 --     end
                 -- )
-            end,
+            end, true, false),
             function()
             end,
             true
@@ -311,21 +309,17 @@ function ShowResultPve:runTutoConfirm()
     elseif self.battleScene.tuto_stage == 3 then
         GBIns:saveTuto(
             "stg3",
-            function()
+            AsyncUI.action(function()
                 --保存教程状态
 
                 local st =
-                    StoryScene:New(
-                    self.transform,
-                    "tutorial/StageTuto/stage-2-end",
-                    function()
+                    AsyncUI.new(StoryScene, self.transform, "tutorial/StageTuto/stage-2-end", function()
                         BattleData.pms = {}
                         BattleData.pms.isTuto = true --教程关卡
                         BattleData.pms.tuto_stage = 4 --移动教学
                         BattleData.pms.from_forcetuto = true --是否是强制教程
                         SwitchToScene("BattleScene")
-                    end
-                )
+                    end)
                 -- st:registerFuncWithName(
                 --     "Continue",
                 --     function(_onend)
@@ -353,17 +347,14 @@ function ShowResultPve:runTutoConfirm()
                 --         )
                 --     end
                 -- )
-            end,
+            end, true, false),
             function()
             end,
             true
         )
     elseif self.battleScene.tuto_stage == 4 then
-        self.tr_success.gameObject:SetActive(false)
-        StoryScene:New(
-            self.transform,
-            "tutorial/StageTuto/stage-3-end",
-            function()
+
+        AsyncUI.new(StoryScene, self.transform, "tutorial/StageTuto/stage-3-end", function()
                 self.battleScene.transform.gameObject:SetActive(false)
                 GBIns:saveTuto(
                     "stg4",
@@ -375,8 +366,8 @@ function ShowResultPve:runTutoConfirm()
                     end,
                     true
                 )
-            end
-        )
+            end)
+    self.tr_success.gameObject:SetActive(false)
     end
 
     --[[
@@ -390,6 +381,8 @@ function ShowResultPve:runTutoConfirm()
     TutoBox:ShowCfg(cfg,tg_btn.gameObject)
 
     ]]
+
+    end)
 end
 
 --加载角色立绘
@@ -929,7 +922,7 @@ function ShowResultPve:Show(rs, isWin, dps)
         LG.GB.LockUINum = LG.GB.LockUINum + 1
         coroutine.start(
             function()
-                coroutine.wait(3.5)
+                if not AsyncUI.wait(3.5) then return end
                 LG.GB.LockUINum = LG.GB.LockUINum - 1
                 self.battleScene:disableAllJButton()
                 --self.battleScene:enableJButton("Battle(Clone)/CVS/ResultPve/SuccessNew/confirmBtn", nil)
@@ -975,7 +968,7 @@ function ShowResultPve:checkRepeatState()
         self.AgainBtn2.gameObject:SetActive(not showRepeat)
         coroutine.start(
             function()
-                coroutine.wait(2)
+                if not AsyncUI.wait(2) then return end
                 self.successCloseTxt:SetActive(not showRepeat)
             end,
             self.transform
@@ -992,6 +985,7 @@ function ShowResultPve:OnCloseTongJiClick()
 end
 
 function ShowResultPve:doSuccessToStory(toNext)
+    return AsyncUI.run(function()
     local stageID = self.battleScene.battleLogic.stageID
 
     print(stageID)
@@ -1033,15 +1027,12 @@ function ShowResultPve:doSuccessToStory(toNext)
             end
 
             deleteBlackBorder(self.tr_success)
-            self.tr_success.gameObject:SetActive(false)
+
             local storyConroller =
-                StoryControllerLayer:New(
-                self.transform,
-                function()
-                end,
-                function()
-                end
-            )
+                AsyncUI.new(StoryControllerLayer, self.transform, function()
+                end, function()
+                end)
+    self.tr_success.gameObject:SetActive(false)
 
             storyConroller:PlayStageStory(
                 "pve_after",
@@ -1057,6 +1048,8 @@ function ShowResultPve:doSuccessToStory(toNext)
     end
 
     self:AfterStory(toNext)
+
+    end)
 end
 
 function ShowResultPve:SuccessToStory(toNext)
@@ -1234,7 +1227,7 @@ function ShowResultPve:OnBossHelpClick()
     --重新拉去一次boss的信息
     GBIns:getBossInfo(
         bossId,
-        function(bossInfo)
+        AsyncUI.action(function(bossInfo)
             --是否超时了
             local isOverTime = false
             if bossInfo.boss_time > 0 then
@@ -1252,10 +1245,10 @@ function ShowResultPve:OnBossHelpClick()
                 PopBox:ShowPopID(20217)
             else
                 --self.bossInvite:Show(true,bossInfo);
-                local bossInvite = BossInvite:New(self.transform)
+                local bossInvite = AsyncUI.new(BossInvite, self.transform)
                 bossInvite:Show(true, bossInfo)
             end
-        end,
+        end, true, false),
         function()
         end
     )
@@ -1295,6 +1288,7 @@ function ShowResultPve:BuyEnergy(num)
 end
 
 function ShowResultPve:OnRestartBossClick()
+    return AsyncUI.run(function()
     local bossId = BattleData.boss_id
     local style = BattleData.boss_pms.style
 
@@ -1305,12 +1299,9 @@ function ShowResultPve:OnRestartBossClick()
         PopBox:ShowPopID(20220)
 
         local bossBuy =
-            BossBuyBox:New(
-            self.transform,
-            function(num)
+            AsyncUI.new(BossBuyBox, self.transform, function(num)
                 self:BuyEnergy(num)
-            end
-        )
+            end)
         local pms = {}
         pms.price = (math.floor(self.buy_energy / 20) + 1) * 10
         pms.maxBuyNum = (math.floor(self.buy_energy / 20) + 1) * 20 - self.buy_energy
@@ -1360,6 +1351,8 @@ function ShowResultPve:OnRestartBossClick()
         function()
         end
     )
+
+    end)
 end
 
 --[[function ShowResultPve:GetCleanModel(b)

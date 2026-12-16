@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local StoryScene = {}
 
 StoryScene.__index = StoryScene
@@ -16,9 +17,25 @@ local BacklogManager=import (".UI.sBacklogManager");
 local SelectManager=import (".UI.sSelectManager");
 local SoundUtil = import("Utils.SoundUtil")
 local NicknameBox  = import("ControllerLayer.TwoStageBox.NicknameBox")
-function StoryScene:New(tr,script_name,onFinish) 
-    local self = {};    
-    setmetatable(self, StoryScene); 
+function StoryScene:New(tr, script_name, onFinish, onloadcomplete)
+    local self = {}
+    setmetatable(self, StoryScene)
+    self.tr = tr
+    self.script_name = script_name
+    self.onFinish = onFinish
+    self._uiClass = StoryScene
+    return AsyncUI.begin(self, "RetimeEngine.StoryScene", AsyncUI.pack(tr, script_name, onFinish), onloadcomplete)
+end
+
+function StoryScene:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/RetimeEngine/StoryScene"
+    }, oncomplete)
+end
+
+function StoryScene:afterpreload(tr, script_name, onFinish)
+
+
 
 
     self.lastBGM = SoundUtil.instance().curMusicName
@@ -31,7 +48,7 @@ function StoryScene:New(tr,script_name,onFinish)
 
 
     Language="zh"
-    LuaResManager:loadRes("RetimeEngine","StoryScene"  ,function ( _prefab )
+    LuaResManager:loadRes("RetimeEngine","StoryScene"  ,AsyncUI.action(function ( _prefab )
         local _go = newObject(_prefab);
         _go.transform:SetParent(tr);
         _go.transform.localPosition = Vector3.zero
@@ -39,13 +56,13 @@ function StoryScene:New(tr,script_name,onFinish)
         _go.transform.localPosition = Vector3(0,0,0)
         self.gameObject=_go;
         self.transform=_go.transform;
-    end);
+    end, true, false));
 
     self.NextBtn=self.transform:Find("click"):GetComponent("JButton");
-    self.NextBtn:SetOnClickLuaCallback(function ( )
+    self.NextBtn:SetOnClickLuaCallback(AsyncUI.action(function ( )
         -- body
         self:OnScreenClick();
-    end)
+    end, true, false))
 
 
     self.onFinish=onFinish
@@ -59,28 +76,28 @@ function StoryScene:New(tr,script_name,onFinish)
     --lay层
     self.LayMgr=LayManager:New(self.transform:Find("ShakeRoot/Lay"));
     --对话框
-    self.TalkMgr=TalkManager:New(self.transform:Find("TalkBox"),function ()
+    self.TalkMgr=TalkManager:New(self.transform:Find("TalkBox"),AsyncUI.action(function ()
         --鼠标右键隐藏
-    end,function ()
+    end, true, false),AsyncUI.action(function ()
         --播放完文字回掉
         if self.co_auto~= nil then
             coroutine.resume(self.co_auto);
         end
-    end,function (str)
+    end, true, false),AsyncUI.action(function (str)
         --播放完语音回掉
         self.VoiceMgr:PlayVoice(str);
-    end,function (  )
+    end, true, false),AsyncUI.action(function (  )
         --点击历史记录UI回掉
         self.BacklogMgr:RefeshItems(self.BacklogList);
-    end,function (  )
+    end, true, false),AsyncUI.action(function (  )
         --点击设置
-    end);
+    end, true, false));
     --语音管理
-    self.VoiceMgr=VoiceManager:New(function ()
+    self.VoiceMgr=VoiceManager:New(AsyncUI.action(function ()
         if self.co_auto~= nil then
             coroutine.resume(self.co_auto);
         end
-    end);
+    end, true, false));
     --背景音乐管理
     self.BgmMgr=BgmManager:New();
     --回想日志
@@ -102,9 +119,9 @@ function StoryScene:New(tr,script_name,onFinish)
 
     --加入循环
     local _ld = self.gameObject:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
-    _ld:SetOnUpdateDelegate(function ()
+    _ld:SetOnUpdateDelegate(AsyncUI.action(function ()
         self:onUpdate()
-    end);
+    end, true, false));
 
 
 
@@ -130,7 +147,8 @@ function StoryScene:New(tr,script_name,onFinish)
     self:LoadStory(script_name);
 
 
-    return self;
+    return self
+
 end
 
 --初始化状态
@@ -241,12 +259,12 @@ end
 function StoryScene:onStopAutoAndSkip()
     if self.IsAuto then
         self:StopAuto();
-        return;
+        return
     end
 
     if self.IsSkip then
         self:StopSkip();
-        return;
+        return
     end
 end
 
@@ -262,19 +280,19 @@ function StoryScene:OnNextClick()
     if self.ClickKg==1 then
         self.ClickKg=0;
         self.CanNext=true;
-        return;
+        return
     end
 
     if self.IsAuto then
         self.TalkMgr:StopAutoAndSkip();
         self:StopAuto();
-        return;
+        return
     end
 
     if self.IsSkip then
         self.TalkMgr:StopAutoAndSkip();
         self:StopSkip();
-        return;
+        return
     end
 
     if self.CanNext and self.RetimeItemNow~=nil then
@@ -327,13 +345,13 @@ function StoryScene:ReadSkip()
         self.co_skip=nil;
     end
     self.co_skip=coroutine.start(
-        function()      
-            coroutine.wait(0.03);
+        AsyncUI.action(function()
+            if not AsyncUI.wait(0.03) then return end;
             if self.IsSkip then
                 self:RunRetimeItem();
                 self.IsFinishSkipRead = true;
             end        
-        end
+        end, true, false)
     );
 end
 
@@ -354,16 +372,16 @@ function StoryScene:ReadAuto()
         self.co_auto=nil;
     end
     self.co_auto=coroutine.start(
-        function()
+        AsyncUI.action(function()
             while not(self.TalkMgr.IsFinish) or self.VoiceMgr:IsPlayingVoice() do
                 coroutine.yield();
             end
-            coroutine.wait(0.5);
+            if not AsyncUI.wait(0.5) then return end;
             if self.IsAuto then
                 self:RunRetimeItem();
                 self.IsFinishAutoRead = true;
             end        
-        end
+        end, true, false)
     );
 end
 
@@ -389,7 +407,7 @@ function StoryScene:RunRetimeItem()
 
     if self.RetimeItems[self.RetimeItemI]==nil then
         self.RetimeItemNow=nil;
-        do return; end
+        do return end
     end
 
     self.CanNext=true;
@@ -557,15 +575,18 @@ function StoryScene:SetSkip()
 end
 
 function StoryScene:Nickname()
+    return AsyncUI.run(function()
     self.CanNext=false;
     local uname=GBIns:getUserName()
     if uname == "" then
-        NicknameBox:New(self.transform,function (name)
+        AsyncUI.new(NicknameBox, self.transform, AsyncUI.action(function (name)
             self.CanNext=true;
-        end,1)
+        end, true, false), 1)
     else
         self.CanNext=true;
     end
+
+    end)
 end
 
 function StoryScene:registerFuncWithName( name , func )
@@ -593,11 +614,11 @@ function StoryScene:ChoiceEvent()
     choiceS[3] = ri.script3;
     choiceS[4] = ri.script4;
 
-    local oncmdend = function()
+    local oncmdend = AsyncUI.action(function()
         self.CanNext=true;
         self:RunRetimeItem();
-    end
-    self.SelectMgr:Init(choiceId,choiceT,choiceS,function(id,selected,scri)
+    end, true, false)
+    self.SelectMgr:Init(choiceId,choiceT,choiceS,AsyncUI.action(function(id,selected,scri)
         
         --[[self.CanNext=true;
 
@@ -607,13 +628,13 @@ function StoryScene:ChoiceEvent()
         if scri=="Cancel" then
 
             PopTalkBox:ShowContent(10058,
-            function()
+            AsyncUI.action(function()
                 if self.reg_funcs[scri] ~= nil then
                     local func = self.reg_funcs[scri]
                     func(oncmdend)
                 end
                 self.SelectMgr:Close();
-            end)
+            end, true, false))
 
         else
 
@@ -624,7 +645,7 @@ function StoryScene:ChoiceEvent()
             self.SelectMgr:Close();
         end
 
-    end)
+    end, true, false))
 
     if self.IsAuto then
         self:StopAuto();
@@ -658,7 +679,7 @@ function StoryScene:Choice()
     choiceS[3] = ri.script3;
     choiceS[4] = ri.script4;
 
-    self.SelectMgr:Init(choiceId,choiceT,choiceS,function(id,selected,scri)
+    self.SelectMgr:Init(choiceId,choiceT,choiceS,AsyncUI.action(function(id,selected,scri)
         
         self:LoadScript(scri)
         self.CanNext=true;
@@ -666,7 +687,7 @@ function StoryScene:Choice()
         self.RetimeItemI=0;
         self:RunRetimeItem();
         self.SelectMgr:Close();
-    end)
+    end, true, false))
 
     if self.IsAuto then
         self:StopAuto();
@@ -691,7 +712,7 @@ end
 
 function StoryScene:Click()
     if ( self.IsAuto or self.IsSkip) then
-        do return; end
+        do return end
     end
 
     self.CanNext=false;
@@ -709,9 +730,9 @@ end
 function StoryScene:Story()
     self.CanNext=false;
     local ri=self.RetimeItemNow;
-    self.StoryMgr:ChangeStory(ri.str,function (  )
+    self.StoryMgr:ChangeStory(ri.str,AsyncUI.action(function (  )
         self.CanNext=true;
-    end);
+    end, true, false));
 end
 
 function StoryScene:ClearTalk()
@@ -773,7 +794,7 @@ function StoryScene:Play_Movie()
 
     SDKManager.instance():onCGBegin()
 
-    self.MovieMgr:PlayMovie (ri.name,ri.time,function ( _isSkip)
+    self.MovieMgr:PlayMovie (ri.name,ri.time,AsyncUI.action(function ( _isSkip)
         self.CanNext=true;
         if _isSkip then
             SDKManager.instance():onCGSkip()
@@ -781,7 +802,7 @@ function StoryScene:Play_Movie()
             SDKManager.instance():onCGEnd()
         end
         
-    end);
+    end, true, false));
 end
 
 
@@ -804,9 +825,9 @@ function StoryScene:Bg()
     self.CanNext=false;
     local ri=self.RetimeItemNow;
 
-    self.BgMgr:ChangeBg(ri.str,ri.time,ri.mode,ri.rule,ri.action,ri.zoom,function()
+    self.BgMgr:ChangeBg(ri.str,ri.time,ri.mode,ri.rule,ri.action,ri.zoom,AsyncUI.action(function()
         self.CanNext=true;
-    end)
+    end, true, false))
 end
 
 function StoryScene:Hide_Bg()
@@ -818,9 +839,9 @@ function StoryScene:Move_Bg()
     self.CanNext=false;
     local ri=self.RetimeItemNow;
 
-    self.BgMgr:MoveBg(ri.action, ri.time ,ri.to_size,ri.easing,ri.iswait,function()
+    self.BgMgr:MoveBg(ri.action, ri.time ,ri.to_size,ri.easing,ri.iswait,AsyncUI.action(function()
         self.CanNext=true;
-    end)
+    end, true, false))
 end
 
 
@@ -828,27 +849,27 @@ function StoryScene:CutIn()
     self.CanNext=false;
     local ri=self.RetimeItemNow;
 
-    self.CutInMgr:CutIn(ri.str, ri.time,ri.mode,function()
+    self.CutInMgr:CutIn(ri.str, ri.time,ri.mode,AsyncUI.action(function()
         self.CanNext=true;
-    end)
+    end, true, false))
 end
 
 function StoryScene:CutOut()
     self.CanNext=false;
     local ri=self.RetimeItemNow;
 
-    self.CutInMgr:CutOut(ri.time,ri.mode,function()
+    self.CutInMgr:CutOut(ri.time,ri.mode,AsyncUI.action(function()
         self.CanNext=true;
-    end)
+    end, true, false))
 end
 
 function StoryScene:CutMov()
     self.CanNext=false;
     local ri=self.RetimeItemNow;
 
-    self.CutInMgr:CutMov(ri.time,ri.pos,function()
+    self.CutInMgr:CutMov(ri.time,ri.pos,AsyncUI.action(function()
         self.CanNext=true;
-    end)
+    end, true, false))
 
     --缺少存档
 
@@ -864,9 +885,9 @@ function StoryScene:Fg()
         face="none";
     end
 
-    self.FgMgr:ChangeFg(ri.str, ri.face,ri.time,ri.id,ri.action,ri.size,function()
+    self.FgMgr:ChangeFg(ri.str, ri.face,ri.time,ri.id,ri.action,ri.size,AsyncUI.action(function()
         self.CanNext=true;
-    end)
+    end, true, false))
 
 end
 
@@ -878,9 +899,9 @@ function StoryScene:Move_Fg()
     local ri=self.RetimeItemNow;
 
 
-    self.FgMgr:MoveFg(ri.id, ri.time,ri.action,ri.to_size,ri.easing,ri.iswait,function()
+    self.FgMgr:MoveFg(ri.id, ri.time,ri.action,ri.to_size,ri.easing,ri.iswait,AsyncUI.action(function()
         self.CanNext=true;
-    end)
+    end, true, false))
 
 end
 
@@ -901,9 +922,9 @@ function StoryScene:Lay()
     self.CanNext=false;
     local ri=self.RetimeItemNow;
 
-    self.LayMgr:ChangeLay(ri.str, ri.time,ri.id,ri.action,ri.size,ri.layer,function()
+    self.LayMgr:ChangeLay(ri.str, ri.time,ri.id,ri.action,ri.size,ri.layer,AsyncUI.action(function()
         self.CanNext=true;
-    end)
+    end, true, false))
 
 end
 
@@ -911,9 +932,9 @@ function StoryScene:Move_Lay()
     self.CanNext=false;
     local ri=self.RetimeItemNow;
 
-    self.LayMgr:MoveLay(ri.id,ri.time,ri.action,ri.to_size,ri.easing,ri.iswait,ri.layer,function()
+    self.LayMgr:MoveLay(ri.id,ri.time,ri.action,ri.to_size,ri.easing,ri.iswait,ri.layer,AsyncUI.action(function()
         self.CanNext=true;
-    end)
+    end, true, false))
 
 end
 
@@ -921,9 +942,9 @@ function StoryScene:Roate_Lay()
     self.CanNext=false;
     local ri=self.RetimeItemNow;
 
-    self.LayMgr:RoateLay(ri.id, ri.time,ri.action,ri.iswait,function()
+    self.LayMgr:RoateLay(ri.id, ri.time,ri.action,ri.iswait,AsyncUI.action(function()
         self.CanNext=true;
-    end)
+    end, true, false))
 
 end
 
@@ -962,9 +983,9 @@ function StoryScene:Bgm_Duration_Wait()
         self.CanNext=false;
         self.transform:DOScaleZ(1, 0):SetDelay(ri.duration/1000):OnComplete(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.CanNext=true;
-                end
+                end, true, false)
             )
         );
         
@@ -996,9 +1017,9 @@ function StoryScene:Stop_Bgm_Wait()
         self.CanNext=false;
         self.transform:DOScaleZ(1, 0):SetDelay(ri.duration/1000):OnComplete(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.CanNext=true;
-                end
+                end, true, false)
             )
         );
         
@@ -1017,9 +1038,9 @@ function StoryScene:Se()
     self.CanNext=false;
     self.transform:DOScaleZ(1, 0):SetDelay(ri.duration/1000):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.CanNext=true;
-            end
+            end, true, false)
         )
     );
 
@@ -1036,9 +1057,9 @@ function StoryScene:Play_Se_Loop()
     self.CanNext=false;
     self.transform:DOScaleZ(1, 0):SetDelay(ri.duration/1000):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.CanNext=true;
-            end
+            end, true, false)
         )
     );
 
@@ -1054,9 +1075,9 @@ function StoryScene:Stop_Se_Loop()
     self.CanNext=false;
     self.transform:DOScaleZ(1, 0):SetDelay(ri.duration/1000):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.CanNext=true;
-            end
+            end, true, false)
         )
     );
 
@@ -1086,9 +1107,9 @@ function StoryScene:Wait()
     self.CanNext=false;
     self.transform:DOScaleZ(1, 0):SetDelay(ri.str/1000):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.CanNext=true;
-            end
+            end, true, false)
         )
     );
 
@@ -1106,18 +1127,18 @@ function StoryScene:Jump()
         self:EndStory()
 
 
-        return;
+        return
     end
 
     local arr = string.split(name,'_')
     if #arr > 1 then
         self.CanNext=false;
         if arr[1] == 'saveTuto' then
-            GBIns:saveTuto(arr[2],function ()
+            GBIns:saveTuto(arr[2],AsyncUI.action(function ()
                 self.CanNext=true;
-            end,function ()
+            end, true, false),AsyncUI.action(function ()
 
-            end)
+            end, true, false))
 
         else
             self:LoadScript(name);
@@ -1182,22 +1203,22 @@ function StoryScene:Grey()
         self.transform.localScale=Vector3(1,1,0);
         self.transform:DOScaleZ(1,ri.time):OnUpdate(
             funcToTweenAction(
-                function(  )
+                AsyncUI.action(function(  )
                     self.grey._Fade=self.transform.localScale.z;
-            end
-        )):OnComplete(funcToTweenAction(function (  )
+            end, true, false)
+        )):OnComplete(funcToTweenAction(AsyncUI.action(function (  )
             self.CanNext=true;
-        end));
+        end, true, false)));
     else
         self.grey.enabled=true;
         self.grey._Fade=1;
         self.transform.localScale=Vector3(1,1,1);
-        self.transform:DOScaleZ(0,ri.time):OnUpdate(funcToTweenAction(function(  )
+        self.transform:DOScaleZ(0,ri.time):OnUpdate(funcToTweenAction(AsyncUI.action(function(  )
             self.grey._Fade=self.transform.localScale.z;
-        end)):OnComplete(funcToTweenAction(function (  )
+        end, true, false))):OnComplete(funcToTweenAction(AsyncUI.action(function (  )
             self.grey.enabled=false;
             self.CanNext=true;
-        end));
+        end, true, false)));
     end
 
 end
@@ -1214,24 +1235,26 @@ function StoryScene:Blur()
         self.transform.localScale=Vector3(1,1,0);
         self.transform:DOScaleZ(1,ri.time):OnUpdate(
             funcToTweenAction(
-                function(  )
+                AsyncUI.action(function(  )
                     self.blur.Amount=self.transform.localScale.z;
-            end
-        )):OnComplete(funcToTweenAction(function (  )
+            end, true, false)
+        )):OnComplete(funcToTweenAction(AsyncUI.action(function (  )
             self.CanNext=true;
-        end));
+        end, true, false)));
     else
         self.blur.enabled=true;
         self.blur.Amount=1;
         self.transform.localScale=Vector3(1,1,1);
-        self.transform:DOScaleZ(0,ri.time):OnUpdate(funcToTweenAction(function(  )
+        self.transform:DOScaleZ(0,ri.time):OnUpdate(funcToTweenAction(AsyncUI.action(function(  )
             self.blur.Amount=self.transform.localScale.z;
-        end)):OnComplete(funcToTweenAction(function (  )
+        end, true, false))):OnComplete(funcToTweenAction(AsyncUI.action(function (  )
             self.blur.enabled=false;
             self.CanNext=true;
-        end));
+        end, true, false)));
     end
 end
 
 
-return StoryScene;
+
+AsyncUI.install(StoryScene, "RetimeEngine.StoryScene", 4, true)
+return StoryScene

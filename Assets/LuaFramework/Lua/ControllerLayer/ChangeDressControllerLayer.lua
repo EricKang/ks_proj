@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local ChangeDressControllerLayer = {}
 
 ChangeDressControllerLayer.__index = ChangeDressControllerLayer
@@ -14,9 +15,29 @@ local DressControllerLayer = require "ControllerLayer.DressControllerLayer"
 local SelectDressInfo = import(".ChangeDress.SelectDressInfo")
 local DressItem = import(".ChangeDress.TeamDressItem")
 local ActiveConfig = import("Config.ActiveConfig")
-function ChangeDressControllerLayer:New(parentTransform, Hero, onfinished, onAllfinish, fromType)
+function ChangeDressControllerLayer:New(parentTransform, Hero, onfinished, onAllfinish, fromType, onloadcomplete)
     local self = {}
     setmetatable(self, ChangeDressControllerLayer)
+    self.parentTransform = parentTransform
+    self.Hero = Hero
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.fromType = fromType
+    self._uiClass = ChangeDressControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.ChangeDressControllerLayer", AsyncUI.pack(parentTransform, Hero, onfinished, onAllfinish, fromType), onloadcomplete)
+end
+
+function ChangeDressControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/ChangeDress/ChangeDressController",
+        "UI/ChangeDress/ChangeDressItem",
+        "UI/Cover/blankborder"
+    }, oncomplete)
+end
+
+function ChangeDressControllerLayer:afterpreload(parentTransform, Hero, onfinished, onAllfinish, fromType)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
     self.Hero = Hero
@@ -26,7 +47,7 @@ function ChangeDressControllerLayer:New(parentTransform, Hero, onfinished, onAll
     LuaResManager:loadRes(
         "ChangeDress",
         "ChangeDressController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -35,15 +56,15 @@ function ChangeDressControllerLayer:New(parentTransform, Hero, onfinished, onAll
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3.one
-        end
+        end, true, false)
     )
 
     --返回
     local backBtn =
         Util.FindChild(self.gameObject.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
 
     -- self.anim = self.transform:GetComponent("Animator")
@@ -59,39 +80,39 @@ function ChangeDressControllerLayer:New(parentTransform, Hero, onfinished, onAll
     LuaResManager:loadRes(
         "ChangeDress",
         "ChangeDressItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.go_DressItem = newObject(_prefab)
-        end
+        end, true, false)
     )
     self.go_DressItem.transform:SetParent(self.tr_DressRoot.transform)
     self.go_DressItem:SetActive(false)
 
     local unequipBtn =
         self.transform:Find("left/SelectDressInfo1/info/BtnRemove").gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnUnequipBtnClick()
-        end
+        end, true, false)
     )
 
     local confirmDressBtn =
         self.transform:Find("left/confirmBtn").gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnConfirmDressClick()
-        end
+        end, true, false)
     )
 
     local LvUpBtn =
         self.transform:Find("left/SelectDressInfo2/info/BtnUp"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:ShowCharCon(2)
-        end
+        end, true, false)
     )
 
     local heightenBtn = self.transform:Find("left/SelectDressInfo1/info/BtnUp")
     heightenBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:ShowCharCon(1)
-        end
+        end, true, false)
     )
     heightenBtn.gameObject:SetActive(false)
 
@@ -105,6 +126,7 @@ function ChangeDressControllerLayer:New(parentTransform, Hero, onfinished, onAll
     -- SortScreenBox:resetDressScreen()
 
     return self
+
 end
 
 function ChangeDressControllerLayer:Show(bool)
@@ -129,9 +151,9 @@ function ChangeDressControllerLayer:Show(bool)
     if bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -143,9 +165,9 @@ function ChangeDressControllerLayer:onScreenClick()
     SortScreenBox:Show(
         true,
         1,
-        function()
+        AsyncUI.action(function()
             self:screenAndSortDress()
-        end,
+        end, true, false),
         nil, true
     )
 end
@@ -174,13 +196,13 @@ function ChangeDressControllerLayer:sortDress()
      local list=
         SortScreenBox:sortDress(
         self.ShowList_Dress,
-        function(dress)
+        AsyncUI.action(function(dress)
             if self.fromType == 10 then
                 return dress.towerHeroId ~= nil
             else
                 return dress["heroid" .. self.fromType] ~= nil
             end
-        end
+        end, true, false)
     )
 
     self.ShowList_Dress ={}
@@ -214,9 +236,9 @@ function ChangeDressControllerLayer:refreshScroll()
     self.SCView:NewScroll(
         self.go_DressItem,
         #self.ShowList_Dress,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshDress(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 end
 
@@ -235,12 +257,12 @@ function ChangeDressControllerLayer:OnRefeshDress(_transform, ID)
         _transform,
         self.ShowList_Dress[ID],
         self.fromType,
-        function(_hi)
+        AsyncUI.action(function(_hi)
             self:ChoseDress(_hi)
-        end,
-        function(_hi)
+        end, true, false),
+        AsyncUI.action(function(_hi)
             self:ShowCharCon(2)
-        end
+        end, true, false)
     )
     table.insert(self.DressItems, qi)
 
@@ -298,31 +320,32 @@ end
 
 --显示纪年详情页面
 function ChangeDressControllerLayer:ShowCharCon(index)
+    return AsyncUI.run(function()
     local dressInfo = self["sDressInfo" .. index]
     local anotherIndex = index % 2 + 1
     local otherDressInfo = self["sDressInfo" .. anotherIndex]
     --打开纪年面板
     local Dress = GBLua.Instance():getDressById(dressInfo.ID)
 
-    self.gameObject:SetActive(false)
+
     --打开纪年面板
-    self:Show(false)
+
     local ccl =
-        DressControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(DressControllerLayer, getRootPos(), AsyncUI.action(function()
             self.gameObject:SetActive(true)
             self:ContiRefeshDress()
             dressInfo:SetDress(dressInfo.Dress)
             self.sDressInfo1:CheckUp(self.sDressInfo2)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
-    )
+        end, true, false))
+    self.gameObject:SetActive(false)
+    self:Show(false)
     ccl:Show(true)
     ccl:ShowInfo(self.ShowList_Dress, Dress, Dress.did)
     ccl:onDescClick(nil)
+
+    end)
 end
 
 --点击确认更换纪年
@@ -335,12 +358,12 @@ function ChangeDressControllerLayer:OnConfirmDressClick()
     self.Hero:equipDress(
         self.SelectCard2.ID,
         self.fromType,
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end,
-        function(msg)
+        end, true, false),
+        AsyncUI.action(function(msg)
             -- PopBox:ShowPopTex(msg)
-        end
+        end, true, false)
     )
 end
 
@@ -349,11 +372,11 @@ function ChangeDressControllerLayer:OnUnequipBtnClick()
     self.Hero:equipDress(
         nil,
         self.fromType,
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
 end
 
@@ -369,4 +392,6 @@ function ChangeDressControllerLayer:RefeshTitle()
     -- self.tex_tili.text = GBIns:getTili();
 end
 
+
+AsyncUI.install(ChangeDressControllerLayer, "ControllerLayer.ChangeDressControllerLayer", 6, true)
 return ChangeDressControllerLayer

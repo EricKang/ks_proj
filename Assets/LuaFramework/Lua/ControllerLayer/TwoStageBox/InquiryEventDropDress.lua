@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local InquiryEventDropDress = {
 }
 
@@ -12,11 +13,25 @@ local ItemDic = import("Config.ItemDic")
 
 local InquiryEventDropDressItem = import(".InquiryEventDropDressItem")
 
-function InquiryEventDropDress:New() 
-    local self = {}; 
-    setmetatable(self, InquiryEventDropDress); 
+function InquiryEventDropDress:New(onloadcomplete)
+    local self = {}
+    setmetatable(self, InquiryEventDropDress)
 
-    LuaResManager:loadRes("TwoStage",'InquiryEventDropDress'  ,function ( _prefab )
+    self._uiClass = InquiryEventDropDress
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.InquiryEventDropDress", AsyncUI.pack(), onloadcomplete)
+end
+
+function InquiryEventDropDress:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/InquiryEventDropDress"
+    }, oncomplete)
+end
+
+function InquiryEventDropDress:afterpreload()
+
+
+
+    LuaResManager:loadRes("TwoStage",'InquiryEventDropDress'  ,AsyncUI.action(function ( _prefab )
     	local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform 
@@ -26,13 +41,13 @@ function InquiryEventDropDress:New()
 
         local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
         ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
-	end);
+	end, true, false));
 
     
     self.backBtn = self.transform:Find("close"):GetComponent("JButton")
-    self.backBtn:SetOnClickLuaCallback(function ()
+    self.backBtn:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onBackBtnClick()
-    end);
+    end, true, false));
     
 
     self.dress={}
@@ -45,7 +60,8 @@ function InquiryEventDropDress:New()
     
     self:Show(true);
 
-    return self;  
+    return self
+
 end
 
 --计算掉落信息
@@ -85,9 +101,9 @@ function InquiryEventDropDress:Show(bool)
 
     if bool then
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:onBackBtnClick()
-        end);
+        end, true, false));
     else
         --删除一个返回键
         DD:DelOneBackBtn()
@@ -106,4 +122,6 @@ function InquiryEventDropDress:onDestroy()
 end
 
 
+
+AsyncUI.install(InquiryEventDropDress, "ControllerLayer.TwoStageBox.InquiryEventDropDress", 1, true)
 return InquiryEventDropDress

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local PvpWaitRoom = {}
 PvpWaitRoom.__index = PvpWaitRoom
 
@@ -16,18 +17,34 @@ function PvpWaitRoom.instance()
     return PvpWaitRoom.__instance
 end
 
-function PvpWaitRoom:New(transform,showcreate)
+function PvpWaitRoom:New(transform, showcreate, onloadcomplete)
+    local self = {}
+    setmetatable(self, PvpWaitRoom)
+    self.transform = transform
+    self.showcreate = showcreate
+    self._uiClass = PvpWaitRoom
+    return AsyncUI.begin(self, "ControllerLayer.RealtimePvp.PvpWaitRoom", AsyncUI.pack(transform, showcreate), onloadcomplete)
+end
+
+function PvpWaitRoom:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/TwoStage/PvpWaitRoom"
+    }, oncomplete)
+end
+
+function PvpWaitRoom:afterpreload(transform, showcreate)
     if self.isInited then
         return
     end
     self.isInited = true
-    local self = {}
-    setmetatable(self,PvpWaitRoom)
+
+
     self.showcreate =showcreate
     LuaResManager:loadRes(
         "TwoStage",
         "PvpWaitRoom",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -37,16 +54,16 @@ function PvpWaitRoom:New(transform,showcreate)
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3.one
 
-        end
+        end, true, false)
     )
 
     self.tr_content = self.transform:Find("wait/content")
     self.go_content = self.transform:Find("wait/content").gameObject
     --self.tt_wait = self.tr_content:Find("waitt"):GetComponent("Text")
     self.createRoomBtn = self.tr_content:Find("exitRoomBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onCloseRoom()
-        end
+        end, true, false)
     )
     self.content_t = self.tr_content:Find("roomId/Text"):GetComponent("Text")
     self.roomId = self.tr_content:Find("roomId/roomName"):GetComponent("Text")
@@ -57,16 +74,16 @@ function PvpWaitRoom:New(transform,showcreate)
     self.go_backBtn = self.tr_content:Find("backBtn").gameObject
 
     self.content_exitBtn = self.tr_content:Find("exitRoomBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onCloseRoom()
-        end
+        end, true, false)
     )
 
   
     self.backBtn = self.tr_content:Find("backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function ()
+        AsyncUI.action(function ()
             self:onBackClick()
-        end
+        end, true, false)
     )
  
 
@@ -81,28 +98,29 @@ function PvpWaitRoom:New(transform,showcreate)
     self.go_lookBtn = self.tr_smallwait:Find("lookBtn").gameObject
     self.go_searchtt = self.tr_smallwait:Find("t").gameObject
     self.exitBtn = self.tr_smallwait:Find("exitRoomBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onCloseRoom()
-        end
+        end, true, false)
     )
     self.showBtn = self.tr_smallwait:Find("showBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function ()
+        AsyncUI.action(function ()
             self:onShowClick()
-        end
+        end, true, false)
     )
     self.hideBtn = self.tr_smallwait:Find("hideBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function ()
+        AsyncUI.action(function ()
             self:onHideClick()
-        end
+        end, true, false)
     )
     self.lookBtn = self.tr_smallwait:Find("lookBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function ()
+        AsyncUI.action(function ()
             self:onLookClick()
-        end
+        end, true, false)
     )
     self.go_content:SetActive(true)
     self.gameObject:SetActive(false)
     return self
+
 end
 
 function PvpWaitRoom:GetBackFunc(func)
@@ -110,19 +128,16 @@ function PvpWaitRoom:GetBackFunc(func)
 end
 
 function PvpWaitRoom:onLookClick()
-    RealtimePvpController:New(
-        GameObject.Find("CVS").transform,
-        NOP,
-        NOP,
-        NOP,
-        true
-    )
+    return AsyncUI.run(function()
+    AsyncUI.new(RealtimePvpController, GameObject.Find("CVS").transform, NOP, NOP, NOP, true)
     --self.go_lookBtn:SetActive(false)
     self.go_backBtn:SetActive(true)
     self.go_hideBtn:SetActive(false)
     self.go_showBtn:SetActive(true)
     self.go_content:SetActive(true)
     self.go_wait:SetActive(false)
+
+    end)
 end
 function PvpWaitRoom:onShowClick()
       self.go_hideBtn:SetActive(true)
@@ -234,13 +249,13 @@ function PvpWaitRoom:onCloseRoom()
     --]]
     GBIns:closeRoom(
         nil,
-        function ()
+        AsyncUI.action(function ()
             EventDispatcher.instance():dispatchEvent("ShowCreate");
             self:Show(false)
-        end,
-        function ()
+        end, true, false),
+        AsyncUI.action(function ()
             
-        end
+        end, true, false)
     )
 
     
@@ -248,4 +263,6 @@ end
 
 
 
+
+AsyncUI.install(PvpWaitRoom, "ControllerLayer.RealtimePvp.PvpWaitRoom", 3, true)
 return PvpWaitRoom

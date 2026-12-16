@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local RealtimePvpController = {
 }
 
@@ -25,28 +26,48 @@ local PVPRankConfig= import("Config.data.PVPRank")
 local EventDispatcher = require("Common.EventDispatcher")
 
 
-function RealtimePvpController:New(parentTransform, onfinished, onAllfinish, beforeInit)
+function RealtimePvpController:New(parentTransform, onfinished, onAllfinish, beforeInit, onloadcomplete)
     local self = {}
     setmetatable(self, RealtimePvpController)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.beforeInit = beforeInit
+    self._uiClass = RealtimePvpController
+    return AsyncUI.begin(self, "ControllerLayer.RealtimePvpController_back", AsyncUI.pack(parentTransform, onfinished, onAllfinish, beforeInit), onloadcomplete)
+end
+
+function RealtimePvpController:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Pvp/RealtimePvpController"
+    }, oncomplete)
+end
+
+function RealtimePvpController:afterpreload(parentTransform, onfinished, onAllfinish, beforeInit)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
     self.parentTransform = parentTransform
     self.beforeInit = beforeInit
 
     GBIns:pullPvpRank(
-        function()
+        AsyncUI.action(function()
             self:Init()
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             logError("拉取排行榜失败")
             self.onfinished()
-        end
+        end, true, false)
     )
 
     return self
+
 end
 
 function RealtimePvpController:Init()
+    return AsyncUI.run(function()
     if self.beforeInit ~= nil then
         self.beforeInit()
     end
@@ -54,7 +75,7 @@ function RealtimePvpController:Init()
     LuaResManager:loadRes(
         "Pvp",
         "RealtimePvpController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -66,7 +87,7 @@ function RealtimePvpController:Init()
 
             local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
-        end
+        end, true, false)
     )
 
     --Info
@@ -96,24 +117,24 @@ function RealtimePvpController:Init()
     local infoTags3 = MenuTagItem:SetItem(trTag:Find("TypeItems3").gameObject)
     local infoTags4 = MenuTagItem:SetItem(trTag:Find("TypeItems4").gameObject)
     infoTags1.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(1)
-        end
+        end, true, false)
     )
     infoTags2.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(2)
-        end
+        end, true, false)
     )
     infoTags3.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(3)
-        end
+        end, true, false)
     )
     infoTags4.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(4)
-        end
+        end, true, false)
     )
     self.MenuTags = {}
     table.insert(self.MenuTags, infoTags1)
@@ -131,9 +152,9 @@ function RealtimePvpController:Init()
     self.txt_matching = self.tr_matchUI:Find("t"):GetComponent("Text")
     self.BtnCancelMatch = self.tr_matchUI:Find("cancelBtn"):GetComponent("JButton")
     self.BtnCancelMatch:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnClickCancelMatch()
-        end
+        end, true, false)
     )
     self.Matching = false
     self.line = self.transform:Find("PvpSearch/linebg/line"):GetComponent("RectTransform");
@@ -142,9 +163,9 @@ function RealtimePvpController:Init()
     --编队
     self.teamBtn = self.transform:Find("Battle/teamBtn"):GetComponent("JButton")
     self.teamBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnTeamClick()
-        end
+        end, true, false)
     )
     --编队
     self.heros = {}
@@ -157,7 +178,7 @@ function RealtimePvpController:Init()
     self.goCant1 = self.btn_march1.transform:Find("cant").gameObject
     self.cantText1 = self.goCant1.transform:Find("t"):GetComponent("Text")
     self.btn_march1:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             local canMatch = self:checkMatchPeriod()
             if canMatch then
                 self.type=2;
@@ -165,7 +186,7 @@ function RealtimePvpController:Init()
             else
                 PopBox:ShowPopID(20194)
             end
-        end
+        end, true, false)
     )
 
     self.openTimes = self.transform:Find("Battle/L/tt4"):GetComponent("Text");
@@ -188,10 +209,10 @@ function RealtimePvpController:Init()
 
     self.btn_march2 = self.transform:Find("Battle/StartBtn2"):GetComponent("JButton")
     self.btn_march2:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self.type=1;
             self:OnMarchClick()
-        end
+        end, true, false)
     )
     self.goCant2 = self.btn_march2.transform:Find("cant").gameObject
     self.cantText2 = self.goCant2.transform:Find("t"):GetComponent("Text")
@@ -228,28 +249,30 @@ function RealtimePvpController:Init()
     --返回
     local backBtn =
         self.transform:Find("title/backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         self.transform:Find("title/backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
 
     --系统规则
     self.RuleBtn = Util.FindChild(self.gameObject.transform,"RuleBtn"):GetComponent("JButton")
-    self.RuleBtn:SetOnClickLuaCallback(function ()
+    self.RuleBtn:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onRuleBtnClick()
-    end);
+    end, true, false));
 
     self:Show(true)
 
     EventDispatcher.instance():dispatchEvent("OnRealPVPUIShow");
     
+
+    end)
 end
 
 function RealtimePvpController:checkMatchPeriod()
@@ -269,19 +292,18 @@ end
 
 
 function RealtimePvpController:OnMaketeamClick()
-    self:Show(false)
+    return AsyncUI.run(function()
+
     local tl =
-        TeamControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(TeamControllerLayer, getRootPos(), AsyncUI.action(function()
             self:MakeShow()
             self.PvpReady:RefeshMyTeam()
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
-        true
-    )
+        end, true, false), true)
+    self:Show(false)
+
+    end)
 end
 
 
@@ -401,9 +423,9 @@ function RealtimePvpController:Show(bool, doUpdate)
 
     if bool then
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:onBackBtnClick()
-        end);
+        end, true, false));
     else
         --删除一个返回键
         DD:DelOneBackBtn()
@@ -432,10 +454,10 @@ function RealtimePvpController:ShowMatch(b)
         self.line.sizeDelta = Vector2(862, 183)
         self.tw_matchLine =
             self.line:DOSizeDelta(Vector2(159, 183), 80):SetEase(Ease.Linear):OnComplete(
-            function()
+            AsyncUI.action(function()
                 PopBox:ShowPopID(20072)
                 self:ShowMatch(false)
-            end
+            end, true, false)
         )
     else
         self.Matching = false
@@ -447,23 +469,23 @@ function RealtimePvpController:OnMarchClick()
     GBIns:PVPMatch(
         teamId,
         self.type,
-        function()
+        AsyncUI.action(function()
             self:ShowSearch()
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             print("开始匹配错误")
-        end
+        end, true, false)
     )
 end
 
 function RealtimePvpController:OnClickCancelMatch()
     GBIns:PVPMatchCancel(
-        function()
+        AsyncUI.action(function()
             self:ShowMatch(false)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             print("取消匹配错误")
-        end
+        end, true, false)
     )
 end
 
@@ -491,19 +513,18 @@ function RealtimePvpController:CheckPvpOpen()
 end
 
 function RealtimePvpController:OnTeamClick()
-    self:Show(false)
+    return AsyncUI.run(function()
+
     local tl =
-        TeamControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(TeamControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true)
             self:RefeshTeamInfo()
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
-        true
-    )
+        end, true, false), true)
+    self:Show(false)
+
+    end)
 end
 
 function RealtimePvpController:onBackBtnClick()
@@ -615,4 +636,6 @@ end
 
 
 
+
+AsyncUI.install(RealtimePvpController, "ControllerLayer.RealtimePvpController_back", 5, true)
 return RealtimePvpController

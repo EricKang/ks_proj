@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local SkinPreviewLayer = {}
 
 local LuaResManager = require("Utils.LuaResManager")
@@ -11,9 +12,27 @@ local ShopConfig = import("Config.ShopConfig")
 
 SkinPreviewLayer.__index = SkinPreviewLayer
 
-function SkinPreviewLayer:New(parent, heroId, chooseSkin, onFinish)
+function SkinPreviewLayer:New(parent, heroId, chooseSkin, onFinish, onloadcomplete)
     local self = {}
     setmetatable(self, SkinPreviewLayer)
+    self.parent = parent
+    self.heroId = heroId
+    self.chooseSkin = chooseSkin
+    self.onFinish = onFinish
+    self._uiClass = SkinPreviewLayer
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.SkinPreviewLayer", AsyncUI.pack(parent, heroId, chooseSkin, onFinish), onloadcomplete)
+end
+
+function SkinPreviewLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/TwoStage/SkinPreviewLayer"
+    }, oncomplete)
+end
+
+function SkinPreviewLayer:afterpreload(parent, heroId, chooseSkin, onFinish)
+
+
 
     self.onFinish = onFinish
 
@@ -22,7 +41,7 @@ function SkinPreviewLayer:New(parent, heroId, chooseSkin, onFinish)
     LuaResManager:loadRes(
         "TwoStage",
         "SkinPreviewLayer",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -34,7 +53,7 @@ function SkinPreviewLayer:New(parent, heroId, chooseSkin, onFinish)
 
             local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
-        end
+        end, true, false)
     )
 
     self.transform:Find("title/backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(handler(self, self.onBackClick))
@@ -109,6 +128,7 @@ function SkinPreviewLayer:New(parent, heroId, chooseSkin, onFinish)
     DD:AddBackBtn(handler(self, self.onBackClick))
 
     return self
+
 end
 
 function SkinPreviewLayer:OnShopItemClick()
@@ -119,9 +139,9 @@ function SkinPreviewLayer:OnShopItemClick()
     ShopBox:ShowContent(
         self.selectSkinItem.data.sValue,
         2,
-        function()
+        AsyncUI.action(function()
             self:OnShopBuy()
-        end
+        end, true, false)
     )
 end
 
@@ -135,8 +155,8 @@ function SkinPreviewLayer:OnShopBuy()
     if PJO.cost_pay ~= nil then
         GBIns:buyRMBItem(
             pid,
-            function()
-            end
+            AsyncUI.action(function()
+            end, true, false)
         )
         return
     end
@@ -150,11 +170,11 @@ function SkinPreviewLayer:OnShopBuy()
             GBIns:buyShopItem(
                 PJO.shop_id,
                 PJO.id,
-                function()
+                AsyncUI.action(function()
                     self:refreshMe()
-                end,
-                function()
-                end
+                end, true, false),
+                AsyncUI.action(function()
+                end, true, false)
             )
         else
             PopBox:ShowPopIDAddTex(20075, IJO.name)
@@ -172,9 +192,9 @@ function SkinPreviewLayer:onUseClick()
             self.selectSkinItem.heroId,
             self.selectSkinItem.itemId,
             self.selectSkinItem.skinId,
-            function()
+            AsyncUI.action(function()
                 self:refreshMe()
-            end
+            end, true, false)
         )
     end
 end
@@ -212,7 +232,7 @@ function SkinPreviewLayer:onSkinItemClick(si)
 
 
     newSpine("battle", fgName,
-        function(spineObject)
+        AsyncUI.action(function(spineObject)
             self.QHero = spineObject
             self.QHero.transform:SetParent(self.qRoot)
             self.QHero.transform.localScale = Vector3(70, 70, 1)
@@ -223,7 +243,7 @@ function SkinPreviewLayer:onSkinItemClick(si)
             spine:GetComponent("Renderer").sortingOrder = 12
             self.QHero.transform:Find("Shadow"):GetComponent("SpriteRenderer").sortingOrder = 12
             spine.state:SetAnimation(0, "idle", true)
-        end
+        end, true, false)
     )
 end
 
@@ -245,10 +265,10 @@ function SkinPreviewLayer:onQheroClick()
                 te2.Complete =
                     te2.Complete +
                     Util.ToSpineEntryDelegate(
-                        function(_te)
+                        AsyncUI.action(function(_te)
                             local te3 = self.qSpine.state:SetAnimation(0, "idle", true)
                             te3:ClearComplete()
-                        end
+                        end, true, false)
                     )
             else
                 self.qSpine.state:SetAnimation(0, anim, true)
@@ -382,4 +402,6 @@ function SkinPreviewLayer:onDestroy()
     EventDispatcher.instance():removeEvent("onPayRefeshUI", self.refresh_handler)
 end
 
+
+AsyncUI.install(SkinPreviewLayer, "ControllerLayer.TwoStageBox.SkinPreviewLayer", 5, true)
 return SkinPreviewLayer

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local CoreExchangeBox = {}
 
 local ItemDic = import("Config.ItemDic")
@@ -17,14 +18,28 @@ function CoreExchangeBox.instance()
 end
 
 
-function CoreExchangeBox:New(parent) 
-    local self = {};    
-    setmetatable(self, CoreExchangeBox);
+function CoreExchangeBox:New(parent, onloadcomplete)
+    local self = {}
+    setmetatable(self, CoreExchangeBox)
+    self.parent = parent
+    self._uiClass = CoreExchangeBox
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.CoreExchangeBox", AsyncUI.pack(parent), onloadcomplete)
+end
+
+function CoreExchangeBox:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/CoreExchangeBox"
+    }, oncomplete)
+end
+
+function CoreExchangeBox:afterpreload(parent)
+
+
 
     LuaResManager:loadRes(
         "TwoStage",
         "CoreExchangeBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -32,7 +47,7 @@ function CoreExchangeBox:New(parent)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     local transform = self.transform
@@ -41,9 +56,9 @@ function CoreExchangeBox:New(parent)
 
     self.cover = transform:Find("cover"):GetComponent("JButton")
     self.cover:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnCancelClick()
-        end
+        end, true, false)
     )
 
     self.btnCancel = transform:Find("bot/cancelBtn"):GetComponent("JButton")
@@ -69,9 +84,9 @@ function CoreExchangeBox:New(parent)
 
     self.JB1 = transform:Find("content/add"):GetComponent("JButton")
     self.JB1:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onAddClick()
-        end
+        end, true, false)
     )
     -- self.JB1:SetOnLongPressDownLuaCallback(function()
     --     self:onAddClick()
@@ -79,9 +94,9 @@ function CoreExchangeBox:New(parent)
 
     self.JB2 = transform:Find("content/del"):GetComponent("JButton")
     self.JB2:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onDelClick()
-        end
+        end, true, false)
     )
     -- self.JB2:SetOnPressDownLuaCallback(function()
     --     self:onDelClick()
@@ -91,7 +106,8 @@ function CoreExchangeBox:New(parent)
 
     self:Show(false)
 
-    return self;
+    return self
+
 end
 
 function CoreExchangeBox:ShowMe(itemId)
@@ -121,14 +137,14 @@ function CoreExchangeBox:OnCancelClick()
 end
 
 function CoreExchangeBox:onConfirmClick()
-    GBIns:exchangeCore(self.exCount, function()
+    GBIns:exchangeCore(self.exCount, AsyncUI.action(function()
         if self.onChangeEnd ~= nil then
             self.onChangeEnd()
             self.onChangeEnd = nil
         end
         self:Show(false)
-    end, function()
-    end)
+    end, true, false), AsyncUI.action(function()
+    end, true, false))
 end
 
 function CoreExchangeBox:Show(b, itemId, onChangeEnd)
@@ -164,4 +180,6 @@ function CoreExchangeBox:onSliderChange(v)
     self.exchangeNum.text = count
 end
 
+
+AsyncUI.install(CoreExchangeBox, "ControllerLayer.TwoStageBox.CoreExchangeBox", 2, true)
 return CoreExchangeBox

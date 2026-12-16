@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local GachaSearchAnim = {}
 
 GachaSearchAnim.__index = GachaSearchAnim
@@ -19,11 +20,35 @@ local GachaResultController = import("..Gacha.GachaResultController")
 
 local GachaListController = import "..Gacha.GachaListController"
 
-function GachaSearchAnim:New(cfg, gachaType, parentTransform, onfinished, onfinishallclick, onretry, isretry)
-    DD.CanClickBackBtn = false
-
+function GachaSearchAnim:New(cfg, gachaType, parentTransform, onfinished, onfinishallclick, onretry, isretry, onloadcomplete)
     local self = {}
     setmetatable(self, GachaSearchAnim)
+    self.cfg = cfg
+    self.gachaType = gachaType
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onfinishallclick = onfinishallclick
+    self.onretry = onretry
+    self.isretry = isretry
+    self._uiClass = GachaSearchAnim
+    return AsyncUI.begin(self, "ControllerLayer.Gacha.GachaSearchAnim", AsyncUI.pack(cfg, gachaType, parentTransform, onfinished, onfinishallclick, onretry, isretry), onloadcomplete)
+end
+
+function GachaSearchAnim:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "Effect/UI/GachaController/GachaEffectController",
+        "UI/Cover/blankborder",
+        "UI/Gacha/mapCir",
+        "UI/GachaMask/GachaMask",
+        "UI/GachaMaskSearchPos/GachaMaskSearchPos"
+    }, oncomplete)
+end
+
+function GachaSearchAnim:afterpreload(cfg, gachaType, parentTransform, onfinished, onfinishallclick, onretry, isretry)
+    DD.CanClickBackBtn = false
+
+
+
     self.isPlayingGacha = false
     self.Tws = {}
     self.onfinished = onfinished
@@ -45,17 +70,17 @@ function GachaSearchAnim:New(cfg, gachaType, parentTransform, onfinished, onfini
     LuaResManager:loadRes(
         "GachaMask",
         "GachaMask",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.GachaMaskPrefab = _prefab
-        end
+        end, true, false)
     )
     self.GachaMaskSearchPrefab = nil
     LuaResManager:loadRes(
         "GachaMaskSearchPos",
         "GachaMaskSearchPos",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.GachaMaskSearchPrefab = _prefab
-        end
+        end, true, false)
     )
 
     if self.isretry then
@@ -64,7 +89,7 @@ function GachaSearchAnim:New(cfg, gachaType, parentTransform, onfinished, onfini
         LuaResManager:loadRes(
             "Gacha",
             "GachaEffectController",
-            function(_prefab)
+            AsyncUI.action(function(_prefab)
                 local _go = newObject(_prefab)
                 --self.gameObject = _go
                 --self.transform = _go.transform
@@ -72,14 +97,14 @@ function GachaSearchAnim:New(cfg, gachaType, parentTransform, onfinished, onfini
                 _go.transform:SetParent(parentTransform)
                 _go.transform.localPosition = Vector3.zero
                 _go.transform.localScale = Vector3.one
-            end
+            end, true, false)
         )
 
         SeManager.Instance:PlaySe("ui_gacha_enter")
 
         coroutine.start(
-            function()
-                coroutine.wait(0.5)
+            AsyncUI.action(function()
+                if not AsyncUI.wait(0.5) then return end
 
                 --self:afterRateEnd()
 
@@ -105,9 +130,9 @@ function GachaSearchAnim:New(cfg, gachaType, parentTransform, onfinished, onfini
 
                 ld:AddFrameEvent(
                     "onAnimEnd",
-                    function()
+                    AsyncUI.action(function()
                         self:onEnterEnd()
-                    end
+                    end, true, false)
                 )
                 self.goMask = _goMask
                 --[[
@@ -120,24 +145,26 @@ function GachaSearchAnim:New(cfg, gachaType, parentTransform, onfinished, onfini
             _goMaskSearch.transform.localPosition = Vector3.zero
             _goMaskSearch.transform.localScale = Vector3.one
             ]]
-            end,
+            end, true, false),
             self.transform
         )
     end
 
     return self
+
 end
 
 function GachaSearchAnim:onEnterEnd()
+    return AsyncUI.run(function()
     if not self.isretry then
         destroy(self.goMask)
     end
 
     --返回键注册
     DD:AddBackBtn(
-        function()
+        AsyncUI.action(function()
             self:onBackClick()
-        end
+        end, true, false)
     )
 
     DD.CanClickBackBtn = true
@@ -165,18 +192,18 @@ function GachaSearchAnim:onEnterEnd()
         CurControllerLayer:New(
         GameObject.Instantiate(DD.Cur),
         _goMaskSearch.transform:Find("SearchPos/UIObjs/title"),
-        function()
+        AsyncUI.action(function()
             --self.Cur2:RefeshTitle()
             --self.gameObject:SetActive(true)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             --self:onBackHomeBtnClick()
-        end,
+        end, true, false),
         Items,
         5,
-        function()
+        AsyncUI.action(function()
             --self.gameObject:SetActive(false)
-        end
+        end, true, false)
     )
     self.Cur2:ShowAddBtn(false)
 
@@ -274,9 +301,9 @@ function GachaSearchAnim:onEnterEnd()
     self.anim:Update(0)
     DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.anim.enabled = true
-            end
+            end, true, false)
         )
     ):Play()
 
@@ -289,11 +316,11 @@ function GachaSearchAnim:onEnterEnd()
     LuaResManager:loadRes(
         "Gacha",
         "mapCir",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.go_mapDir = newObject(_prefab)
             self.go_mapDir:SetActive(false)
             self.go_mapDir.transform:SetParent(self.transform)
-        end
+        end, true, false)
     )
     self.go_mapDirs = {}
     for i = 1, 5 do
@@ -340,13 +367,15 @@ function GachaSearchAnim:onEnterEnd()
     self:UpdatePos(self.rect_map.localPosition)
 
     Util.FindChild(_goMaskSearch.transform, "sliderposbg"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:ShowLunpan()
-        end
+        end, true, false)
     )
     self.isshowlunpan = false
     self.lunpananim:SetInteger("state", 0)
     --self:CloseLunpan();
+
+    end)
 end
 
 function GachaSearchAnim:onBackClick()
@@ -385,7 +414,7 @@ function GachaSearchAnim:onGachaClick()
     FinishBox:closeMe()
     GBIns:gacha(
         {type = self.gachaType, pool = self.cfg.id},
-        function(obj)
+        AsyncUI.action(function(obj)
             --DOTween.To(() => canvasGroup.alpha, x => canvasGroup.alpha = x, 1, 2);
             --self.UIObjsCanvas:DOFade(0, 0.3)
             --self.uiobjs_alpha = 0;
@@ -430,12 +459,12 @@ function GachaSearchAnim:onGachaClick()
             end
 
             self:Gogacha()
-        end,
-        function(msg)
+        end, true, false),
+        AsyncUI.action(function(msg)
             FinishBox:openMe()
             self.isPlayingGacha = false
             logError("失败")
-        end
+        end, true, false)
     )
 end
 
@@ -501,18 +530,18 @@ function GachaSearchAnim:Gogacha()
     self.anim:Update(0)
     DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.anim.enabled = true
-            end
+            end, true, false)
         )
     ):Play()
 
     local tw =
         self.transform:DOScaleZ(1, 0):SetDelay(1.5):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self:MakeGachaDelay_eff()
-            end
+            end, true, false)
         )
     )
     table.insert(self.Tws, tw)
@@ -521,9 +550,9 @@ function GachaSearchAnim:Gogacha()
     self.skipBtn.gameObject:SetActive(true)
 
     self.skipBtn.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:ShowGachaList()
-        end
+        end, true, false)
     )
 end
 
@@ -589,10 +618,10 @@ function GachaSearchAnim:MakeGachaDelay_eff()
     local tw =
         self.transform:DOScaleZ(1, 0):SetDelay(delay + delayAdd + 0.5):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.gachaIndex = 0
                 self:MakeGachaDelay(0)
-            end
+            end, true, false)
         )
     )
 
@@ -600,6 +629,7 @@ function GachaSearchAnim:MakeGachaDelay_eff()
 end
 
 function GachaSearchAnim:MakeGachaDelay()
+    return AsyncUI.run(function()
     if self.gachaType == 1 then
         if self.gachaIndex >= 1 then
             self:ShowGachaList()
@@ -627,30 +657,35 @@ function GachaSearchAnim:MakeGachaDelay()
         local tw =
             self.searchPos:DOScale(Vector3(1, 1, 1), 1.4):SetDelay(0.4):OnComplete(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     --self.go_GachaPos:SetActive(false)
                     --self:Hide(true)
-                    self.transform.gameObject:SetActive(false)
 
-                    self.GachaResultController = GachaResultController:New(getRootPos(), handler(self, self.MakeGachaDelay), handler(self, self.OnSkipClick))
+
+                    self.GachaResultController = AsyncUI.new(GachaResultController, getRootPos(), handler(self, self.MakeGachaDelay), handler(self, self.OnSkipClick))
+    self.transform.gameObject:SetActive(false)
                     self.GachaResultController:SetInfo(self.gachaResult[self.gachaIndex])
-                end
+                end, true, false)
             )
         )
         table.insert(self.Tws, tw)
     else
-        self.transform.gameObject:SetActive(false)
 
-        self.GachaResultController = GachaResultController:New(getRootPos(), handler(self, self.MakeGachaDelay), handler(self, self.OnSkipClick))
+
+        self.GachaResultController = AsyncUI.new(GachaResultController, getRootPos(), handler(self, self.MakeGachaDelay), handler(self, self.OnSkipClick))
+    self.transform.gameObject:SetActive(false)
         self.GachaResultController:SetInfo(self.gachaResult[self.gachaIndex])
     end
     --[[]]
+
+    end)
 end
 function GachaSearchAnim:OnSkipClick()
     self:ShowGachaList()
 end
 
 function GachaSearchAnim:ShowGachaList()
+    return AsyncUI.run(function()
     self.isPlayingGacha = false
     if #self.Tws ~= 0 then
         for i, v in ipairs(self.Tws) do
@@ -666,26 +701,17 @@ function GachaSearchAnim:ShowGachaList()
 
     FinishBox:openMe()
 
-    self.transform.gameObject:SetActive(false)
 
-    GachaListController:New(
-        self.cfg,
-        self.gachaType,
-        self.gachaResult,
-        self.exRewards,
-        self.parent,
-        function()
+
+    AsyncUI.new(GachaListController, self.cfg, self.gachaType, self.gachaResult, self.exRewards, self.parent, AsyncUI.action(function()
             self:onBackClick()
             --[[GBIns:getIsGetShiliReward(function(obj)
         end ,NOP)   ]]
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackClick()
             self.onretry() --再来一次
-        end,
-        self.old_dynamic_num,
-        self.new_dynamic_num
-    )
+        end, true, false), self.old_dynamic_num, self.new_dynamic_num)
+    self.transform.gameObject:SetActive(false)
 
     --[[
     self.go_gachaCardList:SetActive(true)
@@ -726,17 +752,19 @@ function GachaSearchAnim:ShowGachaList()
         )
     ):Play()
     ]]
+
+    end)
 end
 
 function GachaSearchAnim:ShowFinal(index, delay, rare)
     local tw =
         self.transform:DOScaleZ(1, 0):SetDelay(delay):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.gachaSearchItems[index]:CloseFinal(rare)
 
                 --OnShowGachaList
-            end
+            end, true, false)
         )
     )
     table.insert(self.Tws, tw)
@@ -746,9 +774,9 @@ function GachaSearchAnim:ShowGachaItem(i)
     local tw =
         self.transform:DOScaleZ(1, 0):SetDelay(0.3 + 0.15 * i):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.gachaSearchItems[i]:Show(3)
-            end
+            end, true, false)
         )
     )
     table.insert(self.Tws, tw)
@@ -774,9 +802,9 @@ function GachaSearchAnim:onUpdate()
             self.anim:Update(0)
             DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                 funcToTweenAction(
-                    function()
+                    AsyncUI.action(function()
                         self.anim.enabled = true
-                    end
+                    end, true, false)
                 )
             ):Play()
         end
@@ -862,20 +890,20 @@ function GachaSearchAnim:onUpdate()
                 self.GSInfo:SetInfo(v)
                 self.rect_map.transform:DOLocalMove(v.rect3, 0.2, false):OnComplete(
                     funcToTweenAction(
-                        function()
+                        AsyncUI.action(function()
                             self.anim:SetInteger("state", 3)
                             self.anim.enabled = false
                             self.anim:Update(0)
                             DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                                 funcToTweenAction(
-                                    function()
+                                    AsyncUI.action(function()
                                         self.anim.enabled = true
-                                    end
+                                    end, true, false)
                                 )
                             ):Play()
                             --self.GB.Es:SetActive(true)
                             self.GSInfo:Show(true)
-                        end
+                        end, true, false)
                     )
                 ):Play()
             end
@@ -888,9 +916,9 @@ function GachaSearchAnim:onUpdate()
             self.anim:Update(0)
             DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                 funcToTweenAction(
-                    function()
+                    AsyncUI.action(function()
                         self.anim.enabled = true
-                    end
+                    end, true, false)
                 )
             ):Play()
         end
@@ -922,25 +950,25 @@ function GachaSearchAnim:CheckWarning(mapPos)
                     self.anim:Update(0)
                     DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                         funcToTweenAction(
-                            function()
+                            AsyncUI.action(function()
                                 self.anim.enabled = true
-                            end
+                            end, true, false)
                         )
                     ):Play()
                     self.transform:DOScaleZ(1, 0):SetDelay(0.4):OnComplete(
                         funcToTweenAction(
-                            function()
+                            AsyncUI.action(function()
                                 self.anim:SetInteger("state", 8)
                                 self.anim.enabled = false
                                 self.anim:Update(0)
                                 DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                                     funcToTweenAction(
-                                        function()
+                                        AsyncUI.action(function()
                                             self.anim.enabled = true
-                                        end
+                                        end, true, false)
                                     )
                                 ):Play()
-                            end
+                            end, true, false)
                         )
                     )
                 end
@@ -972,14 +1000,14 @@ function GachaSearchAnim:CheckWarning(mapPos)
                         self.anim:Update(0)
                         DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                             funcToTweenAction(
-                                function()
+                                AsyncUI.action(function()
                                     self.anim.enabled = true
-                                end
+                                end, true, false)
                             )
                         ):Play()
                         self.transform:DOScaleZ(1, 0):SetDelay(1.2):OnComplete(
                             funcToTweenAction(
-                                function()
+                                AsyncUI.action(function()
                                     self.sl_length_dir = 0
                                     self.sl_length = 0
                                     self.sl_length_min = 0.1
@@ -989,23 +1017,23 @@ function GachaSearchAnim:CheckWarning(mapPos)
                                     self.GSInfo:SetInfo(v)
                                     self.transform:DOScaleZ(1, 0):SetDelay(0.4):OnComplete(
                                         funcToTweenAction(
-                                            function()
+                                            AsyncUI.action(function()
                                                 self.anim:SetInteger("state", 5)
                                                 self.anim.enabled = false
                                                 self.anim:Update(0)
                                                 DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                                                     funcToTweenAction(
-                                                        function()
+                                                        AsyncUI.action(function()
                                                             self.anim.enabled = true
                                                             self.isSearched = false
                                                             self.IsChange = false
-                                                        end
+                                                        end, true, false)
                                                     )
                                                 ):Play()
-                                            end
+                                            end, true, false)
                                         )
                                     )
-                                end
+                                end, true, false)
                             )
                         )
                     end
@@ -1029,9 +1057,9 @@ function GachaSearchAnim:CheckWarning(mapPos)
         self.anim:Update(0)
         DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.anim.enabled = true
-                end
+                end, true, false)
             )
         ):Play()
         self.ismove = true
@@ -1083,9 +1111,9 @@ function GachaSearchAnim:ShowLunpan()
 
         DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.lunpananim.enabled = true
-                end
+                end, true, false)
             )
         ):Play()
 
@@ -1100,9 +1128,9 @@ function GachaSearchAnim:ShowLunpan()
 
         DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.lunpananim.enabled = true
-                end
+                end, true, false)
             )
         ):Play()
 
@@ -1117,9 +1145,9 @@ function GachaSearchAnim:CloseLunpan()
 
     DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.lunpananim.enabled = true
-            end
+            end, true, false)
         )
     ):Play()
 
@@ -1127,4 +1155,6 @@ function GachaSearchAnim:CloseLunpan()
     self.GSInfo:Show(false)
 end
 
+
+AsyncUI.install(GachaSearchAnim, "ControllerLayer.Gacha.GachaSearchAnim", 8, true)
 return GachaSearchAnim

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local PvpShopController = {
 }
 
@@ -5,30 +6,50 @@ PvpShopController.__index = PvpShopController;
 local ItemDic = require "Config.ItemDic"
 local PvpPraticeShopItem= import(".PraticePvp.PvpPraticeShopItem")
 local LuaResManager = require("Utils.LuaResManager")
-function PvpShopController:New(parentTransform, onfinished, onAllfinish, beforeInit)
-    local self = {}; 
-    setmetatable(self, PvpShopController); 
+function PvpShopController:New(parentTransform, onfinished, onAllfinish, beforeInit, onloadcomplete)
+    local self = {}
+    setmetatable(self, PvpShopController)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.beforeInit = beforeInit
+    self._uiClass = PvpShopController
+    return AsyncUI.begin(self, "ControllerLayer.PvpShopController", AsyncUI.pack(parentTransform, onfinished, onAllfinish, beforeInit), onloadcomplete)
+end
+
+function PvpShopController:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Pvp/PvpShopController"
+    }, oncomplete)
+end
+
+function PvpShopController:afterpreload(parentTransform, onfinished, onAllfinish, beforeInit)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
     self.parentTransform = parentTransform
     self.beforeInit = beforeInit
 
     GBIns:getAsyPvpShopInfo(
-        function()
+        AsyncUI.action(function()
             
             self:Init();
         
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             logError("拉取商店列表失败")
             self.onfinished();
-        end
+        end, true, false)
     )
 
-    return self; 
+    return self
+
 end
 
 function PvpShopController:Init()
+    return AsyncUI.run(function()
     if self.beforeInit ~= nil then
         self.beforeInit()
     end
@@ -36,7 +57,7 @@ function PvpShopController:Init()
     LuaResManager:loadRes(
         "Pvp",
         "PvpShopController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -48,13 +69,13 @@ function PvpShopController:Init()
 
             local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
-        end
+        end, true, false)
     )
 
     self.btn3 = self.transform:Find("backBtn"):GetComponent("JButton");
-    self.btn3:SetOnClickLuaCallback(function (_jb)
+    self.btn3:SetOnClickLuaCallback(AsyncUI.action(function (_jb)
         self:onBackBtnClick();
-    end);
+    end, true, false));
 
     --代币
     self.DaibiIcon = self.transform:Find("Items/icon"):GetComponent("Image")
@@ -68,13 +89,15 @@ function PvpShopController:Init()
     self.shopItems={};
 
     self:Show(true);
+
+    end)
 end
 
 function PvpShopController:OnRefeshShopItem(_transform, ID)
     local info = self.shopItems[ID]
-    local it = PvpPraticeShopItem:New(_transform,function ( info )
+    local it = PvpPraticeShopItem:New(_transform,AsyncUI.action(function ( info )
         self:BuyItem(info);
-    end);
+    end, true, false));
     it:SetItem(info);
 end
 
@@ -82,22 +105,22 @@ function PvpShopController:BuyItem(info)
 
     local cost=info.cost;
     local name=ItemDic.instance():getItemCfgWithId(211).name;
-    ShopBox:ShowContent(info, 3, function()
+    ShopBox:ShowContent(info, 3, AsyncUI.action(function()
         if not GBIns:isItemEnough(211, cost) then
             return
         end
 
         GBIns:asyPvpShopBuy(info.id,
-        function()
+        AsyncUI.action(function()
             
             self:RefeshItems();
         
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             logError("购买失败")
-        end
+        end, true, false)
         )
-    end)
+    end, true, false))
     do return end
 
 
@@ -108,22 +131,22 @@ function PvpShopController:BuyItem(info)
         name.." ",
         " "..info.count.." ",
         goodsName.." ",
-        function()
+        AsyncUI.action(function()
             if not GBIns:isItemEnough(211, cost) then
                 return
             end
 
             GBIns:asyPvpShopBuy(info.id,
-            function()
+            AsyncUI.action(function()
                 
                 self:RefeshItems();
             
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 logError("购买失败")
-            end
+            end, true, false)
             )
-        end
+        end, true, false)
     )
 
 
@@ -150,9 +173,9 @@ function PvpShopController:RefeshItems()
         end
     end
 
-    self.SCView:NewScroll(self.go_shopItem, #self.shopItems, function(Tr_item, _ItemId)
+    self.SCView:NewScroll(self.go_shopItem, #self.shopItems, AsyncUI.action(function(Tr_item, _ItemId)
         self:OnRefeshShopItem(Tr_item, _ItemId + 1)
-    end)
+    end, true, false))
 end
 
 
@@ -171,9 +194,9 @@ function PvpShopController:Show(b)
 
     if b then
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:onBackBtnClick()
-        end);
+        end, true, false));
     else
         --删除一个返回键
         DD:DelOneBackBtn()
@@ -194,4 +217,6 @@ function PvpShopController:onDestroy()
 
 end
 
+
+AsyncUI.install(PvpShopController, "ControllerLayer.PvpShopController", 5, true)
 return PvpShopController

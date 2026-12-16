@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local researchUnlockBox = {}
 
 researchUnlockBox.__index = researchUnlockBox
@@ -5,16 +6,30 @@ researchUnlockBox.__index = researchUnlockBox
 local LuaResManager = require("Utils.LuaResManager")
 local ItemDic = import("Config.ItemDic")
 
-function researchUnlockBox:New(onConfirmClick) 
-    local self = {};    
-    setmetatable(self, researchUnlockBox);
+function researchUnlockBox:New(onConfirmClick, onloadcomplete)
+    local self = {}
+    setmetatable(self, researchUnlockBox)
+    self.onConfirmClick = onConfirmClick
+    self._uiClass = researchUnlockBox
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.researchUnlockBox", AsyncUI.pack(onConfirmClick), onloadcomplete)
+end
+
+function researchUnlockBox:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/researchUnlockBox"
+    }, oncomplete)
+end
+
+function researchUnlockBox:afterpreload(onConfirmClick)
+
+
 
     self.onConfirmClick = onConfirmClick
 
     LuaResManager:loadRes(
         "TwoStage",
         "researchUnlockBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -22,7 +37,7 @@ function researchUnlockBox:New(onConfirmClick)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     self.transform:Find("btnClose"):GetComponent("JButton"):SetOnClickLuaCallback(handler(self, self.onCloseClick))
@@ -35,11 +50,11 @@ function researchUnlockBox:New(onConfirmClick)
     self.costGrid = self.transform:Find("content/costList/Viewport/grid")
 
     local btnBuy = self.transform:Find("content/btnConfirm"):GetComponent("JButton")
-    btnBuy:SetOnClickLuaCallback(function()
+    btnBuy:SetOnClickLuaCallback(AsyncUI.action(function()
         if self.onConfirmClick ~= nil then
             self.onConfirmClick(handler(self, self.onCloseClick))
         end
-    end)
+    end, true, false))
 
     local globalData = import("Config.data.GameConfig")
     local costStr = globalData.ComSkillCost
@@ -50,7 +65,8 @@ function researchUnlockBox:New(onConfirmClick)
 
     self:Show(true)
 
-    return self;
+    return self
+
 end
 
 function researchUnlockBox:newItem(id, count, parent)
@@ -95,4 +111,6 @@ function researchUnlockBox:onCloseClick()
     destroy(self.gameObject)
 end
 
+
+AsyncUI.install(researchUnlockBox, "ControllerLayer.TwoStageBox.researchUnlockBox", 2, true)
 return researchUnlockBox

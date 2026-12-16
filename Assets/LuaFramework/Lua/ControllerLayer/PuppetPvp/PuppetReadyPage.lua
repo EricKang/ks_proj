@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local PuppetReadyPage = {}
 
 PuppetReadyPage.__index = PuppetReadyPage
@@ -76,12 +77,13 @@ end
 
 function PuppetReadyPage:onAIManualClick( )
     self:saveTeam(function()
-        GBIns:getTeamAI(7, function(data)
-            self.gameObject:SetActive(false)
-            TeamAIManual:New(getRootPos(), function()
+        GBIns:getTeamAI(7, AsyncUI.action(function(data)
+
+            AsyncUI.new(TeamAIManual, getRootPos(), function()
                 self.gameObject:SetActive(true)
             end, handler(self, self.onBackHomeBtnClick), 7, data)
-        end, NOP)
+    self.gameObject:SetActive(false)
+        end, true, false), NOP)
     end)
 end
 
@@ -95,25 +97,24 @@ function PuppetReadyPage:checkEmpty()
 end
 
 function PuppetReadyPage:onEditSkillClick()
+    return AsyncUI.run(function()
     if not GBIns:doesBuildingUnlock(108) then
         PopBox:ShowPopID(20237)
         return
     end
     -- self:saveTeam(
     -- function()
-    self.gameObject:SetActive(false)
+
     local layer =
-        ResearchControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(ResearchControllerLayer, getRootPos(), function()
             self.gameObject:SetActive(true)
-        end,
-        self.onAllEnd,
-        {7}
-    )
+        end, self.onAllEnd, {7})
+    self.gameObject:SetActive(false)
     layer:Show(true, 7)
     -- end
     -- )
+
+    end)
 end
 
 function PuppetReadyPage:initTeamSkill(onInitEnd)
@@ -561,7 +562,7 @@ function PuppetReadyPage:onHeroPut(pp)
 
     coroutine.start(
         function()
-            coroutine.step(1)
+            if not AsyncUI.step(1) then return end
             self.inHeroDrag = false
         end,
         self.transform
@@ -606,7 +607,7 @@ function PuppetReadyPage:onDressPut(pp)
 
     coroutine.start(
         function()
-            coroutine.step(1)
+            if not AsyncUI.step(1) then return end
             self.inDressDrag = false
         end,
         self.transform

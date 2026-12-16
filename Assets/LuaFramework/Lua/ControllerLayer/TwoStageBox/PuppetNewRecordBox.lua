@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local PuppetNewRecordBox = {}
 
 PuppetNewRecordBox.__index = PuppetNewRecordBox
@@ -7,14 +8,28 @@ local ItemDic = import("Config.ItemDic")
 local PuppetRewardConfig = import("Config.PuppetRewardConfig")
 local PortraitConfig = require "Config.PortraitConfig"
 
-function PuppetNewRecordBox:New(data)
+function PuppetNewRecordBox:New(data, onloadcomplete)
     local self = {}
     setmetatable(self, PuppetNewRecordBox)
+    self.data = data
+    self._uiClass = PuppetNewRecordBox
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.PuppetNewRecordBox", AsyncUI.pack(data), onloadcomplete)
+end
+
+function PuppetNewRecordBox:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/PuppetNewRecord"
+    }, oncomplete)
+end
+
+function PuppetNewRecordBox:afterpreload(data)
+
+
 
     LuaResManager:loadRes(
         "TwoStage",
         "PuppetNewRecord",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -22,7 +37,7 @@ function PuppetNewRecordBox:New(data)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     self.HandblankIcon = self.transform:Find("content/Head/blank"):GetComponent("Image")
@@ -71,6 +86,7 @@ function PuppetNewRecordBox:New(data)
     self:Show(true)
 
     return self
+
 end
 
 function PuppetNewRecordBox:Show(b)
@@ -88,4 +104,6 @@ function PuppetNewRecordBox:onCloseClick()
     destroy(self.gameObject)
 end
 
+
+AsyncUI.install(PuppetNewRecordBox, "ControllerLayer.TwoStageBox.PuppetNewRecordBox", 2, true)
 return PuppetNewRecordBox

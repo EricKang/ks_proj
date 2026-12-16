@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local MultipleChoiceBox = {}
 
 MultipleChoiceBox.__index = MultipleChoiceBox
@@ -8,9 +9,24 @@ local OptionalItem = import("ControllerLayer.TwoStageBox.SelectItem.OptionalItem
 local OptionalDress = import("ControllerLayer.TwoStageBox.SelectItem.OptionalDress")
 local ObjectPool = import("Utils.ObjectPool")
 
-function MultipleChoiceBox:New(itemid, onBuySuccess)
+function MultipleChoiceBox:New(itemid, onBuySuccess, onloadcomplete)
     local self = {}
     setmetatable(self, MultipleChoiceBox)
+    self.itemid = itemid
+    self.onBuySuccess = onBuySuccess
+    self._uiClass = MultipleChoiceBox
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.MultipleChoiceBox", AsyncUI.pack(itemid, onBuySuccess), onloadcomplete)
+end
+
+function MultipleChoiceBox:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/MultipleChoiceBox"
+    }, oncomplete)
+end
+
+function MultipleChoiceBox:afterpreload(itemid, onBuySuccess)
+
+
 
     self.itemid = itemid
     self.onBuySuccess = onBuySuccess
@@ -18,7 +34,7 @@ function MultipleChoiceBox:New(itemid, onBuySuccess)
     LuaResManager:loadRes(
         "TwoStage",
         "MultipleChoiceBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -26,14 +42,14 @@ function MultipleChoiceBox:New(itemid, onBuySuccess)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     local cover = self.transform:Find("cover"):GetComponent("JButton")
     cover:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onCloseClick()
-        end
+        end, true, false)
     )
 
     self.go_item = self.transform:Find("PopItem").gameObject
@@ -114,6 +130,7 @@ function MultipleChoiceBox:New(itemid, onBuySuccess)
     self:Show(true)
 
     return self
+
 end
 
 function MultipleChoiceBox:onItemClick(it)
@@ -140,12 +157,12 @@ function MultipleChoiceBox:onConfirmClick()
         GBIns:getOptionalGift(
             self.itemid,
             json.encode(self.selected),
-            function()
+            AsyncUI.action(function()
                 self:onCloseClick()
                 self.onBuySuccess()
-            end,
-            function()
-            end
+            end, true, false),
+            AsyncUI.action(function()
+            end, true, false)
         )
     elseif #self.selected < self.optionalNum then
         PopBox:ShowPopID(20203)
@@ -166,4 +183,6 @@ function MultipleChoiceBox:onCloseClick()
     destroy(self.gameObject)
 end
 
+
+AsyncUI.install(MultipleChoiceBox, "ControllerLayer.TwoStageBox.MultipleChoiceBox", 3, true)
 return MultipleChoiceBox

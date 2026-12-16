@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local GuildControllerLayer = {}
 
 local LuaResManager = require("Utils.LuaResManager")
@@ -17,34 +18,54 @@ local RuleBoxLayer = import(".TwoStageBox.RuleBoxLayer")
 
 GuildControllerLayer.__index = GuildControllerLayer
 
-function GuildControllerLayer:New(parent, onBack, onHomeBack, afterRequest)
+function GuildControllerLayer:New(parent, onBack, onHomeBack, afterRequest, onloadcomplete)
     local self = {}
     setmetatable(self, GuildControllerLayer)
+    self.parent = parent
+    self.onBack = onBack
+    self.onHomeBack = onHomeBack
+    self.afterRequest = afterRequest
+    self._uiClass = GuildControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.GuildControllerLayer", AsyncUI.pack(parent, onBack, onHomeBack, afterRequest), onloadcomplete)
+end
+
+function GuildControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/guild/GuildController"
+    }, oncomplete)
+end
+
+function GuildControllerLayer:afterpreload(parent, onBack, onHomeBack, afterRequest)
+
+
 
     self.onBack = onBack
     self.onHomeBack = onHomeBack
     self.parent = parent
 
     GBIns:getGuildInfo(
-        function()
+        AsyncUI.action(function()
             if afterRequest ~= nil then
                 afterRequest()
             end
 
             self:Init()
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
 
     return self
+
 end
 
 function GuildControllerLayer:Init()
+    return AsyncUI.run(function()
     LuaResManager:loadRes(
         "guild",
         "GuildController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -55,7 +76,7 @@ function GuildControllerLayer:Init()
             local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
 
             ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
-        end
+        end, true, false)
     )
 
     self.bg = self.transform:Find("bg").gameObject
@@ -76,9 +97,9 @@ function GuildControllerLayer:Init()
     self.showUIBtn = self.transform:Find("btnShowUI").gameObject
     self.showUIBtn:SetActive(false)
     self.showUIBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:showUI(true)
-        end
+        end, true, false)
     )
 
     self.guildSearchPage = GuildSearchPage:New(self.transform:Find("guildSearchPage"), self)
@@ -122,9 +143,9 @@ function GuildControllerLayer:Init()
 
     local btnHideUI = self.inGuildGo.transform:Find("btnHideUI"):GetComponent("JButton")
     btnHideUI:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:showUI(false)
-        end
+        end, true, false)
     )
 
     self.exitBtn = self.inGuildGo.transform:Find("exitBtn"):GetComponent("JButton")
@@ -150,9 +171,9 @@ function GuildControllerLayer:Init()
     self.introTxt = introTr:Find("t"):GetComponent("Text")
     self.introBtn = introTr:Find("btn").gameObject
     self.introBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:showIntroPanel(true)
-        end
+        end, true, false)
     )
 
     local introPanelTr = self.homePage.transform:Find("IntroPanel")
@@ -160,19 +181,21 @@ function GuildControllerLayer:Init()
     self.introInput = introPanelTr:Find("introInput"):GetComponent("InputField")
     introPanelTr:Find("bot/confirmBtn"):GetComponent("JButton"):SetOnClickLuaCallback(handler(self, self.submitIntro))
     introPanelTr:Find("bot/cancelBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:showIntroPanel(false)
-        end
+        end, true, false)
     )
     introPanelTr:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:showIntroPanel(false)
-        end
+        end, true, false)
     )
     self.introPanel:SetActive(false)
 
     -- 1:homePage, 2:guildSearchPage 3:guildRank 4:mission  5.member  6.memberSearch
     self:openPage(1)
+
+    end)
 end
 
 function GuildControllerLayer:showUI(b)
@@ -250,9 +273,9 @@ end
 
 function GuildControllerLayer:checkInvitedInfo()
     GBIns:checkInvitation(
-        function(data)
+        AsyncUI.action(function(data)
             self:openSearchPage(1, data)
-        end,
+        end, true, false),
         NOP
     )
 end
@@ -281,9 +304,9 @@ function GuildControllerLayer:openPage(index)
         if table.indexOf(self.pageStack, index) == nil then
             table.insert(self.pageStack, index)
             DD:AddBackBtn(
-                function()
+                AsyncUI.action(function()
                     self:onBackClick()
-                end
+                end, true, false)
             )
         else
             local idx = table.indexOf(self.pageStack, index)
@@ -296,11 +319,11 @@ function GuildControllerLayer:openPage(index)
 
     local nowPageIdx = self.pageStack[#self.pageStack]
 
-    local afterRequest = function()
+    local afterRequest = AsyncUI.action(function()
         for k, v in pairs(self.pages) do
             v:SetActive(k == nowPageIdx)
         end
-    end
+    end, true, false)
 
     self.mark:SetActive(nowPageIdx == 1)
     if nowPageIdx == 1 then
@@ -309,16 +332,16 @@ function GuildControllerLayer:openPage(index)
     elseif nowPageIdx == 3 then
         self.rankPage:openMe(
             afterRequest,
-            function()
+            AsyncUI.action(function()
                 self:onBackClick()
-            end
+            end, true, false)
         )
     elseif nowPageIdx == 5 then
         self.memberPage:openMe(
             afterRequest,
-            function()
+            AsyncUI.action(function()
                 self:onBackClick()
-            end
+            end, true, false)
         )
     else
         afterRequest()
@@ -330,9 +353,9 @@ function GuildControllerLayer:showIntroPanel(b)
     if b then
         self.introInput.text = ""
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:showIntroPanel(false)
-            end
+            end, true, false)
         )
     else
         DD:DelOneBackBtn()
@@ -382,39 +405,45 @@ function GuildControllerLayer:submitIntro()
     if not string.IsNullOrEmpty(content) then
         GBIns:submitGuildIntro(
             content,
-            function()
+            AsyncUI.action(function()
                 self:showIntroPanel(false)
                 self.introTxt.text = content
-            end,
-            function()
-            end
+            end, true, false),
+            AsyncUI.action(function()
+            end, true, false)
         )
     end
 end
 
 function GuildControllerLayer:editFlag()
+    return AsyncUI.run(function()
     if GBIns:inGuild() then
-        GuildUpdateIconBox:New(handler(self, self.refreshMe))
+        AsyncUI.new(GuildUpdateIconBox, handler(self, self.refreshMe))
     end
+
+    end)
 end
 
 function GuildControllerLayer:onExitClick()
-    local onYesClick = function()
+    local onYesClick = AsyncUI.action(function()
         GBIns:exitGuild(
-            function()
+            AsyncUI.action(function()
                 self:refreshMe()
-            end,
+            end, true, false),
             NOP
         )
-    end
+    end, true, false)
 
     PopTalkBox:ShowContent(10054, onYesClick)
 end
 
 function GuildControllerLayer:openCreatePage()
+    return AsyncUI.run(function()
     if not GBIns:inGuild() then
-        GuildCreateBox:New(handler(self, self.onCreateSuccess))
+        AsyncUI.new(GuildCreateBox, handler(self, self.onCreateSuccess))
     end
+
+    end)
 end
 
 function GuildControllerLayer:onCreateSuccess()
@@ -438,8 +467,13 @@ function GuildControllerLayer:onDestroy()
 end
 
 function GuildControllerLayer:onRuleClick()
-    local RuleBox = RuleBoxLayer:New(getRootPos(), 18)
+    return AsyncUI.run(function()
+    local RuleBox = AsyncUI.new(RuleBoxLayer, getRootPos(), 18)
     RuleBox.gameObject.layer = 5
+
+    end)
 end
 
+
+AsyncUI.install(GuildControllerLayer, "ControllerLayer.GuildControllerLayer", 5, true)
 return GuildControllerLayer

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local BossBuyBox = {
 }
 
@@ -6,21 +7,36 @@ BossBuyBox.__index = BossBuyBox;
 local ItemDic = require "Config.ItemDic"
 local LuaResManager = require("Utils.LuaResManager")
 
-function BossBuyBox:New(parentTransform,onconfirmClick)
-    local self = {}; 
-    setmetatable(self, BossBuyBox); 
+function BossBuyBox:New(parentTransform, onconfirmClick, onloadcomplete)
+    local self = {}
+    setmetatable(self, BossBuyBox)
+    self.parentTransform = parentTransform
+    self.onconfirmClick = onconfirmClick
+    self._uiClass = BossBuyBox
+    return AsyncUI.begin(self, "ControllerLayer.BossBattle.BossBuyBox", AsyncUI.pack(parentTransform, onconfirmClick), onloadcomplete)
+end
+
+function BossBuyBox:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/BossBattle/BossBuyBox"
+    }, oncomplete)
+end
+
+function BossBuyBox:afterpreload(parentTransform, onconfirmClick)
+
+
 
     LuaResManager:loadRes(
         "BossBattle",
         "BossBuyBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
             _go.transform:SetParent(parentTransform)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
-        end
+        end, true, false)
     )
 
 
@@ -39,41 +55,41 @@ function BossBuyBox:New(parentTransform,onconfirmClick)
 
     local btnAdd=self.transform:Find("sell/add"):GetComponent("JButton")
     btnAdd:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnAddBtnClick()
-        end
+        end, true, false)
     )
 
     local btMax=self.transform:Find("sell/maxBtn"):GetComponent("JButton")
     btMax:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnMaxBtnClick()
-        end
+        end, true, false)
     )
 
     local btnDel=self.transform:Find("sell/del"):GetComponent("JButton")
     btnDel:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnDelBtnClick()
-        end
+        end, true, false)
     )
 
 
-    local backBtn = self.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    local backBtn = self.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:Show(false)
-    end);
+    end, true, false));
 
     
     self.back = self.transform:Find("bot/cancelBtn"):GetComponent("JButton")
     self.back:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:Show(false);
-        end
+        end, true, false)
     )
 
     self.confirm = self.transform:Find("bot/confirmBtn"):GetComponent("JButton")
     self.confirm:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             if self.price*self.buyNum>self.haveNum then
                 PopBox:ShowPopID(20218);
             else
@@ -81,7 +97,7 @@ function BossBuyBox:New(parentTransform,onconfirmClick)
                 onconfirmClick(self.buyNum);
             end
 
-        end
+        end, true, false)
     )
 
     local ld = self.gameObject:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
@@ -89,7 +105,8 @@ function BossBuyBox:New(parentTransform,onconfirmClick)
 
     self.gameObject:SetActive(false);
 
-    return self;
+    return self
+
 end
 
 
@@ -153,9 +170,9 @@ function BossBuyBox:Show(b,pms)
 
 
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:Show(false)
-        end);
+        end, true, false));
     else
         --删除一个返回键
         DD:DelOneBackBtn()
@@ -165,4 +182,6 @@ end
 
 
 
+
+AsyncUI.install(BossBuyBox, "ControllerLayer.BossBattle.BossBuyBox", 3, true)
 return BossBuyBox

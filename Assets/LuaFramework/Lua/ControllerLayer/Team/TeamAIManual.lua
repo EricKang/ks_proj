@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local TeamAIManual = {}
 
 TeamAIManual.__index = TeamAIManual
@@ -7,9 +8,28 @@ local TeamAIRoleItem = import(".AIManual.TeamAIRoleItem")
 local SkillSortLayer = import(".AIManual.SkillSortLayer")
 local UnitConfig = import("Config.UnitConfig")
 
-function TeamAIManual:New(root, onfinished, onAllFinished, teamIndex, aiData, testTeam)
+function TeamAIManual:New(root, onfinished, onAllFinished, teamIndex, aiData, testTeam, onloadcomplete)
     local self = {}
     setmetatable(self, TeamAIManual)
+    self.root = root
+    self.onfinished = onfinished
+    self.onAllFinished = onAllFinished
+    self.teamIndex = teamIndex
+    self.aiData = aiData
+    self.testTeam = testTeam
+    self._uiClass = TeamAIManual
+    return AsyncUI.begin(self, "ControllerLayer.Team.TeamAIManual", AsyncUI.pack(root, onfinished, onAllFinished, teamIndex, aiData, testTeam), onloadcomplete)
+end
+
+function TeamAIManual:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Team/TeamAIManual"
+    }, oncomplete)
+end
+
+function TeamAIManual:afterpreload(root, onfinished, onAllFinished, teamIndex, aiData, testTeam)
+
+
 
     self.onFinish = onfinished
     self.onAllFinish = onAllFinished
@@ -20,7 +40,7 @@ function TeamAIManual:New(root, onfinished, onAllFinished, teamIndex, aiData, te
     LuaResManager:loadRes(
         "Team",
         "TeamAIManual",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -28,7 +48,7 @@ function TeamAIManual:New(root, onfinished, onAllFinished, teamIndex, aiData, te
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3.one
-        end
+        end, true, false)
     )
 
     self.roleItems = {}
@@ -41,37 +61,37 @@ function TeamAIManual:New(root, onfinished, onAllFinished, teamIndex, aiData, te
     self.sortLayer =
         SkillSortLayer:New(
         self.transform:Find("PopCVS/SkillSortLayer"),
-        function(data)
+        AsyncUI.action(function(data)
             self.settingRole:changeData(data)
-        end
+        end, true, false)
     )
 
     self.transform:Find("Hometitle/backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:saveData(
-                function(data)
+                AsyncUI.action(function(data)
                     self.sortLayer:destoryMe()
                     destroy(self.gameObject)
                     if self.onFinish ~= nil then
                         self.onFinish(data)
                     end
-                end
+                end, true, false)
             )
-        end
+        end, true, false)
     )
 
     self.transform:Find("Hometitle/backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:saveData(
-                function(data)
+                AsyncUI.action(function(data)
                     self.sortLayer:destoryMe()
                     destroy(self.gameObject)
                     if self.onAllFinish ~= nil then
                         self.onAllFinish(data)
                     end
-                end
+                end, true, false)
             )
-        end
+        end, true, false)
     )
 
     self.transform:Find("Hometitle/RuleBtn"):GetComponent("JButton"):SetOnClickLuaCallback(handler(self, self.onRuleClick))
@@ -83,6 +103,7 @@ function TeamAIManual:New(root, onfinished, onAllFinished, teamIndex, aiData, te
     end
 
     return self
+
 end
 
 function TeamAIManual:onRuleClick( )
@@ -112,9 +133,9 @@ function TeamAIManual:handlerData(data)
 
     table.sort(
         handleredData,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             return a.order < b.order
-        end
+        end, true, false)
     )
 
     local order = 1
@@ -191,11 +212,11 @@ function TeamAIManual:saveData(onend)
         GBIns:saveTeamAI(
             self.teamIndex,
             data,
-            function()
+            AsyncUI.action(function()
                 if onend then
                     onend()
                 end
-            end,
+            end, true, false),
             NOP
         )
     end
@@ -265,4 +286,6 @@ function TeamAIManual:onRoleDragEnd(ri)
     end
 end
 
+
+AsyncUI.install(TeamAIManual, "ControllerLayer.Team.TeamAIManual", 7, true)
 return TeamAIManual

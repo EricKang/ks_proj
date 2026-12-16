@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local PopTalkBoxLayer = {
     isInited = false,
     showClose = true
@@ -35,20 +36,35 @@ function PopTalkBoxLayer.instance()
     return PopTalkBoxLayer.__instance
 end
 
-function PopTalkBoxLayer:New(parentTransform, onfinished)
+function PopTalkBoxLayer:New(parentTransform, onfinished, onloadcomplete)
+    local self = {}
+    setmetatable(self, PopTalkBoxLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self._uiClass = PopTalkBoxLayer
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.PopTalkBoxLayer", AsyncUI.pack(parentTransform, onfinished), onloadcomplete)
+end
+
+function PopTalkBoxLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/PopTalkBox"
+    }, oncomplete)
+end
+
+function PopTalkBoxLayer:afterpreload(parentTransform, onfinished)
     if self.isInited then
         return
     end
     self.isInited = true
 
-    local self = {}
-    setmetatable(self, PopTalkBoxLayer)
+
+
     self.onfinished = onfinished
 
     LuaResManager:loadRes(
         "TwoStage",
         "PopTalkBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -56,7 +72,7 @@ function PopTalkBoxLayer:New(parentTransform, onfinished)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     local transform = self.transform
@@ -165,9 +181,9 @@ function PopTalkBoxLayer:New(parentTransform, onfinished)
             EventBuffItem:New(
             go,
             i,
-            function(idx)
+            AsyncUI.action(function(idx)
                 self:OnBuffClick(idx)
-            end
+            end, true, false)
         )
         table.insert(self.selectedbuffitems, bf)
     end
@@ -183,9 +199,9 @@ function PopTalkBoxLayer:New(parentTransform, onfinished)
             EventBuffItem:New(
             go,
             i,
-            function(idx)
+            AsyncUI.action(function(idx)
                 self:OnBuffClick(idx)
-            end
+            end, true, false)
         )
         table.insert(self.buffitems, bf)
     end
@@ -273,15 +289,15 @@ function PopTalkBoxLayer:New(parentTransform, onfinished)
 
     self.JB1 = transform:Find("content/Sell/add"):GetComponent("JButton")
     self.JB1:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnAddClick()
-        end
+        end, true, false)
     )
     self.JB2 = transform:Find("content/Sell/del"):GetComponent("JButton")
     self.JB2:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnDelClick()
-        end
+        end, true, false)
     )
 
     self.go_bot = transform:Find("bot").gameObject
@@ -292,22 +308,22 @@ function PopTalkBoxLayer:New(parentTransform, onfinished)
     self.btn_confirm = self.tr_btn1:GetComponent("JButton")
     self.btn_cancel = self.tr_btn2:GetComponent("JButton")
     self.btn_confirm:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnConfirmClick()
-        end
+        end, true, false)
     )
     self.btn_cancel:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnCancelClick()
-        end
+        end, true, false)
     )
 
 
     self.cover = transform:Find("cover"):GetComponent("JButton")
     self.cover:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnCancelClick()
-        end
+        end, true, false)
     )
 
     self.goTextClose = transform:Find("title (1)").gameObject
@@ -323,6 +339,7 @@ function PopTalkBoxLayer:New(parentTransform, onfinished)
     self.Action = nil
 
     return self
+
 end
 
 function PopTalkBoxLayer:Show(b)
@@ -330,9 +347,9 @@ function PopTalkBoxLayer:Show(b)
     if b then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:OnCancelClick()
-            end
+            end, true, false)
         )
     else
         self.subtitle.text = ""
@@ -380,19 +397,19 @@ function PopTalkBoxLayer:ShowBuff(buff, action)
     self.go_GiftBox:SetActive(false)
 
     self.btn_confirm:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnConfirmClick()
-        end
+        end, true, false)
     )
     self.btn_cancel:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnCancelClick()
-        end
+        end, true, false)
     )
     self.cover:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnCancelClick()
-        end
+        end, true, false)
     )
     self:SetButnNum(2)
 
@@ -431,23 +448,23 @@ function PopTalkBoxLayer:ShowSelectedBuff(buffC)
     self.go_GiftBox:SetActive(false)
 
     self.btn_confirm:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             if self.ChooseBuffIndex ~= 0 then
                 self:OnConfirmClick()
             else
                 self:OnCancelClick()
             end
-        end
+        end, true, false)
     )
     self.btn_cancel:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnCancelClick()
-        end
+        end, true, false)
     )
     self.cover:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnCancelClick()
-        end
+        end, true, false)
     )
     self:SetButnNum(1)
 
@@ -499,19 +516,19 @@ function PopTalkBoxLayer:ShowFenjie(t, item1, item2, costnum, itemNum, action)
     self.go_GiftBox:SetActive(false)
 
     self.btn_confirm:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnConfirmClick()
-        end
+        end, true, false)
     )
     self.btn_cancel:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnCancelClick()
-        end
+        end, true, false)
     )
     self.cover:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnCancelClick()
-        end
+        end, true, false)
     )
     self:SetButnNum(2)
 
@@ -596,19 +613,19 @@ function PopTalkBoxLayer:ShowGiftBox(type, ID, action)
         end
 
         self.btn_confirm:SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:OnConfirmClick()
-            end
+            end, true, false)
         )
         self.btn_cancel:SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:OnCancelClick()
-            end
+            end, true, false)
         )
         self.cover:SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:OnCancelClick()
-            end
+            end, true, false)
         )
         self:SetButnNum(1)
         self.title.text = GetUITransTex(10515)
@@ -628,19 +645,19 @@ function PopTalkBoxLayer:ShowGiftBox(type, ID, action)
         }
         ]]
         self.btn_confirm:SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:OnConfirmClick()
-            end
+            end, true, false)
         )
         self.btn_cancel:SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:OnCancelClick()
-            end
+            end, true, false)
         )
         self.cover:SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:OnCancelClick()
-            end
+            end, true, false)
         )
         self:SetButnNum(1)
         self.title.text = GetUITransTex(10143)
@@ -684,19 +701,19 @@ function PopTalkBoxLayer:ShowGiftBox(type, ID, action)
         end
 
         self.btn_confirm:SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:OnConfirmClick()
-            end
+            end, true, false)
         )
         self.btn_cancel:SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:OnCancelClick()
-            end
+            end, true, false)
         )
         self.cover:SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:OnCancelClick()
-            end
+            end, true, false)
         )
         self:SetButnNum(2)
         self.title.text = GetUITransTex(10143)
@@ -710,12 +727,12 @@ function PopTalkBoxLayer:ShowItems(items,type,onclick)
     if type==1 then
         self:SetButnNum(0)
         self.btn_Get:SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 if onclick~= nil then
                     self:Hide()
                     onclick();
                 end
-            end
+            end, true, false)
         )
     else
         self:SetButnNum(1)
@@ -754,9 +771,9 @@ function PopTalkBoxLayer:ShowItems(items,type,onclick)
     self.title.text = GetUITransTex(10515)
 
     self.btn_confirm:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:Hide()
-        end
+        end, true, false)
     )
 end
 
@@ -860,12 +877,12 @@ function PopTalkBoxLayer:ShowContentTex(t, c, action, oncancel, coverAction)
     self.CancelAction = oncancel
 
     self.btn_confirm:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnConfirmClick()
-        end
+        end, true, false)
     )
     self.btn_cancel:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             if oncancel ~= nil then
                 self:Hide()
                 oncancel()
@@ -879,10 +896,10 @@ function PopTalkBoxLayer:ShowContentTex(t, c, action, oncancel, coverAction)
                 return
             end
             self:OnCancelClick()
-        end
+        end, true, false)
     )
     self.cover:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             if coverAction ~= nil and type(coverAction) == "function" then
                 self:Hide()
                 coverAction()
@@ -896,7 +913,7 @@ function PopTalkBoxLayer:ShowContentTex(t, c, action, oncancel, coverAction)
                 return
             end
             self:OnCancelClick()
-        end
+        end, true, false)
     )
 
     self:Show(true)
@@ -926,19 +943,19 @@ function PopTalkBoxLayer:ShowContentNoCancelTex(t, c, action)
     self.Action = action
 
     self.btn_confirm:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnConfirmClick()
-        end
+        end, true, false)
     )
     self.btn_cancel:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnCancelClick()
-        end
+        end, true, false)
     )
     self.cover:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnConfirmClick()
-        end
+        end, true, false)
     )
 
     self:Show(true)
@@ -1085,27 +1102,27 @@ function PopTalkBoxLayer:ShowContentTitleTex(t, type, action, isHero)
     self.attr_R[5].gameObject:SetActive(isHero)
 
     self.btn_confirm:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnConfirmClick()
-        end
+        end, true, false)
     )
     self.btn_cancel:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnCancelClick()
-        end
+        end, true, false)
     )
 
     if self.showClose then
         self.cover:SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:OnConfirmClick()
-            end
+            end, true, false)
         )
         self.goTextClose:SetActive(true)
     else
         self.cover:SetOnClickLuaCallback(
-            function()
-            end
+            AsyncUI.action(function()
+            end, true, false)
         )
         self.goTextClose:SetActive(false)
     end
@@ -1257,14 +1274,14 @@ function PopTalkBoxLayer:RefeshFenjieNum()
     end
     self.continue =
         coroutine.start(
-        function()
+        AsyncUI.action(function()
             while self.open == false do
-                coroutine.wait(0.1)
+                if not AsyncUI.wait(0.1) then return end
                 self.num1.text = math.floor(self.slider.value)
                 self.num2.text = math.floor(self.slider.value) * self.cost
                 self.fenjienum = math.floor(self.slider.value)
             end
-        end,
+        end, true, false),
         self.transform
     )
 end
@@ -1276,4 +1293,6 @@ function PopTalkBoxLayer:StopRefeshFenjieNum()
         self.continue = nil
     end
 end
+
+AsyncUI.install(PopTalkBoxLayer, "ControllerLayer.TwoStageBox.PopTalkBoxLayer", 3, true)
 return PopTalkBoxLayer

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local MoonCardShop = {}
 
 MoonCardShop.__index = MoonCardShop
@@ -9,9 +10,23 @@ local PrivilegeConfig = require "Config.PrivilegeConfig"
 local EventDispatcher = require("Common.EventDispatcher")
 
 
-function MoonCardShop:New(transform)
+function MoonCardShop:New(transform, onloadcomplete)
     local self = {}
     setmetatable(self, MoonCardShop)
+    self.transform = transform
+    self._uiClass = MoonCardShop
+    return AsyncUI.begin(self, "ControllerLayer.NewShop.MoonCardShop", AsyncUI.pack(transform), onloadcomplete)
+end
+
+function MoonCardShop:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cash/MoonCardItem"
+    }, oncomplete)
+end
+
+function MoonCardShop:afterpreload(transform)
+
+
 
     self.gameObject = transform.gameObject
     self.transform = transform
@@ -27,9 +42,9 @@ function MoonCardShop:New(transform)
         LuaResManager:loadRes(
             "Cash",
             "MoonCardItem",
-            function(_prefab)
+            AsyncUI.action(function(_prefab)
                 self.MoonCard_Item = newObject(_prefab)
-            end
+            end, true, false)
         )
     end
     self.gameObject:SetActive(true)
@@ -56,9 +71,9 @@ function MoonCardShop:New(transform)
     end
     local CloseExCard =
         Util.FindChild(self.MonnCardInfoBox.transform, "Close"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:CloseExInfo()
-        end
+        end, true, false)
     )
 
     self.refresh_handler = EventDispatcher.instance():addEvent("onPayRefeshUI", handler(self, self.refreshShop))
@@ -70,6 +85,7 @@ function MoonCardShop:New(transform)
 
 
     return self
+
 end
 
 
@@ -97,9 +113,9 @@ end
 --刷新月卡
 function MoonCardShop:RefeshMoonCard()
     self:GetMoonCardList();
-    self.SCView_MoonCard:NewScroll(self.MoonCard_Item,#self.ShowList_MoonCard , function (Tr_item , _ItemId)
+    self.SCView_MoonCard:NewScroll(self.MoonCard_Item,#self.ShowList_MoonCard , AsyncUI.action(function (Tr_item , _ItemId)
         self:OnRefeshMoonCard(Tr_item, _ItemId + 1)
-    end);
+    end, true, false));
 end
 
 --刷新月卡(不删除原有月卡,切Tag的时候用)
@@ -111,18 +127,18 @@ end
 --刷新单个月卡
 function MoonCardShop:OnRefeshMoonCard(_transform, ID)
     if self.ShowList_MoonCard[ID].stock_id == 6001 or self.ShowList_MoonCard[ID].stock_id == 6041 then
-        local mi = MoonCardItem:SetItem(_transform, self.ShowList_MoonCard[ID],function (_mi)
+        local mi = MoonCardItem:SetItem(_transform, self.ShowList_MoonCard[ID],AsyncUI.action(function (_mi)
             self:OnExMoonCardItemClick(_mi);
-        end,function (_mi)
+        end, true, false),AsyncUI.action(function (_mi)
             self:OnMoonCardBuy(_mi)
-        end);
+        end, true, false));
         table.insert(self.MoonCardItems, mi);
     else
-        local mi = MoonCardItem:SetExItem(_transform, self.ShowList_MoonCard[ID],function (_mi)
+        local mi = MoonCardItem:SetExItem(_transform, self.ShowList_MoonCard[ID],AsyncUI.action(function (_mi)
             self:OnExMoonCardItemClick(_mi);
-        end,function (_mi)
+        end, true, false),AsyncUI.action(function (_mi)
             self:OnExMoonCardBuy(_mi)
-        end);
+        end, true, false));
         table.insert(self.MoonCardItems, mi);
     end
 end
@@ -228,9 +244,9 @@ function MoonCardShop:OnExMoonCardBuy(_mi)
             PopBox:ShowPopID(20164)
         end
     else
-        GBIns:buyRMBItem(_mi.ItemID,function (  )
+        GBIns:buyRMBItem(_mi.ItemID,AsyncUI.action(function (  )
             self:BuyFail()  
-        end)
+        end, true, false))
     end
 end
 
@@ -242,16 +258,16 @@ function MoonCardShop:OnMoonCardBuy(_mi)
             --PopBox:ShowPopID(20121)--已领取
             PopBox:ShowPopTex(GetUITransTex(10653))
         elseif _mi.GetText.text == GetUITransTex(10137) then
-            GBIns:GetMoonCard(function (  )
+            GBIns:GetMoonCard(AsyncUI.action(function (  )
                 self:ContiRefeshMoonCard()
-            end,function ( )
+            end, true, false),AsyncUI.action(function ( )
                 
-            end)
+            end, true, false))
         end
     else
-        GBIns:buyRMBItem(_mi.ItemID,function (  )
+        GBIns:buyRMBItem(_mi.ItemID,AsyncUI.action(function (  )
             self:BuyFail()  
-        end)
+        end, true, false))
     end
 end
 
@@ -260,4 +276,6 @@ function MoonCardShop:BuyFail()
     PopBox:ShowPopID(20120)
 end
 
+
+AsyncUI.install(MoonCardShop, "ControllerLayer.NewShop.MoonCardShop", 2, true)
 return MoonCardShop

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local FriendPvpPopBoxLayer = {
     isInited = false
 }
@@ -14,21 +15,36 @@ function FriendPvpPopBoxLayer.instance()
         FriendPvpPopBox = FriendPvpPopBoxLayer.__instance;
     end
 
-    return FriendPvpPopBoxLayer.__instance;
+    return FriendPvpPopBoxLayer.__instance
 end
 
 
-function FriendPvpPopBoxLayer:New(parentTransform, onfinished) 
+function FriendPvpPopBoxLayer:New(parentTransform, onfinished, onloadcomplete)
+    local self = {}
+    setmetatable(self, FriendPvpPopBoxLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self._uiClass = FriendPvpPopBoxLayer
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.FriendPvpPopBoxLayer", AsyncUI.pack(parentTransform, onfinished), onloadcomplete)
+end
+
+function FriendPvpPopBoxLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/FriendPvpPopBox"
+    }, oncomplete)
+end
+
+function FriendPvpPopBoxLayer:afterpreload(parentTransform, onfinished)
     if self.isInited then
         return
     end
     self.isInited = true
 
-    local self = {}; 
-    setmetatable(self, FriendPvpPopBoxLayer); 
+
+
     self.onfinished = onfinished;
 
-    LuaResManager:loadRes("TwoStage",'FriendPvpPopBox'  ,function ( _prefab )
+    LuaResManager:loadRes("TwoStage",'FriendPvpPopBox'  ,AsyncUI.action(function ( _prefab )
     	local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform;
@@ -36,27 +52,27 @@ function FriendPvpPopBoxLayer:New(parentTransform, onfinished)
         _go.transform.localPosition = Vector3.zero
         _go.transform.localScale = Vector3.one
         _go.transform.localPosition = Vector3(0,0,0)
-    end);
+    end, true, false));
 
     self.slider=self.transform:Find("Time/cover"):GetComponent("Image");
     self.title=self.transform:Find("t"):GetComponent("Text");
 
     self.go_confirm=self.transform:Find("confirmBtn").gameObject;
-    self.go_confirm:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.go_confirm:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnConfirmClick()
-    end);
+    end, true, false));
 
 
     self.go_reject=self.transform:Find("rejectBtn").gameObject;
-    self.go_reject:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.go_reject:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnRejectClick()
-    end);
+    end, true, false));
 
 
     self.go_cancel=self.transform:Find("cancelBtn").gameObject;
-    self.go_cancel:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.go_cancel:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnCancelClick()
-    end);
+    end, true, false));
 
     self.go_line=self.transform:Find("lien").gameObject;
 
@@ -65,29 +81,30 @@ function FriendPvpPopBoxLayer:New(parentTransform, onfinished)
 
     EventDispatcher.instance():addEvent(
         "start_pvp",
-        function(msg)
+        AsyncUI.action(function(msg)
             -- body
             self:Show(false);
-        end
+        end, true, false)
     );
 
 
 
     self.gameObject:SetActive(false)
 
-    return self;  
+    return self
+
 end
 
 function FriendPvpPopBoxLayer:OnConfirmClick(  )
 
     GBIns:setFriendPvpInvite(self.pvpid,1,
-    function(data)
+    AsyncUI.action(function(data)
         self:Show(false);
-    end,
-    function()
+    end, true, false),
+    AsyncUI.action(function()
         logError("同意pvp失败")
         self:Show(false);
-    end
+    end, true, false)
     )
 
     
@@ -95,25 +112,25 @@ end
 
 function FriendPvpPopBoxLayer:OnRejectClick(  )
     GBIns:setFriendPvpInvite(self.pvpid,2,
-    function(data)
+    AsyncUI.action(function(data)
         self:Show(false);
-    end,
-    function()
+    end, true, false),
+    AsyncUI.action(function()
         logError("拒绝pvp失败")
         self:Show(false);
-    end
+    end, true, false)
     )
 end
 
 function FriendPvpPopBoxLayer:OnCancelClick(  )
     GBIns:cancelInviteFriendPvp(self.pvpid,
-    function(data)
+    AsyncUI.action(function(data)
         self:Show(false);
-    end,
-    function()
+    end, true, false),
+    AsyncUI.action(function()
         logError("取消pvp失败")
         self:Show(false);
-    end
+    end, true, false)
     )
 end
 
@@ -147,9 +164,9 @@ function FriendPvpPopBoxLayer:Show(b,type,data)
             self.slider.fillAmount=1;
             self.tw_hand = self.slider:DOFillAmount(0, 15):OnComplete(
                 funcToTweenAction(
-                    function()
+                    AsyncUI.action(function()
                         --self:OnCancelClick(  );
-                    end
+                    end, true, false)
                 ));
 
             
@@ -174,9 +191,9 @@ function FriendPvpPopBoxLayer:Show(b,type,data)
                 self.slider.fillAmount=1;
                 self.tw_hand = self.slider:DOFillAmount(0, 15):OnComplete(
                     funcToTweenAction(
-                        function()
+                        AsyncUI.action(function()
                             self:OnRejectClick(  );
-                        end
+                        end, true, false)
                     ));
             end
 
@@ -185,9 +202,9 @@ function FriendPvpPopBoxLayer:Show(b,type,data)
         end
 
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:OnCancelClick();
-        end);
+        end, true, false));
         
     else
         if self.tw_hand~=nil then
@@ -202,4 +219,6 @@ function FriendPvpPopBoxLayer:Show(b,type,data)
 end
 
 
+
+AsyncUI.install(FriendPvpPopBoxLayer, "ControllerLayer.TwoStageBox.FriendPvpPopBoxLayer", 3, true)
 return FriendPvpPopBoxLayer

@@ -1,18 +1,33 @@
+local AsyncUI = require("Utils.AsyncUI")
 local ActiveCodeBox = {}
 
 ActiveCodeBox.__index = ActiveCodeBox
 
 local LuaResManager = require("Utils.LuaResManager")
 
-function ActiveCodeBox:New(onend)
+function ActiveCodeBox:New(onend, onloadcomplete)
     local self = {}
     setmetatable(self, ActiveCodeBox)
+    self.onend = onend
+    self._uiClass = ActiveCodeBox
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.ActiveCodeBox", AsyncUI.pack(onend), onloadcomplete)
+end
+
+function ActiveCodeBox:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/ActiveCodeBox"
+    }, oncomplete)
+end
+
+function ActiveCodeBox:afterpreload(onend)
+
+
 
     self.onend = onend
     LuaResManager:loadRes(
         "TwoStage",
         "ActiveCodeBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -20,7 +35,7 @@ function ActiveCodeBox:New(onend)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     self.input = self.transform:Find("input"):GetComponent("InputField")
@@ -42,6 +57,7 @@ function ActiveCodeBox:New(onend)
 
     -- self.input =
     return self
+
 end
 
 function ActiveCodeBox:onConfirm()
@@ -49,18 +65,18 @@ function ActiveCodeBox:onConfirm()
         return
     end
 
-    GBIns:verifyActiveCode(string.trim(self.input.text), function()
+    GBIns:verifyActiveCode(string.trim(self.input.text), AsyncUI.action(function()
         self.go_ready:SetActive(true)
         self.go_fail:SetActive(false)
         self.tr_tex.gameObject:SetActive(false)
-    end,function()
+    end, true, false),AsyncUI.action(function()
         self.go_fail:SetActive(true)
         self.go_ready:SetActive(false)
         self.tr_tex.gameObject:SetActive(false)
         local failMsg = GBIns:GetFailMsg()
         self.fail_t1.text = failMsg
         
-    end)
+    end, true, false))
     --NOP
 end
 function ActiveCodeBox:onPlay()
@@ -77,4 +93,6 @@ function ActiveCodeBox:onFailBack()
     self.tr_tex.gameObject:SetActive(true)
     self.go_fail:SetActive(false)
 end
+
+AsyncUI.install(ActiveCodeBox, "ControllerLayer.TwoStageBox.ActiveCodeBox", 2, true)
 return ActiveCodeBox

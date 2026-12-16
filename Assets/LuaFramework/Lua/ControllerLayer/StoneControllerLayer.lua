@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local StoneControllerLayer = {}
 
 StoneControllerLayer.__index = StoneControllerLayer
@@ -24,13 +25,33 @@ local RuleBoxLayer = import(".TwoStageBox.RuleBoxLayer")
 local SortScreenBoxLayer = import(".TwoStageBox.SortScreenBoxLayer")
 
 StoneControllerLayer._instance = nil
-function StoneControllerLayer:New(parentTransform, onfinished, onAllfinish, afterLoad)
+function StoneControllerLayer:New(parentTransform, onfinished, onAllfinish, afterLoad, onloadcomplete)
     local self = {}
+    setmetatable(self, StoneControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.afterLoad = afterLoad
+    self._uiClass = StoneControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.StoneControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish, afterLoad), onloadcomplete)
+end
+
+function StoneControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Stone/StoneController",
+        "UI/Stone/StoneItemBag",
+        "UI/Stone/StoneItemRight"
+    }, oncomplete)
+end
+
+function StoneControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish, afterLoad)
+
     if StoneControllerLayer._instance ~= nil then
         return StoneControllerLayer._instance
     end
 
-    setmetatable(self, StoneControllerLayer)
+
     self.parent = parentTransform
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
@@ -47,13 +68,15 @@ function StoneControllerLayer:New(parentTransform, onfinished, onAllfinish, afte
     self:init()
 
     return self
+
 end
 
 function StoneControllerLayer:init()
+    return AsyncUI.run(function()
     LuaResManager:loadRes(
         "Stone",
         "StoneController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             if _prefab then
                 local _go = newObject(_prefab)
                 self.gameObject = _go
@@ -71,7 +94,7 @@ function StoneControllerLayer:init()
                 end
                 StoneControllerLayer._instance = self
             end
-        end
+        end, true, false)
     )
 
     --大Tag页面
@@ -85,25 +108,25 @@ function StoneControllerLayer:init()
         CurControllerLayer:New(
         GameObject.Instantiate(DD.Cur),
         self.transform:Find("title"),
-        function()
+        AsyncUI.action(function()
             self.Cur:RefeshTitle()
             self.gameObject:SetActive(true)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
+        end, true, false),
         Items,
         5,
-        function()
+        AsyncUI.action(function()
             self.gameObject:SetActive(false)
-        end
+        end, true, false)
     )
 
     self.RuleBtn = Util.FindChild(self.transform, "RuleBtn"):GetComponent("JButton")
     self.RuleBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRuleBtnClick()
-        end
+        end, true, false)
     )
 
     --Tag页
@@ -111,19 +134,19 @@ function StoneControllerLayer:init()
     local BagTag = MenuTagItem:SetItem(Util.FindChild(self.transform, "BagTagBtn").gameObject)
     local GetTag = MenuTagItem:SetItem(Util.FindChild(self.transform, "GetTagBtn").gameObject)
     JobTag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(1)
-        end
+        end, true, false)
     )
     GetTag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(2)
-        end
+        end, true, false)
     )
     BagTag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(3)
-        end
+        end, true, false)
     )
     self.MenuTags = {}
     table.insert(self.MenuTags, JobTag)
@@ -136,46 +159,46 @@ function StoneControllerLayer:init()
     for i = 1, self.tr_JobStoneTag.childCount do
         local JobTag = MenuTagItem:SetItem(Util.FindChild(self.tr_JobStoneTag, "JobStoneTag" .. i).gameObject)
         JobTag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:onJobStoneTagClick(i)
-            end
+            end, true, false)
         )
         table.insert(self.JobStoneTags, JobTag)
     end
 
     local LeftBtn =
         Util.FindChild(self.transform, "ModuleBtn_Left"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onLeftOrRigthBtnClick(0)
-        end
+        end, true, false)
     )
     local RightBtn =
         Util.FindChild(self.transform, "ModuleBtn_Right"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onLeftOrRigthBtnClick(1)
-        end
+        end, true, false)
     )
 
     --返回
     local backBtn =
         Util.FindChild(self.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     --分解铭文
     self.ShowfenjieBtn = Util.FindChild(self.transform, "fenjieBtn").gameObject
     self.ShowfenjieBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnFenjieCkick()
-        end
+        end, true, false)
     )
     self.tex_fenjie = Util.FindChild(self.transform, "fTitle"):GetComponent("Text")
     self.go_fenjie = Util.FindChild(self.transform, "fenjie").gameObject
@@ -184,23 +207,23 @@ function StoneControllerLayer:init()
     self.fenjieNum = Util.FindChild(self.go_fenjie.transform, "num"):GetComponent("Text")
     local FJallBtn = Util.FindChild(self.transform, "FJallBtn").gameObject
     FJallBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:SetAllFenjie()
-        end
+        end, true, false)
     )
     local CofFenJieBtn = Util.FindChild(self.transform, "getBtn").gameObject
     CofFenJieBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:CofFenJieBtnClick()
-        end
+        end, true, false)
     )
 
     --开始游戏
     local goGameBtn =
         Util.FindChild(self.transform, "goGameBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnGoGameBtnClick()
-        end
+        end, true, false)
     )
 
     --铭文预制
@@ -211,18 +234,18 @@ function StoneControllerLayer:init()
     LuaResManager:loadRes(
         "Stone",
         "StoneItemBag",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.Stone_Item_Bag = newObject(_prefab)
             self.Stone_Item_Bag.transform:SetParent(self.transform)
-        end
+        end, true, false)
     )
     LuaResManager:loadRes(
         "Stone",
         "StoneItemRight",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.Stone_Item_Right = newObject(_prefab)
             self.Stone_Item_Right.transform:SetParent(self.transform)
-        end
+        end, true, false)
     )
     self.Stone_Item_Bag.transform:SetParent(self.transform)
     self.Stone_Item_Right.transform:SetParent(self.transform)
@@ -240,28 +263,28 @@ function StoneControllerLayer:init()
     self.go_RightBag = Util.FindChild(self.transform, "RightBag").gameObject
     self.ChangeStoneBtn =
         Util.FindChild(self.transform, "ChangeStoneBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onChangeStoneBtnClick()
-        end
+        end, true, false)
     )
     self.RemoveStoneBtn =
         Util.FindChild(self.transform, "RemoveStoneBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRemoveStoneBtnClick()
-        end
+        end, true, false)
     )
     self.RightLvipBtn =
         Util.FindChild(self.go_StoneInfo.transform, "RightLvipBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnModuleStoneLvUp()
-        end
+        end, true, false)
     )
 
     self.AllRemoveBtn =
         Util.FindChild(self.transform, "AllRemoveBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onAllRemoveStoneBtnClick()
-        end
+        end, true, false)
     )
 
     self.Job = Util.FindChild(self.go_Overview.transform, "Job"):GetComponent("Text")
@@ -285,9 +308,9 @@ function StoneControllerLayer:init()
     for i = 1, self.tr_StoneLvTag.childCount do
         local JobTag = MenuTagItem:SetItem(Util.FindChild(self.tr_StoneLvTag, i).gameObject)
         JobTag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:onStoneLvTagClick(i)
-            end
+            end, true, false)
         )
         table.insert(self.StoneLvTags, JobTag)
     end
@@ -311,56 +334,58 @@ function StoneControllerLayer:init()
 
     self.cancelBtn =
         Util.FindChild(self.ItemUpCon.transform, "cancelBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnStoneCancelBtnClick()
-        end
+        end, true, false)
     )
     self.cancelBtn =
         Util.FindChild(self.ItemUpCon.transform, "white"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnStoneCancelBtnClick()
-        end
+        end, true, false)
     )
 
     self.SmallFenjieBtn = Util.FindChild(self.ItemUpCon.transform, "SmallFenjieBtn")
     self.SmallFenjieBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnSmallFenjieBtnClick()
-        end
+        end, true, false)
     )
     self.SmallLockBtn = Util.FindChild(self.ItemUpCon.transform, "SmallLockBtn")
     self.SmallLockBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnSmallLockBtnClick()
-        end
+        end, true, false)
     )
     self.SmallLockBtn_Tex = Util.FindChild(self.SmallLockBtn.transform, "title"):GetComponent("Text")
     self.LvupBtn =
         Util.FindChild(self.ItemUpCon.transform, "LvupBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnLvupBtnClick()
-        end
+        end, true, false)
     )
 
     self.ItemGetBtn =
         Util.FindChild(self.ItemUpCon.transform, "ItemGetBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnStoneGetBtnClick()
-        end
+        end, true, false)
     )
 
     --筛选
     self.ShowScreenBtn = Util.FindChild(self.transform, "SortBtn").gameObject
     self.ShowScreenBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:ShowScreen()
-        end
+        end, true, false)
     )
     self.ShowScreenBtn:SetActive(false)
 
     self:Show(true)
 
     return self
+
+    end)
 end
 
 function StoneControllerLayer:Show(bool)
@@ -414,7 +439,10 @@ end
 
 --显示系统规则
 function StoneControllerLayer:onRuleBtnClick()
-    local RuleBox = RuleBoxLayer:New(self.transform, 9)
+    return AsyncUI.run(function()
+    local RuleBox = AsyncUI.new(RuleBoxLayer, self.transform, 9)
+
+    end)
 end
 
 function StoneControllerLayer:onBackBtnClick()
@@ -433,23 +461,21 @@ end
 
 --开始消消乐
 function StoneControllerLayer:OnGoGameBtnClick()
+    return AsyncUI.run(function()
     local sl =
-        StoneControllerLayer_Play:New(
-        self.transform.parent,
-        function()
+        AsyncUI.new(StoneControllerLayer_Play, self.transform.parent, AsyncUI.action(function()
             self.gameObject:SetActive(true)
             if self.MenuTags[3].go_select.activeSelf then
                 self:ContiRefeshStone_Bag()
             end
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self.gameObject:SetActive(false)
-        end
-    )
+        end, true, false))
     return
+
+    end)
 end
 
 --刷新背包铭文
@@ -460,9 +486,9 @@ function StoneControllerLayer:RefeshStone_Bag()
     self.SCViewStone:NewScroll(
         self.Stone_Item_Bag,
         #self.ShowListStone,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshStone_Bag(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 end
 
@@ -493,9 +519,9 @@ function StoneControllerLayer:OnRefeshStone_Bag(_transform, ID)
         StoneItem:SetItem(
         _transform,
         self.ShowListStone[ID].Mingwen,
-        function(_hi)
+        AsyncUI.action(function(_hi)
             self:OnBagStoneClick(_hi)
-        end
+        end, true, false)
     )
     hi:MakeSelected(false)
     hi:AddSlotCount()
@@ -584,9 +610,9 @@ function StoneControllerLayer:ScreenStone(index)
 
         table.sort(
             newList,
-            function(a, b)
+            AsyncUI.action(function(a, b)
                 return a.mid < b.mid
-            end
+            end, true, false)
         )
 
         self.ShowListStone = newList
@@ -601,7 +627,7 @@ function StoneControllerLayer:SortStone(newList, Sort1, Sort2)
     if Sort1 == 1 or Sort1 == nil then
         table.sort(
             tempList,
-            function(a, b)
+            AsyncUI.action(function(a, b)
                 local PJO = Parameter:getItemCfgWithId(a.Mingwen.mid)
                 local PJO2 = Parameter:getItemCfgWithId(b.Mingwen.mid)
                 if PJO.name == PJO2.name then
@@ -609,23 +635,23 @@ function StoneControllerLayer:SortStone(newList, Sort1, Sort2)
                 else
                     return PJO.name < PJO2.name
                 end
-            end
+            end, true, false)
         )
     elseif Sort1 == 2 then
         table.sort(
             tempList,
-            function(a, b)
+            AsyncUI.action(function(a, b)
                 if a.Mingwen.lv == b.Mingwen.lv then
                     return a.Mingwen.count > b.Mingwen.count
                 else
                     return a.Mingwen.lv < b.Mingwen.lv
                 end
-            end
+            end, true, false)
         )
     elseif Sort1 == 3 then
         table.sort(
             tempList,
-            function(a, b)
+            AsyncUI.action(function(a, b)
 
                 local PJO = Parameter:getItemCfgWithId(a.Mingwen.mid)
                 local PJO2 = Parameter:getItemCfgWithId(b.Mingwen.mid)
@@ -635,18 +661,18 @@ function StoneControllerLayer:SortStone(newList, Sort1, Sort2)
                 else
                     return PJO.type < PJO2.type
                 end
-            end
+            end, true, false)
         )
     elseif Sort1 == 4 then
         table.sort(
             tempList,
-            function(a, b)
+            AsyncUI.action(function(a, b)
                 if a.Mingwen.id == b.Mingwen.id then
                     return a.Mingwen.count > b.Mingwen.count
                 else
                     return a.Mingwen.id < b.Mingwen.id
                 end
-            end
+            end, true, false)
         )
     end
 
@@ -735,14 +761,14 @@ function StoneControllerLayer:ShowLvUpInfo(_si)
         local si1 =
             StoneGetItem:SetItem(
             self.UpInfoItem1,
-            function()
-            end
+            AsyncUI.action(function()
+            end, true, false)
         )
         local si2 =
             StoneGetItem:SetItem(
             self.UpInfoItem2,
-            function()
-            end
+            AsyncUI.action(function()
+            end, true, false)
         )
         si1:SetInfo(
             self.UpInfoItem1,
@@ -750,8 +776,8 @@ function StoneControllerLayer:ShowLvUpInfo(_si)
             _si.Lv,
             _si.Add,
             _si.Locked,
-            function()
-            end
+            AsyncUI.action(function()
+            end, true, false)
         )
         si2:SetInfo(
             self.UpInfoItem2,
@@ -759,8 +785,8 @@ function StoneControllerLayer:ShowLvUpInfo(_si)
             _si.Lv + 1,
             _si.Add,
             _si.Locked,
-            function()
-            end
+            AsyncUI.action(function()
+            end, true, false)
         )
         si1:SetNumAdd()
         si2:SetNumAdd()
@@ -770,10 +796,10 @@ function StoneControllerLayer:ShowLvUpInfo(_si)
             self.UpInfoCostItem,
             _si.PJOJ.Costs[2],
             _si.PJOJ.Costs[1],
-            function()
-            end,
-            function()
-            end
+            AsyncUI.action(function()
+            end, true, false),
+            AsyncUI.action(function()
+            end, true, false)
         )
         local ItemCount = 0
         ItemCount = GBIns:getItemCountById(_si.PJOJ.Costs[1])
@@ -783,10 +809,10 @@ function StoneControllerLayer:ShowLvUpInfo(_si)
             self.UpInfoNumItem,
             ItemCount,
             _si.PJOJ.Costs[1],
-            function()
-            end,
-            function()
-            end
+            AsyncUI.action(function()
+            end, true, false),
+            AsyncUI.action(function()
+            end, true, false)
         )
 
         for i, v in ipairs(self.AttrsOld) do
@@ -812,8 +838,8 @@ function StoneControllerLayer:ShowLvUpInfo(_si)
         local si1 =
             StoneGetItem:SetItem(
             self.UpInfoItem1,
-            function()
-            end
+            AsyncUI.action(function()
+            end, true, false)
         )
         si1:SetInfo(
             self.UpInfoItem1,
@@ -821,8 +847,8 @@ function StoneControllerLayer:ShowLvUpInfo(_si)
             _si.Lv,
             _si.Add,
             _si.Locked,
-            function()
-            end
+            AsyncUI.action(function()
+            end, true, false)
         )
         si1:SetNumAdd()
 
@@ -902,7 +928,7 @@ function StoneControllerLayer:OnSmallFenjieBtnClick()
     }
     table.insert(tab, stone)
 
-    local onsuccess = function()
+    local onsuccess = AsyncUI.action(function()
         self:ContiRefeshStone_Bag()
         self:ShowLvUpInfo(self.NowShowStone)
         local Count = GBIns:getStoneById(self.NowShowStone.ID).count
@@ -910,9 +936,9 @@ function StoneControllerLayer:OnSmallFenjieBtnClick()
             self.ItemUpCon:SetActive(false)
         end
         self:RefeshTitle()
-    end
-    local onfaild = function()
-    end
+    end, true, false)
+    local onfaild = AsyncUI.action(function()
+    end, true, false)
 
     GBIns:decomposeStone(tab, onsuccess, onfaild)
 end
@@ -936,14 +962,14 @@ function StoneControllerLayer:OnSmallLockBtnClick()
 
     GBIns:lockStone(
         self.NowShowStone.ID,
-        function()
+        AsyncUI.action(function()
             -- logError("锁定成功")
             self:ContiRefeshStone_Bag()
             self:ShowLvUpInfo(self.NowShowStone)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             -- logError("锁定失败")
-        end
+        end, true, false)
     )
 end
 
@@ -957,7 +983,7 @@ function StoneControllerLayer:OnLvupBtnClick()
 
         GBIns:upgradeStone(
             pms,
-            function()
+            AsyncUI.action(function()
                 -- logError("升级成功")
                 if self.LvUpType == 2 then
                     self:ContiRefeshStone_Bag()
@@ -983,10 +1009,10 @@ function StoneControllerLayer:OnLvupBtnClick()
                     self:ShowLvUpInfo(self.ChoseStoneModule)
                     self:RefeshTitle()
                 end
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 logError("升级失败")
-            end
+            end, true, false)
         )
     end
 end
@@ -998,16 +1024,16 @@ function StoneControllerLayer:OnStoneGetBtnClick()
         self.NowShowStone.Lv,
         self.NowShowStone.Add,
         tonumber(self.NowShowStone.Count + self.NowShowStone.SlotCount),
-        function()
+        AsyncUI.action(function()
             self.ItemUpCon:SetActive(false)
             self:MakeSelect(2)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:ContiRefeshStone_Bag()
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 end
 
@@ -1093,8 +1119,8 @@ function StoneControllerLayer:RefeshNowCheckStoneInfo()
             add = self.ChoseStoneModule.Add,
             locked = self.ChoseStoneModule.Locked
         },
-        function(_hi)
-        end
+        AsyncUI.action(function(_hi)
+        end, true, false)
     )
     si:SetAttrInfo()
     if si.Lv ~= 6 then
@@ -1157,9 +1183,9 @@ function StoneControllerLayer:RefeshStone_Right()
     self.SCViewStoneR:NewScroll(
         self.Stone_Item_Right,
         #self.ShowListStone,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshStone_Right(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 end
 
@@ -1178,9 +1204,9 @@ function StoneControllerLayer:OnRefeshStone_Right(_transform, ID)
         StoneItem:SetItem(
         _transform,
         self.ShowListStone[ID],
-        function(_si)
+        AsyncUI.action(function(_si)
             self:ChangeStone(_si)
-        end
+        end, true, false)
     )
     si:SetAttrInfo()
     table.insert(self.StoneItems, si)
@@ -1203,32 +1229,32 @@ function StoneControllerLayer:ChangeStone(_si)
         job = self.JobID,
         socket_id = self.ChoseStoneModule.ModuleID
     }
-    local onsuccess = function()
+    local onsuccess = AsyncUI.action(function()
         self:RefeshStoneModules(self.JobIndex)
         --刷新所有模板
         self.ChoseStoneModule:SetInfo(_si.ID, _si.MingwenID, _si.Lv, _si.Add)
         --刷新当前选择的
         self.ChoseStoneModule:MakeSelected(true)
         self:RefeshNowCheckStoneInfo()
-    end
-    local onfaild = function()
-    end
+    end, true, false)
+    local onfaild = AsyncUI.action(function()
+    end, true, false)
 
     GBIns:equipStone(pms, onsuccess, onfaild)
 end
 
 --点击移除铭文按钮
 function StoneControllerLayer:onRemoveStoneBtnClick()
-    local onsuccess = function()
+    local onsuccess = AsyncUI.action(function()
         self:RefeshStoneModules(self.JobIndex)
 
         self.ChoseStoneModule:SetInfo(0, 0, 0, 0)
         self.ChoseStoneModule:MakeSelected(false)
         self.ChoseStoneModule = nil
-    end
+    end, true, false)
 
-    local onfaild = function()
-    end
+    local onfaild = AsyncUI.action(function()
+    end, true, false)
 
     local pms = {
         job = self.JobID,
@@ -1263,7 +1289,7 @@ function StoneControllerLayer:RefeshStoneModules(index)
             SocketDic:getItemCfgWithId(i)[JobType],
             i,
             self.JobID,
-            function(_si)
+            AsyncUI.action(function(_si)
                 if _si.Lock.activeSelf then
                     if Util.FindChild(self.transform, "PopBox(Clone)") == nil then
                         PopBox:ShowPopID(20127)
@@ -1272,7 +1298,7 @@ function StoneControllerLayer:RefeshStoneModules(index)
                 else
                     self:OnEquipStoneClick(_si)
                 end
-            end
+            end, true, false)
         )
 
         if i == 1 then --职业专属铭文槽
@@ -1345,11 +1371,11 @@ function StoneControllerLayer:onAllRemoveStoneBtnClick()
 
     GBIns:unequipAllStone(
         JobType,
-        function()
+        AsyncUI.action(function()
             self:RefeshStoneModules(self.JobIndex)
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
 end
 
@@ -1435,15 +1461,15 @@ function StoneControllerLayer:CofFenJieBtnClick()
 
     GBIns:decomposeStone(
         tab,
-        function()
+        AsyncUI.action(function()
             --logError("成功")
             -- self:ShowLvUpInfo(self.NowShowStone)
             self:ResetFenjieSelect()
             self:ContiRefeshStone_Bag()
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             logError("失败")
-        end
+        end, true, false)
     )
 end
 
@@ -1456,9 +1482,9 @@ function StoneControllerLayer:ShowScreen()
     SortScreenBox:Show(
         true,
         2,
-        function()
+        AsyncUI.action(function()
             self:ContiRefeshStone_Bag()
-        end
+        end, true, false)
     )
 end
 
@@ -1466,4 +1492,6 @@ function StoneControllerLayer:onDestroy()
     StoneControllerLayer._instance = nil
 end
 
+
+AsyncUI.install(StoneControllerLayer, "ControllerLayer.StoneControllerLayer", 5, true)
 return StoneControllerLayer

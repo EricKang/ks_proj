@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local NicknameBox = {
     
 }
@@ -8,16 +9,33 @@ local LuaResManager = require("Utils.LuaResManager")
 local NicknameConfig= require("Config.NicknameConfig")
 local SDKManager = require("Utils.SDKManager")
 
-function NicknameBox:New(parentTransform, onfinished,type,TeamIndex)
-
+function NicknameBox:New(parentTransform, onfinished, type, TeamIndex, onloadcomplete)
     local self = {}
     setmetatable(self, NicknameBox)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.type = type
+    self.TeamIndex = TeamIndex
+    self._uiClass = NicknameBox
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.NicknameBox", AsyncUI.pack(parentTransform, onfinished, type, TeamIndex), onloadcomplete)
+end
+
+function NicknameBox:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/NicknameBox"
+    }, oncomplete)
+end
+
+function NicknameBox:afterpreload(parentTransform, onfinished, type, TeamIndex)
+
+
+
      
     DD.CanClickBackBtn=false;
     LuaResManager:loadRes(
         "TwoStage",
         "NicknameBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -25,7 +43,7 @@ function NicknameBox:New(parentTransform, onfinished,type,TeamIndex)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
     self.type=type;
     self.inputName= self.transform:Find("id"):GetComponent("InputField")
@@ -38,23 +56,23 @@ function NicknameBox:New(parentTransform, onfinished,type,TeamIndex)
 
     --点击随机
     self.rndNameBtn = self.transform:Find("random"):GetComponent("JButton");
-    self.rndNameBtn:SetOnClickLuaCallback(function ()
+    self.rndNameBtn:SetOnClickLuaCallback(AsyncUI.action(function ()
         self.inputName.text=NicknameConfig.instance():getRandomNickName();
-    end); 
+    end, true, false));
 
     self.onfinished=onfinished;
 
     --点击确认
     self.confirmbtn = self.transform:Find("ConfirmBtn"):GetComponent("JButton");
-    self.confirmbtn:SetOnClickLuaCallback(function ()
+    self.confirmbtn:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnClickNickName();
         
-    end); 
+    end, true, false));
 
     self.closebtn = self.transform:Find("click"):GetComponent("JButton");
-    self.closebtn:SetOnClickLuaCallback(function ()
+    self.closebtn:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:Finish("")
-    end);
+    end, true, false));
     self.closebtn.gameObject:SetActive(false); 
 
     --不需要随即名
@@ -83,6 +101,7 @@ function NicknameBox:New(parentTransform, onfinished,type,TeamIndex)
 
 
     return self
+
 end
 
 function NicknameBox:OnClickNickName()
@@ -94,12 +113,12 @@ function NicknameBox:OnClickNickName()
 
     --玩家名
     if self.type==1 then
-        GBIns:resetNickName(txt,function ( )
+        GBIns:resetNickName(txt,AsyncUI.action(function ( )
             --CHECK POINT 73
             SDKManager.instance():TrackEvent({event = "gameevent_73"})
             self:Finish(txt);
             
-        end,function (msg)
+        end, true, false),AsyncUI.action(function (msg)
             --[[if msg == nil then
                 msg = "Nictname Error"
             end
@@ -113,16 +132,16 @@ function NicknameBox:OnClickNickName()
             --     --CHECK POINT 74
             -- end
             SDKManager.instance():TrackEvent({event = "gameevent_74"})
-        end)
+        end, true, false))
     elseif self.type==2 then
     --队伍名
-        GBIns:saveTeamName(txt,self.TeamIndex,function ( )
+        GBIns:saveTeamName(txt,self.TeamIndex,AsyncUI.action(function ( )
             --CHECK POINT 73
             self:Finish(txt);
             
-        end,function (msg)
+        end, true, false),AsyncUI.action(function (msg)
 
-        end)
+        end, true, false))
 
     end
 end
@@ -135,4 +154,6 @@ function NicknameBox:Finish(txt)
     destroy( self.gameObject)
 end
 
+
+AsyncUI.install(NicknameBox, "ControllerLayer.TwoStageBox.NicknameBox", 5, true)
 return NicknameBox

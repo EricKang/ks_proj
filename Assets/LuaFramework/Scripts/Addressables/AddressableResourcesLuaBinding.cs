@@ -16,6 +16,14 @@ namespace LuaFramework
             state.RegFunction("GetPrefab", GetPrefab);
             state.RegFunction("Bind", Bind);
             state.RegFunction("Release", Release);
+            state.RegFunction("IsAlive", IsAlive);
+            state.RegFunction("FindPrefab", FindPrefab);
+            state.RegFunction("FindCached", FindCached);
+            state.RegFunction("TryPreloadCached", TryPreloadCached);
+            state.RegFunction("NextFrame", NextFrame);
+            state.RegFunction("ResolveUI", ResolveUI);
+            state.RegFunction("ResolveAtlas", ResolveAtlas);
+            state.RegFunction("ResolveChange", ResolveChange);
             state.EndStaticLibs();
             state.EndModule();
             state.EndModule();
@@ -91,6 +99,64 @@ namespace LuaFramework
             {
                 return LuaDLL.toluaL_exception(state, exception);
             }
+        }
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
+        private static int IsAlive(IntPtr state)
+        {
+            LuaDLL.lua_pushboolean(state, AddressableResources.IsAlive((int)LuaDLL.luaL_checknumber(state, 1)));
+            return 1;
+        }
+
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
+        private static int FindPrefab(IntPtr state)
+        {
+            try { ToLua.Push(state, AddressableResources.FindPrefab((int)LuaDLL.luaL_checknumber(state, 1),
+                ToLua.CheckString(state, 2))); return 1; }
+            catch (Exception error) { return LuaDLL.toluaL_exception(state, error); }
+        }
+
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
+        private static int FindCached(IntPtr state)
+        {
+            try { ToLua.Push(state, AddressableResources.FindCached(ToLua.CheckString(state, 1))); return 1; }
+            catch (Exception error) { return LuaDLL.toluaL_exception(state, error); }
+        }
+
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
+        private static int TryPreloadCached(IntPtr state)
+        {
+            try { LuaDLL.lua_pushinteger(state, AddressableResources.TryPreloadCached(
+                (GameObject)ToLua.CheckObject<GameObject>(state, 1), ToLua.CheckStringArray(state, 2))); return 1; }
+            catch (Exception error) { return LuaDLL.toluaL_exception(state, error); }
+        }
+
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
+        private static int NextFrame(IntPtr state)
+        {
+            LuaFunction callback = null;
+            try { callback = ToLua.CheckLuaFunction(state, 1); AddressableResources.NextFrame(callback); callback = null; return 0; }
+            catch (Exception error) { if (callback != null) callback.Dispose(); return LuaDLL.toluaL_exception(state, error); }
+        }
+
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
+        private static int ResolveUI(IntPtr state)
+        {
+            try { LuaDLL.lua_pushstring(state, AsyncUICatalog.Resolve(ToLua.CheckString(state, 1), ToLua.CheckString(state, 2))); return 1; }
+            catch (Exception error) { return LuaDLL.toluaL_exception(state, error); }
+        }
+
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
+        private static int ResolveAtlas(IntPtr state)
+        {
+            try { LuaDLL.lua_pushstring(state, AsyncUICatalog.ResolveAtlas(ToLua.CheckString(state, 1))); return 1; }
+            catch (Exception error) { return LuaDLL.toluaL_exception(state, error); }
+        }
+
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
+        private static int ResolveChange(IntPtr state)
+        {
+            try { LuaDLL.lua_pushstring(state, AsyncUICatalog.Resolve("@change", ToLua.CheckString(state, 1))); return 1; }
+            catch (Exception error) { return LuaDLL.toluaL_exception(state, error); }
         }
     }
 }

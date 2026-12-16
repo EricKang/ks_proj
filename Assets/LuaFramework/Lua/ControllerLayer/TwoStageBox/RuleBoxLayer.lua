@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local RuleBoxLayer = {
 }
 
@@ -6,33 +7,49 @@ RuleBoxLayer.__index = RuleBoxLayer;
 local LuaResManager = require("Utils.LuaResManager");
 local SystemNoteConfig = import("Config.SystemNoteConfig")
 
-function RuleBoxLayer:New(parentTransform, index) 
-    local self = {}; 
-    setmetatable(self, RuleBoxLayer); 
+function RuleBoxLayer:New(parentTransform, index, onloadcomplete)
+    local self = {}
+    setmetatable(self, RuleBoxLayer)
+    self.parentTransform = parentTransform
+    self.index = index
+    self._uiClass = RuleBoxLayer
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.RuleBoxLayer", AsyncUI.pack(parentTransform, index), onloadcomplete)
+end
 
-    LuaResManager:loadRes("TwoStage",'RuleInfoBox'  ,function ( _prefab )
+function RuleBoxLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/RuleInfoBox"
+    }, oncomplete)
+end
+
+function RuleBoxLayer:afterpreload(parentTransform, index)
+
+
+
+    LuaResManager:loadRes("TwoStage",'RuleInfoBox'  ,AsyncUI.action(function ( _prefab )
     	local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform;
         _go.transform:SetParent(parentTransform);
         _go.transform.localScale = Vector3.one
         _go.transform.localPosition = Vector3(0,0,0)
-    end);
+    end, true, false));
     
     self.tex_info = Util.FindChild(self.transform,"desc"):GetComponent("Text")
-    self.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnClickHideInfo()
-    end);
+    end, true, false));
     
     self:RefeshInfo(index)
 
 
     --返回键注册
-    DD:AddBackBtn(function (  )
+    DD:AddBackBtn(AsyncUI.action(function (  )
         self:OnClickHideInfo()
-    end);
+    end, true, false));
 
-    return self;  
+    return self
+
 end
 
 --显示弹出字体
@@ -59,4 +76,6 @@ end
 
 
 
+
+AsyncUI.install(RuleBoxLayer, "ControllerLayer.TwoStageBox.RuleBoxLayer", 3, true)
 return RuleBoxLayer

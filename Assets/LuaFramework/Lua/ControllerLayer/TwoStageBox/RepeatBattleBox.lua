@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local RepeatBattleBox = {}
 
 RepeatBattleBox.__index = RepeatBattleBox
@@ -9,9 +10,27 @@ local EventDispatcher = require("Common.EventDispatcher")
 local LuaResManager = require("Utils.LuaResManager")
 local ItemDic = import("Config.ItemDic")
 local TeamLvupAnimLayer = require("ControllerLayer.TeamLvupAnimLayer")
-function RepeatBattleBox:New(stageId,chapterid, inBattle, onStart,isClean)
+function RepeatBattleBox:New(stageId, chapterid, inBattle, onStart, isClean, onloadcomplete)
     local self = {}
     setmetatable(self, RepeatBattleBox)
+    self.stageId = stageId
+    self.chapterid = chapterid
+    self.inBattle = inBattle
+    self.onStart = onStart
+    self.isClean = isClean
+    self._uiClass = RepeatBattleBox
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.RepeatBattleBox", AsyncUI.pack(stageId, chapterid, inBattle, onStart, isClean), onloadcomplete)
+end
+
+function RepeatBattleBox:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/RepeatBattleBox"
+    }, oncomplete)
+end
+
+function RepeatBattleBox:afterpreload(stageId, chapterid, inBattle, onStart, isClean)
+
+
     self.inBattle = inBattle
     self.onStart = onStart or nil
 
@@ -20,7 +39,7 @@ function RepeatBattleBox:New(stageId,chapterid, inBattle, onStart,isClean)
     LuaResManager:loadRes(
         "TwoStage",
         "RepeatBattleBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -28,7 +47,7 @@ function RepeatBattleBox:New(stageId,chapterid, inBattle, onStart,isClean)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     self.chapterId=1;
@@ -41,6 +60,7 @@ function RepeatBattleBox:New(stageId,chapterid, inBattle, onStart,isClean)
     self:Show(true, stageId)
     -- self:Show(false)
     return self
+
 end
 
 function RepeatBattleBox:init()
@@ -48,14 +68,14 @@ function RepeatBattleBox:init()
 
     local content = self.transform:Find("content")
     content:Find("add"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onChangeClick(1)
-        end
+        end, true, false)
     )
     content:Find("del"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onChangeClick(-1)
-        end
+        end, true, false)
     )
     self.txtCount = content:Find("count"):GetComponent("Text")
 
@@ -63,10 +83,10 @@ function RepeatBattleBox:init()
     self.txtOwn = content:Find("base/ownNum"):GetComponent("Text")
 
     self.btnInit = content:Find("btnInit"):GetComponent("JButton")
-    self.btnInit:SetOnClickLuaCallback(function()
+    self.btnInit:SetOnClickLuaCallback(AsyncUI.action(function()
         self.slider.value = 1
         self.repeatCount = 1
-    end)
+    end, true, false))
 
     self.btnStart = content:Find("btnStart"):GetComponent("JButton")
     self.btnStart:SetOnClickLuaCallback(handler(self, self.startBattle))
@@ -97,9 +117,9 @@ function RepeatBattleBox:init()
 
 
     self.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onCancelClick()
-        end
+        end, true, false)
     )
 
     
@@ -160,11 +180,11 @@ function RepeatBattleBox:skipBattle()
         PopTalkBox:ShowContentTex(
             "确认",
             txt,
-            function()   
+            AsyncUI.action(function()
                 --开始扫荡
                 local oldLv=GBIns.lv
                 GBIns:handleWannaSweep(GBIns.cur_team,self.stageId,self.repeatCount,
-                function(obj)
+                AsyncUI.action(function(obj)
                     
                     
                     local ob={};
@@ -182,14 +202,10 @@ function RepeatBattleBox:skipBattle()
                         }
 
                         self.transform.localPosition=Vector3(100000,0,0);
-                        TeamLvupAnimLayer:New(
-                            self.parentTransform,
-                            team_lvupdata,
-                            function()
+                        AsyncUI.new(TeamLvupAnimLayer, self.parentTransform, team_lvupdata, AsyncUI.action(function()
                                 self.transform.localPosition=Vector3(0,0,0);
                                 EventDispatcher.instance():dispatchEvent("ShowRewards",ob);
-                            end
-                        )
+                            end, true, false))
                     else
                         EventDispatcher.instance():dispatchEvent("ShowRewards",ob);
                     end
@@ -200,11 +216,11 @@ function RepeatBattleBox:skipBattle()
                     self:initMe();
                     
                 
-                end,
-                function()
+                end, true, false),
+                AsyncUI.action(function()
                     logError("扫荡失败")
-                end )
-            end
+                end, true, false) )
+            end, true, false)
         )
 
 
@@ -244,20 +260,20 @@ function RepeatBattleBox:startBattle()
             PopTalkBox:ShowContentTex(
                 "确认",
                 txt,
-                function()   
+                AsyncUI.action(function()
                     local isclean = GBIns:getCleanRepeat()
                     if isclean then
                         GBIns:startBattle(
                             GBIns.cur_team,
                             self.stageId,
                            
-                            function(data)
+                            AsyncUI.action(function(data)
                                 BattleSceneFrom = "pvecontroller" .. "|" .. self.stageId.. "|" .. self.chapterId
                                 BattleData.pms = data
                                 SwitchToScene("BattleScene") --跳转到战斗场景
-                            end,
-                            function()
-                            end,
+                            end, true, false),
+                            AsyncUI.action(function()
+                            end, true, false),
                             nil,nil,
                             1
                         )
@@ -265,20 +281,20 @@ function RepeatBattleBox:startBattle()
                         GBIns:startBattle(
                             GBIns.cur_team,
                             self.stageId,
-                            function(data)
+                            AsyncUI.action(function(data)
                                 BattleSceneFrom = "pvecontroller" .. "|" .. self.stageId.. "|" .. self.chapterId
                                 BattleData.pms = data
                                 SwitchToScene("BattleScene") --跳转到战斗场景
-                            end,
-                            function()
-                            end
+                            end, true, false),
+                            AsyncUI.action(function()
+                            end, true, false)
                             ,nil,nil
                             ,0
                         )
         
                     end
                     self:Show(false)
-                end
+                end, true, false)
             )
 
 
@@ -381,4 +397,6 @@ function RepeatBattleBox:onSliderChange(v)
     self:updateSkipCount();
 end
 
+
+AsyncUI.install(RepeatBattleBox, "ControllerLayer.TwoStageBox.RepeatBattleBox", 6, true)
 return RepeatBattleBox

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local InfinityLogPanel = {}
 local LuaResManager = require("Utils.LuaResManager")
 local InfinityRankPanel = import(".InfinityRankPanel")
@@ -6,9 +7,27 @@ local PRRecordItem = import(".PRRecordItem")
 local StageConfig = import("Config.StageConfig")
 InfinityLogPanel.__index = InfinityLogPanel
 
-function InfinityLogPanel:New(transform, onBack, onBackHome, afterRequest)
+function InfinityLogPanel:New(transform, onBack, onBackHome, afterRequest, onloadcomplete)
     local self = {}
     setmetatable(self, InfinityLogPanel)
+    self.transform = transform
+    self.onBack = onBack
+    self.onBackHome = onBackHome
+    self.afterRequest = afterRequest
+    self._uiClass = InfinityLogPanel
+    return AsyncUI.begin(self, "ControllerLayer.Infinity.InfinityLogPanel", AsyncUI.pack(transform, onBack, onBackHome, afterRequest), onloadcomplete)
+end
+
+function InfinityLogPanel:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/infinity/PRecordItem",
+        "UI/infinity/RecordItem"
+    }, oncomplete)
+end
+
+function InfinityLogPanel:afterpreload(transform, onBack, onBackHome, afterRequest)
+
+
 
     self.transform = transform
     self.gameObject = transform.gameObject
@@ -26,47 +45,47 @@ function InfinityLogPanel:New(transform, onBack, onBackHome, afterRequest)
     self.SCView_PRecord = self.PRecordRoot:GetComponent("SuperScrollViewController")
     --rank返回
     self.transform:Find("title/backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackClick()
-        end
+        end, true, false)
     )
     self.transform:Find("title/backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeClick()
-        end
+        end, true, false)
     )
 
     LuaResManager:loadRes(
         "infinity",
         "RecordItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.Record_item = newObject(_prefab)
             self.Record_item.transform:SetParent(self.MsgRoot.transform)
-        end
+        end, true, false)
     )
 
     LuaResManager:loadRes(
         "infinity",
         "PRecordItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.PRecord_item = newObject(_prefab)
             self.PRecord_item.transform:SetParent(self.PRecordRoot.transform)
-        end
+        end, true, false)
     )
 
     self.SCView_Record:NewScroll(
         self.Record_item,
         0,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefreshMsg(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
     self.SCView_PRecord:NewScroll(
         self.PRecord_item,
         0,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnPRMsg(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
     self.PRecord_item:SetActive(false)
 
@@ -100,12 +119,13 @@ function InfinityLogPanel:New(transform, onBack, onBackHome, afterRequest)
     end
 
     return self
+
 end
 
 function InfinityLogPanel:Show(b)
     if b then
         GBIns:getInfinityLog(
-            function(data)
+            AsyncUI.action(function(data)
                 self.gameObject:SetActive(true)
 
                 self.PerList = data.user_logs
@@ -115,9 +135,9 @@ function InfinityLogPanel:Show(b)
                     self.afterRequest()
                 end
                 self:refreshMe()
-            end,
-            function()
-            end
+            end, true, false),
+            AsyncUI.action(function()
+            end, true, false)
         )
     else
         self.gameObject:SetActive(false)
@@ -162,12 +182,12 @@ function InfinityLogPanel:onPerChestClick()
     if table.length(rewards) == 0 then
         PopBox:ShowPopID(20205)
     else
-        local onConfirm = function()
-            GBIns:getPersonalInfinityReward(function()
+        local onConfirm = AsyncUI.action(function()
+            GBIns:getPersonalInfinityReward(AsyncUI.action(function()
                 self:refreshPersonalChest()
-            end, function()
-            end)
-        end
+            end, true, false), AsyncUI.action(function()
+            end, true, false))
+        end, true, false)
 
         PopRewardBox:ShowRewards({rewards = rewards}, onConfirm)
     end
@@ -195,12 +215,12 @@ function InfinityLogPanel:onSerChestClick()
     if table.length(rewards) == 0 then
         PopBox:ShowPopID(20205)
     else
-        local onConfirm = function()
-            GBIns:getServerInfinityReward(function()
+        local onConfirm = AsyncUI.action(function()
+            GBIns:getServerInfinityReward(AsyncUI.action(function()
                 self:refreshServerChest()
-            end, function()
-            end)
-        end
+            end, true, false), AsyncUI.action(function()
+            end, true, false))
+        end, true, false)
 
         PopRewardBox:ShowRewards({rewards = rewards}, onConfirm)
     end
@@ -255,4 +275,6 @@ function InfinityLogPanel:OnPRMsg(_transform, ID)
     table.insert(self.PRItem, qi)
 end
 
+
+AsyncUI.install(InfinityLogPanel, "ControllerLayer.Infinity.InfinityLogPanel", 5, true)
 return InfinityLogPanel

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local PopBoxLayer = {
     isInited = false
 }
@@ -19,20 +20,35 @@ function PopBoxLayer.instance()
     return PopBoxLayer.__instance
 end
 
-function PopBoxLayer:New(parentTransform, onfinished)
+function PopBoxLayer:New(parentTransform, onfinished, onloadcomplete)
+    local self = {}
+    setmetatable(self, PopBoxLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self._uiClass = PopBoxLayer
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.PopBoxLayer", AsyncUI.pack(parentTransform, onfinished), onloadcomplete)
+end
+
+function PopBoxLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/PopBox"
+    }, oncomplete)
+end
+
+function PopBoxLayer:afterpreload(parentTransform, onfinished)
     if self.isInited then
         return
     end
     self.isInited = true
 
-    local self = {}
-    setmetatable(self, PopBoxLayer)
+
+
     self.onfinished = onfinished
 
     LuaResManager:loadRes(
         "TwoStage",
         "PopBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -40,7 +56,7 @@ function PopBoxLayer:New(parentTransform, onfinished)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     self.anim = self.transform:GetComponent("Animation")
@@ -52,6 +68,7 @@ function PopBoxLayer:New(parentTransform, onfinished)
     self.co = nil
 
     return self
+
 end
 
 --显示弹出字体
@@ -71,7 +88,7 @@ end
 function PopBoxLayer:ShowPopID(msgId)
     local msg = MsgboxDic.instance():getItemCfgWithId(msgId)
     if msg == nil then
-        return;
+        return
     end
     self:ShowPopTex(msg.text)
 end
@@ -97,12 +114,14 @@ function PopBoxLayer:ShowPopTex(_str)
     end
     --延时2秒执行
     self.co =coroutine.start(
-        function()
-            coroutine.wait(1)
+        AsyncUI.action(function()
+            if not AsyncUI.wait(1) then return end
             self.gameObject:SetActive(false)
             self.co = nil
-        end, self.transform
+        end, true, false), self.transform
     )
 end
 
+
+AsyncUI.install(PopBoxLayer, "ControllerLayer.TwoStageBox.PopBoxLayer", 3, true)
 return PopBoxLayer

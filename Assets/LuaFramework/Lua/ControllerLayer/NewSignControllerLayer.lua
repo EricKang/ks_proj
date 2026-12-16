@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local NewSignControllerLayer = {
 }
 
@@ -12,15 +13,32 @@ local SignItem = import (".Sign.NewSignItem");
 local TotalSignItem = import (".Sign.TotalSignItem");
 
 
-function NewSignControllerLayer:New(parentTransform,isShowPs,onfinished, onAllfinish) 
-    local self = {}; 
-    setmetatable(self, NewSignControllerLayer); 
+function NewSignControllerLayer:New(parentTransform, isShowPs, onfinished, onAllfinish, onloadcomplete)
+    local self = {}
+    setmetatable(self, NewSignControllerLayer)
+    self.parentTransform = parentTransform
+    self.isShowPs = isShowPs
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self._uiClass = NewSignControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.NewSignControllerLayer", AsyncUI.pack(parentTransform, isShowPs, onfinished, onAllfinish), onloadcomplete)
+end
+
+function NewSignControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Sign/NewSignController"
+    }, oncomplete)
+end
+
+function NewSignControllerLayer:afterpreload(parentTransform, isShowPs, onfinished, onAllfinish)
+
+
     self.onfinished = onfinished;
     self.onAllfinish = onAllfinish;
 
 
     self.isShowPs=isShowPs;
-    LuaResManager:loadRes("Sign",'NewSignController'  ,function ( _prefab )
+    LuaResManager:loadRes("Sign",'NewSignController'  ,AsyncUI.action(function ( _prefab )
     	local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform 
@@ -30,16 +48,16 @@ function NewSignControllerLayer:New(parentTransform,isShowPs,onfinished, onAllfi
 
         local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
         ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
-	end);
+	end, true, false));
 
     self.bg = self.transform:Find("box").gameObject
 
     self.title = self.transform:Find("box/tt"):GetComponent("Text");
 
     self.backBtn = self.transform:Find("box/backBtn"):GetComponent("JButton")
-    self.backBtn:SetOnClickLuaCallback(function ()
+    self.backBtn:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onBackBtnClick()
-    end);
+    end, true, false));
 
     self.SignDic = ActiveConfig:getSignCfg() or {}
     self.TotalSignDic = ActiveConfig:getTotalSignCfg() or {}
@@ -73,15 +91,15 @@ function NewSignControllerLayer:New(parentTransform,isShowPs,onfinished, onAllfi
 
     self.goL=self.transform:Find("box/arrow/btnL/icon1").gameObject
     self.BtnL = self.transform:Find("box/arrow/btnL"):GetComponent("JButton")
-    self.BtnL:SetOnClickLuaCallback(function ()
+    self.BtnL:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnChangePageClick(true)
-    end);
+    end, true, false));
 
     self.goR=self.transform:Find("box/arrow/btnR/icon1").gameObject
     self.BtnR = self.transform:Find("box/arrow/btnR"):GetComponent("JButton")
-    self.BtnR:SetOnClickLuaCallback(function ()
+    self.BtnR:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnChangePageClick(false)
-    end);
+    end, true, false));
 
     self.IdxBtns={}
     local pGo=self.transform:Find("box/arrow/items/item").gameObject
@@ -91,9 +109,9 @@ function NewSignControllerLayer:New(parentTransform,isShowPs,onfinished, onAllfi
         go.transform:SetParent(pGo.transform.parent);
         go.transform.localScale=Vector3(1,1,1);
         go.transform.localPosition=Vector3(0,0,0);
-        go.transform:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+        go.transform:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
             self:ChangePage(i)
-        end);
+        end, true, false));
         it.go=go.transform:Find("icon1").gameObject;
         it.go:SetActive(false);
         it.index=i;
@@ -106,7 +124,8 @@ function NewSignControllerLayer:New(parentTransform,isShowPs,onfinished, onAllfi
     
     self:Show(true);
 
-    return self;  
+    return self
+
 end
 
 function NewSignControllerLayer:OnChangePageClick(isLeft)
@@ -186,9 +205,9 @@ function NewSignControllerLayer:Show(bool)
 
     if bool then
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:onBackBtnClick()
-        end);
+        end, true, false));
     else
         --删除一个返回键
         DD:DelOneBackBtn()
@@ -292,9 +311,9 @@ function NewSignControllerLayer:RefeshSign(isShowPs)
     for i=1,3 do
         if self.TotalSignDic[i] then
             self.totalSignItems[i].gameObject:SetActive(true)
-            self.totalSignItems[i] = TotalSignItem:SetItem(self.totalSignItems[i].gameObject, self.TotalSignDic[i].num , self.TotalSignDic[i].item,GetCount,function (  )
+            self.totalSignItems[i] = TotalSignItem:SetItem(self.totalSignItems[i].gameObject, self.TotalSignDic[i].num , self.TotalSignDic[i].item,GetCount,AsyncUI.action(function (  )
                 self:RefeshSign(false);
-            end)
+            end, true, false))
         else
             self.totalSignItems[i].gameObject:SetActive(false)
         end
@@ -316,4 +335,6 @@ function NewSignControllerLayer:RefeshSign(isShowPs)
 end
 
 
+
+AsyncUI.install(NewSignControllerLayer, "ControllerLayer.NewSignControllerLayer", 5, true)
 return NewSignControllerLayer

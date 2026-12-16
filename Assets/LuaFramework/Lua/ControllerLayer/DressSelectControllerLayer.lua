@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local DressSelectControllerLayer = {
 }
 DressSelectControllerLayer.__index = DressSelectControllerLayer;
@@ -7,13 +8,30 @@ local DressItem = import (".DressSelect.DressItem");
 local DressConfig = import("Config.DressConfig")
 local UIDropDown = import("ControllerLayer.TwoStageBox.SortScreen.UIDropDown")
 
-function DressSelectControllerLayer:New(parentTransform  ,onfinished, onAllfinish) 
-    local self = {}; 
-    setmetatable(self, DressSelectControllerLayer); 
+function DressSelectControllerLayer:New(parentTransform, onfinished, onAllfinish, onloadcomplete)
+    local self = {}
+    setmetatable(self, DressSelectControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self._uiClass = DressSelectControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.DressSelectControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish), onloadcomplete)
+end
+
+function DressSelectControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/DressSelect/DressSelectController"
+    }, oncomplete)
+end
+
+function DressSelectControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish)
+
+
     self.onfinished = onfinished;
     self.onAllfinish = onAllfinish;
 
-    LuaResManager:loadRes("DressSelect",'DressSelectController'  ,function ( _prefab )
+    LuaResManager:loadRes("DressSelect",'DressSelectController'  ,AsyncUI.action(function ( _prefab )
         local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform;
@@ -21,15 +39,15 @@ function DressSelectControllerLayer:New(parentTransform  ,onfinished, onAllfinis
         _go.transform:SetParent(parentTransform);
         _go.transform.localPosition = Vector3.zero
         _go.transform.localScale = Vector3.one
-    end);
+    end, true, false));
 
-    self.confirmBtn = self.transform:Find("bg/confirmBtn"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.confirmBtn = self.transform:Find("bg/confirmBtn"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnConfirmClick()
-    end);
+    end, true, false));
 
-    self.teamListCloseBtn = self.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.teamListCloseBtn = self.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnBackClick()
-    end);
+    end, true, false));
 
     self.dressItems = {};
     self.dressItemsshow = {};
@@ -41,10 +59,10 @@ function DressSelectControllerLayer:New(parentTransform  ,onfinished, onAllfinis
         go.transform:SetParent(self.tr_dressRoot, false);
         go:SetActive(false);
 
-        local tb = DressItem:New(go,function (dress)
+        local tb = DressItem:New(go,AsyncUI.action(function (dress)
             -- body
             self:ClickDressBtn(dress);
-        end);
+        end, true, false));
         table.insert( self.dressItems, tb);
     end
     self.go_dressItem:SetActive(false);
@@ -54,11 +72,11 @@ function DressSelectControllerLayer:New(parentTransform  ,onfinished, onAllfinis
 
     self.dressDropDown = UIDropDown:New(self.transform:Find("bg/DressDropDown"), {GetUITransTex(10046), GetUITransTex(10047), GetUITransTex(10050), GetUITransTex(10049)})
     self.dressDropDown:Init(
-        function(index)
+        AsyncUI.action(function(index)
             
 
             self:LoadSameNameDress(self.starUpDress, self.DInfo, index)
-        end
+        end, true, false)
     )
 
     self.tr_TeamList = self.transform:Find("bg"):GetComponent("RectTransform");
@@ -67,7 +85,8 @@ function DressSelectControllerLayer:New(parentTransform  ,onfinished, onAllfinis
 
     self:Show(true);
 
-    return self;
+    return self
+
 end
 
 
@@ -78,7 +97,7 @@ function DressSelectControllerLayer:Show(bool)
         self.tr_TeamList:DOAnchorPosX(-413, 0.1);
     end
     if not(bool) then
-        self.tr_TeamList:DOAnchorPosX(-1370, 0.1):OnComplete(function (  )
+        self.tr_TeamList:DOAnchorPosX(-1370, 0.1):OnComplete(AsyncUI.action(function (  )
             -- body
             if self.coroutine~= nil then
                 coroutine.stop(self.coroutine)
@@ -87,15 +106,15 @@ function DressSelectControllerLayer:Show(bool)
             self.gameObject:SetActive(bool);
             destroy(self.gameObject);
             self:onfinished();
-        end
+        end, true, false)
         );
     end
 
     if bool then
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:OnBackClick()
-        end);
+        end, true, false));
     else
         --删除一个返回键
         DD:DelOneBackBtn()
@@ -149,16 +168,16 @@ function DressSelectControllerLayer:RefeshDressAsyn()
         self.coroutine= nil
     end
     self.coroutine=coroutine.start(
-        function()
+        AsyncUI.action(function()
             for i, v in ipairs (self.dressList) do
                 -- self.tr_dressRoot.transform:GetChild(i-1).gameObject:SetActive(true);
                 self.dressItemsshow[i].gameObject:SetActive(true)
                 self.dressItemsshow[i]:SetItem(v)
                 --self.dressItemsshow[i]:CheckState()
-                coroutine.wait(0.005)
+                if not AsyncUI.wait(0.005) then return end
             end
 
-        end, self.transform
+        end, true, false), self.transform
     )
 end
 
@@ -169,7 +188,7 @@ function DressSelectControllerLayer:GetDressItem(index)
         if not self.dressItems[i].gameObject.activeSelf then
         
             self.dressItems[i].gameObject:SetActive(false);
-            return self.dressItems[i];
+            return self.dressItems[i]
         end
     end
 
@@ -177,14 +196,14 @@ function DressSelectControllerLayer:GetDressItem(index)
     go.transform:SetParent(self.tr_dressRoot, false);
     go:SetActive(false);
 
-    local tb = DressItem:New(go,function (dress)
+    local tb = DressItem:New(go,AsyncUI.action(function (dress)
         self:ClickDressBtn(dress);
-    end);
+    end, true, false));
     table.insert( self.dressItems, tb);
     self.go_dressItem:SetActive(false);
     self.go_dressItem.transform:SetAsLastSibling();
 
-    return tb;
+    return tb
 
 end
 
@@ -192,10 +211,10 @@ function DressSelectControllerLayer:ClickDressBtn(dress)
 
     if dress:IsEquip() then
     
-        PopTalkBox:ShowContent(10021,function (  )
+        PopTalkBox:ShowContent(10021,AsyncUI.action(function (  )
             -- body
             self:AfterStartUpClick(dress);
-        end );
+        end, true, false) );
     
     else
     
@@ -206,7 +225,7 @@ end
 
 function DressSelectControllerLayer:SortAllDress(by)
     if by == 1 then
-        table.sort(self.dressList, function(a, b)
+        table.sort(self.dressList, AsyncUI.action(function(a, b)
             local valA = 200
             if a.did == self.DInfo.did then
                 valA = 0
@@ -218,7 +237,7 @@ function DressSelectControllerLayer:SortAllDress(by)
             end
 
             return valA < valB
-        end)
+        end, true, false))
     else
         self.dressList = SortScreenBox:sortDress(self.dressList, nil ,by)
     end
@@ -251,4 +270,6 @@ function DressSelectControllerLayer:OnBackClick()
 
 end
 
+
+AsyncUI.install(DressSelectControllerLayer, "ControllerLayer.DressSelectControllerLayer", 4, true)
 return DressSelectControllerLayer

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local CommonSkillEditPage = {}
 
 CommonSkillEditPage.__index = CommonSkillEditPage
@@ -16,9 +17,26 @@ local BuildingUpPanel = import("ControllerLayer.NewBase.BuildingUpPanel")
 local NewBaseBuildConfig = import("Config.NewBaseBuildConfig")
 
 -- _type: 页面类型
-function CommonSkillEditPage:New(tr, onBack, onHomeBack, teamList)
+function CommonSkillEditPage:New(tr, onBack, onHomeBack, teamList, onloadcomplete)
     local self = {}
     setmetatable(self, CommonSkillEditPage)
+    self.tr = tr
+    self.onBack = onBack
+    self.onHomeBack = onHomeBack
+    self.teamList = teamList
+    self._uiClass = CommonSkillEditPage
+    return AsyncUI.begin(self, "ControllerLayer.Team.CommonSkillEditPage", AsyncUI.pack(tr, onBack, onHomeBack, teamList), onloadcomplete)
+end
+
+function CommonSkillEditPage:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Team/ModuleSkillItem"
+    }, oncomplete)
+end
+
+function CommonSkillEditPage:afterpreload(tr, onBack, onHomeBack, teamList)
+
+
 
     self.transform = tr
     self.gameObject = tr.gameObject
@@ -34,40 +52,40 @@ function CommonSkillEditPage:New(tr, onBack, onHomeBack, teamList)
     self:initTeam()
 
     Util.FindChild(self.transform, "ModuleConfirmBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             -- self:OnModuleCloseClick()
             self:SaveModule(NOP)
-        end
+        end, true, false)
     )
 
     Util.FindChild(self.transform, "moduleCloseBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnModuleCloseClick()
-        end
+        end, true, false)
     )
 
     Util.FindChild(self.transform, "modulebackHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onModulebackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     Util.FindChild(self.transform, "ModuleRuleBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnRuleClick2()
-        end
+        end, true, false)
     )
 
     self.tr_ModuleSkillRoot = Util.FindChild(self.transform, "ModuleSkillItemList").gameObject
     LuaResManager:loadRes(
         "Team",
         "ModuleSkillItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.go_ModuleSkillItem = newObject(_prefab)
             self.go_ModuleSkillItem.transform:SetParent(self.transform)
             self.go_ModuleSkillItem.transform.localScale = Vector3(1, 1, 1)
             self.go_ModuleSkillItem:SetActive(false)
-        end
+        end, true, false)
     )
 
     self.lvTxt2 = self.transform:Find("type1/bg2/lv"):GetComponent("Text")
@@ -100,9 +118,9 @@ function CommonSkillEditPage:New(tr, onBack, onHomeBack, teamList)
     self.btnBg:SetActive(true)
     self.btnInfoGo = self.transform:Find("btnbg/btnInfo").gameObject
     self.btnInfoGo:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self.infoPanel:Show(true)
-        end
+        end, true, false)
     )
     if isENChannel() then
         if getCurrentLan() =="English" then
@@ -122,13 +140,13 @@ function CommonSkillEditPage:New(tr, onBack, onHomeBack, teamList)
 
     self.showMenuBtn = self.transform:Find("showBtn").gameObject
     self.showMenuBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             if self.btnBg.activeSelf then
                 self.btnBg:SetActive(false)
             else
                 self.btnBg:SetActive(true)
             end
-        end
+        end, true, false)
     )
 
     self.ModuleSkills = {}
@@ -136,30 +154,30 @@ function CommonSkillEditPage:New(tr, onBack, onHomeBack, teamList)
     self.SC:NewScroll(
         self.go_ModuleSkillItem,
         0,
-        function(tr, id)
+        AsyncUI.action(function(tr, id)
             self:OnRefeshModuleSkill(tr, id + 1)
-        end
+        end, true, false)
     )
 
     self.team_name = self.transform:Find("type1/teamName"):GetComponent("Text")
     self.transform:Find("type1/teamBtnArrowL"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnSwipTeam(-1)
-        end
+        end, true, false)
     )
     self.transform:Find("type1/teamBtnArrowR"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnSwipTeam(1)
-        end
+        end, true, false)
     )
 
     self.tags = {}
     for i = 1, 2 do
         local tag = MenuTagItem:SetItem(self.transform:Find("bg/tags/tag" .. i).gameObject)
         tag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:changeType(i)
-            end
+            end, true, false)
         )
         table.insert(self.tags, tag)
     end
@@ -174,6 +192,7 @@ function CommonSkillEditPage:New(tr, onBack, onHomeBack, teamList)
     self.gameObject:SetActive(false)
 
     return self
+
 end
 
 function CommonSkillEditPage:initTeam()
@@ -189,9 +208,9 @@ function CommonSkillEditPage:initTeam()
         new.transform.localPosition = Vector3.zero
         new.transform.localScale = Vector3.one
         new:GetComponent("JButton"):SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:toIndexTeam(i)
-            end
+            end, true, false)
         )
         local newTag = MenuTagItem:CustemItem(new, i)
         newTag:MakeSelected(false)
@@ -243,9 +262,9 @@ function CommonSkillEditPage:Show(b, teamIdx)
         self:refreshUnlockNum()
 
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:OnModuleCloseClick()
-            end
+            end, true, false)
         )
     else
         DD:DelOneBackBtn()
@@ -396,21 +415,20 @@ function CommonSkillEditPage:checkModuleSkill(sid)
 end
 
 function CommonSkillEditPage:ChoseModuleSkill(_hi)
+    return AsyncUI.run(function()
     if _hi.IsLock then
-        researchUnlockBox:New(
-            function(onend)
+        AsyncUI.new(researchUnlockBox, AsyncUI.action(function(onend)
                 GBIns:unlockCommonSkill(
-                    function()
+                    AsyncUI.action(function()
                         self:refreshModuleSkills()
                         if onend then
                             onend()
                         end
                         self:refreshUnlockNum()
-                    end,
+                    end, true, false),
                     NOP
                 )
-            end
-        )
+            end, true, false))
         return
     end
 
@@ -419,22 +437,19 @@ function CommonSkillEditPage:ChoseModuleSkill(_hi)
         local userM = GBIns:getModule(_hi.mid)
         local skillId = CommonSkillConfig.instance():getSkillByLv(_hi.mid, userM.lv + 1)
         if skillId then
-            researchLvupBox:New(
-                _hi.mid,
-                function(onend)
+            AsyncUI.new(researchLvupBox, _hi.mid, AsyncUI.action(function(onend)
                     GBIns:lvUpCommonSkill(
                         _hi.mid,
-                        function()
+                        AsyncUI.action(function()
                             _hi:refreshMe(_hi.MJO)
                             self:refreshUnlockNum()
                             if onend ~= nil then
                                 onend()
                             end
-                        end,
+                        end, true, false),
                         NOP
                     )
-                end
-            )
+                end, true, false))
         else
             PopBox:ShowPopID(20234)
         end
@@ -461,6 +476,8 @@ function CommonSkillEditPage:ChoseModuleSkill(_hi)
 
         self:refreshModuleCount()
     end
+
+    end)
 end
 
 function CommonSkillEditPage:refreshModuleCount()
@@ -474,12 +491,12 @@ end
 --关闭模块
 function CommonSkillEditPage:OnModuleCloseClick()
     self:SaveModule(
-        function()
+        AsyncUI.action(function()
             self:Show(false)
             if self.onBack ~= nil then
                 self.onBack()
             end
-        end
+        end, true, false)
     )
 end
 
@@ -517,12 +534,12 @@ function CommonSkillEditPage:SaveModule(back)
     end
 
     if needSaveTeam then
-        GBIns:equipCommonSkill(self.teamIdx, self.teamSkill, function()
+        GBIns:equipCommonSkill(self.teamIdx, self.teamSkill, AsyncUI.action(function()
             PopBox:ShowPopID(20238)
             if back then
                 back()
             end
-        end, NOP)
+        end, true, false), NOP)
     else
         if back then
             back()
@@ -530,4 +547,6 @@ function CommonSkillEditPage:SaveModule(back)
     end
 end
 
+
+AsyncUI.install(CommonSkillEditPage, "ControllerLayer.Team.CommonSkillEditPage", 5, true)
 return CommonSkillEditPage

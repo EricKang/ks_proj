@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local RealPvpBoxLayer = {
     isInited = false
 }
@@ -14,21 +15,36 @@ function RealPvpBoxLayer.instance()
         RealPvpBox = RealPvpBoxLayer.__instance;
     end
 
-    return RealPvpBoxLayer.__instance;
+    return RealPvpBoxLayer.__instance
 end
 
 
-function RealPvpBoxLayer:New(parentTransform, onfinished) 
+function RealPvpBoxLayer:New(parentTransform, onfinished, onloadcomplete)
+    local self = {}
+    setmetatable(self, RealPvpBoxLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self._uiClass = RealPvpBoxLayer
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.RealPvpBoxLayer", AsyncUI.pack(parentTransform, onfinished), onloadcomplete)
+end
+
+function RealPvpBoxLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/RealPvpBox"
+    }, oncomplete)
+end
+
+function RealPvpBoxLayer:afterpreload(parentTransform, onfinished)
     if self.isInited then
         return
     end
     self.isInited = true
 
-    local self = {}; 
-    setmetatable(self, RealPvpBoxLayer); 
+
+
     self.onfinished = onfinished;
 
-    LuaResManager:loadRes("TwoStage",'RealPvpBox'  ,function ( _prefab )
+    LuaResManager:loadRes("TwoStage",'RealPvpBox'  ,AsyncUI.action(function ( _prefab )
     	local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform;
@@ -36,7 +52,7 @@ function RealPvpBoxLayer:New(parentTransform, onfinished)
         _go.transform.localPosition = Vector3.zero
         _go.transform.localScale = Vector3.one
         _go.transform.localPosition = Vector3(0,0,0)
-    end);
+    end, true, false));
 
     self.slider=self.transform:Find("Time/cover"):GetComponent("Image");
     self.title=self.transform:Find("t"):GetComponent("Text");
@@ -50,25 +66,25 @@ function RealPvpBoxLayer:New(parentTransform, onfinished)
     self.go_title2:SetActive(false)
 
     self.go_confirm=self.transform:Find("confirmBtn").gameObject;
-    self.go_confirm:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.go_confirm:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnConfirmClick()
-    end);
+    end, true, false));
 
 
     self.go_reject=self.transform:Find("rejectBtn").gameObject;
-    self.go_reject:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.go_reject:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnRejectClick()
-    end);
+    end, true, false));
 
 
     self.go_cancel=self.transform:Find("cancelBtn").gameObject;
-    self.go_cancel:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.go_cancel:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnCancelClick()
-    end);
+    end, true, false));
     self.go_p1_cancel=self.transform:Find("p1_cancelBtn").gameObject;
-    self.go_p1_cancel:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.go_p1_cancel:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnOneTypeCancelClick()
-    end);
+    end, true, false));
 
     self.go_line=self.transform:Find("lien").gameObject;
     self.go_line1=self.transform:Find("lien2").gameObject
@@ -82,43 +98,44 @@ function RealPvpBoxLayer:New(parentTransform, onfinished)
 
     EventDispatcher.instance():addEvent(
         "start_pvp",
-        function(msg)
+        AsyncUI.action(function(msg)
             -- body
             self:Show(false);
-        end
+        end, true, false)
     );
 
 
 
     self.gameObject:SetActive(false)
 
-    return self;  
+    return self
+
 end
 
 function RealPvpBoxLayer:OnConfirmClick()
     if self.ispve~=nil then
         GBIns:setInvitePvp(self.pvpid,1,
-        function(data)
+        AsyncUI.action(function(data)
             self:Show(false);
             WaitRoom:Show(false)
             GBIns.myroomid=nil
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             logError("同意pvp失败")
             self:Show(false);
-        end,1
+        end, true, false),1
         )
     else
         GBIns:setInvitePvp(self.pvpid,1,
-        function(data)
+        AsyncUI.action(function(data)
             self:Show(false);
             WaitRoom:Show(false)
             GBIns.myroomid=nil
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             logError("同意pvp失败")
             self:Show(false);
-        end,0
+        end, true, false),0
         )
     end
 
@@ -129,15 +146,15 @@ end
 
 function RealPvpBoxLayer:OnRejectClick(  )
     GBIns:setInvitePvp(self.pvpid,2,
-    function(data)
+    AsyncUI.action(function(data)
         self:Show(false);
         WaitRoom:Show(true)
         GBIns.inviteCode=nil
-    end,
-    function()
+    end, true, false),
+    AsyncUI.action(function()
         logError("拒绝pvp失败")
         self:Show(false);
-    end
+    end, true, false)
     )
 end
 
@@ -145,27 +162,27 @@ function RealPvpBoxLayer:OnCancelClick()
    
         GBIns:closeRoom(
             self.pvpid,
-            function ()
+            AsyncUI.action(function ()
                 self:Show(false);
                 WaitRoom:Show(false)
                 GBIns.inviteCode=nil
-            end,
-            function ()
+            end, true, false),
+            AsyncUI.action(function ()
                 print("关闭失败")
-            end
+            end, true, false)
         )
 
 end
 function RealPvpBoxLayer:OnOneTypeCancelClick()
     GBIns:cancelInvitePvp(self.pvpid,2,
-    function(data)
+    AsyncUI.action(function(data)
         self:Show(false);
         GBIns.inviteCode=nil
-    end,
-    function()
+    end, true, false),
+    AsyncUI.action(function()
         logError("取消pvp失败")
         self:Show(false);
-    end
+    end, true, false)
     )
     --WaitRoom:Show(false)
 
@@ -208,9 +225,9 @@ function RealPvpBoxLayer:Show(b,type,data,invite_id,room_id,ispve)
             self.slider.fillAmount=1;
             self.tw_hand = self.slider:DOFillAmount(0, 15):OnComplete(
                 funcToTweenAction(
-                    function()
+                    AsyncUI.action(function()
                         self:OnOneTypeCancelClick();
-                    end
+                    end, true, false)
                 ));
 
             
@@ -246,9 +263,9 @@ function RealPvpBoxLayer:Show(b,type,data,invite_id,room_id,ispve)
                 self.slider.fillAmount=1;
                 self.tw_hand = self.slider:DOFillAmount(0, 15):OnComplete(
                     funcToTweenAction(
-                        function()
+                        AsyncUI.action(function()
                             self:OnCancelClick();
-                        end
+                        end, true, false)
                     ));
             end
 
@@ -287,9 +304,9 @@ function RealPvpBoxLayer:Show(b,type,data,invite_id,room_id,ispve)
                 self.slider.fillAmount=1;
                 self.tw_hand = self.slider:DOFillAmount(0, 15):OnComplete(
                     funcToTweenAction(
-                        function()
+                        AsyncUI.action(function()
                             self:OnOneTypeCancelClick();
-                        end
+                        end, true, false)
                     ));
     
                 
@@ -298,9 +315,9 @@ function RealPvpBoxLayer:Show(b,type,data,invite_id,room_id,ispve)
   
 
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:OnCancelClick();
-        end);
+        end, true, false));
         
     else
         if self.tw_hand~=nil then
@@ -315,4 +332,6 @@ function RealPvpBoxLayer:Show(b,type,data,invite_id,room_id,ispve)
 end
 
 
+
+AsyncUI.install(RealPvpBoxLayer, "ControllerLayer.TwoStageBox.RealPvpBoxLayer", 3, true)
 return RealPvpBoxLayer

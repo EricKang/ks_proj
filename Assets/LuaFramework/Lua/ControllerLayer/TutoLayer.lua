@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local TutoLayer = {
 
     isInited = false
@@ -20,19 +21,35 @@ function TutoLayer.instance(parent)
         TutoLayer.__instance = TutoLayer:New(parent)
         TutoBox = TutoLayer.__instance;
     --end
-    return TutoLayer.__instance;
+    return TutoLayer.__instance
 end
 
 
-function TutoLayer:New(parentTransform  ) 
+function TutoLayer:New(parentTransform, onloadcomplete)
+    local self = {}
+    setmetatable(self, TutoLayer)
+    self.parentTransform = parentTransform
+    self._uiClass = TutoLayer
+    return AsyncUI.begin(self, "ControllerLayer.TutoLayer", AsyncUI.pack(parentTransform), onloadcomplete)
+end
+
+function TutoLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/tuto_c/Tuto",
+        "UI/tuto_handcamera/tuto_handcamera"
+    }, oncomplete)
+end
+
+function TutoLayer:afterpreload(parentTransform)
 
     -- if self.isInited then
     --     return
     -- end
     -- self.isInited = true
 
-    local self = {}; 
-    setmetatable(self, TutoLayer);
+
+
     
     local pct = UnityEngine.Screen.width/UnityEngine.Screen.height
     --pct = MAX_RESOLUTION 
@@ -50,7 +67,7 @@ function TutoLayer:New(parentTransform  )
 
 
 
-    LuaResManager:loadRes("tuto_c","Tuto",function(_prefab)
+    LuaResManager:loadRes("tuto_c","Tuto",AsyncUI.action(function(_prefab)
         -- body
         
         local _go = newObject(_prefab);
@@ -78,9 +95,9 @@ function TutoLayer:New(parentTransform  )
         self.jb_mask.gameObject:SetActive(false)
         --self.jb_mask:
 
-        self.tuto_mgr = TutoMgr:New(_go);
+        self.tuto_mgr = AsyncUI.new(TutoMgr, _go);
         
-    end)
+    end, true, false))
     
     self.ui_reset_order = {}
     self.ui_reback_order = {}
@@ -89,6 +106,7 @@ function TutoLayer:New(parentTransform  )
     self:show(false);
 
     return self
+
 end
 
 
@@ -316,10 +334,10 @@ function TutoLayer:setBlankEvent(_evt)
     self.tuto_mgr.go_talk_click:SetActive(true);--显示点击任意处
 
     self.jb_mask.gameObject:SetActive(true)
-    self.jb_mask:SetOnClickLuaCallback(function ()
+    self.jb_mask:SetOnClickLuaCallback(AsyncUI.action(function ()
         self.jb_mask.gameObject:SetActive(false)
         _evt()
-    end )
+    end, true, false) )
 end
 
 function TutoLayer:CloseAllTuto()
@@ -397,4 +415,6 @@ function TutoLayer:THLan(cfg_id)
 end
 
 
+
+AsyncUI.install(TutoLayer, "ControllerLayer.TutoLayer", 2, true)
 return TutoLayer

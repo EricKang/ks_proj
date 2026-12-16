@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local NewGuideControllerLayer = {}
 
 NewGuideControllerLayer.__index = NewGuideControllerLayer
@@ -5,9 +6,30 @@ NewGuideControllerLayer.__index = NewGuideControllerLayer
 local LuaResManager = require("Utils.LuaResManager")
 local GuideControllerLayer = import("ControllerLayer.GuideControllerLayer")
 
-function NewGuideControllerLayer:New(parentTransform, onfinished, onAllfinish)
+function NewGuideControllerLayer:New(parentTransform, onfinished, onAllfinish, onloadcomplete)
     local self = {}
     setmetatable(self, NewGuideControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self._uiClass = NewGuideControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.NewBase.NewGuideControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish), onloadcomplete)
+end
+
+function NewGuideControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Guide/GuideDressItem",
+        "UI/Guide/GuideFetterItem",
+        "UI/Guide/GuideHeroItem",
+        "UI/Guide/GuidePowerItem",
+        "UI/Guide/NewGuideController"
+    }, oncomplete)
+end
+
+function NewGuideControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish)
+
+
 
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
@@ -15,7 +37,7 @@ function NewGuideControllerLayer:New(parentTransform, onfinished, onAllfinish)
     LuaResManager:loadRes(
         "Guide",
         "NewGuideController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -24,61 +46,57 @@ function NewGuideControllerLayer:New(parentTransform, onfinished, onAllfinish)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3.one
-        end
+        end, true, false)
     )
 
     self.indexPage = self.transform:Find("indexPage")
     self.titleGo = self.transform:Find("title").gameObject
 
     self.contentPage =
-        GuideControllerLayer:New(
-        self.transform:Find("contentPage"),
-        function()
+        AsyncUI.new(GuideControllerLayer, self.transform:Find("contentPage"), AsyncUI.action(function()
             self.indexPage.gameObject:SetActive(true)
             self.titleGo:SetActive(true)
-        end,
-        handler(self, self.onBackHomeBtnClick),
-        function(b)
+        end, true, false), handler(self, self.onBackHomeBtnClick), AsyncUI.action(function(b)
             self.gameObject:SetActive(b)
-        end
-    )
+        end, true, false))
 
     self.contentPage.gameObject:SetActive(false)
 
     for i = 1, 5 do
         local btn = self.indexPage:Find("btn" .. i)
         btn:GetComponent("JButton"):SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self.indexPage.gameObject:SetActive(false)
                 self.titleGo:SetActive(false)
                 self.contentPage:Show(true)
                 self.contentPage:MakeSelect(i)
-            end
+            end, true, false)
         )
     end
 
     self.transform:Find("title/backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
 
     self.transform:Find("title/backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     --系统规则
     self.transform:Find("title/RuleBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRuleBtnClick()
-        end
+        end, true, false)
     )
 
     self:Show(true)
 
     return self
+
 end
 
 function NewGuideControllerLayer:Show(b)
@@ -87,9 +105,9 @@ function NewGuideControllerLayer:Show(b)
     if b then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -116,4 +134,6 @@ function NewGuideControllerLayer:onRuleBtnClick()
     TutoInfoBox:ShowMultiTutoImg2({"data"}, nil)
 end
 
+
+AsyncUI.install(NewGuideControllerLayer, "ControllerLayer.NewBase.NewGuideControllerLayer", 4, true)
 return NewGuideControllerLayer

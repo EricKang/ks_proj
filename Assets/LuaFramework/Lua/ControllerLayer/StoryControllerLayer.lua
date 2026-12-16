@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local LuaResManager = require("Utils.LuaResManager")
 local List = require("Utils.List")
 local TalkItem = import(".Story.TalkItem")
@@ -28,9 +29,25 @@ local StoryControllerLayer = {
 
 StoryControllerLayer.__index = StoryControllerLayer
 
-function StoryControllerLayer:New(parentTransform, finFunc, onAllfinish)
+function StoryControllerLayer:New(parentTransform, finFunc, onAllfinish, onloadcomplete)
     local self = {}
     setmetatable(self, StoryControllerLayer)
+    self.parentTransform = parentTransform
+    self.finFunc = finFunc
+    self.onAllfinish = onAllfinish
+    self._uiClass = StoryControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.StoryControllerLayer", AsyncUI.pack(parentTransform, finFunc, onAllfinish), onloadcomplete)
+end
+
+function StoryControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Story/StoryController"
+    }, oncomplete)
+end
+
+function StoryControllerLayer:afterpreload(parentTransform, finFunc, onAllfinish)
+
+
 
     DD.CanClickBackBtn=false;
 
@@ -40,7 +57,7 @@ function StoryControllerLayer:New(parentTransform, finFunc, onAllfinish)
     LuaResManager:loadRes(
         "Story",
         "StoryController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -48,7 +65,7 @@ function StoryControllerLayer:New(parentTransform, finFunc, onAllfinish)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3.one
-        end
+        end, true, false)
     )
 
     self.cvs = self.transform:GetComponent("CanvasGroup")
@@ -155,6 +172,7 @@ function StoryControllerLayer:New(parentTransform, finFunc, onAllfinish)
     self:Show(false)
 
     return self
+
 end
 
 function StoryControllerLayer:Show(bool)
@@ -258,10 +276,10 @@ function StoryControllerLayer:ShowLog(go)
     self.tr_Log.gameObject:SetActive(true)
     self:ShowAllLog()
 
-    coroutine.start(function()
-        coroutine.step(1)
+    coroutine.start(AsyncUI.action(function()
+        if not AsyncUI.step(1) then return end
         self.logScroll.verticalScrollbar.value = 0
-    end, self.transform)
+    end, true, false), self.transform)
 
 end
 
@@ -290,6 +308,7 @@ function StoryControllerLayer:AutoStory(go)
 end
 
 function StoryControllerLayer:ShowNickNameBoard()
+    return AsyncUI.run(function()
     --if LG.GB.Str.Name == "" then
     local uname = GBIns:getUserName();
     if string.IsNullOrEmpty(uname) and GBIns:getLv() == 1 then
@@ -298,14 +317,16 @@ function StoryControllerLayer:ShowNickNameBoard()
         SDKManager.instance():TrackEvent({event = "gameevent_72"})
         
         
-        NicknameBox:New(getRootPos(),function (name)
+        AsyncUI.new(NicknameBox, getRootPos(), AsyncUI.action(function (name)
             self:AfterChangeNickName()
-        end,1)
+        end, true, false), 1)
 
 
     else
         self:AfterChangeNickName()
     end
+
+    end)
 end
 
 function StoryControllerLayer:AfterChangeNickName()
@@ -347,9 +368,9 @@ function StoryControllerLayer:PlayStageStory(tp, stage, finishFunc)
     self.tw_cover2 =
         self.img_cover:DOFade(0, 0.8):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.img_cover.gameObject:SetActive(false)
-            end
+            end, true, false)
         )
     )
 end
@@ -391,9 +412,9 @@ function StoryControllerLayer:PlayStory(id, finishFunc)
         self.tw_cover2 =
             self.img_cover:DOFade(0, 0.8):OnComplete(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.img_cover.gameObject:SetActive(false)
-                end
+                end, true, false)
             )
         )
     else
@@ -439,11 +460,11 @@ function StoryControllerLayer:LoadBg()
         self.nextBtnColor.color = Color(0, 0, 0, 1)
     end
 
-    loadSprite(self.img_bg, string.format("storybg_%s", self.WallPaper), "" .. self.WallPaper, "StoryBg", nil, function(image, message)
+    loadSprite(self.img_bg, string.format("storybg_%s", self.WallPaper), "" .. self.WallPaper, "StoryBg", nil, AsyncUI.action(function(image, message)
 
         self.WallPaper = "bg_001"
         loadSprite(self.img_bg, string.format("storybg_%s", self.WallPaper), "" .. self.WallPaper, "StoryBg")
-    end)
+    end, true, false))
 end
 
 
@@ -518,16 +539,16 @@ function StoryControllerLayer:ChangeRoleImg(siJo)
     if isNeedLoadLeft then
         self.img_char1.gameObject:SetActive(true)
         self.Role_id1 = r1
-        loadSprite(self.img_char1, string.format("storyhero_%s", self.Role_id1), "" .. self.Role_id1, "StoryHero", function(image, sprite)
+        loadSprite(self.img_char1, string.format("storyhero_%s", self.Role_id1), "" .. self.Role_id1, "StoryHero", AsyncUI.action(function(image, sprite)
             if self.spriteRevision ~= spriteRevision then return end
 
             self.img_char1.gameObject:SetActive(true)
             self.img_char1:SetNativeSize()
-    end, function(image, message)
+    end, true, false), AsyncUI.action(function(image, message)
             if self.spriteRevision ~= spriteRevision then return end
 
             self.img_char1.gameObject:SetActive(false)
-    end)
+    end, true, false))
     end
 
     if not string.IsNullOrEmpty(siJo.face) then
@@ -540,17 +561,17 @@ function StoryControllerLayer:ChangeRoleImg(siJo)
 
         loadSprite(self.img_face1, string.format("storyhero_%s", self.Role_id1 .. "_" .. strs[1]),
             "" .. self.Role_id1 .. "_" .. strs[1],
-            "StoryHero", function(image, sprite)
+            "StoryHero", AsyncUI.action(function(image, sprite)
             if self.spriteRevision ~= spriteRevision then return end
 
             self.img_face1:SetNativeSize()
 
             self.img_face1.gameObject:SetActive(true)
-    end, function(image, message)
+    end, true, false), AsyncUI.action(function(image, message)
             if self.spriteRevision ~= spriteRevision then return end
 
             self.img_face1.gameObject:SetActive(false)
-    end)
+    end, true, false))
     else
         self.img_face1.gameObject:SetActive(false)
     end
@@ -559,16 +580,16 @@ function StoryControllerLayer:ChangeRoleImg(siJo)
     if isNeedLoadRight then
         self.img_char2.gameObject:SetActive(true)
         self.Role_id2 = r2
-        loadSprite(self.img_char2, string.format("storyhero_%s", self.Role_id2), "" .. self.Role_id2, "StoryHero", function(image, sprite)
+        loadSprite(self.img_char2, string.format("storyhero_%s", self.Role_id2), "" .. self.Role_id2, "StoryHero", AsyncUI.action(function(image, sprite)
             if self.spriteRevision ~= spriteRevision then return end
 
             self.img_char2.gameObject:SetActive(true)
             self.img_char2:SetNativeSize()
-    end, function(image, message)
+    end, true, false), AsyncUI.action(function(image, message)
             if self.spriteRevision ~= spriteRevision then return end
 
             self.img_char2.gameObject:SetActive(false)
-    end)
+    end, true, false))
     end
 
     if not string.IsNullOrEmpty(siJo.face2) then
@@ -580,11 +601,11 @@ function StoryControllerLayer:ChangeRoleImg(siJo)
 
         loadSprite(self.img_face2, string.format("storyhero_%s", self.Role_id2 .. "_" .. strs[1]),
             "" .. self.Role_id2 .. "_" .. strs[1],
-            "StoryHero", function(image, sprite)
+            "StoryHero", AsyncUI.action(function(image, sprite)
             if self.spriteRevision ~= spriteRevision then return end
             image:SetNativeSize()
             image.gameObject:SetActive(true)
-        end)
+        end, true, false))
     else
         self.img_face2.gameObject:SetActive(false)
     end
@@ -603,9 +624,9 @@ function StoryControllerLayer:ChangeRoleImg(siJo)
             tw =
                 self.img_char1:DOFade(0, 0.2):OnComplete(
                 funcToTweenAction(
-                    function()
+                    AsyncUI.action(function()
                         self.img_char1.gameObject:SetActive(false)
-                    end
+                    end, true, false)
                 )
             )
             table.insert(self.char1_tws, tw)
@@ -632,9 +653,9 @@ function StoryControllerLayer:ChangeRoleImg(siJo)
             tw =
                 self.img_char2:DOFade(0, 0.2):OnComplete(
                 funcToTweenAction(
-                    function()
+                    AsyncUI.action(function()
                         self.img_char2.gameObject:SetActive(false)
-                    end
+                    end, true, false)
                 )
             )
             table.insert(self.char2_tws, tw)
@@ -732,9 +753,9 @@ function StoryControllerLayer:ChangeRoleImg(siJo)
         tw =
             self.img_char1:DOFade(0, 0.2):OnComplete(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.img_char1.gameObject:SetActive(false)
-                end
+                end, true, false)
             )
         )
         table.insert(self.char1_tws, tw)
@@ -743,9 +764,9 @@ function StoryControllerLayer:ChangeRoleImg(siJo)
         tw =
             self.rect_char1:DOAnchorPosX(self.rect_char1.anchoredPosition.x - 1280, 0.3):OnComplete(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.img_char1.gameObject:SetActive(false)
-                end
+                end, true, false)
             )
         )
         table.insert(self.char1_tws, tw)
@@ -754,9 +775,9 @@ function StoryControllerLayer:ChangeRoleImg(siJo)
         tw =
             self.rect_char1:DOAnchorPosX(self.rect_char1.anchoredPosition.x + 1280, 0.3):OnComplete(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.img_char1.gameObject:SetActive(false)
-                end
+                end, true, false)
             )
         )
         table.insert(self.char1_tws, tw)
@@ -770,9 +791,9 @@ function StoryControllerLayer:ChangeRoleImg(siJo)
         tw =
             self.img_char2:DOFade(0, 0.2):OnComplete(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.img_char2.gameObject:SetActive(false)
-                end
+                end, true, false)
             )
         )
         table.insert(self.char2_tws, tw)
@@ -781,9 +802,9 @@ function StoryControllerLayer:ChangeRoleImg(siJo)
         tw =
             self.rect_char2:DOAnchorPosX(self.rect_char2.anchoredPosition.x - 1280, 0.3):OnComplete(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.img_char2.gameObject:SetActive(false)
-                end
+                end, true, false)
             )
         )
         table.insert(self.char2_tws, tw)
@@ -792,9 +813,9 @@ function StoryControllerLayer:ChangeRoleImg(siJo)
         tw =
             self.rect_char2:DOAnchorPosX(self.rect_char2.anchoredPosition.x + 1280, 0.3):OnComplete(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.img_char2.gameObject:SetActive(false)
-                end
+                end, true, false)
             )
         )
         table.insert(self.char2_tws, tw)
@@ -916,10 +937,10 @@ function StoryControllerLayer:ChangeDialog()
     self.tw_content =
         self.tex_content:DOText(self.Dialog, 0.02 * #self.Dialog):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.go_next:SetActive(true)
                 self.tw_content = nil
-            end
+            end, true, false)
         )
     )
 end
@@ -1087,7 +1108,7 @@ function StoryControllerLayer:FinishStory()
     self.tw_cover =
         self.img_cover:DOFade(1, 0.4):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 if self.endChoice == nil then
                     if self.story_now.Id == 75 then
                         self:ShowPV()
@@ -1110,7 +1131,7 @@ function StoryControllerLayer:FinishStory()
                         self.onAllfinish = nil
                     end
                 else
-                    self.finFunc(function()
+                    self.finFunc(AsyncUI.action(function()
                         self:Show(false)
                         SoundUtil.instance():playBGM(self.lastBGM)
 
@@ -1118,9 +1139,9 @@ function StoryControllerLayer:FinishStory()
                         DD.CanClickBackBtn=true;
                         destroy(self.gameObject)
                         self.onAllfinish = nil
-                    end)
+                    end, true, false))
                 end
-            end
+            end, true, false)
         )
     )
 end
@@ -1206,4 +1227,6 @@ function StoryControllerLayer:ClearGC()
     self.storylist:Clear()
 end
 
+
+AsyncUI.install(StoryControllerLayer, "ControllerLayer.StoryControllerLayer", 4, true)
 return StoryControllerLayer

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local PuppetPvpControllerLayer = {}
 
 PuppetPvpControllerLayer.__index = PuppetPvpControllerLayer
@@ -18,9 +19,27 @@ local PuppetRankPage = import(".PuppetPvp.PuppetRankPage")
 local PuppetRecordPage = import(".PuppetPvp.PuppetRecordPage")
 local GameConfig = import("Config.data.GameConfig")
 
-function PuppetPvpControllerLayer:New(parentTransform, onfinished, onAllfinish, beforeInit)
+function PuppetPvpControllerLayer:New(parentTransform, onfinished, onAllfinish, beforeInit, onloadcomplete)
     local self = {}
     setmetatable(self, PuppetPvpControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.beforeInit = beforeInit
+    self._uiClass = PuppetPvpControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.PuppetPvpControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish, beforeInit), onloadcomplete)
+end
+
+function PuppetPvpControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Pvp/PuppetPvpController"
+    }, oncomplete)
+end
+
+function PuppetPvpControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish, beforeInit)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
     self.parentTransform = parentTransform
@@ -29,22 +48,24 @@ function PuppetPvpControllerLayer:New(parentTransform, onfinished, onAllfinish, 
 
     self.inRequest = true
     GBIns:getPuppetInfo(
-        function(data)
+        AsyncUI.action(function(data)
             self.AsynPVPInfo = data
             self:Init()
             self:refreshInfo()
             -- self:AfertPullPvpRank()
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             logError("拉取匹配的敌人失败")
             self.onfinished()
-        end
+        end, true, false)
     )
 
     return self
+
 end
 
 function PuppetPvpControllerLayer:Init()
+    return AsyncUI.run(function()
     if self.beforeInit ~= nil then
         self.beforeInit()
     end
@@ -52,7 +73,7 @@ function PuppetPvpControllerLayer:Init()
     LuaResManager:loadRes(
         "Pvp",
         "PuppetPvpController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -64,7 +85,7 @@ function PuppetPvpControllerLayer:Init()
             local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
             ld:SetOnUpdateDelegate(handler(self, self.onUpdate))
-        end
+        end, true, false)
     )
 
     --Info
@@ -100,19 +121,19 @@ function PuppetPvpControllerLayer:Init()
     local infoTags3 = MenuTagItem:SetItem(trTag:Find("TypeItems3").gameObject)
 
     infoTags1.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRecordClick()
-        end
+        end, true, false)
     )
     infoTags2.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRankClick()
-        end
+        end, true, false)
     )
     infoTags3.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onReformationClick()
-        end
+        end, true, false)
     )
 
     --战斗
@@ -121,18 +142,18 @@ function PuppetPvpControllerLayer:Init()
     self.Cur = CurControllerLayer:New(
         GameObject.Instantiate(DD.Cur),
         self.go_battle.transform,
-        function()
+        AsyncUI.action(function()
             self.Cur:RefeshTitle()
             self.gameObject:SetActive(true)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
+        end, true, false),
         {211, 2},
         5,
-        function()
+        AsyncUI.action(function()
             self.gameObject:SetActive(false)
-        end,
+        end, true, false),
         nil,
         nil,
         nil,
@@ -145,9 +166,9 @@ function PuppetPvpControllerLayer:Init()
         local pi =
             PuppetEnemy:New(
             tr,
-            function(data)
+            AsyncUI.action(function(data)
                 self:showReady(data)
-            end
+            end, true, false)
         )
         table.insert(self.pvpItems, pi)
     end
@@ -168,31 +189,31 @@ function PuppetPvpControllerLayer:Init()
     --返回
     local backBtn =
         self.transform:Find("title/backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         self.transform:Find("title/backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     --系统规则
     self.RuleBtn = Util.FindChild(self.gameObject.transform, "RuleBtn"):GetComponent("JButton")
     self.RuleBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRuleBtnClick()
-        end
+        end, true, false)
     )
 
     self.readyPage =
         PuppetReadyPage:New(
         self.transform:Find("Ready"),
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
     self.rankPage = PuppetRankPage:New(self.transform:Find("Rank"))
     self.recordPage = PuppetRecordPage:New(self.transform:Find("Record"))
@@ -203,15 +224,17 @@ function PuppetPvpControllerLayer:Init()
     self:openPage(1)
 
     EventDispatcher.instance():dispatchEvent("OnAsynPVPUIShow")
+
+    end)
 end
 
 function PuppetPvpControllerLayer:getHourReward()
     GBIns:getPuppetHourReward(
-        function()
+        AsyncUI.action(function()
             self.lastRewardRefeshStamp = GBIns:GetServerTime()
             self.keepRewardCount = 0
             self.hourRewardNum2.text = 0
-        end,
+        end, true, false),
         NOP
     )
 end
@@ -270,9 +293,9 @@ function PuppetPvpControllerLayer:refreshEnemies()
         local enemys = self.AsynPVPInfo.enemys
         table.sort(
             enemys,
-            function(a, b)
+            AsyncUI.action(function(a, b)
                 return tonumber(a.rank) < tonumber(b.rank)
-            end
+            end, true, false)
         )
         for i = 1, 4 do
             self.pvpItems[i]:refreshMe(enemys[i])
@@ -281,19 +304,17 @@ function PuppetPvpControllerLayer:refreshEnemies()
 end
 
 function PuppetPvpControllerLayer:onReformationClick()
-    self.gameObject:SetActive(false)
+    return AsyncUI.run(function()
+
     local tl =
-        TeamControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(TeamControllerLayer, getRootPos(), AsyncUI.action(function()
             self.gameObject:SetActive(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
-        false,
-        true
-    )
+        end, true, false), false, true)
+    self.gameObject:SetActive(false)
+
+    end)
 end
 
 --显示系统规则
@@ -347,12 +368,12 @@ function PuppetPvpControllerLayer:onUpdate()
             if self.gameObject.activeSelf and self.nowPageIdx == 1 and not self.inRequest then
                 self.inRequest = true
                 GBIns:getPuppetInfo(
-                    function(data)
+                    AsyncUI.action(function(data)
                         self.AsynPVPInfo = data
                         self:refreshInfo()
-                    end,
-                    function()
-                    end
+                    end, true, false),
+                    AsyncUI.action(function()
+                    end, true, false)
                 )
             end
         end
@@ -369,14 +390,14 @@ function PuppetPvpControllerLayer:onAddCountClick()
 
     local costs = JS2Items(GameConfig.AsyncPVP_Cost)
     local cost = costs[1]
-    local onYesClick = function()
+    local onYesClick = AsyncUI.action(function()
         GBIns:buyPuppetChallenge(
-            function()
+            AsyncUI.action(function()
                 self:refreshChanllengeNum()
-            end,
+            end, true, false),
             NOP
         )
-    end
+    end, true, false)
 
     local itemJo = ItemDic.instance():getItemCfgWithId(cost.id)
     if GBIns:isItemEnough(cost.id, cost.count) then
@@ -391,10 +412,10 @@ end
 function PuppetPvpControllerLayer:onRefreshClick()
     self.inRequest = true
     GBIns:getPuppetInfo(
-        function(data)
+        AsyncUI.action(function(data)
             self.AsynPVPInfo = data
             self:refreshInfo()
-        end,
+        end, true, false),
         NOP,
         1
     )
@@ -403,11 +424,11 @@ end
 function PuppetPvpControllerLayer:onRankClick()
     if not self.rankInited then
         GBIns:getPuppetRank(
-            function(data)
+            AsyncUI.action(function(data)
                 self.rankInited = true
                 self.rankPage:SetItems(data)
                 self:openPage(3)
-            end,
+            end, true, false),
             NOP
         )
     else
@@ -418,11 +439,11 @@ end
 function PuppetPvpControllerLayer:onRecordClick()
     if not self.recordInited then
         GBIns:getPuppetRecord(
-            function(data)
+            AsyncUI.action(function(data)
                 self.recordInited = true
                 self.recordPage:setItems(data)
                 self:openPage(4)
-            end
+            end, true, false)
         )
     else
         self:openPage(4)
@@ -434,9 +455,9 @@ function PuppetPvpControllerLayer:openPage(index)
         if table.indexOf(self.pageStack, index) == nil then
             table.insert(self.pageStack, index)
             DD:AddBackBtn(
-                function()
+                AsyncUI.action(function()
                     self:onBackBtnClick()
-                end
+                end, true, false)
             )
         else
             local idx = table.indexOf(self.pageStack, index)
@@ -460,10 +481,10 @@ end
 
 function PuppetPvpControllerLayer:onBackBtnClick()
     local pageIndex = self.pageStack[#self.pageStack]
-    local popFunc = function()
+    local popFunc = AsyncUI.action(function()
         table.remove(self.pageStack)
         DD:DelOneBackBtn()
-    end
+    end, true, false)
 
     if pageIndex == 1 then
         popFunc()
@@ -472,10 +493,10 @@ function PuppetPvpControllerLayer:onBackBtnClick()
         end
         destroy(self.gameObject)
     else
-        local func = function()
+        local func = AsyncUI.action(function()
             popFunc()
             self:openPage()
-        end
+        end, true, false)
         if pageIndex == 2 then
             self.readyPage:onLeave(func)
         else
@@ -486,11 +507,11 @@ end
 
 function PuppetPvpControllerLayer:onBackHomeBtnClick()
     local pageIndex = self.pageStack[#self.pageStack]
-    local func = function()
+    local func = AsyncUI.action(function()
         DD:EmptyBackBtn()
         destroy(self.gameObject)
         self:onAllfinish()
-    end
+    end, true, false)
 
     if pageIndex == 2 then
         self.readyPage:onLeave(func)
@@ -502,10 +523,10 @@ end
 
 function PuppetPvpControllerLayer:showReady(enemy)
     if GBIns.chanllengeCount > 0 then
-        local func = function()
+        local func = AsyncUI.action(function()
             self.readyPage:refreshMe(enemy)
             self:openPage(2)
-        end
+        end, true, false)
 
         local nextTimeStamp = GBIns.puppetNextChallenge
         local now = GBIns:GetServerTime()
@@ -520,9 +541,9 @@ function PuppetPvpControllerLayer:showReady(enemy)
                 10057,
                 "",
                 cost.count,
-                function()
+                AsyncUI.action(function()
                     self:resetBattleCD(func)
-                end
+                end, true, false)
             )
         else
             func()
@@ -536,4 +557,6 @@ function PuppetPvpControllerLayer:resetBattleCD(onsuccess)
     GBIns:resetPuppetCD(onsuccess, NOP)
 end
 
+
+AsyncUI.install(PuppetPvpControllerLayer, "ControllerLayer.PuppetPvpControllerLayer", 5, true)
 return PuppetPvpControllerLayer

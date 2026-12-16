@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local EntrustControllerLayer = {
     autoFinishDic = {},
     hireBuffs = {}, --存入佣兵的id，没有佣兵的位置为0
@@ -30,16 +31,34 @@ local RWSelectItem = import(".Entrust.RWSelectItem")
 
 local BuildingUpPanel = import("ControllerLayer.NewBase.BuildingUpPanel")
 
-function EntrustControllerLayer:New(parentTransform, onfinished, onAllfinish)
+function EntrustControllerLayer:New(parentTransform, onfinished, onAllfinish, onloadcomplete)
     local self = {}
     setmetatable(self, EntrustControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self._uiClass = EntrustControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.EntrustControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish), onloadcomplete)
+end
+
+function EntrustControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Entrust/EntrustController",
+        "UI/Entrust/YBItem"
+    }, oncomplete)
+end
+
+function EntrustControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
 
     LuaResManager:loadRes(
         "Entrust",
         "EntrustController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -47,7 +66,7 @@ function EntrustControllerLayer:New(parentTransform, onfinished, onAllfinish)
             _go.transform:SetParent(parentTransform)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
-        end
+        end, true, false)
     )
 
     --大Tag页面
@@ -64,9 +83,9 @@ function EntrustControllerLayer:New(parentTransform, onfinished, onAllfinish)
 
     self.RuleBtn = Util.FindChild(self.transform, "RuleBtn"):GetComponent("JButton")
     self.RuleBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRuleBtnClick()
-        end
+        end, true, false)
     )
 
     --Tag页
@@ -74,19 +93,19 @@ function EntrustControllerLayer:New(parentTransform, onfinished, onAllfinish)
     local YBTag = MenuTagItem:SetItem(Util.FindChild(self.transform, "YBTagBtn").gameObject)
     local SkillTag = MenuTagItem:SetItem(Util.FindChild(self.transform, "SkillTagBtn").gameObject)
     RWTag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(1)
-        end
+        end, true, false)
     )
     YBTag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(2)
-        end
+        end, true, false)
     )
     SkillTag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(3)
-        end
+        end, true, false)
     )
     self.MenuTags = {}
     table.insert(self.MenuTags, RWTag)
@@ -98,25 +117,25 @@ function EntrustControllerLayer:New(parentTransform, onfinished, onAllfinish)
         BuildingUpPanel:New(
         self.transform:Find("Info"),
         106,
-        function()
-        end,
-        function()
+        AsyncUI.action(function()
+        end, true, false),
+        AsyncUI.action(function()
             local building = GBIns:getBuildingByBid(106)
             if building then
                 self.lvTxt.text = "LV-" .. building.lv
             else
                 self.lvTxt.text = ""
             end
-        end
+        end, true, false)
     )
 
     self.btnBg = self.transform:Find("btnbg").gameObject
     self.btnBg:SetActive(true)
     self.btnInfoGo = self.transform:Find("btnbg/btnInfo").gameObject
     self.btnInfoGo:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self.infoPanel:Show(true)
-        end
+        end, true, false)
     )
     --泰文适配
     if isENChannel() then
@@ -138,13 +157,13 @@ function EntrustControllerLayer:New(parentTransform, onfinished, onAllfinish)
    
     self.showMenuBtn = self.transform:Find("showBtn").gameObject
     self.showMenuBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             if self.btnBg.activeSelf then
                 self.btnBg:SetActive(false)
             else
                 self.btnBg:SetActive(true)
             end
-        end
+        end, true, false)
     )
     self.lvTxt = self.btnInfoGo.transform:Find("lv"):GetComponent("Text")
     self.infoPanel.gameObject:SetActive(false)
@@ -158,15 +177,15 @@ function EntrustControllerLayer:New(parentTransform, onfinished, onAllfinish)
     --返回
     local backBtn =
         Util.FindChild(self.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     --佣兵列表
@@ -176,19 +195,19 @@ function EntrustControllerLayer:New(parentTransform, onfinished, onAllfinish)
     LuaResManager:loadRes(
         "Entrust",
         "YBItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.go_YBItem = newObject(_prefab)
             self.go_YBItem:SetActive(false)
             self.go_YBItem.transform:SetParent(self.transform)
-        end
+        end, true, false)
     )
 
     self.SCView_YB:NewScroll(
         self.go_YBItem,
         #self.ShowList_YB,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshYB(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 
     self.YBNow = Util.FindChild(self.transform, "YBNow"):GetComponent("Text")
@@ -199,15 +218,15 @@ function EntrustControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.go_YBInfo:SetActive(false)
     local backBtn =
         Util.FindChild(self.transform, "backBtn1"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onCloseYBClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.transform, "backHome1"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     self.go_YBLock = Util.FindChild(self.transform, "Lock").gameObject
@@ -228,30 +247,30 @@ function EntrustControllerLayer:New(parentTransform, onfinished, onAllfinish)
 
     self.FristGetBtn = Util.FindChild(self.transform, "FristGetBtn").gameObject
     self.FristGetBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:GetYB()
-        end
+        end, true, false)
     )
     self.LockGetBtn = Util.FindChild(self.transform, "LockGetBtn").gameObject
     self.LockGetBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             PopBox:ShowPopID(20143)
             --未解锁无法招募佣兵
             return
-        end
+        end, true, false)
     )
 
     local LvUpBtn =
         Util.FindChild(self.go_YBNotLock.transform, "LvUpBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:LvUpYB()
-        end
+        end, true, false)
     )
     local GetBtn =
         Util.FindChild(self.go_YBNotLock.transform, "GetBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:GetYB()
-        end
+        end, true, false)
     )
 
     --委托任务列表
@@ -276,9 +295,9 @@ function EntrustControllerLayer:New(parentTransform, onfinished, onAllfinish)
     for i = 0, self.Tr_RWTag.childCount - 1 do
         local RWTag = MenuTagItem:SetItem(self.Tr_RWTag:GetChild(i).gameObject)
         RWTag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:RWTagSelect(i + 1)
-            end
+            end, true, false)
         )
         table.insert(self.RWTags, RWTag)
     end
@@ -286,16 +305,16 @@ function EntrustControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.BotBtn = Util.FindChild(self.transform, "bgbot").gameObject
     self.RefeshBtn = Util.FindChild(self.transform, "RefeshBtn").gameObject
     self.RefeshBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:RefeshAllRW()
-        end
+        end, true, false)
     )
     self.RefeshCost = Util.FindChild(self.transform, "RefeshCost")
     self.AllGetBtn = Util.FindChild(self.transform, "AllGetBtn").gameObject
     self.AllGetBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:AllGet()
-        end
+        end, true, false)
     )
 
     --委托出战详情
@@ -303,24 +322,24 @@ function EntrustControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.go_RWInfo:SetActive(false)
     local backBtn =
         Util.FindChild(self.transform, "backBtn2"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onCloseRWClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.transform, "backHome2"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
     self.YBHeroTags = {}
     self.Tr_YBHero = Util.FindChild(self.transform, "YBHeroTags")
     for i = 0, self.Tr_YBHero.childCount - 1 do
         local RWTag = MenuTagItem:SetItem(self.Tr_YBHero:GetChild(i).gameObject)
         RWTag.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:YBHeroTagSelect(i + 1)
-            end
+            end, true, false)
         )
         table.insert(self.YBHeroTags, RWTag)
     end
@@ -333,9 +352,9 @@ function EntrustControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.SCView_Chose:NewScroll(
         self.go_YBItem,
         0,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshYBHero(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 
     self.RW_Name = Util.FindChild(self.transform, "RWName"):GetComponent("Text")
@@ -358,9 +377,9 @@ function EntrustControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.ShowBuff = false
     local BuffsBtn =
         Util.FindChild(self.transform, "Buffs"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:ShowBuffs()
-        end
+        end, true, false)
     )
 
     self.SelectItems = {}
@@ -371,15 +390,15 @@ function EntrustControllerLayer:New(parentTransform, onfinished, onAllfinish)
 
     local GoLiXianBtn =
         Util.FindChild(self.transform, "ChoseRW/GoBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:GoLiXian()
-        end
+        end, true, false)
     )
     local AutoTeamBtn =
         Util.FindChild(self.transform, "AutoTeamBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:AutoTeam()
-        end
+        end, true, false)
     )
 
     self:createRws()
@@ -395,15 +414,16 @@ function EntrustControllerLayer:New(parentTransform, onfinished, onAllfinish)
         ]]
         GBIns:saveTuto(
             "Explore",
-            function()
-            end,
-            function()
-            end,
+            AsyncUI.action(function()
+            end, true, false),
+            AsyncUI.action(function()
+            end, true, false),
             1
         )
     end
 
     return self
+
 end
 
 function EntrustControllerLayer:Show(bool)
@@ -429,9 +449,9 @@ function EntrustControllerLayer:Show(bool)
     if bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -531,9 +551,9 @@ function EntrustControllerLayer:GetYBList()
     --按ID排序
     table.sort(
         self.ShowList_YB,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             return a.id < b.id
-        end
+        end, true, false)
     )
 
     self.YBNow.text = Count
@@ -560,9 +580,9 @@ function EntrustControllerLayer:OnRefeshYB(_transform, ID)
         YB =
             YBItem:New(
             _transform,
-            function(_YB)
+            AsyncUI.action(function(_YB)
                 self:onYBClick(_YB)
-            end
+            end, true, false)
         )
         table.insert(self.YBItems, YB)
     end
@@ -592,9 +612,9 @@ end
 function EntrustControllerLayer:onYBClick(_YB)
     --返回键注册
     DD:AddBackBtn(
-        function()
+        AsyncUI.action(function()
             self:onCloseYBClick()
-        end
+        end, true, false)
     )
 
     self.go_YBInfo:SetActive(true)
@@ -699,7 +719,7 @@ function EntrustControllerLayer:RefeshHeroFg(sid)
     fgName = HJO.spineid
 
     newSpine("battle", fgName,
-        function(spineObject)
+        AsyncUI.action(function(spineObject)
             self.Spine = spineObject
             self.Spine.transform:SetParent(self.go_YBInfo.transform)
             self.Spine.transform.localPosition = Vector3.zero
@@ -711,7 +731,7 @@ function EntrustControllerLayer:RefeshHeroFg(sid)
             --     self.Spine.layer = 14
             --     sp.gameObject.layer = 14
             -- end
-        end
+        end, true, false)
     )
 end
 
@@ -757,14 +777,14 @@ function EntrustControllerLayer:LvUpYB()
 
     GBIns:lvUpMercenary(
         self.NowYB.YB.id,
-        function()
+        AsyncUI.action(function()
             self:RefeshTitle()
             self:ContiRefeshYB()
             self:onYBClick(self.NowYB)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             -- logError("升级失败")
-        end
+        end, true, false)
     )
 end
 
@@ -787,14 +807,14 @@ function EntrustControllerLayer:GetYB()
 
     GBIns:recruitMercenary(
         self.NowYB.YB.id,
-        function()
+        AsyncUI.action(function()
             self:RefeshTitle()
             self:ContiRefeshYB()
             self:onYBClick(self.NowYB)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             -- logError("招募失败")
-        end
+        end, true, false)
     )
 end
 
@@ -916,18 +936,18 @@ function EntrustControllerLayer:createRwList(data)
         RWItem:SetItem(
         go.transform,
         data,
-        function(_RW)
+        AsyncUI.action(function(_RW)
             --显示编队选择
             self:onRWClick(_RW)
-        end,
-        function(_RW)
+        end, true, false),
+        AsyncUI.action(function(_RW)
             --快速完成
             self:SkipRW(_RW)
-        end,
-        function(_RW)
+        end, true, false),
+        AsyncUI.action(function(_RW)
             --领取
             self:GetRWGift(_RW)
-        end
+        end, true, false)
     )
 
     local rwinfo = data
@@ -966,9 +986,9 @@ function EntrustControllerLayer:onRWClick(_RW)
 
     --返回键注册
     DD:AddBackBtn(
-        function()
+        AsyncUI.action(function()
             self:onCloseRWClick()
-        end
+        end, true, false)
     )
 
     self.RW_Name.text = _RW.RWJO.name
@@ -1047,9 +1067,9 @@ function EntrustControllerLayer:RefeshAllRW()
                 10030,
                 count,
                 self.ItemDic:getItemCfgWithId(id).name,
-                function()
+                AsyncUI.action(function()
                     GBIns:refreshEntrustMission(
-                        function()
+                        AsyncUI.action(function()
                             self:RefeshTitle()
                             if self.coroutine ~= nil then
                                 coroutine.stop(self.coroutine)
@@ -1057,17 +1077,17 @@ function EntrustControllerLayer:RefeshAllRW()
                             end
                             self.coroutine =
                                 coroutine.start(
-                                function()
-                                    coroutine.wait(0.3)
+                                AsyncUI.action(function()
+                                    if not AsyncUI.wait(0.3) then return end
                                     self:RWTagSelect(self.RWIndex)
-                                end,
+                                end, true, false),
                                 self.transform
                             )
-                        end,
-                        function()
-                        end
+                        end, true, false),
+                        AsyncUI.action(function()
+                        end, true, false)
                     )
-                end
+                end, true, false)
             )
         end
     else
@@ -1163,7 +1183,7 @@ function EntrustControllerLayer:GetChoseYBHero(index)
         --按等级排序
         table.sort(
             self.ChoseList,
-            function(a, b)
+            AsyncUI.action(function(a, b)
                 local aSelected = self:inSelected(a.hid)
                 local bSelected = self:inSelected(b.hid)
 
@@ -1181,7 +1201,7 @@ function EntrustControllerLayer:GetChoseYBHero(index)
                 else
                     return aSelected > bSelected
                 end
-            end
+            end, true, false)
         )
     elseif index == 2 then
         for itemk, itemv in ipairs(GBIns.hires) do
@@ -1193,7 +1213,7 @@ function EntrustControllerLayer:GetChoseYBHero(index)
         --按ID排序
         table.sort(
             self.ChoseList,
-            function(a, b)
+            AsyncUI.action(function(a, b)
                 local aSelected = self:inSelected(a.mid)
                 local bSelected = self:inSelected(b.mid)
 
@@ -1213,7 +1233,7 @@ function EntrustControllerLayer:GetChoseYBHero(index)
                 else
                     return aSelected > bSelected
                 end
-            end
+            end, true, false)
         )
     end
 end
@@ -1251,9 +1271,9 @@ function EntrustControllerLayer:OnRefeshYBHero(_transform, ID)
         YB =
             YBItem:New(
             _transform,
-            function(_YB)
+            AsyncUI.action(function(_YB)
                 self:SelectYBHero(_YB)
-            end
+            end, true, false)
         )
         table.insert(self.Choses, YB)
     end
@@ -1551,7 +1571,7 @@ function EntrustControllerLayer:RefeshSelectYBHero()
         RWSelectItem:SetItem(
             self.SelectItems[k],
             v,
-            function(_IT)
+            AsyncUI.action(function(_IT)
                 _IT:SetItem(self.SelectItems[k], 0, nil)
                 table.remove(self.SelectYBHeroList, k)
                 for i2, v2 in pairs(self.Choses) do
@@ -1586,7 +1606,7 @@ function EntrustControllerLayer:RefeshSelectYBHero()
                 end
 
                 self:onYBHeroSwitch()
-            end,
+            end, true, false),
             self.NowRW.RWJO
         )
         for k2, v2 in pairs(self.Choses) do
@@ -1712,7 +1732,7 @@ function EntrustControllerLayer:SetBuffDropUp()
     UIDropDownLayer:Init(
         self.DropUpDownTable,
         self.BuffDropDown,
-        function(index)
+        AsyncUI.action(function(index)
             if index == 1 then
                 self.NowBuffIndex = 0
             else
@@ -1720,7 +1740,7 @@ function EntrustControllerLayer:SetBuffDropUp()
             end
             self:ShowBuffs()
             self.NowBuffT.text = self.DropUpDownTable[index]
-        end
+        end, true, false)
     )
 
     local buffCount = 0
@@ -1983,7 +2003,7 @@ function EntrustControllerLayer:AutoTeam()
         return
     end
 
-    local sortFunc = function(a, b)
+    local sortFunc = AsyncUI.action(function(a, b)
         local probA = self:calcuteProbByTeam(a, self.SelectYBHeroList)
         local probB = self:calcuteProbByTeam(b, self.SelectYBHeroList)
 
@@ -1994,7 +2014,7 @@ function EntrustControllerLayer:AutoTeam()
         else
             return probA < probB
         end
-    end
+    end, true, false)
 
     table.sort(heroList, sortFunc)
 
@@ -2048,12 +2068,12 @@ function EntrustControllerLayer:GoLiXian()
             hero3 = self.SelectYBHeroList[3],
             buff = self.NowBuff
         },
-        function()
+        AsyncUI.action(function()
             self:RefeshTitle()
             self:onCloseRWClick()
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
 end
 
@@ -2066,14 +2086,14 @@ function EntrustControllerLayer:GetRWGift(_RW)
 
     GBIns:getEntrustReward(
         RWList,
-        function(rewards)
+        AsyncUI.action(function(rewards)
             PopRewardBox:ShowPopItems({rewards = rewards})
             self:RefeshTitle()
             self:ContiRefeshRW()
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             logError("领取任务失败")
-        end
+        end, true, false)
     )
 end
 
@@ -2089,16 +2109,16 @@ function EntrustControllerLayer:SkipRW(_RW)
             _RW.canUpdate = false
             GBIns:finishEntrustMission(
                 self.autoFinishDic,
-                function()
+                AsyncUI.action(function()
                     _RW.canUpdate = true
                     self:RefeshTitle()
                     self:ContiRefeshRW()
-                end,
-                function()
+                end, true, false),
+                AsyncUI.action(function()
                     _RW.canUpdate = true
                     self:RefeshTitle()
                     self:ContiRefeshRW()
-                end
+                end, true, false)
             )
             self.autoFinishDic = {}
         end
@@ -2111,7 +2131,7 @@ function EntrustControllerLayer:SkipRW(_RW)
             10031,
             _RW.finishPriceNumNow,
             self.ItemDic:getItemCfgWithId(_RW.RWJO.Cost2[1]).name,
-            function()
+            AsyncUI.action(function()
                 local RWList = {}
                 local costElement = {}
                 costElement.id = _RW.RW.id
@@ -2119,16 +2139,16 @@ function EntrustControllerLayer:SkipRW(_RW)
                 table.insert(RWList, costElement)
                 GBIns:finishEntrustMission(
                     RWList,
-                    function()
+                    AsyncUI.action(function()
                         -- logError("快速完成成功")
                         self:RefeshTitle()
                         self:ContiRefeshRW()
-                    end,
-                    function()
+                    end, true, false),
+                    AsyncUI.action(function()
                         -- logError("快速完成失败")
-                    end
+                    end, true, false)
                 )
-            end
+            end, true, false)
         )
     end
 end
@@ -2153,16 +2173,18 @@ function EntrustControllerLayer:AllGet()
     else
         GBIns:getEntrustReward(
             GetList,
-            function(rewards)
+            AsyncUI.action(function(rewards)
                 -- logError("领取任务成功")
                 PopRewardBox:ShowPopItems({rewards = rewards})
                 self:RefeshTitle()
                 self:ContiRefeshRW()
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 logError("领取任务失败")
-            end
+            end, true, false)
         )
     end
 end
+
+AsyncUI.install(EntrustControllerLayer, "ControllerLayer.EntrustControllerLayer", 4, true)
 return EntrustControllerLayer

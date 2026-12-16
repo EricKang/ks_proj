@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local EventDispatcher = require("Common.EventDispatcher")
 
 function handler(obj, method)
@@ -378,7 +379,7 @@ function newSpine(kind, resourceId, oncreated, onloadcomplete)
     return spine
 end
 function newObject(prefab)
-    return GameObject.Instantiate(prefab)
+    return AsyncUI.created(GameObject.Instantiate(prefab))
 end
 
 --创建面板--
@@ -534,6 +535,7 @@ function AddInputFieldEndEditHandler(inputGo, _func)
 end
 
 function copyBlackBorder(_parent,_layer)
+    return AsyncUI.run(function()
 
 
     --do return end
@@ -570,6 +572,8 @@ function copyBlackBorder(_parent,_layer)
 
     end);
 
+
+    end)
 end
 
 function deleteBlackBorder(_parent)
@@ -661,7 +665,7 @@ function SwitchToScene(sceneName,delay_time)
     end
     LG.GB.LockUINum = LG.GB.LockUINum + 1
     coroutine.start(function ()
-        coroutine.wait(delay_time);
+        if not AsyncUI.wait(delay_time) then return end;
         LG.GB.LockUINum = LG.GB.LockUINum - 1
         SceneManager.LoadScene("LoadingScene")
 
@@ -726,7 +730,7 @@ end
 
 function GetPreciseDecimal(nNum, n)
     if type(nNum) ~= "number" then
-        return nNum;
+        return nNum
     end
     n = n or 0;
     n = math.floor(n)
@@ -736,7 +740,7 @@ function GetPreciseDecimal(nNum, n)
     local nDecimal = 10 ^ n
     local nTemp = math.floor(nNum * nDecimal);
     local nRet = nTemp / nDecimal;
-    return nRet;
+    return nRet
 end
 
 --道具JS转数据
@@ -1141,20 +1145,20 @@ function isENChannel()
     do return true end;
 
     local GameConfig = require("Common.GameConfig")
-    return GameConfig.channel == "EN" or GameConfig.channel == "EN_IOS" or GameConfig.channel == "EN_WH";
+    return GameConfig.channel == "EN" or GameConfig.channel == "EN_IOS" or GameConfig.channel == "EN_WH"
 end
 
 function isWHChannel()
     do return true end;
 
     local GameConfig = require("Common.GameConfig")
-    return GameConfig.channel == "EN_WH";
+    return GameConfig.channel == "EN_WH"
 end
 
 
 function isJPChannel()
     local GameConfig = require("Common.GameConfig")
-    return GameConfig.channel == "jp" or GameConfig.channel == "jp_ios";
+    return GameConfig.channel == "jp" or GameConfig.channel == "jp_ios"
 end
 
 function isCnChannel()
@@ -1170,13 +1174,13 @@ function isHWChannel()
         return false
     end
     if not isCnChannel() then
-        return false;
+        return false
     end
 
     
     local cn_channel = NativeCenter.Instance:ReadMeta("IsChannelName");
     if cn_channel == "huawei" then
-        return true;
+        return true
     end
 
     return false
@@ -1187,13 +1191,13 @@ function isVivoChannel()
         return false
     end
     if not isCnChannel() then
-        return false;
+        return false
     end
 
     
     local cn_channel = NativeCenter.Instance:ReadMeta("IsChannelName");
     if cn_channel == "vivo" then
-        return true;
+        return true
     end
 
     return false
@@ -1204,13 +1208,13 @@ function isYYBChannel()
         return false
     end
     if not isCnChannel() then
-        return false;
+        return false
     end
 
     
     local cn_channel = NativeCenter.Instance:ReadMeta("IsChannelName");
     if cn_channel == "ysdk" then
-        return true;
+        return true
     end
 
     return false
@@ -1231,13 +1235,13 @@ function isXiaomiChannel()
         return false
     end
     if not isCnChannel() then
-        return false;
+        return false
     end
 
     
     local cn_channel = NativeCenter.Instance:ReadMeta("IsChannelName");
     if cn_channel == "xiaomi" then
-        return true;
+        return true
     end
 
     return false
@@ -1248,16 +1252,16 @@ function isTapChannel()
         return false
     end
     if not isCnChannel() then
-        return false;
+        return false
     end
     --[[if NativeCenter.ReadMeta == nil then
         return false
     end]]
     local cn_channel = NativeCenter.Instance:ReadMeta("IsChannelName");
     if cn_channel == "TapTap" then
-        return true;
+        return true
     end
-    return false;
+    return false
 end
 
 --国内B站渠道
@@ -1266,16 +1270,16 @@ function isCnBiliBiliChannel()
         return false
     end
     if not isCnChannel() then
-        return false;
+        return false
     end
     --[[if NativeCenter.ReadMeta == nil then
         return false
     end]]
     local cn_channel = NativeCenter.Instance:ReadMeta("IsChannelName");
     if cn_channel == "bilibili" then
-        return true;
+        return true
     end
-    return false;
+    return false
 end
 
 --国内官网渠道
@@ -1284,16 +1288,16 @@ function isCnJYChannel()
         return false
     end
     if not isCnChannel() then
-        return false;
+        return false
     end
     --[[if NativeCenter.ReadMeta == nil then
         return false
     end]]
     local cn_channel = NativeCenter.Instance:ReadMeta("IsChannelName");
     if cn_channel == "jy" then
-        return true;
+        return true
     end
-    return false;
+    return false
 end
 
 function isBiliBiliChannel()
@@ -1543,7 +1547,7 @@ function getDaysBetweenDate(start_time, now_time)
     local leftDays = 0
 
     if start_time==0 or now_time==0 then
-        return leftDays;
+        return leftDays
     end
     
 
@@ -1660,7 +1664,7 @@ function ResetNumber(num,maxNum)
         return n
     end
 
-    return num;
+    return num
 end
 
 function GetActions(str)
@@ -1675,7 +1679,7 @@ function GetActions(str)
         end
     end
 
-    return acts;
+    return acts
 
 end
 
@@ -1719,9 +1723,9 @@ function calculateGachaRate(num)
     end
 
     if num>= dynamic_pool_cond then
-        return  ((num-dynamic_pool_cond+1)*weight_add+weight_init)/1000;
+        return  ((num-dynamic_pool_cond+1)*weight_add+weight_init)/1000
     else
-        return  weight_init/1000;
+        return  weight_init/1000
     end
 end
 

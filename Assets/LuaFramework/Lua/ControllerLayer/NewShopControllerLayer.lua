@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local NewShopControllerLayer = {}
 
 NewShopControllerLayer.__index = NewShopControllerLayer
@@ -23,9 +24,31 @@ local SkinShopPanel = import(".Shop.SkinShopPanel")
 
 local ObjectPool = import("Utils.ObjectPool")
 
-function NewShopControllerLayer:New(parentTransform, onfinished, onAllFinish, onLoadFinish, openId)
+function NewShopControllerLayer:New(parentTransform, onfinished, onAllFinish, onLoadFinish, openId, onloadcomplete)
     local self = {}
     setmetatable(self, NewShopControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllFinish = onAllFinish
+    self.onLoadFinish = onLoadFinish
+    self.openId = openId
+    self._uiClass = NewShopControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.NewShopControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllFinish, onLoadFinish, openId), onloadcomplete)
+end
+
+function NewShopControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cash/LvUpFundItem",
+        "UI/Cash/MoonCardItem",
+        "UI/Cash/QiChengItem",
+        "UI/Cover/blankborder",
+        "UI/Shop/NewShopController"
+    }, oncomplete)
+end
+
+function NewShopControllerLayer:afterpreload(parentTransform, onfinished, onAllFinish, onLoadFinish, openId)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllFinish
 
@@ -38,7 +61,7 @@ function NewShopControllerLayer:New(parentTransform, onfinished, onAllFinish, on
     LuaResManager:loadRes(
         "Shop",
         "NewShopController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -54,7 +77,7 @@ function NewShopControllerLayer:New(parentTransform, onfinished, onAllFinish, on
             if type(onLoadFinish) == "function" then
                 onLoadFinish()
             end
-        end
+        end, true, false)
     )
     local CurControllerLayer = require "ControllerLayer.CurControllerLayer"
     local Items = {2}
@@ -62,69 +85,69 @@ function NewShopControllerLayer:New(parentTransform, onfinished, onAllFinish, on
         CurControllerLayer:New(
         GameObject.Instantiate(DD.Cur),
         self.transform:Find("title"),
-        function()
+        AsyncUI.action(function()
             self:RefeshTitle()
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
+        end, true, false),
         Items,
         5,
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(2)
-        end,
+        end, true, false),
         true,
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(2)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:MakeSelect(4)
-        end
+        end, true, false)
     )
 
     --返回
     local backBtn =
         Util.FindChild(self.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     self.btncashInfo1 = Util.FindChild(self.transform, "btncashInfo1")
     self.btncashInfo1:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnBtncashInfo1Ckick()
-        end
+        end, true, false)
     )
     self.btncashInfo2 = Util.FindChild(self.transform, "btncashInfo2")
     self.btncashInfo2:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnBtncashInfo2Ckick()
-        end
+        end, true, false)
     )
     self.btncashKr = Util.FindChild(self.transform, "btncashKr")
     self.btnprobKr = Util.FindChild(self.transform, "btnprobKr")
     self.krCashInfo = self.transform:Find("krCashInfo").gameObject
     self.btncashKr:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self.krCashInfo:SetActive(true)
-        end
+        end, true, false)
     )
     self.btnprobKr:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             UnityEngine.Application.OpenURL("https://m.cafe.naver.com/kingsense/13749")
-        end
+        end, true, false)
     )
     self.krCashInfo.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self.krCashInfo:SetActive(false)
-        end
+        end, true, false)
     )
 
     self.btncashKr.gameObject:SetActive(false)
@@ -138,28 +161,28 @@ function NewShopControllerLayer:New(parentTransform, onfinished, onAllFinish, on
     self.Info1_android:SetActive(false)
     self.Info2:SetActive(false)
     self.Info1_ios.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnBtnClosecashInfo1IosCkick()
-        end
+        end, true, false)
     )
     self.Info1_android.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnBtnClosecashInfo1AndroidCkick()
-        end
+        end, true, false)
     )
     self.Info2.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnBtnClosecashInfo2Ckick()
-        end
+        end, true, false)
     )
 
     self.TopTime = Util.FindChild(self.transform, "time"):GetComponent("Text")
     self.RefeshShopBtn = Util.FindChild(self.transform, "RefeshBtn")
     self.refreshJBtn = self.RefeshShopBtn:GetComponent("JButton")
     self.refreshJBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnRefeshShopClick()
-        end
+        end, true, false)
     )
     self.White = Util.FindChild(self.RefeshShopBtn, "white").gameObject
     self.Img_refeshNum = Util.FindChild(self.RefeshShopBtn, "t"):GetComponent("Text")
@@ -189,7 +212,7 @@ function NewShopControllerLayer:New(parentTransform, onfinished, onAllFinish, on
     self.uiPanel3 = self.transform:Find("SkinShop").gameObject
     self.SkinPanel = SkinShopPanel:New(self.transform:Find("SkinShop"), self)
     -- 月卡
-    self.moonCardPanel = MoonCardPanel:New(self.transform:Find("MoonCard"))
+    self.moonCardPanel = AsyncUI.new(MoonCardPanel, self.transform:Find("MoonCard"))
     self.uiPanel4 = self.moonCardPanel.gameObject
     -- 成长礼包
     self.growPanel = GrowUpPanel:New(self.transform:Find("ChengZhang"))
@@ -200,15 +223,15 @@ function NewShopControllerLayer:New(parentTransform, onfinished, onAllFinish, on
     self.rechargeSCView:NewScroll(
         self.goRechargeItem,
         0,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshShop(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
     -- 启程补给
-    self.startPanel = StartOffPanel:New(self.transform:Find("QiCheng"))
+    self.startPanel = AsyncUI.new(StartOffPanel, self.transform:Find("QiCheng"))
     self.uiPanel7 = self.startPanel.gameObject
     -- 成长基金
-    self.lvFundPanel = LvupFundPanel:New(self.transform:Find("LvUpFund"))
+    self.lvFundPanel = AsyncUI.new(LvupFundPanel, self.transform:Find("LvUpFund"))
     self.uiPanel8 = self.lvFundPanel.gameObject
 
     local bigTagRoot = self.transform:Find("botShopTags")
@@ -360,6 +383,7 @@ function NewShopControllerLayer:New(parentTransform, onfinished, onAllFinish, on
 
     self:Show(true)
     return self
+
 end
 
 function NewShopControllerLayer:MakeSelect(shopid)
@@ -432,17 +456,17 @@ function NewShopControllerLayer:openShop(subTag)
         self.nowShopId = cfg.id
         self["uiPanel" .. uiType]:SetActive(true)
         if uiType == 1 then
-            local func = function()
+            local func = AsyncUI.action(function()
                 self:refreshCommonShop(cfg.id)
-            end
+            end, true, false)
             if self.nowShopId == 17 then
                 if GBIns.towerShop == nil then
                     GBIns:getTowerShopInfo(
-                        function()
+                        AsyncUI.action(function()
                             func()
-                        end,
-                        function()
-                        end
+                        end, true, false),
+                        AsyncUI.action(function()
+                        end, true, false)
                     )
                 else
                     func()
@@ -450,11 +474,11 @@ function NewShopControllerLayer:openShop(subTag)
             elseif self.nowShopId == 16 then
                 if GBIns.ansyPvpShop == nil then
                     GBIns:getAsyPvpShopInfo(
-                        function()
+                        AsyncUI.action(function()
                             func()
-                        end,
-                        function()
-                        end
+                        end, true, false),
+                        AsyncUI.action(function()
+                        end, true, false)
                     )
                 else
                     func()
@@ -662,14 +686,14 @@ function NewShopControllerLayer:RefeshLeftTime()
                 self.isRequesting = true
                 GBIns:ResetShop(
                     self.nowShopId,
-                    function()
+                    AsyncUI.action(function()
                         self.isRequesting = false
                         self:refreshShop(self.nowShopId)
-                    end,
-                    function()
+                    end, true, false),
+                    AsyncUI.action(function()
                         self.isRequesting = false
                         -- logError("刷新失败")
-                    end
+                    end, true, false)
                 )
             end
         end
@@ -706,17 +730,17 @@ function NewShopControllerLayer:OnRefeshShopClick()
             IT.name,
             "",
             "",
-            function()
+            AsyncUI.action(function()
                 GBIns:ResetShop(
                     self.nowShopId,
-                    function()
+                    AsyncUI.action(function()
                         self:refreshShop(self.nowShopId)
-                    end,
-                    function()
+                    end, true, false),
+                    AsyncUI.action(function()
                         -- logError("刷新失败")
-                    end
+                    end, true, false)
                 )
-            end
+            end, true, false)
         )
     end
 end
@@ -774,12 +798,12 @@ function NewShopControllerLayer:OnRefeshShop(_transform, ID)
         ShopItem:SetItem(
         _transform,
         self.commonShowList[ID],
-        function(_mi)
+        AsyncUI.action(function(_mi)
             self:OnShopItemClick(_mi)
-        end,
-        function(_mi)
+        end, true, false),
+        AsyncUI.action(function(_mi)
             self:OnShopBuy(_mi)
-        end
+        end, true, false)
     )
 end
 
@@ -789,9 +813,9 @@ function NewShopControllerLayer:OnShopItemClick(mi)
     ShopBox:ShowContent(
         self.ItemNow.ItemId,
         2,
-        function()
+        AsyncUI.action(function()
             self:OnShopBuy()
-        end
+        end, true, false)
     )
 end
 
@@ -804,8 +828,8 @@ function NewShopControllerLayer:OnShopBuy()
     if self.ItemNow.PJO.cost_pay ~= nil then
         GBIns:buyRMBItem(
             self.ItemNow.ItemId,
-            function()
-            end
+            AsyncUI.action(function()
+            end, true, false)
         )
         return
     end
@@ -821,14 +845,14 @@ function NewShopControllerLayer:OnShopBuy()
             GBIns:buyShopItem(
                 self.nowShopId,
                 cfg.id,
-                function()
+                AsyncUI.action(function()
                     self.ItemNow = nil
                     self:refreshShop(self.nowShopId)
-                end,
-                function()
+                end, true, false),
+                AsyncUI.action(function()
                     self.ItemNow = nil
                     logError("购买失败")
-                end
+                end, true, false)
             )
         else
             PopBox:ShowPopIDAddTex(20075, IJO.name)
@@ -881,9 +905,9 @@ function NewShopControllerLayer:getShopList(shopid)
         else
             table.sort(
                 self.commonShowList,
-                function(a, b)
+                AsyncUI.action(function(a, b)
                     return a.stock_id < b.stock_id
-                end
+                end, true, false)
             )
         end
     elseif shopid > 20000 then
@@ -901,9 +925,9 @@ function NewShopControllerLayer:Show(bool)
     if bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -960,4 +984,6 @@ function NewShopControllerLayer:OnBtncashInfo2Ckick(_aaa)
     self.Info2:SetActive(true)
 end
 
+
+AsyncUI.install(NewShopControllerLayer, "ControllerLayer.NewShopControllerLayer", 6, true)
 return NewShopControllerLayer

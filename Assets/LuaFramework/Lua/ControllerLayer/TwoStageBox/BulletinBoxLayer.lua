@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local BulletinBoxLayer = {
     isInited = false
 }
@@ -16,19 +17,33 @@ function BulletinBoxLayer.instance()
         BulletinBox = BulletinBoxLayer.__instance;
     end
 
-    return BulletinBoxLayer.__instance;
+    return BulletinBoxLayer.__instance
 end
 
-function BulletinBoxLayer:New(parentTransform) 
+function BulletinBoxLayer:New(parentTransform, onloadcomplete)
+    local self = {}
+    setmetatable(self, BulletinBoxLayer)
+    self.parentTransform = parentTransform
+    self._uiClass = BulletinBoxLayer
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.BulletinBoxLayer", AsyncUI.pack(parentTransform), onloadcomplete)
+end
+
+function BulletinBoxLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/BulletinBox"
+    }, oncomplete)
+end
+
+function BulletinBoxLayer:afterpreload(parentTransform)
     if self.isInited then
         return
     end
     self.isInited = true
 
-    local self = {}; 
-    setmetatable(self, BulletinBoxLayer); 
 
-    LuaResManager:loadRes("TwoStage",'BulletinBox'  ,function ( _prefab )
+
+
+    LuaResManager:loadRes("TwoStage",'BulletinBox'  ,AsyncUI.action(function ( _prefab )
         if _prefab then
     	    local _go = newObject(_prefab);
             self.gameObject = _go;
@@ -39,7 +54,7 @@ function BulletinBoxLayer:New(parentTransform)
         else
             return self
         end
-    end);
+    end, true, false));
 
 
     self.anim = self.gameObject:GetComponent("Animator")
@@ -48,9 +63,9 @@ function BulletinBoxLayer:New(parentTransform)
     self.menuList = self.transform:Find("menu/btns/Mask/List").gameObject;
 
     self.cover = self.transform:Find("cover"):GetComponent("JButton");
-    self.cover:SetOnClickLuaCallback(function ()
+    self.cover:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:Hide();
-    end); 
+    end, true, false));
 
     self.gocontent =self.transform:Find("content").gameObject;
     self.scroll = self.transform:Find("content"):GetComponent("ScrollRect")
@@ -65,7 +80,8 @@ function BulletinBoxLayer:New(parentTransform)
 
     self.gameObject:SetActive(false);
 
-    return self;  
+    return self
+
 end
 
 
@@ -127,7 +143,7 @@ function BulletinBoxLayer:GetTag()
         local tt=self.bulletinTags[i];
         if not tt.gameObject.activeSelf then
             tt.gameObject:SetActive(true)
-            return tt;
+            return tt
         end
     end
 
@@ -137,11 +153,11 @@ function BulletinBoxLayer:GetTag()
     _go.transform:SetParent(self.tg_go.transform.parent);
     _go.transform.localPosition = Vector3( 0, 0, 0);
     _go.transform.localScale = Vector3( 1, 1, 1);
-    local tt= BulletinTag:New(_go,function(bt) 
+    local tt= BulletinTag:New(_go,AsyncUI.action(function(bt)
         self:OnTonggaoClick(bt);
-    end);
+    end, true, false));
     table.insert(self.bulletinTags , tt);
-    return tt;
+    return tt
 end
 
 function BulletinBoxLayer:OnTonggaoClick(bt)
@@ -167,24 +183,24 @@ function BulletinBoxLayer:OnTonggaoClick(bt)
 
     
 
-    coroutine.start(function()
-        coroutine.step(1)
+    coroutine.start(AsyncUI.action(function()
+        if not AsyncUI.step(1) then return end
         self.info.gameObject:SetActive(true);
-    end)
+    end, true, false))
 end
 
 function BulletinBoxLayer:ShowContent()
 
     if #self.bulletinTags==0 then
-        do return; end
+        do return end
     end
 
     --self:OnTonggaoClick(self.bulletinTags[#self.bulletinTags]);
     self:OnTonggaoClick(self.bulletinTags[1]);
 
-    DD:AddBackBtn(function (  )
+    DD:AddBackBtn(AsyncUI.action(function (  )
         self:Hide();
-    end);
+    end, true, false));
 
     self.gameObject:SetActive(true);
 
@@ -217,4 +233,6 @@ function BulletinBoxLayer:Hide()
         self.onfinish = nil
     end
 end
-return BulletinBoxLayer;
+
+AsyncUI.install(BulletinBoxLayer, "ControllerLayer.TwoStageBox.BulletinBoxLayer", 2, true)
+return BulletinBoxLayer

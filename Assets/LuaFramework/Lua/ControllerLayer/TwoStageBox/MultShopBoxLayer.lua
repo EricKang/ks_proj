@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local MultShopBoxLayer = {
     isInited = false
 }
@@ -8,19 +9,33 @@ local LuaResManager = require("Utils.LuaResManager");
 local ItemDic = require "Config.ItemDic"
 
 
-function MultShopBoxLayer:New() 
-    
-    local self = {}; 
-    setmetatable(self, MultShopBoxLayer); 
+function MultShopBoxLayer:New(onloadcomplete)
+    local self = {}
+    setmetatable(self, MultShopBoxLayer)
 
-    LuaResManager:loadRes("TwoStage",'MultShopBox'  ,function ( _prefab )
+    self._uiClass = MultShopBoxLayer
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.MultShopBoxLayer", AsyncUI.pack(), onloadcomplete)
+end
+
+function MultShopBoxLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/MultShopBox"
+    }, oncomplete)
+end
+
+function MultShopBoxLayer:afterpreload()
+    
+
+
+
+    LuaResManager:loadRes("TwoStage",'MultShopBox'  ,AsyncUI.action(function ( _prefab )
     	local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform;
         _go.transform:SetParent(GameObject.Find("GB/GBCVS").transform);
         _go.transform.localScale = Vector3.one
         _go.transform.localPosition = Vector3(0,0,0)
-    end);
+    end, true, false));
 
     self.name = self.transform:Find("name"):GetComponent("Text")
     self.info = self.transform:Find("desc"):GetComponent("Text")
@@ -31,12 +46,12 @@ function MultShopBoxLayer:New()
     self.CostIcon = self.transform:Find("confirmBtn/CostIcon"):GetComponent("Image")--花费的icon
 
     self.btnStart=self.transform:Find("confirmBtn"):GetComponent("JButton");
-    self.transform:Find("confirmBtn"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.transform:Find("confirmBtn"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onConfirmClick()
-    end);
-    self.transform:Find("cancelBtn"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    end, true, false));
+    self.transform:Find("cancelBtn"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onCancelClick()
-    end);
+    end, true, false));
 
     self.ownNum = self.transform:Find( "ownNum"):GetComponent("Text")--持有的数量
 
@@ -45,14 +60,14 @@ function MultShopBoxLayer:New()
     self.go_slider=self.transform:Find("slider").gameObject;
     local slider = self.transform:Find("slider")
     slider:Find("add"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onChangeClick(1)
-        end
+        end, true, false)
     )
     slider:Find("del"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onChangeClick(-1)
-        end
+        end, true, false)
     )
     self.txtCount = slider:Find("count"):GetComponent("Text")--进度条的数字
     self.slider = slider:Find("Slider"):GetComponent("Slider")
@@ -62,7 +77,8 @@ function MultShopBoxLayer:New()
 
     self:Show(false)
     
-    return self;  
+    return self
+
 end
 
 function MultShopBoxLayer:onChangeClick(num)
@@ -176,9 +192,9 @@ function MultShopBoxLayer:ShowContent(Jo,_ItemLeft, onfinished,discount)
     end
 
     --返回键注册
-    DD:AddBackBtn(function (  )
+    DD:AddBackBtn(AsyncUI.action(function (  )
         self:onCancelClick()
-    end);
+    end, true, false));
 
     self:Show(true)
 end
@@ -210,4 +226,6 @@ function MultShopBoxLayer:onCancelClick()
 end
 
 
-return MultShopBoxLayer;
+
+AsyncUI.install(MultShopBoxLayer, "ControllerLayer.TwoStageBox.MultShopBoxLayer", 1, true)
+return MultShopBoxLayer

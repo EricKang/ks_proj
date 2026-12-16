@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local QuestControllerLayer = {}
 
 QuestControllerLayer.__index = QuestControllerLayer
@@ -28,16 +29,36 @@ local QuestJODic = require "Config.QuestConfig"
 local TeamLvupAnimLayer = require("ControllerLayer.TeamLvupAnimLayer")
 local EventDispatcher = require("Common.EventDispatcher")
 local StageDic = require "Config.StageConfig"
-function QuestControllerLayer:New(parentTransform, onfinished, onAllfinish, onLoadFinish)
+function QuestControllerLayer:New(parentTransform, onfinished, onAllfinish, onLoadFinish, onloadcomplete)
     local self = {}
     setmetatable(self, QuestControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self.onLoadFinish = onLoadFinish
+    self._uiClass = QuestControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.QuestControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish, onLoadFinish), onloadcomplete)
+end
+
+function QuestControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Quest/AchiListItem",
+        "UI/Quest/QuestController",
+        "UI/Quest/QuestListItem"
+    }, oncomplete)
+end
+
+function QuestControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish, onLoadFinish)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
     self.parentTransform = parentTransform
     LuaResManager:loadRes(
         "Quest",
         "QuestController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -51,7 +72,7 @@ function QuestControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
             if type(onLoadFinish) == "function" then
                 onLoadFinish()
             end
-        end
+        end, true, false)
     )
 
     --标题栏货币
@@ -60,18 +81,18 @@ function QuestControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
         CurControllerLayer:New(
         GameObject.Instantiate(DD.Cur),
         self.transform:Find("title"),
-        function()
+        AsyncUI.action(function()
             self:RefeshTitle()
             self.gameObject:SetActive(true)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
+        end, true, false),
         nil,
         5,
-        function()
+        AsyncUI.action(function()
             self.gameObject:SetActive(false)
-        end
+        end, true, false)
     )
 
     --Tag页
@@ -82,29 +103,29 @@ function QuestControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
     local Tag_Weekly = MenuTagItem:SetItem(Util.FindChild(self.gameObject.transform, "MenuTag_Weekly").gameObject)
 
     Tag_Daily.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(1)
-        end
+        end, true, false)
     )
     Tag_Main.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(2)
-        end
+        end, true, false)
     )
     Tag_Extra.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(3)
-        end
+        end, true, false)
     )
     Tag_Achi.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(4)
-        end
+        end, true, false)
     )
     Tag_Weekly.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect(5)
-        end
+        end, true, false)
     )
     self.MenuTags = {}
     table.insert(self.MenuTags, Tag_Daily)
@@ -116,23 +137,23 @@ function QuestControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
     --返回
     local backBtn =
         Util.FindChild(self.gameObject.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.gameObject.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     --一键领取
     local AllGetBtn =
         Util.FindChild(self.gameObject.transform, "GetAllBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnAllGetCkick()
-        end
+        end, true, false)
     )
 
     --任务
@@ -141,9 +162,9 @@ function QuestControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
     LuaResManager:loadRes(
         "Quest",
         "QuestListItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.quest_item = newObject(_prefab)
-        end
+        end, true, false)
     )
     self.quest_item.transform:SetParent(self.tr_questRoot.transform)
     self.quest_item:SetActive(false)
@@ -154,9 +175,9 @@ function QuestControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
     LuaResManager:loadRes(
         "Quest",
         "AchiListItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.achi_item = newObject(_prefab)
-        end
+        end, true, false)
     )
     self.achi_item.transform:SetParent(self.tr_achiRoot.transform)
     self.achi_item:SetActive(false)
@@ -204,17 +225,17 @@ function QuestControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
     self.SCView_Achi:NewScroll(
         self.achi_item,
         0,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshAchi(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 
     self.SCView_Quest:NewScroll(
         self.quest_item,
         0,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshQuest(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 
     self.QuestJODic = QuestJODic.instance()
@@ -226,6 +247,7 @@ function QuestControllerLayer:New(parentTransform, onfinished, onAllfinish, onLo
     self:Show(true)
 
     return self
+
 end
 
 --任务状态改变
@@ -237,9 +259,9 @@ end
 function QuestControllerLayer:RefeshiUI()
     --返回键注册
     DD:AddBackBtn(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     self:ContiRefeshQuest()
     self:CheckNew()
@@ -257,9 +279,9 @@ function QuestControllerLayer:Show(bool)
     if bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -338,14 +360,14 @@ end
 function QuestControllerLayer:GetQuest(_qi)
     GBIns:completeQuest(
         _qi.Quest.id,
-        function(obj)
+        AsyncUI.action(function(obj)
             -- logError("领取成功")
             -- _qi:SetAnim(function()
             -- end)
             self:OnRefeshRemoveItems(_qi)
             PopRewardBox:ShowPopItems(
                 obj,
-                function()
+                AsyncUI.action(function()
                     if obj.lvup ~= nil then
                         local info = obj.lvup
                         local team_lvupdata = {
@@ -358,27 +380,23 @@ function QuestControllerLayer:GetQuest(_qi)
                         }
 
                         if team_lvupdata.lv > team_lvupdata.oldlv then --升级了
-                            TeamLvupAnimLayer:New(
-                                self.parentTransform,
-                                team_lvupdata,
-                                function()
+                            AsyncUI.new(TeamLvupAnimLayer, self.parentTransform, team_lvupdata, AsyncUI.action(function()
                                     if GBIns:isRunningAnyLvupTuto() then --如果升级了，到了教程，跳转场景
                                         SwitchToScene("MainScene")
                                     end
-                                end
-                            )
+                                end, true, false))
                         end
                     else
                         EventDispatcher.instance():dispatchEvent("OnQuestCompleteUIEnd")
                     end
-                end
+                end, true, false)
             )
 
             --TeamLvupAnimLayer
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             -- logError("领取失败")
-        end
+        end, true, false)
     )
 end
 
@@ -433,6 +451,7 @@ function QuestControllerLayer:CheckNew()
 end
 
 function QuestControllerLayer:JumpTo(_qi)
+    return AsyncUI.run(function()
     local JumpInfo = _qi.QJO.SkipTo
 
     local data = {
@@ -442,16 +461,16 @@ function QuestControllerLayer:JumpTo(_qi)
     local ItemGet = import("ControllerLayer/TwoStageBox/ItemGet/ItemGet")
     ItemGet.onJumpClick(
         data,
-        function()
+        AsyncUI.action(function()
             self:Show(false)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self.gameObject:SetActive(true)
             self:RefeshiUI()
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
     
     do
@@ -461,19 +480,15 @@ function QuestControllerLayer:JumpTo(_qi)
     --具体的主线关卡
     if JumpInfo[1] == 1 then
         --每日行动
-        self:Show(false)
+
         local pcl =
-            PveControllerLayer:New(
-            getRootPos(),
-            1,
-            function()
+            AsyncUI.new(PveControllerLayer, getRootPos(), 1, AsyncUI.action(function()
                 self.gameObject:SetActive(true)
                 self:RefeshiUI()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end
-        )
+            end, true, false))
+    self:Show(false)
         if JumpInfo[2] == 0 then
             pcl:MakeSelectBattleType(1)
             pcl.pveMenu:OnMainClick()
@@ -490,19 +505,15 @@ function QuestControllerLayer:JumpTo(_qi)
     elseif JumpInfo[1] == 2 then
         --营救行动
         if GBIns:getLv() >= SYSLOCK["dailyAct"] then
-            self:Show(false)
+
             local pcl =
-                PveControllerLayer:New(
-                getRootPos(),
-                1,
-                function()
+                AsyncUI.new(PveControllerLayer, getRootPos(), 1, AsyncUI.action(function()
                     self.gameObject:SetActive(true)
                     self:RefeshiUI()
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end
-            )
+                end, true, false))
+    self:Show(false)
             if JumpInfo[2] == 0 then
                 pcl:MakeSelectBattleType(1)
                 pcl.pveMenu:OnDailyClick()
@@ -519,19 +530,15 @@ function QuestControllerLayer:JumpTo(_qi)
     elseif JumpInfo[1] == 3 then
         --虚拟演习
         if GBIns:getLv() >= SYSLOCK["tower"] then
-            self:Show(false)
+
             local pcl =
-                PveControllerLayer:New(
-                getRootPos(),
-                1,
-                function()
+                AsyncUI.new(PveControllerLayer, getRootPos(), 1, AsyncUI.action(function()
                     self.gameObject:SetActive(true)
                     self:RefeshiUI()
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end
-            )
+                end, true, false))
+    self:Show(false)
             pcl:AfterShowTower()
         else
             PopBox:ShowPopTex(string.format(GetUITransTex(10551), tostring(SYSLOCK["tower"])))
@@ -540,19 +547,15 @@ function QuestControllerLayer:JumpTo(_qi)
         --扭蛋
         -- if GBIns:getLv() >= SYSLOCK["NRTA"] then
         if GBIns:doesPuppetOpen() then
-            self:Show(false)
+
             local pcl =
-                PveControllerLayer:New(
-                getRootPos(),
-                1,
-                function()
+                AsyncUI.new(PveControllerLayer, getRootPos(), 1, AsyncUI.action(function()
                     self.gameObject:SetActive(true)
                     self:RefeshiUI()
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end
-            )
+                end, true, false))
+    self:Show(false)
             pcl:MakeSelectBattleType(2)
         else
             -- PopBox:ShowPopTex(string.format(GetUITransTex(10551), tostring(SYSLOCK["NRTA"])))
@@ -562,69 +565,52 @@ function QuestControllerLayer:JumpTo(_qi)
         end
     elseif JumpInfo[1] == 5 then
         --通感者者页签
-        self:Show(false)
+
         local pcl =
-            GachaControllerLayer:New(
-            getRootPos(),
-            function()
+            AsyncUI.new(GachaControllerLayer, getRootPos(), AsyncUI.action(function()
                 self.gameObject:SetActive(true)
                 self:RefeshiUI()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end
-        )
+            end, true, false))
+    self:Show(false)
     elseif JumpInfo[1] == 6 then
         --商城
-        UpgradeControllerLayer:New(
-            getRootPos(),
-            function()
+        AsyncUI.new(UpgradeControllerLayer, getRootPos(), AsyncUI.action(function()
                 self.gameObject:SetActive(true)
                 self:RefeshiUI()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end,
-            nil,
-            function(layer)
+            end, true, false), nil, AsyncUI.action(function(layer)
                 self:Show(false)
                 layer:MakeSelect(JumpInfo[2])
-            end
-        )
+            end, true, false))
     elseif JumpInfo[1] == 7 then
         --好友
-        self:Show(false)
+
         --local layer = import("ControllerLayer.NewShopControllerLayer")
         local layer = import("ControllerLayer.ShopControllerLayer")
         local pcl =
-            layer:New(
-            getRootPos(),
-            function()
+            AsyncUI.new(layer, getRootPos(), AsyncUI.action(function()
                 self.gameObject:SetActive(true)
                 self:RefeshiUI()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end
-        )
+            end, true, false))
+    self:Show(false)
         pcl:MakeSelect(JumpInfo[2])
     elseif JumpInfo[1] == 8 then
         --任务
         if GBIns:getLv() >= SYSLOCK["friend"] then
             local pcl =
-                FriendControllerLayer:New(
-                getRootPos(),
-                function()
+                AsyncUI.new(FriendControllerLayer, getRootPos(), AsyncUI.action(function()
                     self.gameObject:SetActive(true)
                     self:RefeshiUI()
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:Show(false)
-                end
-            )
+                end, true, false))
         else
             PopBox:ShowPopTex(string.format(GetUITransTex(10551), tostring(SYSLOCK["friend"])))
         end
@@ -634,72 +620,57 @@ function QuestControllerLayer:JumpTo(_qi)
     elseif JumpInfo[1] == 10 then
         --背包
         if GBIns:getLv() >= SYSLOCK["guide"] then
-            self:Show(false)
+
             local pcl =
-                GuideControllerLayer:New(
-                getRootPos(),
-                function()
+                AsyncUI.new(GuideControllerLayer, getRootPos(), AsyncUI.action(function()
                     self.gameObject:SetActive(true)
                     self:RefeshiUI()
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end
-            )
+                end, true, false))
+    self:Show(false)
             pcl:MakeSelect(JumpInfo[2])
         else
             PopBox:ShowPopTex(string.format(GetUITransTex(10551), tostring(SYSLOCK["guide"])))
         end
     elseif JumpInfo[1] == 11 then
         --活动页面
-        self:Show(false)
+
         local pcl =
-            BagControllerLayer:New(
-            getRootPos(),
-            function()
+            AsyncUI.new(BagControllerLayer, getRootPos(), AsyncUI.action(function()
                 self.gameObject:SetActive(true)
                 self:RefeshiUI()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end
-        )
+            end, true, false))
+    self:Show(false)
         pcl:MakeSelect(JumpInfo[2])
     elseif JumpInfo[1] == 12 then
         --主线章节选择(普通)
-        self:Show(false)
+        AsyncUI.deferHide(function() self:Show(false) end)
         local EventControllerLayer = require "ControllerLayer.EventControllerLayer"
         if EventControllerLayer.checkActive(JumpInfo[2]) then
             local pcl =
-                EventControllerLayer:New(
-                getRootPos(),
-                JumpInfo[2],
-                function()
+                AsyncUI.new(EventControllerLayer, getRootPos(), JumpInfo[2], AsyncUI.action(function()
                     self.gameObject:SetActive(true)
                     self:RefeshiUI()
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end
-            )
+                end, true, false))
         else
             self:Show(true)
         end
     elseif JumpInfo[1] == 13 then
         --子程式
-        self:Show(false)
+
         local pcl =
-            PveControllerLayer:New(
-            getRootPos(),
-            1,
-            function()
+            AsyncUI.new(PveControllerLayer, getRootPos(), 1, AsyncUI.action(function()
                 self.gameObject:SetActive(true)
                 self:RefeshiUI()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end
-        )
+            end, true, false))
+    self:Show(false)
         if JumpInfo[2] == 0 then
             pcl:MakeSelectBattleType(1)
             pcl.pveMenu:OnMainClick()
@@ -713,33 +684,26 @@ function QuestControllerLayer:JumpTo(_qi)
         end
     elseif JumpInfo[1] == 14 then
         --主线章节选择(困难)
-        self:Show(false)
+
         local pcl =
-            StoneControllerLayer:New(
-            getRootPos(),
-            function()
+            AsyncUI.new(StoneControllerLayer, getRootPos(), AsyncUI.action(function()
                 self.gameObject:SetActive(true)
                 self:RefeshiUI()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end
-        )
+            end, true, false))
+    self:Show(false)
     elseif JumpInfo[1] == 15 then
         --基地跳转
-        self:Show(false)
+
         local pcl =
-            PveControllerLayer:New(
-            getRootPos(),
-            1,
-            function()
+            AsyncUI.new(PveControllerLayer, getRootPos(), 1, AsyncUI.action(function()
                 self.gameObject:SetActive(true)
                 self:RefeshiUI()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end
-        )
+            end, true, false))
+    self:Show(false)
         if JumpInfo[2] == 0 then
             pcl:MakeSelectBattleType(1)
             pcl.pveMenu:OnMainClick()
@@ -756,109 +720,91 @@ function QuestControllerLayer:JumpTo(_qi)
 
         if info2 == 1 then
             --宿舍
-            self:Show(false)
+
             local dcl =
-                DormControllerLayer:New(
-                getRootPos(),
-                function()
+                AsyncUI.new(DormControllerLayer, getRootPos(), AsyncUI.action(function()
                     self:Show(true)
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end
-            )
+                end, true, false))
+    self:Show(false)
         elseif info2 == 2 then
             --浴室 
-            GBIns:getRoomList(function( )
-                self:Show(false);
-                local dl = BathroomControllerLayer:New(getRootPos(),function()
+            GBIns:getRoomList(AsyncUI.action(function( )
+
+                local dl = AsyncUI.new(BathroomControllerLayer, getRootPos(), AsyncUI.action(function()
                     self:Show(true);
-                end,function()
+                end, true, false), AsyncUI.action(function()
                     
                     self:onBackHomeBtnClick()
-                end);
-            end , function (  )
+                end, true, false))
+    self:Show(false);
+            end, true, false) , AsyncUI.action(function (  )
                 -- logError("拉取浴室信息失败");
-            end ) 
+            end, true, false) )
         elseif info2 == 3 then
             --委托中心
-            local func = function()
-                self:Show(false)
+            local func = AsyncUI.action(function()
+
                 local EntrustControllerLayer = import("ControllerLayer.EntrustControllerLayer")
                 local ecl =
-                    EntrustControllerLayer:New(
-                    getRootPos(),
-                    function()
+                    AsyncUI.new(EntrustControllerLayer, getRootPos(), AsyncUI.action(function()
                         self:Show(true)
-                    end,
-                    function()
+                    end, true, false), AsyncUI.action(function()
                         self:onBackHomeBtnClick()
-                    end
-                )
-            end
+                    end, true, false))
+    self:Show(false)
+            end, true, false)
             if GBIns.entrustList == nil then
                 GBIns:getEntrustData(
                     func,
-                    function()
-                    end
+                    AsyncUI.action(function()
+                    end, true, false)
                 )
             else
                 func()
             end
         elseif info2 == 4 then
             --资料库
-            self:Show(false)
+
 
             local el =
-                GuideControllerLayer:New(
-                getRootPos(),
-                function()
+                AsyncUI.new(GuideControllerLayer, getRootPos(), AsyncUI.action(function()
                     self:Show(true)
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end
-            )
+                end, true, false))
+    self:Show(false)
         elseif info2 == 5 then
             --会客室
-            self:Show(false)
+
             local cl =
-            CommandCenter:New(
-                GBIns.id,
-                getRootPos(),
-                function()
+            AsyncUI.new(CommandCenter, GBIns.id, getRootPos(), AsyncUI.action(function()
                     self:Show(true)
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end
-            )
+                end, true, false))
+    self:Show(false)
         elseif info2 == 6 then
             --基地商城
-            self:Show(false)
+
             local cl =
-                BaseShopControllerLayer:New(
-                getRootPos(),
-                function()
+                AsyncUI.new(BaseShopControllerLayer, getRootPos(), AsyncUI.action(function()
                     self:Show(true)
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end
-            )
+                end, true, false))
+    self:Show(false)
         end
     elseif JumpInfo[1] == 17 then
-        self:Show(false)
+
         local cl =
-            FetterControllerLayer:New(
-            getRootPos(),
-            function()
+            AsyncUI.new(FetterControllerLayer, getRootPos(), AsyncUI.action(function()
                 self:Show(true)
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end
-        )
+            end, true, false))
+    self:Show(false)
         local info2 = JumpInfo[2]
         if info2 == 1 then
             cl:ShowFetter()
@@ -866,6 +812,8 @@ function QuestControllerLayer:JumpTo(_qi)
             cl:ShowPower()
         end
     end
+
+    end)
 end
 
 --刷新单个任务
@@ -881,15 +829,15 @@ function QuestControllerLayer:OnRefeshQuest(_transform, ID)
         QuestItem:SetItem_Quest(
         _transform,
         self.TrueShowList[ID],
-        function(qi)
+        AsyncUI.action(function(qi)
             self:JumpTo(qi)
-        end,
-        function(_qi)
+        end, true, false),
+        AsyncUI.action(function(_qi)
             self:GetQuest(_qi)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
     table.insert(self.QuestItems, qi)
 end
@@ -907,15 +855,15 @@ function QuestControllerLayer:OnRefeshAchi(_transform, ID)
         QuestItem:SetItem_Achi(
         _transform,
         self.ShowList_Achi[ID],
-        function(_ai)
+        AsyncUI.action(function(_ai)
             self:JumpTo(_ai)
-        end,
-        function(_ai)
+        end, true, false),
+        AsyncUI.action(function(_ai)
             self:GetQuest(_ai)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
     table.insert(self.AchiItems, ai)
 end
@@ -1001,7 +949,7 @@ end
 function QuestControllerLayer:SortQuestAchi(list)
     table.sort(
         list,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             local idxa = a.qid
             local idxb = b.qid
             local QJOa = self.QuestJODic:getCfgWithId(a.qid)
@@ -1028,7 +976,7 @@ function QuestControllerLayer:SortQuestAchi(list)
             end
 
             return idxa > idxb
-        end
+        end, true, false)
     )
 end
 
@@ -1051,12 +999,12 @@ function QuestControllerLayer:OnAllGetCkick()
 
     GBIns:completeAllQuest(
         self.NowQuestType,
-        function(obj)
+        AsyncUI.action(function(obj)
             self:ContiRefeshQuest()
 
             PopRewardBox:ShowPopItems(
                 obj,
-                function()
+                AsyncUI.action(function()
                     if obj.lvup ~= nil then
                         local info = obj.lvup
                         local team_lvupdata = {
@@ -1069,24 +1017,20 @@ function QuestControllerLayer:OnAllGetCkick()
                         }
 
                         if team_lvupdata.lv > team_lvupdata.oldlv then --升级了
-                            TeamLvupAnimLayer:New(
-                                self.parentTransform,
-                                team_lvupdata,
-                                function()
+                            AsyncUI.new(TeamLvupAnimLayer, self.parentTransform, team_lvupdata, AsyncUI.action(function()
                                     if GBIns:isRunningAnyLvupTuto() then --如果升级了，到了教程，跳转场景
                                         SwitchToScene("MainScene")
                                     end
-                                end
-                            )
+                                end, true, false))
                         end
                     else
                         EventDispatcher.instance():dispatchEvent("OnQuestCompleteUIEnd")
                     end
-                end
+                end, true, false)
             )
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
 end
 
@@ -1101,4 +1045,6 @@ function QuestControllerLayer:onDestroy()
     end
 end
 
+
+AsyncUI.install(QuestControllerLayer, "ControllerLayer.QuestControllerLayer", 5, true)
 return QuestControllerLayer

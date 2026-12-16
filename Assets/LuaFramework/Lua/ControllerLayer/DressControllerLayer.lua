@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local DressControllerLayer = {
     --角色列表
     tr_heroRoot = nil,
@@ -45,16 +46,33 @@ local GBLua = import("Entity.GBLua")
 
 --local HeroItem = import (".HeroItem.HeroItem");
 
-function DressControllerLayer:New(parentTransform, onfinished, onAllfinish)
+function DressControllerLayer:New(parentTransform, onfinished, onAllfinish, onloadcomplete)
     local self = {}
     setmetatable(self, DressControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self._uiClass = DressControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.DressControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish), onloadcomplete)
+end
+
+function DressControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Dress/DressController"
+    }, oncomplete)
+end
+
+function DressControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
 
     LuaResManager:loadRes(
         "Dress",
         "DressController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -66,7 +84,7 @@ function DressControllerLayer:New(parentTransform, onfinished, onAllfinish)
 
             local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
-        end
+        end, true, false)
     )
 
     self.anim = self.transform:GetComponent("Animator")
@@ -79,18 +97,18 @@ function DressControllerLayer:New(parentTransform, onfinished, onAllfinish)
         CurControllerLayer:New(
         GameObject.Instantiate(DD.Cur),
         self.transform:Find("title"),
-        function()
+        AsyncUI.action(function()
             self.Cur:RefeshTitle()
             self.gameObject:SetActive(true)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
+        end, true, false),
         nil,
         5,
-        function()
+        AsyncUI.action(function()
             self.gameObject:SetActive(false)
-        end
+        end, true, false)
     )
 
     --标题
@@ -101,22 +119,22 @@ function DressControllerLayer:New(parentTransform, onfinished, onAllfinish)
 
     self.backBtn = self.transform:Find("title/backBtn"):GetComponent("JButton")
     self.backBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     self.backHomeBtn = self.transform:Find("title/backHome"):GetComponent("JButton")
     self.backHomeBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     self.btn_info = self.transform:Find("title/RuleBtn"):GetComponent("JButton")
     self.btn_info:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onRuleClick()
-        end
+        end, true, false)
     )
 
     --左側菜单栏
@@ -297,9 +315,9 @@ function DressControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.go_shengxing_chenggong_eff = self.tr_upRoot:Find("StarUp/shengxing_eff").gameObject
     local btn = self.go_shengxing_chenggong_eff.transform:Find("cover"):GetComponent("JButton")
     btn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self.go_shengxing_chenggong_eff:SetActive(false)
-        end
+        end, true, false)
     )
     self.go_shengxing_chenggong_eff:SetActive(false)
 
@@ -383,10 +401,10 @@ function DressControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.starUpDress =
         StarUpDress:New(
         tr,
-        function()
+        AsyncUI.action(function()
             -- body
             self:OnShowDressClick()
-        end
+        end, true, false)
     )
     self.go_starUpItem = self.tr_starUpItemsRoot:Find("StarUpItem").gameObject
     local go = LuaGameObject:New(self.go_starUpItem)
@@ -441,21 +459,21 @@ function DressControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self:Show(true)
 
     return self
+
 end
 
 function DressControllerLayer:OnShowDressClick()
+    return AsyncUI.run(function()
     -- body
     local dr =
-        DressSelectControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(DressSelectControllerLayer, getRootPos(), AsyncUI.action(function()
             -- body
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             -- body
-        end
-    )
+        end, true, false))
     dr:LoadSameNameDress(self.starUpDress, self.DInfo)
+
+    end)
 end
 
 function DressControllerLayer:OnStarUpBtnClick()
@@ -498,10 +516,10 @@ function DressControllerLayer:OnStarUpBtnClick()
         self.goStarupEff:SetActive(false)
         self.goStarupEff:SetActive(true)
 
-        local onloading = function()
-        end
+        local onloading = AsyncUI.action(function()
+        end, true, false)
 
-        local onsuccess = function()
+        local onsuccess = AsyncUI.action(function()
             local useId = its[1]
             for k, v in pairs(self.lists) do
                 if v and v ~= -1 and v.id == useId then
@@ -511,11 +529,11 @@ function DressControllerLayer:OnStarUpBtnClick()
             end
             useId = nil
             self:onStarUpSuccess()
-        end
+        end, true, false)
 
-        local onfaild = function()
+        local onfaild = AsyncUI.action(function()
             self.CanCheck = true
-        end
+        end, true, false)
 
         local pms = {
             id = self.DInfo.id,
@@ -529,11 +547,11 @@ function DressControllerLayer:OnStarUpBtnClick()
         if lv > 1 or star > 1 then
             PopTalkBox:ShowContent(
                 10045,
-                function()
+                AsyncUI.action(function()
                     -- body
                     self.CanCheck = false
                     GBLua.Instance():upgradeDressStar(onloading, onsuccess, onfaild, pms)
-                end
+                end, true, false)
             )
             self.CanCheck = true
         else
@@ -554,7 +572,7 @@ function DressControllerLayer:onStarUpSuccess()
     self.tw1 =
         self.transform:DOScaleZ(1, 0):SetDelay(waitTime):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.go_shengxing_chenggong_eff:SetActive(false)
                 self.goStarupEff:SetActive(false)
                 self:RefeshInfo()
@@ -579,7 +597,7 @@ function DressControllerLayer:onStarUpSuccess()
                 --     end,
                 --     false
                 -- )
-            end
+            end, true, false)
         )
     )
 
@@ -620,15 +638,15 @@ function DressControllerLayer:OnLvUpBtnClick()
         aimLv = self.aim_lv
     }
 
-    local onloading = function()
-    end
+    local onloading = AsyncUI.action(function()
+    end, true, false)
 
-    local onfaild = function()
-    end
+    local onfaild = AsyncUI.action(function()
+    end, true, false)
 
-    local onsuccess = function()
+    local onsuccess = AsyncUI.action(function()
         self:OnSkipClick()
-    end
+    end, true, false)
     GBLua.Instance():upgradeDressLv(onloading, onsuccess, onfaild, pms)
 end
 
@@ -718,7 +736,7 @@ function DressControllerLayer:AfterDressLvUPReq()
         tw =
             self.img_exp_cover:DOFillAmount(0, perTime):OnComplete(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     self.img_exp_cover.fillAmount = 1
                     self.img_exp_cover_2.fillAmount = 1
                     self.img_exp_cover_3.fillAmount = 1
@@ -728,7 +746,7 @@ function DressControllerLayer:AfterDressLvUPReq()
                     lv = lv + 1
                     --self.lv.text = lv
                     -- self.lv2.text = lv
-                end
+                end, true, false)
             )
         )
         table.insert(self.tws, tw)
@@ -751,7 +769,7 @@ function DressControllerLayer:AfterDressLvUPReq()
         tw =
             self.img_exp_cover:DOFillAmount(0, perTime):OnComplete(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     lv = lv + 1
                     --self.lv.text = lv
                     -- self.lv2.text = lv
@@ -761,7 +779,7 @@ function DressControllerLayer:AfterDressLvUPReq()
                     self.img_exp_cover_3.fillAmount = 1
 
                     self:ShootLvUpEff()
-                end
+                end, true, false)
             )
         )
 
@@ -772,7 +790,7 @@ function DressControllerLayer:AfterDressLvUPReq()
             tw =
                 self.img_exp_cover:DOFillAmount(0, perTime):SetDelay(self.waitTime):OnComplete(
                 funcToTweenAction(
-                    function()
+                    AsyncUI.action(function()
                         self.img_exp_cover.fillAmount = 1
                         self.img_exp_cover_2.fillAmount = 1
                         self.img_exp_cover_3.fillAmount = 1
@@ -782,7 +800,7 @@ function DressControllerLayer:AfterDressLvUPReq()
                         lv = lv + 1
                         --self.lv.text = lv
                         -- self.lv2.text = lv
-                    end
+                    end, true, false)
                 )
             )
 
@@ -932,10 +950,10 @@ function DressControllerLayer:OnRBtnClick()
     end
     self.coroutine =
         coroutine.start(
-        function()
-            coroutine.step(1)
+        AsyncUI.action(function()
+            if not AsyncUI.step(1) then return end
             self.anim.enabled = true
-        end,
+        end, true, false),
         self.transform
     )
 
@@ -982,10 +1000,10 @@ function DressControllerLayer:OnLBtnClick()
     end
     self.coroutine =
         coroutine.start(
-        function()
-            coroutine.step(1)
+        AsyncUI.action(function()
+            if not AsyncUI.step(1) then return end
             self.anim.enabled = true
-        end,
+        end, true, false),
         self.transform
     )
 
@@ -1101,10 +1119,10 @@ function DressControllerLayer:Show(bool)
         end
         self.coroutine2 =
             coroutine.start(
-            function()
-                coroutine.step(1)
+            AsyncUI.action(function()
+                if not AsyncUI.step(1) then return end
                 self.anim.enabled = true
-            end,
+            end, true, false),
             self.transform
         )
 
@@ -1130,9 +1148,9 @@ function DressControllerLayer:Show(bool)
     if bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -1844,15 +1862,15 @@ function DressControllerLayer:OnRefeshBtnClick()
         is_affix = 1
     }
 
-    local onloading = function()
-    end
+    local onloading = AsyncUI.action(function()
+    end, true, false)
 
-    local onsuccess = function()
+    local onsuccess = AsyncUI.action(function()
         self:onRefreshAttrSuccess()
-    end
+    end, true, false)
 
-    local onfaild = function()
-    end
+    local onfaild = AsyncUI.action(function()
+    end, true, false)
 
     GBIns:refreshDressAttr(onloading, onsuccess, onfaild, pms)
     -- local attr =
@@ -1869,23 +1887,23 @@ function DressControllerLayer:onRefreshAttrSuccess()
     self.refreshAttrEff:SetActive(true)
 
     coroutine.start(
-        function()
-            coroutine.wait(0.3)
+        AsyncUI.action(function()
+            if not AsyncUI.wait(0.3) then return end
             self.refreshAttrEff:SetActive(false)
             PopTalkBox:ShowContentTitleWithCancel(
                 10019,
                 1,
-                function()
+                AsyncUI.action(function()
                     -- self:SetL_Info()
                     self:chooseAttr(1)
-                end,
-                function()
+                end, true, false),
+                AsyncUI.action(function()
                     self:chooseAttr(2)
-                end,
+                end, true, false),
                 false,
                 false
             )
-        end
+        end, true, false)
     )
 end
 
@@ -1899,15 +1917,15 @@ function DressControllerLayer:chooseAttr(index, isAffix)
         confirm = index,
         is_affix = isAffix
     }
-    local onsuccess = function()
+    local onsuccess = AsyncUI.action(function()
         self:RefeshInfo()
         self:SetL_Info()
         self:RefeshCZItems()
         PopTalkBox:SetRCZ(self.bd1, self.DInfo)
-    end
+    end, true, false)
 
-    local onfaild = function()
-    end
+    local onfaild = AsyncUI.action(function()
+    end, true, false)
 
     GBIns:chooseAttr(pms, onsuccess, onfaild)
 end
@@ -1919,15 +1937,15 @@ function DressControllerLayer:OnRefeshCZBtnClick()
         return
     end
 
-    local onloading = function()
-    end
+    local onloading = AsyncUI.action(function()
+    end, true, false)
 
-    local onsuccess = function()
+    local onsuccess = AsyncUI.action(function()
         self:onRefreshCZSuccess()
-    end
+    end, true, false)
 
-    local onfaild = function()
-    end
+    local onfaild = AsyncUI.action(function()
+    end, true, false)
 
     local pms = {
         id = self.DInfo.id
@@ -1951,22 +1969,22 @@ function DressControllerLayer:ConfirmCZRefeshClick()
     self.tw2 =
         self.transform:DOScaleZ(1, 0.3):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.refreshCZEff:SetActive(false)
                 PopTalkBox:SetRCZ(self.bd1, self.DInfo)
                 PopTalkBox:ShowContentTitleWithCancel(
                     10020,
                     4,
-                    function()
+                    AsyncUI.action(function()
                         self:chooseAttr(1, 1)
-                    end,
-                    function()
+                    end, true, false),
+                    AsyncUI.action(function()
                         self:chooseAttr(2, 1)
-                    end,
+                    end, true, false),
                     false,
                     false
                 )
-            end
+            end, true, false)
         )
     )
 end
@@ -1991,15 +2009,15 @@ function DressControllerLayer:OnLockBtnClick()
     local hids = {}
     table.insert(hids, self.DInfo.id)
 
-    local onloading = function()
-    end
+    local onloading = AsyncUI.action(function()
+    end, true, false)
 
-    local onsuccess = function()
+    local onsuccess = AsyncUI.action(function()
         self:SetDressLock()
-    end
+    end, true, false)
 
-    local onfaild = function()
-    end
+    local onfaild = AsyncUI.action(function()
+    end, true, false)
 
     local pms = {
         id = self.DInfo.id
@@ -2015,23 +2033,25 @@ function DressControllerLayer:SetAllFenjie()
 end
 
 function DressControllerLayer:jumpToDorm()
+    return AsyncUI.run(function()
     local dressJo = DressConfig.instance():getDressById(self.DInfo.did)
     local heroId = dressJo.p1_cons
     if heroId then
-        self:Show(false)
+
         local DormControllerLayer = import("ControllerLayer.DormControllerLayer")
         local dormLayer =
-            DormControllerLayer:New(
-            getRootPos(),
-            function()
+            AsyncUI.new(DormControllerLayer, getRootPos(), AsyncUI.action(function()
                 self:Show(true)
                 self:RefeshInfo()
-            end,
-            handler(self, self.onBackHomeBtnClick)
-        )
+            end, true, false), handler(self, self.onBackHomeBtnClick))
+    self:Show(false)
 
         dormLayer:ForceJumpToHeroRoom(heroId)
     end
+
+    end)
 end
 
+
+AsyncUI.install(DressControllerLayer, "ControllerLayer.DressControllerLayer", 4, true)
 return DressControllerLayer

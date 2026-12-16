@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local DormControllerLayer = {
     --背包列表
     tr_HeroRoot = nil,
@@ -42,16 +43,35 @@ local GBLua = import("Entity.GBLua")
 
 local SoundUtil = import("Utils.SoundUtil")
 
-function DormControllerLayer:New(parentTransform, onfinished, onAllfinish)
+function DormControllerLayer:New(parentTransform, onfinished, onAllfinish, onloadcomplete)
     local self = {}
     setmetatable(self, DormControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self._uiClass = DormControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.DormControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish), onloadcomplete)
+end
+
+function DormControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Dorm/DormController",
+        "UI/Dorm/GiftItem",
+        "UI/Dorm/HeroCardItem"
+    }, oncomplete)
+end
+
+function DormControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish)
+
+
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
 
     LuaResManager:loadRes(
         "Dorm",
         "DormController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -59,7 +79,7 @@ function DormControllerLayer:New(parentTransform, onfinished, onAllfinish)
             _go.transform:SetParent(parentTransform)
             _go.transform.localPosition = Vector3(0, 0, 0)
             _go.transform.localScale = Vector3.one
-        end
+        end, true, false)
     )
 
     self.lastBGM = SoundUtil.instance().curMusicName
@@ -98,9 +118,9 @@ function DormControllerLayer:New(parentTransform, onfinished, onAllfinish)
 
     self.backBtn = Util.FindChild(self.gameObject.transform, "backBtn"):GetComponent("JButton")
     self.backBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
 
     self.coverBtn = self.transform:Find("Cover"):GetComponent("JButton")
@@ -108,9 +128,9 @@ function DormControllerLayer:New(parentTransform, onfinished, onAllfinish)
 
     local backHomeBtn =
         Util.FindChild(self.gameObject.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     self.anim = self.transform:GetComponent("Animator")
@@ -120,17 +140,17 @@ function DormControllerLayer:New(parentTransform, onfinished, onAllfinish)
     LuaResManager:loadRes(
         "Dorm",
         "HeroCardItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.go_Heroitem = newObject(_prefab)
-        end
+        end, true, false)
     )
     self.go_Heroitem.transform:SetParent(self.tr_HeroRoot.transform)
     self.go_Heroitem:SetActive(false)
     self.SortHeroBtn = Util.FindChild(self.transform, "SortHeroBtn").gameObject
     self.SortHeroBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onSortHeroBtnClick()
-        end
+        end, true, false)
     )
 
     self.tr_GiftRoot = Util.FindChild(self.transform, "Gifts")
@@ -138,51 +158,51 @@ function DormControllerLayer:New(parentTransform, onfinished, onAllfinish)
     LuaResManager:loadRes(
         "Dorm",
         "GiftItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.go_Giftitem = newObject(_prefab)
-        end
+        end, true, false)
     )
     self.go_Giftitem.transform:SetParent(self.tr_GiftRoot.transform)
     self.go_Giftitem:SetActive(false)
 
     self.GiftBtn = Util.FindChild(self.transform, "GiftBtn").gameObject
     self.GiftBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             --返回键注册
-            DD:AddBackBtn(function (  )
+            DD:AddBackBtn(AsyncUI.action(function (  )
                 self:onClosefGiftBtnClick();
-            end);
+            end, true, false));
 
             self:OnGiftBtnClick()
-        end
+        end, true, false)
     )
     self.SkillBtn = Util.FindChild(self.transform, "SkillBtn").gameObject
     self.SkillBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
 
             --返回键注册
-            DD:AddBackBtn(function (  )
+            DD:AddBackBtn(AsyncUI.action(function (  )
                 self:onClosefSkillBtnClick()
-            end);
+            end, true, false));
 
             self:OnSkillBtnClick()
-        end
+        end, true, false)
     )
     self.Warning_S = Util.FindChild(self.SkillBtn.transform, "red").gameObject
 
     self.PveBtn = Util.FindChild(self.transform, "PveBtn").gameObject
     self.PveBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onPveBtnClick()
-        end
+        end, true, false)
     )
     self.Warning_P = Util.FindChild(self.PveBtn.transform, "red").gameObject
 
     self.GiftSortBtn = Util.FindChild(self.transform, "GiftSortBtn").gameObject
     self.GiftSortBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onGiftSortBtnClick()
-        end
+        end, true, false)
     )
     self.SortGift = 0
 
@@ -197,31 +217,31 @@ function DormControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self.GiveGiftBtn = Util.FindChild(self.transform, "GiveGiftBtn").gameObject
     self.inLongPress = false
     self.GiveGiftBtn:GetComponent("JButton"):SetOnLongPressDownLuaCallback(
-        function()
+        AsyncUI.action(function()
             self.inLongPress = true            
-        end
+        end, true, false)
     )
     self.GiveGiftBtn:GetComponent("JButton"):SetOnLongPressUpCallback(
-        function()
+        AsyncUI.action(function()
             self.inLongPress = false
             self:onConfGiftBtnClick()         
-        end
+        end, true, false)
     )
 
     self.GiveGiftBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             if not self.inLongPress then
                 self:CanGiveGift()
                 self:onConfGiftBtnClick()
             end
-        end
+        end, true, false)
     )
     self.GiveGiftBtn:GetComponent("JButton"):SetOnPressDownLuaCallback(
-        function()
+        AsyncUI.action(function()
             if self.inLongPress then
                 self:CanGiveGift()
             end
-        end
+        end, true, false)
     )
     -- self.GiveGiftBtn:GetComponent("JButton"):SeOnTouchUpActionLuaCallback(
     --     function()
@@ -241,17 +261,17 @@ function DormControllerLayer:New(parentTransform, onfinished, onAllfinish)
 
     local ChoseHeroBtn =
         Util.FindChild(self.transform, "ChoseHeroBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             --返回键注册
-            DD:AddBackBtn(function (  )
+            DD:AddBackBtn(AsyncUI.action(function (  )
                 --删除一个返回键
                 DD:DelOneBackBtn()
                 self:ContiRefeshHero()
                 self:UnLoadHeroFg()
-            end);
+            end, true, false));
 
             self:onConfHeroBtnClick()
-        end
+        end, true, false)
     )
 
     self.HeroNum = Util.FindChild(self.transform, "HeroNum"):GetComponent("Text")
@@ -264,9 +284,9 @@ function DormControllerLayer:New(parentTransform, onfinished, onAllfinish)
 
     local SpineClick =
         Util.FindChild(self.transform, "SpineClick"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnSpineClick()
-        end
+        end, true, false)
     )
     self.anim_sayBox = Util.FindChild(self.transform, "talkBox"):GetComponent("Animation")
     self.tex_say = Util.FindChild(self.anim_sayBox.transform, "Text"):GetComponent("Text")
@@ -304,9 +324,9 @@ function DormControllerLayer:New(parentTransform, onfinished, onAllfinish)
 
     self.EnableBtn = Util.FindChild(self.transform, "EnableBtn").gameObject
     self.EnableBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onEnableBtnClick()
-        end
+        end, true, false)
     )
     self.EnableBtn_can = Util.FindChild(self.EnableBtn.transform, "HaveBg").gameObject
     self.EnableBtn_no = Util.FindChild(self.EnableBtn.transform, "NoBg").gameObject
@@ -331,6 +351,7 @@ function DormControllerLayer:New(parentTransform, onfinished, onAllfinish)
     self:Show(true)
 
     return self
+
 end
 
 function DormControllerLayer:Show(bool)
@@ -345,9 +366,9 @@ function DormControllerLayer:Show(bool)
 
     if bool then
         --返回键注册
-        DD:AddBackBtn(function (  )
+        DD:AddBackBtn(AsyncUI.action(function (  )
             self:onBackBtnClick()
-        end);
+        end, true, false));
     else
         --删除一个返回键
         DD:DelOneBackBtn()
@@ -418,9 +439,9 @@ function DormControllerLayer:ContiRefeshHero()
     end
 
     self.backBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
 end
 
@@ -434,17 +455,17 @@ function DormControllerLayer:RefeshHero()
     self.SCView_Hero:NewScroll(
         self.go_Heroitem,
         #self.ShowList_Hero,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:_onRefesh(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 
     self:MakeSelectHero(self.HeroItems[1])
 
     self.backBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
 end
 
@@ -453,9 +474,9 @@ function DormControllerLayer:_onRefesh(_transform, ID)
         HeroItem:SetItem(
         _transform,
         self.ShowList_Hero[ID],
-        function(_hi)
+        AsyncUI.action(function(_hi)
             self:MakeSelectHero(_hi)
-        end
+        end, true, false)
     )
 
     table.insert(self.HeroItems, bi)
@@ -498,9 +519,9 @@ function DormControllerLayer:GetHeroList()
     --按ID排序
     table.sort(
         self.ShowList_Hero,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             return a.hid < b.hid
-        end
+        end, true, false)
     )
 
     local HeroNum = self.UnitDic.heroCount
@@ -516,11 +537,11 @@ function DormControllerLayer:SortHero()
     self.ShowList_Hero =
         SortScreenBox:sortHero(
         self.ShowList_Hero,
-        function(v)
+        AsyncUI.action(function(v)
             do
                 return false
             end
-        end
+        end, true, false)
     )
 
     -- LG.LocalInfoMgr.Info:Awake();
@@ -795,12 +816,12 @@ function DormControllerLayer:IntoHeroRoom(hid)
     self:RefeshHeroFg(hid)
 
     self.backBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             --删除一个返回键
             DD:DelOneBackBtn()
             self:ContiRefeshHero()
             self:UnLoadHeroFg()
-        end
+        end, true, false)
     )
 
     self.anim:Play("Dorm_home", 0, 0)
@@ -909,9 +930,9 @@ function DormControllerLayer:OnSpineClick()
             te.Complete =
                 te.Complete +
                 Util.ToSpineEntryDelegate(
-                    function(_te)
+                    AsyncUI.action(function(_te)
                         self:BackToIdle()
-                    end
+                    end, true, false)
                 )
         end
     end
@@ -941,15 +962,15 @@ function DormControllerLayer:ShowTalk()
         self.anim_sayBox.gameObject:SetActive(true)
         LuaResManager:PlayVoice(ShowCV)
         self.tex_say.text = self.RoleCvDic:getCfgWithId(ShowCV).desc
-        coroutine.start(function()
-            coroutine.step(1)
+        coroutine.start(AsyncUI.action(function()
+            if not AsyncUI.step(1) then return end
             local height = self.rectTalkSay.sizeDelta.y + 40
             if height < 90 then
                 height = 90
             end
             self.rectTalkBg.sizeDelta = Vector2(518, height)
             self.anim_sayBox:Play()
-        end)
+        end, true, false))
     end
 end
 
@@ -964,9 +985,9 @@ function DormControllerLayer:onSortHeroBtnClick()
     SortScreenBox:Show(
         true,
         0,
-        function()
+        AsyncUI.action(function()
             self:ContiRefeshHero()
-        end,
+        end, true, false),
         true
     )
 end
@@ -986,10 +1007,10 @@ function DormControllerLayer:OnGiftBtnClick()
     self.SCView_Gift:NewScroll(
         self.go_Giftitem,
         #self.ShowList_Gift,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:_onRefeshGift(Tr_item, _ItemId + 1)
             
-        end
+        end, true, false)
     )
     if #self.ShowList_Gift>0 then
         self.go_noGift:SetActive(false)
@@ -997,15 +1018,15 @@ function DormControllerLayer:OnGiftBtnClick()
         self.go_noGift:SetActive(true)
     end
     self.backBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onClosefGiftBtnClick()
-        end
+        end, true, false)
     )
 
     self.coverBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onClosefGiftBtnClick()
-        end
+        end, true, false)
     )
 
     self.AddGift_Tag:SetActive(false)
@@ -1069,7 +1090,7 @@ function DormControllerLayer:onConfGiftBtnClick()
     GBIns:UseGiftItem(
         items,
         self.HeroNow.Hero.hid,
-        function()
+        AsyncUI.action(function()
             self.AddGift_Tag:SetActive(false)
             self:ShowTalk()
             self:RefeshHeroInfo()
@@ -1078,8 +1099,8 @@ function DormControllerLayer:onConfGiftBtnClick()
             self.AddGiftNum = 0
             self.CanAddExpPosion = true
             self.LastLv = self.LoveLv
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self.AddGift_Tag:SetActive(false)
             -- self:ShowTalk();
             self:RefeshHeroInfo()
@@ -1088,7 +1109,7 @@ function DormControllerLayer:onConfGiftBtnClick()
             self.CanAddExpPosion = true
             self.LastLv = self.LoveLv
             self.cantGive = false
-        end
+        end, true, false)
     )
 
     -- end,function()
@@ -1159,9 +1180,9 @@ function DormControllerLayer:onClosefGiftBtnClick()
     self:SetAllTag(true)
 
     self.backBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:ContiRefeshHero()
-        end
+        end, true, false)
     )
 
     self.GiftNow = nil
@@ -1197,9 +1218,9 @@ function DormControllerLayer:GetGiftList()
     --按ID排序
     table.sort(
         self.ShowList_Gift,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             return a.ItemID < b.ItemID
-        end
+        end, true, false)
     )
 
     --正倒序
@@ -1259,17 +1280,17 @@ function DormControllerLayer:_onRefeshGift(_transform, ItemId)
     local bi = SimpleItem:SetItem(_transform, item.Count, item.ItemID, 0)
 
     bi:setClickFunc(
-        function(_bi)
+        AsyncUI.action(function(_bi)
             self:MakeSelectGift(_bi)
-        end
+        end, true, false)
     )
 
     bi:setLongPressFunc(
-        function(_bi)
+        AsyncUI.action(function(_bi)
             local itemJo = self.ItemDic:getItemCfgWithId(item.ItemID)
             local txt = "<color=#ff0>" .. itemJo.name .. ":</color>" .. itemJo.desc
             InfoBox:ShowContent(txt, _bi.transform.position)
-        end
+        end, true, false)
     )
 
     table.insert(self.GiftItems, bi)
@@ -1397,10 +1418,10 @@ function DormControllerLayer:AddGift()
         end
         self.co =
             coroutine.start(
-            function()
-                coroutine.wait(1)
+            AsyncUI.action(function()
+                if not AsyncUI.wait(1) then return end
                 self.GiveGiftEff:SetActive(false)
-            end,
+            end, true, false),
             self.transform
         )
     end
@@ -1421,7 +1442,7 @@ function DormControllerLayer:AddGift()
             local tw =
                 self.LvCover:DOScaleX(1, perTime):OnComplete(
                 funcToTweenAction(
-                    function()
+                    AsyncUI.action(function()
                         self.LvCover:DOScaleX(0, 0.001)
                         if self.LastLv < 10 then
                             self.hLv.text = "0" .. self.LastLv
@@ -1441,10 +1462,10 @@ function DormControllerLayer:AddGift()
                             end
                             self.coroutine =
                                 coroutine.start(
-                                function()
-                                    coroutine.wait(1.5)
+                                AsyncUI.action(function()
+                                    if not AsyncUI.wait(1.5) then return end
                                     self.LvUpEff:SetActive(false)
-                                end,
+                                end, true, false),
                                 self.transform
                             )
                         end
@@ -1457,7 +1478,7 @@ function DormControllerLayer:AddGift()
                         end
 
                         -- PopBox:ShowPopID(20126)
-                    end
+                    end, true, false)
                 )
             )
             table.insert(self.Tws, tw)
@@ -1492,15 +1513,15 @@ function DormControllerLayer:OnSkillBtnClick()
     self.go_SkillType:SetActive(true)
     self.coverBtn.gameObject:SetActive(true)
     self.backBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onClosefSkillBtnClick()
-        end
+        end, true, false)
     )
 
     self.coverBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onClosefSkillBtnClick()
-        end
+        end, true, false)
     )
 
     self:SetAllTag(false)
@@ -1524,9 +1545,9 @@ function DormControllerLayer:onClosefSkillBtnClick()
     self.coverBtn.gameObject:SetActive(false)
 
     self.backBtn:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:ContiRefeshHero()
-        end
+        end, true, false)
     )
 
     self.HaoGan:SetActive(true)
@@ -1561,9 +1582,9 @@ function DormControllerLayer:RefeshSkill()
         self.LoveLv,
         self.LoveSLv,
         properDress,
-        function()
+        AsyncUI.action(function()
             self:CheckOutSkill(4)
-        end
+        end, true, false)
     )
     self.DormDressItem:SetCheck(false)
 
@@ -1572,11 +1593,11 @@ function DormControllerLayer:RefeshSkill()
             i,
             self.LoveLv,
             self.LoveSLv,
-            function(_DS)
+            AsyncUI.action(function(_DS)
                 if _DS then
                     self:CheckOutSkill(_DS.Index)
                 end
-            end
+            end, true, false)
         )
         v:SetCheck(false)
     end
@@ -1684,23 +1705,23 @@ function DormControllerLayer:CheckOutSkill(index)
                         self.CostItems[i],
                         item.count,
                         item.itemId,
-                        function(_bi)
+                        AsyncUI.action(function(_bi)
                             --点击
                             -- InfoBox:ShowContentBig(item.itemId)
                             local count = GBIns:getItemCountById(item.itemId)
-                            ItemGetBoxD:RefeshInfo(item.itemId, count, function()
+                            ItemGetBoxD:RefeshInfo(item.itemId, count, AsyncUI.action(function()
                                 _bi:refreshCount(GBIns:getItemCountById(item.itemId))
-                            end, function(  )
+                            end, true, false), AsyncUI.action(function(  )
                                 self:onBackHomeBtnClick()
-                            end, function(b)
+                            end, true, false), AsyncUI.action(function(b)
                                 self.gameObject:SetActive(b)
-                            end, hideJumpPms)
-                        end,
-                        function(_bi)
+                            end, true, false), hideJumpPms)
+                        end, true, false),
+                        AsyncUI.action(function(_bi)
                             local itemJo = self.ItemDic:getItemCfgWithId(item.itemId)
                             local txt = "<color=#ff0>" .. itemJo.name .. ":</color>" .. itemJo.desc
                             InfoBox:ShowContent(txt, _bi.transform.position)
-                        end
+                        end, true, false)
                     )
                     bi.gameObject:SetActive(true)
                 end
@@ -1786,23 +1807,23 @@ function DormControllerLayer:CheckOutSkill(index)
                         self.CostItems[i],
                         item.count,
                         item.itemId,
-                        function(_bi)
+                        AsyncUI.action(function(_bi)
                             --点击
                             -- InfoBox:ShowContentBig(item.itemId)
                             local count = GBIns:getItemCountById(item.itemId)
-                            ItemGetBoxD:RefeshInfo(item.itemId, count, function()
+                            ItemGetBoxD:RefeshInfo(item.itemId, count, AsyncUI.action(function()
                                 _bi:refreshCount(GBIns:getItemCountById(item.itemId))
-                            end, function(  )
+                            end, true, false), AsyncUI.action(function(  )
                                 self:onBackHomeBtnClick()
-                            end, function(b)
+                            end, true, false), AsyncUI.action(function(b)
                                 self.gameObject:SetActive(b)
-                            end, hideJumpPms)
-                        end,
-                        function(_bi)
+                            end, true, false), hideJumpPms)
+                        end, true, false),
+                        AsyncUI.action(function(_bi)
                             local itemJo = self.ItemDic:getItemCfgWithId(item.itemId)
                             local txt = "<color=#ff0>" .. itemJo.name .. ":</color>" .. itemJo.desc
                             InfoBox:ShowContent(txt, _bi.transform.position)
-                        end
+                        end, true, false)
                     )
 
                     bi.gameObject:SetActive(true)
@@ -1843,17 +1864,17 @@ function DormControllerLayer:onEnableBtnClick()
     if self.EnableBtn_can.activeSelf then
         GBIns:lvupFavorSkill(
             self.HeroNow.Hero.hid,
-            function()
+            AsyncUI.action(function()
                 PopBox:ShowPopID(20126)
                 self:RefeshTitle()
                 self:RefeshHeroInfo()
                 self:RefeshSkill()
                 -- self:CheckOutSkill(nil)
                 self:ContinueCheckSkill()
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 PopBox:ShowPopID(20115)
-            end
+            end, true, false)
         )
     else
         if self.EnableBtn_tex.text == GetUITransTex(10471) then
@@ -1917,6 +1938,7 @@ end
 
 --点击个人副本按钮
 function DormControllerLayer:onPveBtnClick()
+    return AsyncUI.run(function()
     -- if true then
     --     PopBox:ShowPopID(20123)
     --     return
@@ -1929,29 +1951,27 @@ function DormControllerLayer:onPveBtnClick()
             if self.LoveLv < i then
                 PopBox:ShowPopID(20123)
             else
-                self.gameObject:SetActive(false)
+
                 FavorFrom = self.HeroNow.Hero.hid .. "|" .. HeroJO.hero_story
                 local pveController =
-                    PveControllerLayer:New(
-                    getRootPos(),
-                    1,
-                    function()
+                    AsyncUI.new(PveControllerLayer, getRootPos(), 1, AsyncUI.action(function()
                         FavorFrom = nil
                         self.NowFg = nil
                         self.gameObject:SetActive(true)
                         self.anim:Play("Dorm_home", 0, 0)
                         self:onConfHeroBtnClick()
-                    end,
-                    function()
+                    end, true, false), AsyncUI.action(function()
                         FavorFrom = nil
                         self:onBackHomeBtnClick()
-                    end
-                )
+                    end, true, false))
+    self.gameObject:SetActive(false)
                 pveController.RuleBtnType = 7
                 break
             end
         end
     end
+
+    end)
 end
 
 --设置提醒
@@ -2015,50 +2035,38 @@ function DormControllerLayer:ShowTips(wait)
     end
     self.co2 =
         coroutine.start(
-        function()
+        AsyncUI.action(function()
             if #self.ShowTip ~= 0 then
-                coroutine.wait(wait)
+                if not AsyncUI.wait(wait) then return end
             end
             for i, v in ipairs(self.ShowTip) do
                 if v == 1 then
                     if i == 1 then
                         --好感技能
                         self.ShowTip[i] = 0
-                        NewTipsBox:New(
-                            self.transform,
-                            GetUITransTex(10516),
-                            function()
+                        AsyncUI.new(NewTipsBox, self.transform, GetUITransTex(10516), AsyncUI.action(function()
                                 self:ShowTips(0)
-                            end
-                        )
+                            end, true, false))
                         return
                     elseif i == 2 then
                         --个人副本
                         self.ShowTip[i] = 0
-                        NewTipsBox:New(
-                            self.transform,
-                            GetUITransTex(10517),
-                            function()
+                        AsyncUI.new(NewTipsBox, self.transform, GetUITransTex(10517), AsyncUI.action(function()
                                 self:ShowTips(0)
-                            end
-                        )
+                            end, true, false))
                         return
                     elseif i == 3 then
                         --个人语音
                         self.ShowTip[i] = 0
-                        NewTipsBox:New(
-                            self.transform,
-                            GetUITransTex(10518),
-                            function()
+                        AsyncUI.new(NewTipsBox, self.transform, GetUITransTex(10518), AsyncUI.action(function()
                                 self:ShowTips(0)
-                            end
-                        )
+                            end, true, false))
                         return
                     end
                 end
                 self.cantGive = false
             end
-        end,
+        end, true, false),
         self.transform
     )
 end
@@ -2086,4 +2094,6 @@ function DormControllerLayer:onDestroy()
     end
 end
 
+
+AsyncUI.install(DormControllerLayer, "ControllerLayer.DormControllerLayer", 4, true)
 return DormControllerLayer

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local LoadingViewLayer = {
 	
 }
@@ -10,16 +11,30 @@ function LoadingViewLayer.instance()
     if LoadingViewLayer.__instance == nil then
         LoadingViewLayer.__instance = LoadingViewLayer:New(GameObject.Find("GB/GBCVS").transform,nil)
     end
-    return LoadingViewLayer.__instance;
+    return LoadingViewLayer.__instance
 end
 
 
 
-function LoadingViewLayer:New(parentTrans)
+function LoadingViewLayer:New(parentTrans, onloadcomplete)
+    local self = {}
+    setmetatable(self, LoadingViewLayer)
+    self.parentTrans = parentTrans
+    self._uiClass = LoadingViewLayer
+    return AsyncUI.begin(self, "Common.LoadingViewLayer", AsyncUI.pack(parentTrans), onloadcomplete)
+end
+
+function LoadingViewLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/loadingview/LoadingView"
+    }, oncomplete)
+end
+
+function LoadingViewLayer:afterpreload(parentTrans)
 	
-	local self = {};    
-	setmetatable(self, LoadingViewLayer);
-	LuaResManager:loadRes( "loadingview" ,"LoadingView" , function ( _prefab )
+
+
+	LuaResManager:loadRes( "loadingview" ,"LoadingView" , AsyncUI.action(function ( _prefab )
         -- body
         local _go = newObject( _prefab );
 
@@ -39,15 +54,16 @@ function LoadingViewLayer:New(parentTrans)
 
 
 		
-		_ld:SetOnUpdateDelegate(function ()
+		_ld:SetOnUpdateDelegate(AsyncUI.action(function ()
 			self:onUpdate()
-		end);
-	end)
+		end, true, false));
+	end, true, false))
 	
 		
         
 
-	return self;
+	return self
+
 end
 
 function LoadingViewLayer:onUpdate()
@@ -66,4 +82,6 @@ end
 
 
 
-return LoadingViewLayer;
+
+AsyncUI.install(LoadingViewLayer, "Common.LoadingViewLayer", 2, true)
+return LoadingViewLayer

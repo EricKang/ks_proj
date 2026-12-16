@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local GachaCharInfo = {
     heroId = 0
 }
@@ -10,9 +11,26 @@ local TeamSelectSkill = import("..Char.TeamSelectSkill")
 local LuaResManager = require("Utils.LuaResManager")
 local GuidePreviewItem = import ("ControllerLayer.Guide.GuidePreviewItem");
 
-function GachaCharInfo:New(parent, gachaController, onBack)
+function GachaCharInfo:New(parent, gachaController, onBack, onloadcomplete)
     local self = {}
     setmetatable(self, GachaCharInfo)
+    self.parent = parent
+    self.gachaController = gachaController
+    self.onBack = onBack
+    self._uiClass = GachaCharInfo
+    return AsyncUI.begin(self, "ControllerLayer.Gacha.GachaCharInfo", AsyncUI.pack(parent, gachaController, onBack), onloadcomplete)
+end
+
+function GachaCharInfo:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/TwoStage/GachaCharInfo"
+    }, oncomplete)
+end
+
+function GachaCharInfo:afterpreload(parent, gachaController, onBack)
+
+
 
     self.onBack = onBack
     self.gachaController = gachaController
@@ -20,7 +38,7 @@ function GachaCharInfo:New(parent, gachaController, onBack)
     LuaResManager:loadRes(
         "TwoStage",
         "GachaCharInfo",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -33,7 +51,7 @@ function GachaCharInfo:New(parent, gachaController, onBack)
 
             local ld = self.gameObject:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             ld:SetOnUpdateDelegate(handler(self, self.onUpdate))
-        end
+        end, true, false)
     )
 
     self.img_move = self.transform:Find("Move/img"):GetComponent("Image")
@@ -54,9 +72,9 @@ function GachaCharInfo:New(parent, gachaController, onBack)
 
     local btnBack = self.transform:Find("title/backBtn"):GetComponent("JButton")
     btnBack:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackClick()
-        end
+        end, true, false)
     )
 
     self.skinRoot = self.transform:Find("skinMask")
@@ -73,7 +91,7 @@ function GachaCharInfo:New(parent, gachaController, onBack)
     self.IndexNum = self.transform:Find("HeroListInfo/num"):GetComponent("Text")
     self.PreviewList = {}
     for i=1,14 do
-        local go = GuidePreviewItem:SetItem(self.transform:Find("HeroListInfo/heros/heroItem" .. i), function ( )
+        local go = GuidePreviewItem:SetItem(self.transform:Find("HeroListInfo/heros/heroItem" .. i), AsyncUI.action(function ( )
             
             self.index=i;
             self:changeInfo( 0)
@@ -87,7 +105,7 @@ function GachaCharInfo:New(parent, gachaController, onBack)
             ]]
 
 
-        end)
+        end, true, false))
         table.insert( self.PreviewList, go ) 
     end
 
@@ -102,6 +120,7 @@ function GachaCharInfo:New(parent, gachaController, onBack)
     self.index = 0
     self:show(false)
     return self
+
 end
 
 function GachaCharInfo:onBackClick()
@@ -133,10 +152,10 @@ function GachaCharInfo:onQheroClick( )
                 te2.Complete =
                     te2.Complete +
                     Util.ToSpineEntryDelegate(
-                        function(_te)
+                        AsyncUI.action(function(_te)
                             local te3 = self.qSpine.state:SetAnimation(0, "idle", true);
                             te3:ClearComplete();
-                        end
+                        end, true, false)
                     )
             else
                 self.qSpine.state:SetAnimation(0, anim, true);
@@ -243,14 +262,14 @@ function GachaCharInfo:refreshInfo(heroId)
 
         resMgr:LoadFgHeroSelectAysn(
             fgName,
-            function(go)
+            AsyncUI.action(function(go)
                 -- body
                 self:AfterLoadSelectFg(go)
-            end
+            end, true, false)
         )
 
         newSpine("battle", fgName,
-            function(spineObject)
+            AsyncUI.action(function(spineObject)
                 self.QHero = spineObject
                 self.QHero.transform:SetParent(self.qRoot)
                 self.QHero.transform.localScale = Vector3(70, 70, 1)
@@ -261,7 +280,7 @@ function GachaCharInfo:refreshInfo(heroId)
                 spine:GetComponent("Renderer").sortingOrder = 12
                 self.QHero.transform:Find("Shadow"):GetComponent("SpriteRenderer").sortingOrder = 12
                 spine.state:SetAnimation(0, "idle", true)
-            end
+            end, true, false)
         )
     end
 end
@@ -326,16 +345,16 @@ function GachaCharInfo:onPracticeClick()
         GBIns:startBattle(
             self.heroId,
             15,
-            function(data)
+            AsyncUI.action(function(data)
                 -- body
                 BattleSceneFrom = "gachaController" .. "|" .. self.gachaController.select_index
                 BattleData.pms = data
                 BattleData.pms.testMode = 2
                 SwitchToScene("BattleScene") --跳转到战斗场景
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 -- body
-            end
+            end, true, false)
         )
     end
 end
@@ -382,4 +401,6 @@ function GachaCharInfo:onUpdate()
     end
 end
 
+
+AsyncUI.install(GachaCharInfo, "ControllerLayer.Gacha.GachaCharInfo", 4, true)
 return GachaCharInfo

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local GachaListController = {
 }
 
@@ -13,10 +14,33 @@ local SimpleItem = import("..Bag.SimpleItem")
 local EventDispatcher = require("Common.EventDispatcher")
 local ShareBoxLayer= import("..TwoStageBox.ShareBoxLayer")
 
-function GachaListController:New(cfg,gachaType , gachaResult ,exRewards,parentTransform,onfinished,onretry,oldNum,newNum)
+function GachaListController:New(cfg, gachaType, gachaResult, exRewards, parentTransform, onfinished, onretry, oldNum, newNum, onloadcomplete)
+    local self = {}
+    setmetatable(self, GachaListController)
+    self.cfg = cfg
+    self.gachaType = gachaType
+    self.gachaResult = gachaResult
+    self.exRewards = exRewards
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onretry = onretry
+    self.oldNum = oldNum
+    self.newNum = newNum
+    self._uiClass = GachaListController
+    return AsyncUI.begin(self, "ControllerLayer.Gacha.GachaListController", AsyncUI.pack(cfg, gachaType, gachaResult, exRewards, parentTransform, onfinished, onretry, oldNum, newNum), onloadcomplete)
+end
 
-    local self = {}; 
-    setmetatable(self, GachaListController); 
+function GachaListController:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/GachaCardList/GachaCardList"
+    }, oncomplete)
+end
+
+function GachaListController:afterpreload(cfg, gachaType, gachaResult, exRewards, parentTransform, onfinished, onretry, oldNum, newNum)
+
+
+
     self.onfinished = onfinished;
     self.onretry = onretry;
     self.cfg = cfg
@@ -26,7 +50,7 @@ function GachaListController:New(cfg,gachaType , gachaResult ,exRewards,parentTr
 
 
     
-    LuaResManager:loadRes("GachaCardList",'GachaCardList'  ,function ( _prefab )
+    LuaResManager:loadRes("GachaCardList",'GachaCardList'  ,AsyncUI.action(function ( _prefab )
     	local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform;
@@ -42,7 +66,7 @@ function GachaListController:New(cfg,gachaType , gachaResult ,exRewards,parentTr
         ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
         --ld:SetOnUpdateDelegate(handler(self, self.onUpdate))
 
-    end);
+    end, true, false));
     self.destroy_self = EventDispatcher.instance():addEvent("DestroyGachaList",handler(self, self.DestroyGachaList))
     
     local tokens = cfg.Tokens
@@ -57,18 +81,18 @@ function GachaListController:New(cfg,gachaType , gachaResult ,exRewards,parentTr
         CurControllerLayer:New(
         GameObject.Instantiate(DD.Cur),
         self.transform ,
-        function()
+        AsyncUI.action(function()
             --self.Cur:RefeshTitle()
             --self.gameObject:SetActive(true)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             --self:onBackHomeBtnClick()
-        end,
+        end, true, false),
         Items,
         5,
-        function()
+        AsyncUI.action(function()
             --self.gameObject:SetActive(false)
-        end
+        end, true, false)
     )
 
     self.Cur:ShowAddBtn(false)
@@ -173,10 +197,10 @@ function GachaListController:New(cfg,gachaType , gachaResult ,exRewards,parentTr
         self.gcItems[i]:SetItem(
             self.gcItems[i].transform,
             Gr,
-            function(_gci)
+            AsyncUI.action(function(_gci)
                 --logError("显示详情")
                 --self:ShowHeroOrDressInfo(_gci)
-            end
+            end, true, false)
         )
     end
 
@@ -186,11 +210,11 @@ function GachaListController:New(cfg,gachaType , gachaResult ,exRewards,parentTr
     self.anim_list:Update(0)
     DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self.anim_list.enabled = true
                 --OnShowGachaList
                 EventDispatcher.instance():dispatchEvent("OnShowGachaList")
-            end
+            end, true, false)
         )
     ):Play()
 
@@ -260,26 +284,26 @@ function GachaListController:New(cfg,gachaType , gachaResult ,exRewards,parentTr
 
 
     backBtn3:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnBackClick()
-        end
+        end, true, false)
     )
 
     local again_gachaBtn = Util.FindChild(self.transform,"again_gachaBtn")
 
     again_gachaBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnRetryClick()
-        end
+        end, true, false)
     )
 
 
     
     local shareBtn = Util.FindChild(self.transform,"shareBtn")
     shareBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
-            ShareBoxLayer:New(getRootPos());
-        end
+        AsyncUI.action(function()
+            AsyncUI.new(ShareBoxLayer, getRootPos());
+        end, true, false)
     )
     shareBtn.gameObject:SetActive(isBiliBiliChannel())
     shareBtn.gameObject:SetActive(false)
@@ -289,12 +313,13 @@ function GachaListController:New(cfg,gachaType , gachaResult ,exRewards,parentTr
     end
 
     --返回键注册
-    DD:AddBackBtn(function (  )
+    DD:AddBackBtn(AsyncUI.action(function (  )
         self:OnBackClick()
-    end);
+    end, true, false));
 
 
-    return self;  
+    return self
+
 
 end
 
@@ -329,4 +354,6 @@ function GachaListController:onDestroy()
     EventDispatcher.instance():removeEvent("DestroyGachaList", self.destroy_self )
 end
 
+
+AsyncUI.install(GachaListController, "ControllerLayer.Gacha.GachaListController", 10, true)
 return GachaListController

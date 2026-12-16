@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local EventControllerLayer = {}
 
 EventControllerLayer.__index = EventControllerLayer
@@ -36,9 +37,27 @@ local InnerJumpEvent = import(".Event.InnerJumpEvent")
 local PhysicGetEvent = import(".Event.PhysicGetEvent")
 local BossBattleControllerLayer = require "ControllerLayer.BossBattleControllerLayer"
 
-function EventControllerLayer:New(parentTransform, eventId, onfinished, onAllfinish)
+function EventControllerLayer:New(parentTransform, eventId, onfinished, onAllfinish, onloadcomplete)
     local self = {}
     setmetatable(self, EventControllerLayer)
+    self.parentTransform = parentTransform
+    self.eventId = eventId
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self._uiClass = EventControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.EventControllerLayer", AsyncUI.pack(parentTransform, eventId, onfinished, onAllfinish), onloadcomplete)
+end
+
+function EventControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Event/EventController"
+    }, oncomplete)
+end
+
+function EventControllerLayer:afterpreload(parentTransform, eventId, onfinished, onAllfinish)
+
+
 
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
@@ -46,7 +65,7 @@ function EventControllerLayer:New(parentTransform, eventId, onfinished, onAllfin
     LuaResManager:loadRes(
         "Event",
         "EventController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -57,7 +76,7 @@ function EventControllerLayer:New(parentTransform, eventId, onfinished, onAllfin
 
             local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
-        end
+        end, true, false)
     )
 
     local tr = self.transform
@@ -65,15 +84,15 @@ function EventControllerLayer:New(parentTransform, eventId, onfinished, onAllfin
     --返回
     local backBtn =
         tr:Find("title/backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         tr:Find("title/backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     --标题栏货币
@@ -81,18 +100,18 @@ function EventControllerLayer:New(parentTransform, eventId, onfinished, onAllfin
         CurControllerLayer:New(
         GameObject.Instantiate(DD.Cur),
         self.transform:Find("title"),
-        function()
+        AsyncUI.action(function()
             self.Cur:RefeshTitle()
             self.gameObject:SetActive(true)
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
+        end, true, false),
         nil,
         5,
-        function()
+        AsyncUI.action(function()
             self.gameObject:SetActive(false)
-        end
+        end, true, false)
     )
 
     --Tag页
@@ -119,9 +138,9 @@ function EventControllerLayer:New(parentTransform, eventId, onfinished, onAllfin
     self.physicGetEvent =
         PhysicGetEvent:New(
         self.transform:Find("PhysicGetEvent"),
-        function()
+        AsyncUI.action(function()
             self:CheckNew()
-        end
+        end, true, false)
     )
 
     -- 累计消费
@@ -142,9 +161,9 @@ function EventControllerLayer:New(parentTransform, eventId, onfinished, onAllfin
 
     self.BtnInfo = self.transform:Find("title/RuleBtn")
     self.BtnInfo:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnRuleClick()
-        end
+        end, true, false)
     )
 
     self.RuleType = -1
@@ -156,6 +175,7 @@ function EventControllerLayer:New(parentTransform, eventId, onfinished, onAllfin
     self:Show(true, idx)
 
     return self
+
 end
 
 function EventControllerLayer:refreshEvent(eventId)
@@ -185,9 +205,9 @@ function EventControllerLayer:refreshEvent(eventId)
         go.transform.localScale = Vector3(1, 1, 1)
         local tagItem = MenuTagItem:SetItem(go)
         tagItem.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:MakeSelect(i)
-            end
+            end, true, false)
         )
         tagItem:setTitle(bannerE.tag_tex)
         tagItem.bannerE = bannerE
@@ -226,28 +246,24 @@ function EventControllerLayer:getEventIndexByEventId(eid)
 end
 
 function EventControllerLayer:onInvClick(bannerE)
+    return AsyncUI.run(function()
     local idx = 1
     if bannerE then
         self:getEventIndexByEventId(bannerE.id)
     end
 
     local inv = UnityEngine.PlayerPrefs.GetInt("Investigation" .. INVSTORYID .. (GBIns.id or 0))
-    self:Show(false, idx)
+    AsyncUI.deferHide(function() self:Show(false, idx) end)
 
-    local func = function()
+    local func = AsyncUI.action(function()
         local dl =
-            InquiryControllerLayer:New(
-            getRootPos(),
-            function()
+            AsyncUI.new(InquiryControllerLayer, getRootPos(), AsyncUI.action(function()
                 self:CheckNew()
                 self:Show(true, idx)
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end,
-            1
-        )
-    end
+            end, true, false), 1)
+    end, true, false)
 
     if inv > 0 then
         func()
@@ -256,23 +272,22 @@ function EventControllerLayer:onInvClick(bannerE)
         UnityEngine.PlayerPrefs.SetInt("Investigation" .. INVSTORYID .. (GBIns.id or 0), 1)
 
         local storyController =
-            StoryControllerLayer:New(
-            getRootPos(),
-            function()
-            end,
-            function()
-            end
-        )
+            AsyncUI.new(StoryControllerLayer, getRootPos(), AsyncUI.action(function()
+            end, true, false), AsyncUI.action(function()
+            end, true, false))
 
         storyController:PlayStory(INVSTORYID, func)
     end
+
+    end)
 end
 
 function EventControllerLayer:NoviceStartBtnClick(bannerE)
+    return AsyncUI.run(function()
     --if NoviceEventControllerLayer.checkActive() then
     local idx = self:getEventIndexByEventId(bannerE.id)
 
-    self:Show(false, idx)
+
     local type = nil
     local img_name = string.gsub(bannerE.big_img, "Event", "Novice")
     local act_key = bannerE.act_key
@@ -280,22 +295,17 @@ function EventControllerLayer:NoviceStartBtnClick(bannerE)
         type = 102
     end
 
-    NoviceEventControllerLayer:New(
-        getRootPos(),
-        function()
+    AsyncUI.new(NoviceEventControllerLayer, getRootPos(), AsyncUI.action(function()
             self:Show(true, idx)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end,
-        nil,
-        type,
-        img_name,
-        function()
+        end, true, false), nil, type, img_name, AsyncUI.action(function()
             self:CheckNew()
-        end
-    )
+        end, true, false))
+    self:Show(false, idx)
     --end
+
+    end)
 end
 
 --Tag页切换
@@ -338,9 +348,9 @@ function EventControllerLayer:MakeSelect(index)
         self.dailyItemGetEvent:SetEvent(
             bannerE,
             GBIns:getActivity()[bannerE.act_key],
-            function()
+            AsyncUI.action(function()
                 self:OnGetDailyRewardsBtnClick(bannerE.act_key)
-            end
+            end, true, false)
         )
     elseif bannerE.act_type == 2 then
         --拼图类型
@@ -349,9 +359,9 @@ function EventControllerLayer:MakeSelect(index)
         self.innerJumpEvent:Show(
             true,
             bannerE,
-            function()
+            AsyncUI.action(function()
                 self:NoviceStartBtnClick(bannerE)
-            end
+            end, true, false)
         )
     elseif bannerE.act_type == 3 then
         --活动签到类型
@@ -361,52 +371,52 @@ function EventControllerLayer:MakeSelect(index)
         self.innerJumpEvent:Show(
             true,
             bannerE,
-            function()
+            AsyncUI.action(function()
                 self:onInvClick(bannerE)
-            end
+            end, true, false)
         )
     elseif bannerE.act_type == 5 then
         --内部跳转类型
         self.innerJumpEvent:Show(
             true,
             bannerE,
-            function(act)
+            AsyncUI.action(function(act)
                 self:onJumpClick(act)
-            end
+            end, true, false)
         )
     elseif bannerE.act_type == 7 then
         --Boss战类型
         self.innerJumpEvent:Show(
             true,
             bannerE,
-            function()
+            AsyncUI.action(function()
                 self:onBossClick(bannerE)
-            end
+            end, true, false)
         )
     elseif bannerE.act_type == 8 then
         --新版的行动力补给
         self.physicGetEvent:Show(
             true,
             bannerE,
-            function()
-            end
+            AsyncUI.action(function()
+            end, true, false)
         )
     elseif bannerE.act_type == 0 then
         --通用类型
         self.innerJumpEvent:Show(
             true,
             bannerE,
-            function(act)
+            AsyncUI.action(function(act)
                 self:onJumpClick(act)
-            end
+            end, true, false)
         )
     elseif bannerE.act_type == 10 then
         self.innerJumpEvent:Show(
             true,
             bannerE,
-            function(act)
+            AsyncUI.action(function(act)
                 self:onJumpClick(act)
-            end
+            end, true, false)
         )
     end
 
@@ -418,6 +428,7 @@ end
 
 --跳转
 function EventControllerLayer:onJumpClick(bannerE)
+    return AsyncUI.run(function()
     if not string.IsNullOrEmpty(bannerE.act_id) then
         if bannerE.act_key == "junlinCfg" then
             local JLArr = ActiveConfig:getJunlinCfg()
@@ -437,51 +448,40 @@ function EventControllerLayer:onJumpClick(bannerE)
                 --local layer = import("ControllerLayer.NewShopControllerLayer")
                 local layer = import("ControllerLayer.ShopControllerLayer")
                 local pcl =
-                    layer:New(
-                    getRootPos(),
-                    function()
+                    AsyncUI.new(layer, getRootPos(), AsyncUI.action(function()
                         self.gameObject:SetActive(true)
                         self:RefeshiUI()
-                    end,
-                    function()
+                    end, true, false), AsyncUI.action(function()
                         self:onBackHomeBtnClick()
-                    end,
-                    function()
+                    end, true, false), AsyncUI.action(function()
                         self.gameObject:SetActive(false)
-                    end
-                )
+                    end, true, false))
                 pcl:MakeSelect(tagId + 20000)
             end
         end
 
         if bannerE.act_key == "dropShopCfg" then
-            self.gameObject:SetActive(false)
+
             local bcl =
-                DropShopControllerLayer:New(
-                getRootPos(),
-                function()
+                AsyncUI.new(DropShopControllerLayer, getRootPos(), AsyncUI.action(function()
                     self.gameObject:SetActive(true)
                     self:RefeshiUI()
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end
-            )
+                end, true, false))
+    self.gameObject:SetActive(false)
         end
     else
         if bannerE.act_key == "dropShopCfg" then
-            self.gameObject:SetActive(false)
+
             local bcl =
-                DropShopControllerLayer:New(
-                getRootPos(),
-                function()
+                AsyncUI.new(DropShopControllerLayer, getRootPos(), AsyncUI.action(function()
                     self.gameObject:SetActive(true)
                     self:RefeshiUI()
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end
-            )
+                end, true, false))
+    self.gameObject:SetActive(false)
         end
 
         local act_cfg = ActiveConfig:getActCfg(bannerE.act_key)
@@ -499,20 +499,19 @@ function EventControllerLayer:onJumpClick(bannerE)
         end
 
         if bannerE.act_key == "totalRechargeCfg" then
-            self.gameObject:SetActive(false)
+
             local bcl =
-                ShopControllerLayer:New(
-                getRootPos(),
-                function()
+                AsyncUI.new(ShopControllerLayer, getRootPos(), AsyncUI.action(function()
                     self.gameObject:SetActive(true)
                     self:RefeshiUI()
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end
-            )
+                end, true, false))
+    self.gameObject:SetActive(false)
         end
     end
+
+    end)
 end
 
 --
@@ -532,22 +531,19 @@ local PveControllerLayer = require "ControllerLayer.PveControllerLayer"
 local GachaControllerLayer = require "ControllerLayer.GachaControllerLayer"
 local QuestControllerLayer = require "ControllerLayer.QuestControllerLayer"
 function EventControllerLayer:JumpTo(JumpInfo)
+    return AsyncUI.run(function()
     if JumpInfo[1] == 2 then
         --每日行动
         if GBIns:getLv() >= SYSLOCK["dailyAct"] then
-            self.gameObject:SetActive(false)
+
             local pcl =
-                PveControllerLayer:New(
-                getRootPos(),
-                1,
-                function()
+                AsyncUI.new(PveControllerLayer, getRootPos(), 1, AsyncUI.action(function()
                     self.gameObject:SetActive(true)
                     self:RefeshiUI()
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end
-            )
+                end, true, false))
+    self.gameObject:SetActive(false)
             if JumpInfo[2] == 0 then
                 pcl:MakeSelectBattleType(1)
                 pcl.pveMenu:OnDailyClick()
@@ -565,20 +561,14 @@ function EventControllerLayer:JumpTo(JumpInfo)
         --营救行动
         if GBIns:getLv() >= SYSLOCK["tower"] then
             local pcl =
-                PveControllerLayer:New(
-                getRootPos(),
-                1,
-                function()
+                AsyncUI.new(PveControllerLayer, getRootPos(), 1, AsyncUI.action(function()
                     self.gameObject:SetActive(true)
                     self:RefeshiUI()
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self.gameObject:SetActive(false)
-                end
-            )
+                end, true, false))
             pcl:AfterShowTower()
         else
             PopBox:ShowPopTex(string.format(GetUITransTex(10551), tostring(SYSLOCK["tower"])))
@@ -589,36 +579,25 @@ function EventControllerLayer:JumpTo(JumpInfo)
         if JumpInfo[2] == 1 then
             --pcl:MakeSelectBattleType(2)
             local pcl =
-                RealtimePvpController:New(
-                getRootPos(),
-                function()
+                AsyncUI.new(RealtimePvpController, getRootPos(), AsyncUI.action(function()
                     self.gameObject:SetActive(true)
                     self:RefeshiUI()
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self.gameObject:SetActive(false)
-                end
-            )
+                end, true, false))
         else
             if GBIns:doesPuppetOpen() then
                 local pcl =
-                    PveControllerLayer:New(
-                    getRootPos(),
-                    1,
-                    function()
+                    AsyncUI.new(PveControllerLayer, getRootPos(), 1, AsyncUI.action(function()
                         self.gameObject:SetActive(true)
                         self:RefeshiUI()
-                    end,
-                    function()
+                    end, true, false), AsyncUI.action(function()
                         self:onBackHomeBtnClick()
-                    end,
-                    function()
+                    end, true, false), AsyncUI.action(function()
                         self.gameObject:SetActive(false)
-                    end
-                )
+                    end, true, false))
                 pcl:MakeSelectBattleType(2)
             else
                 -- PopBox:ShowPopTex(string.format(GetUITransTex(10551), tostring(SYSLOCK["NRTA"])))
@@ -630,54 +609,39 @@ function EventControllerLayer:JumpTo(JumpInfo)
     elseif JumpInfo[1] == 5 then
         --扭蛋
         local pcl =
-            GachaControllerLayer:New(
-            getRootPos(),
-            function()
+            AsyncUI.new(GachaControllerLayer, getRootPos(), AsyncUI.action(function()
                 self.gameObject:SetActive(true)
                 self:RefeshiUI()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self.gameObject:SetActive(false)
-            end
-        )
+            end, true, false))
     elseif JumpInfo[1] == 7 then
         --商城
         --local layer = import("ControllerLayer.NewShopControllerLayer")
         local layer = import("ControllerLayer.ShopControllerLayer")
         local pcl =
-            layer:New(
-            getRootPos(),
-            function()
+            AsyncUI.new(layer, getRootPos(), AsyncUI.action(function()
                 self.gameObject:SetActive(true)
                 self:RefeshiUI()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self.gameObject:SetActive(false)
-            end
-        )
+            end, true, false))
         pcl:MakeSelect(JumpInfo[2])
     elseif JumpInfo[1] == 9 then
         --任务
         local pcl =
-            QuestControllerLayer:New(
-            getRootPos(),
-            function()
+            AsyncUI.new(QuestControllerLayer, getRootPos(), AsyncUI.action(function()
                 self.gameObject:SetActive(true)
                 self:RefeshiUI()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self.gameObject:SetActive(false)
-            end
-        )
+            end, true, false))
         pcl:MakeSelect(JumpInfo[2])
     elseif JumpInfo[1] == 13 then
         --[[
@@ -696,20 +660,14 @@ function EventControllerLayer:JumpTo(JumpInfo)
         ]]
         --主线章节选择(普通)
         local pcl =
-            PveControllerLayer:New(
-            getRootPos(),
-            1,
-            function()
+            AsyncUI.new(PveControllerLayer, getRootPos(), 1, AsyncUI.action(function()
                 self.gameObject:SetActive(true)
                 self:RefeshiUI()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self.gameObject:SetActive(false)
-            end
-        )
+            end, true, false))
 
         pcl:MakeSelectBattleType(1)
         pcl.pveMenu:OnMainClick()
@@ -717,37 +675,26 @@ function EventControllerLayer:JumpTo(JumpInfo)
     elseif JumpInfo[1] == 14 then
         --子程式
         local pcl =
-            StoneControllerLayer:New(
-            getRootPos(),
-            function()
+            AsyncUI.new(StoneControllerLayer, getRootPos(), AsyncUI.action(function()
                 self.gameObject:SetActive(true)
                 self:RefeshiUI()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self.gameObject:SetActive(false)
-            end
-        )
+            end, true, false))
     elseif JumpInfo[1] == 15 then
         --主线章节选择(困难)
 
         local pcl =
-            PveControllerLayer:New(
-            getRootPos(),
-            1,
-            function()
+            AsyncUI.new(PveControllerLayer, getRootPos(), 1, AsyncUI.action(function()
                 self.gameObject:SetActive(true)
                 self:RefeshiUI()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self.gameObject:SetActive(false)
-            end
-        )
+            end, true, false))
         if JumpInfo[2] == 0 then
             pcl:MakeSelectBattleType(1)
             pcl.pveMenu:OnMainClick()
@@ -764,24 +711,19 @@ function EventControllerLayer:JumpTo(JumpInfo)
         if GBIns:getLv() >= SYSLOCK["tower"] then
             if self.towerController == nil then
                 self.towerController =
-                    TowerControllerLayer:New(
-                    getRootPos(),
-                    function()
+                    AsyncUI.new(TowerControllerLayer, getRootPos(), AsyncUI.action(function()
                         self.gameObject:SetActive(true)
                         self:RefeshiUI()
-                    end,
-                    function()
+                    end, true, false), AsyncUI.action(function()
                         self:onBackHomeBtnClick()
-                    end,
-                    nil
-                )
+                    end, true, false), nil)
             end
 
             self.towerController:ShowGift(
                 true,
-                function()
+                AsyncUI.action(function()
                     self.gameObject:SetActive(false)
-                end
+                end, true, false)
             )
         else
             PopBox:ShowPopTex(string.format(GetUITransTex(10551), tostring(SYSLOCK["tower"])))
@@ -790,19 +732,14 @@ function EventControllerLayer:JumpTo(JumpInfo)
         --君临福利
 
         local cl =
-            CashControllerLayer:New(
-            getRootPos(),
-            function()
+            AsyncUI.new(CashControllerLayer, getRootPos(), AsyncUI.action(function()
                 self.gameObject:SetActive(true)
                 self:RefeshiUI()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self.gameObject:SetActive(false)
-            end
-        )
+            end, true, false))
         if JumpInfo[2] == 0 then
             cl:MakeSelect(1)
         else
@@ -810,19 +747,15 @@ function EventControllerLayer:JumpTo(JumpInfo)
         end
     elseif JumpInfo[1] == 18 then
         --pve入口
-        self.gameObject:SetActive(false)
+
         local pcl =
-            PveControllerLayer:New(
-            getRootPos(),
-            1,
-            function()
+            AsyncUI.new(PveControllerLayer, getRootPos(), 1, AsyncUI.action(function()
                 self.gameObject:SetActive(true)
                 self:RefeshiUI()
-            end,
-            function()
+            end, true, false), AsyncUI.action(function()
                 self:onBackHomeBtnClick()
-            end
-        )
+            end, true, false))
+    self.gameObject:SetActive(false)
     elseif JumpInfo[1] == 19 then
         --基地
         local unlockLv = SYSLOCK.base
@@ -831,38 +764,40 @@ function EventControllerLayer:JumpTo(JumpInfo)
         local strArr = {"dorm", "bath", "entrust", "guide", "livingroom", "goldshop"}
         if strArr[par] ~= nil then
             if GBIns:getLv() > SYSLOCK[strArr[par]] then
-                self.gameObject:SetActive(false)
-                local onBackClick = function()
+                AsyncUI.deferHide(function() self.gameObject:SetActive(false) end)
+                local onBackClick = AsyncUI.action(function()
                     self.gameObject:SetActive(true)
                     self:RefeshiUI()
-                end
-                local onBackHomeClick = function()
+                end, true, false)
+                local onBackHomeClick = AsyncUI.action(function()
                     self:OnBackHome()
-                end
+                end, true, false)
                 if par == 1 then
                     --宿舍
                     local DormControllerLayer = import("ControllerLayer.DormControllerLayer")
-                    DormControllerLayer:New(getRootPos(), onBackClick, onBackHomeClick)
+                    AsyncUI.new(DormControllerLayer, getRootPos(), onBackClick, onBackHomeClick)
                 elseif par == 2 then
                     --浴室
                     self.gameObject:SetActive(true)
                     local BathroomControllerLayer = import("ControllerLayer.BathroomControllerLayer")
                     GBIns:getRoomList(
-                        function()
+                        AsyncUI.action(function()
+
+                            AsyncUI.new(BathroomControllerLayer, getRootPos(), onBackClick, onBackHomeClick)
+    self.gameObject:SetActive(false)
+                        end, true, false),
+                        AsyncUI.action(function()
                             self.gameObject:SetActive(false)
-                            BathroomControllerLayer:New(getRootPos(), onBackClick, onBackHomeClick)
-                        end,
-                        function()
-                            self.gameObject:SetActive(false)
-                        end
+                        end, true, false)
                     )
                 elseif par == 3 then
                     --委托中心
-                    local func = function()
-                        self.gameObject:SetActive(false)
+                    local func = AsyncUI.action(function()
+
                         local EntrustControllerLayer = import("ControllerLayer.EntrustControllerLayer")
-                        EntrustControllerLayer:New(getRootPos(), onBackClick, onBackHomeClick)
-                    end
+                        AsyncUI.new(EntrustControllerLayer, getRootPos(), onBackClick, onBackHomeClick)
+    self.gameObject:SetActive(false)
+                    end, true, false)
                     if GBIns.entrustList == nil then
                         self.gameObject:SetActive(true)
                         GBIns:getEntrustData(func, onBackClick)
@@ -871,10 +806,10 @@ function EventControllerLayer:JumpTo(JumpInfo)
                     end
                 elseif par == 4 then
                     local GuideControllerLayer = import("ControllerLayer.GuideControllerLayer")
-                    GuideControllerLayer:New(getRootPos(), onBackClick, onBackHomeClick)
+                    AsyncUI.new(GuideControllerLayer, getRootPos(), onBackClick, onBackHomeClick)
                 elseif par == 5 then
                     local CommandCenter = import("ControllerLayer.NewBase.CommandCenter")
-                    CommandCenter:New(GBIns.id, getRootPos(), onBackClick, onBackHomeClick)
+                    AsyncUI.new(CommandCenter, GBIns.id, getRootPos(), onBackClick, onBackHomeClick)
                 elseif par == 6 then
                     self.gameObject:SetActive(true)
                 end
@@ -883,19 +818,21 @@ function EventControllerLayer:JumpTo(JumpInfo)
             end
         end
     end
+
+    end)
 end
 
 --每日领取类
 function EventControllerLayer:OnGetDailyRewardsBtnClick(key)
     GBIns:getDailyRewards(
         key,
-        function(_obj)
+        AsyncUI.action(function(_obj)
             PopRewardBox:ShowPopItems(_obj)
             self.dailyItemGetEvent:Refesh(GBIns:getActivity()[key])
             self:CheckNew()
-        end,
-        function()
-        end
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
 end
 
@@ -1059,9 +996,9 @@ function EventControllerLayer:Show(bool, idx)
     if bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -1143,28 +1080,26 @@ function EventControllerLayer:onBossClick(bannerE)
     end
 
     GBIns:getInfo(
-        function(data)
+        AsyncUI.action(function(data)
             local info = data
 
-            self:Show(false, idx)
+
             --删除一个返回键
             DD:DelOneBackBtn()
 
             local bcl =
-                BossBattleControllerLayer:New(
-                getRootPos(),
-                function()
+                AsyncUI.new(BossBattleControllerLayer, getRootPos(), AsyncUI.action(function()
                     self:Show(true, idx)
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end,
-                info
-            )
-        end,
-        function()
-        end
+                end, true, false), info)
+    self:Show(false, idx)
+        end, true, false),
+        AsyncUI.action(function()
+        end, true, false)
     )
 end
 
+
+AsyncUI.install(EventControllerLayer, "ControllerLayer.EventControllerLayer", 5, true)
 return EventControllerLayer

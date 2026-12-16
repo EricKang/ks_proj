@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local GuildCreateBox = {}
 
 GuildCreateBox.__index = GuildCreateBox
@@ -5,16 +6,30 @@ GuildCreateBox.__index = GuildCreateBox
 local LuaResManager = require("Utils.LuaResManager")
 local ItemDic = import("Config.ItemDic")
 
-function GuildCreateBox:New(onCreateSuccess)
+function GuildCreateBox:New(onCreateSuccess, onloadcomplete)
     local self = {}
     setmetatable(self, GuildCreateBox)
+    self.onCreateSuccess = onCreateSuccess
+    self._uiClass = GuildCreateBox
+    return AsyncUI.begin(self, "ControllerLayer.Guild.GuildCreateBox", AsyncUI.pack(onCreateSuccess), onloadcomplete)
+end
+
+function GuildCreateBox:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/guild/GuildCreateBox"
+    }, oncomplete)
+end
+
+function GuildCreateBox:afterpreload(onCreateSuccess)
+
+
 
     self.onCreateSuccess = onCreateSuccess
 
     LuaResManager:loadRes(
         "guild",
         "GuildCreateBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -22,7 +37,7 @@ function GuildCreateBox:New(onCreateSuccess)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     local content = self.transform:Find("content")
@@ -40,6 +55,7 @@ function GuildCreateBox:New(onCreateSuccess)
     self:Show(true)
 
     return self
+
 end
 
 function GuildCreateBox:onCreateClick()
@@ -53,21 +69,21 @@ function GuildCreateBox:onCreateClick()
 
     self:Show(false)
 
-    local onYesClick = function()
-        GBIns:createGuild(name, desc, function()
+    local onYesClick = AsyncUI.action(function()
+        GBIns:createGuild(name, desc, AsyncUI.action(function()
             if self.onCreateSuccess ~= nil then
                 self.onCreateSuccess()
             end
             self:Show(true)
             self:onCloseClick()
-        end, function()
+        end, true, false), AsyncUI.action(function()
             self:Show(true)
-        end)
-    end
+        end, true, false))
+    end, true, false)
 
-    local onNoClick = function()
+    local onNoClick = AsyncUI.action(function()
         self:Show(true)
-    end
+    end, true, false)
 
     local ggc = import("Config/data/GameConfig")
     local cost = JSToItem(ggc.NewGuildCost)
@@ -90,4 +106,6 @@ function GuildCreateBox:onCloseClick()
     destroy(self.gameObject)
 end
 
+
+AsyncUI.install(GuildCreateBox, "ControllerLayer.Guild.GuildCreateBox", 2, true)
 return GuildCreateBox

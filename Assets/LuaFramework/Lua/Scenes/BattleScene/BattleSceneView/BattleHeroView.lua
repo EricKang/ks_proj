@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local BattleHeroView = {
     HPOffsetY = Vector3(0,1.5,0),
     energyPerNow = 0,
@@ -79,6 +80,7 @@ local UnitConfig = import("Config.UnitConfig")
 local NpcConfig = import("Config.NpcConfig")
 
 function BattleHeroView:New(bhlogic, hero_root, hpItem, indicator)
+    return AsyncUI.run(function()
     local self = {}
     setmetatable(self, BattleHeroView)
 
@@ -239,7 +241,7 @@ function BattleHeroView:New(bhlogic, hero_root, hpItem, indicator)
     end
     
     newSpine("battle", final_spineId,
-        function(spineObject)
+        AsyncUI.action(function(spineObject)
             local bhinfo = newObject(self.BHInfo)
 
             bhinfo.transform:SetParent(hero_root)
@@ -333,8 +335,8 @@ function BattleHeroView:New(bhlogic, hero_root, hpItem, indicator)
                 movePrefab = nil
             end
 
-            coroutine.start(function()
-                coroutine.step(1)
+            coroutine.start(AsyncUI.action(function()
+                if not AsyncUI.step(1) then return end
                 if bhlogic:IsSummon() then
                     LuaResManager:loadRes(
                         "hero_intoStage",
@@ -350,7 +352,7 @@ function BattleHeroView:New(bhlogic, hero_root, hpItem, indicator)
                         end
                     )
                 end
-            end)
+            end, true, false))
             
             
 
@@ -426,7 +428,7 @@ function BattleHeroView:New(bhlogic, hero_root, hpItem, indicator)
             self:SetDir(self.initDir)
 
             Util.FixABSpineShaderBug(_go)
-        end
+        end, true, false)
     )
 
     self:AddBuffEff({prefab = show_buff});
@@ -445,6 +447,8 @@ function BattleHeroView:New(bhlogic, hero_root, hpItem, indicator)
     self:SetUnit()
 
     return self
+
+    end)
 end
 
 --每一帧都同步位置
@@ -456,7 +460,7 @@ function BattleHeroView:showTarget()
     if self.targetGo ~= nil then
         self.targetGo:SetActive(true)
         coroutine.start(function()
-            coroutine.wait(2.6)
+            if not AsyncUI.wait(2.6) then return end
             if self.targetGo ~= nil then
                 self.targetGo:SetActive(false)
             end
@@ -484,7 +488,7 @@ function BattleHeroView:RemoveBuffEff(cfg)
     print("移除特效"..cfg.prefab)
     --移除buff效果
     if cfg.prefab == "" then
-        do return; end
+        do return end
     end
 
     local isHave=false;
@@ -517,7 +521,7 @@ end
 function BattleHeroView:AddBuffEff(cfg)
     --载入buff效果
     if cfg.prefab == "" then
-        do return; end
+        do return end
     end
 
     local isHave=false;
@@ -590,7 +594,7 @@ function BattleHeroView:onNewBuffAdd(pms)
     local buff = pms.buff;
 
     if buff.target ~= self.bhlogic then 
-        return;
+        return
     end
 
     print("buff.cfg.name:"..buff.cfg.name );
@@ -609,7 +613,7 @@ function BattleHeroView:onBuffRemove(pms)
     local buff = pms.buff;
     
     if buff.target ~= self.bhlogic then 
-        return;
+        return
     end
 
     if buff.cfg.type == "Stun" or buff.cfg.type == "Display" or buff.cfg.type == "Weak" then --眩晕
@@ -624,7 +628,7 @@ end
 function BattleHeroView:onBuffSwitch(pms)
     
     if pms.buff.target ~= self.bhlogic then 
-        return;
+        return
     end
 
     self:updateState();
@@ -682,7 +686,7 @@ function BattleHeroView:tpToTarget(fromTile, totile , withAnim,onend,anim_name,f
     coroutine.start(
         function()
             -- body
-            coroutine.wait(_time)
+            if not AsyncUI.wait(_time) then return end
             self.now_x = totile.x
             self.now_y = totile.y
             EventDispatcher.instance():dispatchEvent("UnLockUIMsg","tpToTarget") --锁定UI 操作
@@ -729,7 +733,7 @@ function BattleHeroView:pullToTarget(fromTile, totile, onend)
     coroutine.start(
     function()
         -- body
-        coroutine.wait(_time)
+        if not AsyncUI.wait(_time) then return end
         EventDispatcher.instance():dispatchEvent("UnLockUIMsg","pullToTarget") --锁定UI 操作
     end, self.transform);
     
@@ -1214,11 +1218,11 @@ function BattleHeroView:getDisplayAnim( )
     local buffs = self.bhlogic.buffs;
     for k,buff in pairs(buffs) do
         if buff.cfg.type == "Display" then
-            return buff.skill_card.prefab;
+            return buff.skill_card.prefab
         end
     end
 
-    return nil;
+    return nil
 end
 
 function BattleHeroView:onSkillReleaseEnd()
@@ -1493,12 +1497,12 @@ function BattleHeroView:doPlayAttackAnim(target, onhurt, onend, isAssist, isBack
             root:SetActive(false)
             EventDispatcher.instance():dispatchEvent("LockUIMsg", "playAttackAnim")
             coroutine.start(function()
-                coroutine.wait(actv.ActiveDelay)
+                if not AsyncUI.wait(actv.ActiveDelay) then return end
                 root:SetActive(true)
                 onhurt()
             end, self.transform)
             coroutine.start(function()
-                coroutine.wait(actv.LifeTime)
+                if not AsyncUI.wait(actv.LifeTime) then return end
                 destroy(root)
                 EventDispatcher.instance():dispatchEvent("UnLockUIMsg", "playAttackAnim")
                 if onend then onend() end
@@ -1570,7 +1574,8 @@ end
 	--@onend: 技能结束回调
     @return:
 ]]
-function BattleHeroView:playReleaseSkillAnim(pms, onhurt, onend, isSummon) --播放技能施法动画
+function BattleHeroView:playReleaseSkillAnim(pms, onhurt, onend, isSummon)
+    return AsyncUI.run(function() --播放技能施法动画
     -- body battle_test_skill
 
     --[[if  skillcard.cfg.id = 20082  then
@@ -1853,14 +1858,14 @@ function BattleHeroView:playReleaseSkillAnim(pms, onhurt, onend, isSummon) --播
                 coroutine.start(
                     function()
                         -- body
-                        coroutine.wait(1)
+                        if not AsyncUI.wait(1) then return end
                         --SceneManager.LoadScene(NEXT_SCENE);
 
                         destroy(_go)
 
                         onhurt()
 
-                        coroutine.wait(0.5)
+                        if not AsyncUI.wait(0.5) then return end
 
                         onend()
 
@@ -1874,6 +1879,8 @@ function BattleHeroView:playReleaseSkillAnim(pms, onhurt, onend, isSummon) --播
         concrete_skill:StartPlay()
     end)
     end
+
+    end)
 end
 
 function BattleHeroView:BackToNewPos(pos, time, isUpdateBoard)
@@ -2092,13 +2099,13 @@ end
 function BattleHeroView:MakeCounter( )
     self.FanjiGo:SetActive(false)
     self.FanjiGo:SetActive(true)
-    coroutine.wait(0.3)
+    if not AsyncUI.wait(0.3) then return end
 end
 
 function BattleHeroView:MakeAssist( )
     self.CommonGo:SetActive(false)
     self.CommonGo:SetActive(true)
-    coroutine.wait(0.3)
+    if not AsyncUI.wait(0.3) then return end
 end
 
 function BattleHeroView:playMissAnim(_nomiss)
@@ -2116,18 +2123,18 @@ function BattleHeroView:playMissAnim(_nomiss)
             end
             self.indicator = nil
             self.hpItem = nil
-            coroutine.wait(0.8)
+            if not AsyncUI.wait(0.8) then return end
             local deathGo = self.BattleScene.deathPool:Get()
             deathGo.transform.position = self.transform.position
 
-            coroutine.wait(0.6)
+            if not AsyncUI.wait(0.6) then return end
             if self.force_nomiss == true or _nomiss == true then
                 
             else
                 self.gameObject:SetActive(false)
             end
             
-            coroutine.wait(0.4)
+            if not AsyncUI.wait(0.4) then return end
             self.BattleScene.deathPool:Put(deathGo)
             --coroutine.wait(0.2)
             --destroy(self.gameObject)
@@ -2229,7 +2236,7 @@ end
 function BattleHeroView:Big(b)
     -- luaIdePrintWarn("battle hero view: call Big")
     if self.bhlogic:isDead() then
-        return;
+        return
     end
     if b and not self.isBig then
         self.isBig = true
@@ -2252,7 +2259,7 @@ end
 function BattleHeroView:CheckCanAttacked(b, element)
     -- luaIdePrintWarn("battle hero view: call Big")
     if self.bhlogic:isDead() then
-        return;
+        return
     end
 
     if self.bhlogic.isBlock > 0 then

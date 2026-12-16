@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local DiaryControllerLayer = {}
 
 DiaryControllerLayer.__index = DiaryControllerLayer
@@ -20,9 +21,27 @@ local subStoryData = import("Config.data.SubStory")
 local ClueItem = import("ControllerLayer.NewBase.ClueItem")
 
 --index: 1-主线 2-好感度 3-支线 4-线索 5-活动
-function DiaryControllerLayer:New(parent, onFinish, onAllFinish, index)
+function DiaryControllerLayer:New(parent, onFinish, onAllFinish, index, onloadcomplete)
     local self = {}
     setmetatable(self, DiaryControllerLayer)
+    self.parent = parent
+    self.onFinish = onFinish
+    self.onAllFinish = onAllFinish
+    self.index = index
+    self._uiClass = DiaryControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.NewBase.DiaryControllerLayer", AsyncUI.pack(parent, onFinish, onAllFinish, index), onloadcomplete)
+end
+
+function DiaryControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Guide/DiaryController"
+    }, oncomplete)
+end
+
+function DiaryControllerLayer:afterpreload(parent, onFinish, onAllFinish, index)
+
+
 
     self.onFinish = onFinish
     self.onAllFinish = onAllFinish
@@ -30,7 +49,7 @@ function DiaryControllerLayer:New(parent, onFinish, onAllFinish, index)
     LuaResManager:loadRes(
         "Guide",
         "DiaryController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -39,7 +58,7 @@ function DiaryControllerLayer:New(parent, onFinish, onAllFinish, index)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3.one
-        end
+        end, true, false)
     )
 
     local titleTr = self.transform:Find("title")
@@ -54,9 +73,9 @@ function DiaryControllerLayer:New(parent, onFinish, onAllFinish, index)
     self.chapterScroll:NewScroll(
         chapterItem,
         0,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:onRefreshChapter(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
     --好感度选择
     self.favorPage = self.transform:Find("favorPage").gameObject
@@ -67,9 +86,9 @@ function DiaryControllerLayer:New(parent, onFinish, onAllFinish, index)
     self.favorScroll:NewScroll(
         favorItem,
         0,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:onRefreshHero(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
     --剧情选择界面
     self.listPage = self.transform:Find("listPage").gameObject
@@ -80,9 +99,9 @@ function DiaryControllerLayer:New(parent, onFinish, onAllFinish, index)
     self.listScroll:NewScroll(
         listItem,
         0,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:onRefreshStoryItem(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 
     self.chapterTags = {}
@@ -101,9 +120,9 @@ function DiaryControllerLayer:New(parent, onFinish, onAllFinish, index)
     self.clueScroll:NewScroll(
         clueItem,
         0,
-        function(tr, itemId)
+        AsyncUI.action(function(tr, itemId)
             self:onRefreshClueItem(tr, itemId + 1)
-        end
+        end, true, false)
     )
     self.clueInfo = self.cluePage.transform:Find("Info/tScroll/Viewport/Content/t"):GetComponent("Text")
     self.clueTitle = self.cluePage.transform:Find("Info/title"):GetComponent("Text")
@@ -169,6 +188,7 @@ function DiaryControllerLayer:New(parent, onFinish, onAllFinish, index)
     end
 
     return self
+
 end
 
 function DiaryControllerLayer:Show(b)
@@ -176,9 +196,9 @@ function DiaryControllerLayer:Show(b)
     if b then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -212,9 +232,9 @@ function DiaryControllerLayer:getchapterList()
 
     table.sort(
         self.chapterList,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             return a.id < b.id
-        end
+        end, true, false)
     )
 end
 
@@ -229,9 +249,9 @@ function DiaryControllerLayer:initChapterTags()
 
     table.sort(
         cfgs,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             return a.id < b.id
-        end
+        end, true, false)
     )
 
     for i = 1, #cfgs - 1 do
@@ -283,11 +303,11 @@ function DiaryControllerLayer:getHeroList()
 
     table.sort(
         self.heroList,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             local valA = self:getFavorHeroVal(a)
             local valB = self:getFavorHeroVal(b)
             return valA > valB
-        end
+        end, true, false)
     )
 end
 
@@ -476,11 +496,11 @@ function DiaryControllerLayer:changeClueInfo(cfg)
     self.clueInfo.gameObject:SetActive(false)
 
     coroutine.start(
-        function()
-            coroutine.step(1)
+        AsyncUI.action(function()
+            if not AsyncUI.step(1) then return end
             self.clueInfo.gameObject:SetActive(true)
             self.clueInfoScroll.verticalNormalizedPosition = 1
-        end
+        end, true, false)
     )
 
     -- self.cluePageNum.text = self.nowClueIndex .. "/" .. #self.clueList
@@ -488,6 +508,7 @@ end
 
 --播放剧情  initIndex为3时，传入的是支线任务的配置, choiceType: 0 支线  1：战斗前  2：战斗后
 function DiaryControllerLayer:playStory(data, choiceType)
+    return AsyncUI.run(function()
     local storyid = 0
     local nextStage = 0
 
@@ -523,33 +544,30 @@ function DiaryControllerLayer:playStory(data, choiceType)
     end
 
     if storyid ~= 0 then
-        self.gameObject:SetActive(false)
+
         local storyConroller =
-            StoryControllerLayer:New(
-            getRootPos(),
-            function()
-            end,
-            function()
-            end
-        )
+            AsyncUI.new(StoryControllerLayer, getRootPos(), AsyncUI.action(function()
+            end, true, false), AsyncUI.action(function()
+            end, true, false))
+    self.gameObject:SetActive(false)
         storyConroller:playStoryByChoice(
             tonumber(storyid),
-            function(afterChoice)
+            AsyncUI.action(function(afterChoice)
                 local nextStype = -1
                 local nextStageId = 0
-                local noNextFunc = function()
+                local noNextFunc = AsyncUI.action(function()
                     afterChoice()
                     self.gameObject:SetActive(true)
-                end
+                end, true, false)
                 if isManual then --手动配置特判（手动配置： 调查任务序章）
                     local stageId = nextStage
                     if nextStage then
                         PopTalkBox:ShowContentWc(
                             "10068",
-                            function()
+                            AsyncUI.action(function()
                                 afterChoice()
                                 self:playStory(stageId, 1)
-                            end,
+                            end, true, false),
                             noNextFunc
                         )
                     else
@@ -562,10 +580,10 @@ function DiaryControllerLayer:playStory(data, choiceType)
                         nextStageId = nextStage
                         PopTalkBox:ShowContentWc(
                             "10068",
-                            function()
+                            AsyncUI.action(function()
                                 afterChoice()
                                 self:playStory(nextStageId, nextStype)
-                            end,
+                            end, true, false),
                             noNextFunc
                         )
                         return
@@ -590,10 +608,10 @@ function DiaryControllerLayer:playStory(data, choiceType)
                     if canGoNext then
                         PopTalkBox:ShowContentWc(
                             "10068",
-                            function()
+                            AsyncUI.action(function()
                                 afterChoice()
                                 self:playStory(nextCfg, 0)
-                            end,
+                            end, true, false),
                             noNextFunc
                         )
                     else
@@ -613,10 +631,10 @@ function DiaryControllerLayer:playStory(data, choiceType)
                         if not GBIns:IsStageDone(rs.stageId) then
                             PopTalkBox:ShowContentWc(
                                 "10068",
-                                function()
+                                AsyncUI.action(function()
                                     afterChoice()
                                     self:playStory(rs.stageId, rs.sType)
-                                end,
+                                end, true, false),
                                 noNextFunc
                             )
                         else
@@ -628,11 +646,13 @@ function DiaryControllerLayer:playStory(data, choiceType)
                 else
                     noNextFunc()
                 end
-            end
+            end, true, false)
         )
     else
         self.gameObject:SetActive(true)
     end
+
+    end)
 end
 
 --返回storyId, stype(0-支线， 1-战斗前， 2-战斗后， 关卡id)
@@ -753,4 +773,6 @@ function DiaryControllerLayer:onHomeBackClick()
     self:onAllFinish()
 end
 
+
+AsyncUI.install(DiaryControllerLayer, "ControllerLayer.NewBase.DiaryControllerLayer", 5, true)
 return DiaryControllerLayer

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local DressInfoBox = {}
 
 DressInfoBox.__index = DressInfoBox
@@ -7,14 +8,28 @@ local LuaResManager = require("Utils.LuaResManager")
 local BdItemSimple = import("ControllerLayer.Dress.BdItemSimple")
 local AttrItemSimple = import("ControllerLayer.Char.AttrItemSimple")
 
-function DressInfoBox:New()
+function DressInfoBox:New(onloadcomplete)
     local self = {}
     setmetatable(self, DressInfoBox)
+
+    self._uiClass = DressInfoBox
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.DressInfoBox", AsyncUI.pack(), onloadcomplete)
+end
+
+function DressInfoBox:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/DressInfoBox"
+    }, oncomplete)
+end
+
+function DressInfoBox:afterpreload()
+
+
 
     LuaResManager:loadRes(
         "TwoStage",
         "DressInfoBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -22,7 +37,7 @@ function DressInfoBox:New()
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     self.transform:Find("cover"):GetComponent("JButton"):SetOnClickLuaCallback(handler(self, self.close))
@@ -48,6 +63,7 @@ function DressInfoBox:New()
     self.bd2 = BdItemSimple:New(pp)
 
     return self
+
 end
 
 function DressInfoBox:refreshMe(dInfo)
@@ -119,9 +135,9 @@ function DressInfoBox:Show(b)
     if b then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:close()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -141,4 +157,6 @@ function DressInfoBox:destroyMe( )
     destroy(self.gameObject)
 end
 
+
+AsyncUI.install(DressInfoBox, "ControllerLayer.TwoStageBox.DressInfoBox", 1, true)
 return DressInfoBox

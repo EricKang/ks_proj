@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local InfinityRecordPanel = {}
 
 local InfinityRecordItem = import(".InfinityRecordItem")
@@ -173,20 +174,20 @@ function InfinityRecordPanel:onBackHomeClick()
 end
 
 function InfinityRecordPanel:onTeamClick( )
-    self.gameObject:SetActive(false)
-    self.infinityControl.gameObject:SetActive(false)
-    TeamControllerLayer:New(
-        getRootPos(),
-        function()
+    return AsyncUI.run(function()
+
+
+    AsyncUI.new(TeamControllerLayer, getRootPos(), function()
             self.infinityControl.gameObject:SetActive(true)
             self.gameObject:SetActive(true)
             self:refreshTeam()
-        end,
-        function()
+        end, function()
             self:onBackHomeClick()
-        end,
-        true
-    )
+        end, true)
+    self.gameObject:SetActive(false)
+    self.infinityControl.gameObject:SetActive(false)
+
+    end)
 end
 
 return InfinityRecordPanel

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local ItemGet = {}
 
 ItemGet.__index = ItemGet
@@ -295,11 +296,12 @@ function ItemGet.CheckOpen(openday)
         end
     end
 
-    return isOpen;
+    return isOpen
 
 end
 
 function ItemGet.onJumpClick(data, beforeJump, onBack, onHomeBack)
+    return AsyncUI.run(function()
     local sType = data.source_type
     local sPar = data.source_par
     
@@ -321,7 +323,7 @@ function ItemGet.onJumpClick(data, beforeJump, onBack, onHomeBack)
 
         if isOpen then
             beforeJump()
-            local pcl = PveControllerLayer:New(getRootPos(), 1, onBack, onHomeBack)
+            local pcl = AsyncUI.new(PveControllerLayer, getRootPos(), 1, onBack, onHomeBack)
             if sPar == 0 then
                 pcl:MakeSelectBattleType(1)
                 pcl.pveMenu:OnMainClick()
@@ -365,7 +367,7 @@ function ItemGet.onJumpClick(data, beforeJump, onBack, onHomeBack)
             if isOpen then
 
                 beforeJump()
-                local pcl = PveControllerLayer:New(getRootPos(), 1, onBack, onHomeBack)
+                local pcl = AsyncUI.new(PveControllerLayer, getRootPos(), 1, onBack, onHomeBack)
                 if sPar == 0 then
                     pcl:MakeSelectBattleType(1)
                     pcl.pveMenu:OnDailyClick()
@@ -391,7 +393,7 @@ function ItemGet.onJumpClick(data, beforeJump, onBack, onHomeBack)
         if GBIns:getLv() >= SYSLOCK["tower"] then
             beforeJump()
 
-            local pcl = PveControllerLayer:New(getRootPos(), 1, onBack, onHomeBack)
+            local pcl = AsyncUI.new(PveControllerLayer, getRootPos(), 1, onBack, onHomeBack)
             pcl:AfterShowTower()
         else
             PopBox:ShowPopTex(string.format(GetUITransTex(10551), tostring(SYSLOCK["tower"])))
@@ -402,7 +404,7 @@ function ItemGet.onJumpClick(data, beforeJump, onBack, onHomeBack)
         if sPar==0 then
             if GBIns:doesPuppetOpen() then
                 beforeJump()
-                local pcl = PveControllerLayer:New(getRootPos(), 1, onBack, onHomeBack)
+                local pcl = AsyncUI.new(PveControllerLayer, getRootPos(), 1, onBack, onHomeBack)
                 pcl:MakeSelectBattleType(2)
             else
                 -- PopBox:ShowPopTex(string.format(GetUITransTex(10551), tostring(SYSLOCK["NRTA"])))
@@ -414,17 +416,17 @@ function ItemGet.onJumpClick(data, beforeJump, onBack, onHomeBack)
 
         if sPar ==1  then
             beforeJump()
-            local pcl = RealtimePvpController:New(getRootPos(),onBack, onHomeBack)
+            local pcl = AsyncUI.new(RealtimePvpController, getRootPos(), onBack, onHomeBack)
             --pcl:MakeSelectBattleType(2)
         end
  
     elseif sType == 5 then
         --扭蛋
         beforeJump()
-        local pcl = GachaControllerLayer:New(getRootPos(), onBack, onHomeBack)
+        local pcl = AsyncUI.new(GachaControllerLayer, getRootPos(), onBack, onHomeBack)
     elseif sType == 6 then
         --通感者者页签
-        UpgradeControllerLayer:New(getRootPos(), onBack, onHomeBack, nil, function(layer)
+        AsyncUI.new(UpgradeControllerLayer, getRootPos(), onBack, onHomeBack, nil, function(layer)
             beforeJump()
             layer:MakeSelect(sPar)
         end)
@@ -433,24 +435,24 @@ function ItemGet.onJumpClick(data, beforeJump, onBack, onHomeBack)
         beforeJump()
         --local layer = import("ControllerLayer.NewShopControllerLayer")
         local layer = import("ControllerLayer.ShopControllerLayer") 
-        local pcl = layer:New(getRootPos(), onBack, onHomeBack)
+        local pcl = AsyncUI.new(layer, getRootPos(), onBack, onHomeBack)
         pcl:MakeSelect(sPar)
     elseif sType == 8 then
         --好友
         if GBIns:getLv() >= SYSLOCK["friend"] then
-            local pcl = FriendControllerLayer:New(getRootPos(), onBack, onHomeBack, beforeJump)
+            local pcl = AsyncUI.new(FriendControllerLayer, getRootPos(), onBack, onHomeBack, beforeJump)
         else
             PopBox:ShowPopTex(string.format(GetUITransTex(10551), tostring(SYSLOCK["friend"])))
         end
     elseif sType == 9 then
         --任务
         beforeJump()
-        local pcl = QuestControllerLayer:New(getRootPos(), onBack, onHomeBack)
+        local pcl = AsyncUI.new(QuestControllerLayer, getRootPos(), onBack, onHomeBack)
     elseif sType == 10 then
         --图鉴
         if GBIns:getLv() >= SYSLOCK["guide"] then
             beforeJump()
-            local pcl = GuideControllerLayer:New(getRootPos(), onBack, onHomeBack)
+            local pcl = AsyncUI.new(GuideControllerLayer, getRootPos(), onBack, onHomeBack)
             pcl:MakeSelect(sPar)
         else
             PopBox:ShowPopTex(string.format(GetUITransTex(10551), tostring(SYSLOCK["guide"])))
@@ -458,18 +460,18 @@ function ItemGet.onJumpClick(data, beforeJump, onBack, onHomeBack)
     elseif sType == 11 then
         --背包
         beforeJump()
-        local pcl = BagControllerLayer:New(getRootPos(), onBack, onHomeBack)
+        local pcl = AsyncUI.new(BagControllerLayer, getRootPos(), onBack, onHomeBack)
         pcl:MakeSelect(sPar)
     elseif sType == 12 then
         --活动页面
         beforeJump()
         if EventControllerLayer.checkActive(nil) then
-            local pcl = EventControllerLayer:New(getRootPos(), sPar, onBack, onHomeBack)
+            local pcl = AsyncUI.new(EventControllerLayer, getRootPos(), sPar, onBack, onHomeBack)
         end
     elseif sType == 13 then
         --主线章节选择(普通)
         beforeJump()
-        local pcl = PveControllerLayer:New(getRootPos(), 1, onBack, onHomeBack)
+        local pcl = AsyncUI.new(PveControllerLayer, getRootPos(), 1, onBack, onHomeBack)
         if sPar == 0 then
             pcl:MakeSelectBattleType(1)
             pcl.pveMenu:OnMainClick()
@@ -484,11 +486,11 @@ function ItemGet.onJumpClick(data, beforeJump, onBack, onHomeBack)
     elseif sType == 14 then
         --子程式
         beforeJump()
-        local pcl = StoneControllerLayer:New(getRootPos(), onBack, onHomeBack)
+        local pcl = AsyncUI.new(StoneControllerLayer, getRootPos(), onBack, onHomeBack)
     elseif sType == 15 then
         --主线章节选择(困难)
         beforeJump()
-        local pcl = PveControllerLayer:New(getRootPos(), 1, onBack, onHomeBack)
+        local pcl = AsyncUI.new(PveControllerLayer, getRootPos(), 1, onBack, onHomeBack)
         if sPar == 0 then
             pcl:MakeSelectBattleType(1)
             pcl.pveMenu:OnMainClick()
@@ -505,22 +507,22 @@ function ItemGet.onJumpClick(data, beforeJump, onBack, onHomeBack)
         if sPar == 1 then
             --宿舍
             beforeJump()
-            local dcl = DormControllerLayer:New(getRootPos(), onBack, onHomeBack)
+            local dcl = AsyncUI.new(DormControllerLayer, getRootPos(), onBack, onHomeBack)
         elseif sPar == 2 then
             --浴室
-            GBIns:getRoomList(function( )
+            GBIns:getRoomList(AsyncUI.action(function( )
                 beforeJump()
-                BathroomControllerLayer:New(getRootPos(), onBack, onHomeBack)
-            end , function (  )
+                AsyncUI.new(BathroomControllerLayer, getRootPos(), onBack, onHomeBack)
+            end, true, false) , function (  )
                 -- logError("拉取浴室信息失败");
             end )
         elseif sPar == 3 then
             --委托中心
-            local func = function()
+            local func = AsyncUI.action(function()
                 beforeJump()
                 local EntrustControllerLayer = import("ControllerLayer.EntrustControllerLayer")
-                local ecl = EntrustControllerLayer:New(getRootPos(), onBack, onHomeBack)
-            end
+                local ecl = AsyncUI.new(EntrustControllerLayer, getRootPos(), onBack, onHomeBack)
+            end, true, false)
             if GBIns.entrustList == nil then
                 GBIns:getEntrustData(
                     func,
@@ -535,7 +537,7 @@ function ItemGet.onJumpClick(data, beforeJump, onBack, onHomeBack)
         elseif sPar == 5 then
             --会客室
             beforeJump()
-            local cl = CommandCenter:New(GBIns.id, getRootPos(), onBack, onHomeBack)
+            local cl = AsyncUI.new(CommandCenter, GBIns.id, getRootPos(), onBack, onHomeBack)
         elseif sPar == 6 then
             --基地商城
             -- [[
@@ -543,16 +545,16 @@ function ItemGet.onJumpClick(data, beforeJump, onBack, onHomeBack)
 
             --local layer = import("ControllerLayer.NewShopControllerLayer")
             local layer = import("ControllerLayer.ShopControllerLayer")
-            local cl = layer:New(getRootPos(), onBack, onHomeBack, nil, 24)
+            local cl = AsyncUI.new(layer, getRootPos(), onBack, onHomeBack, nil, 24)
 
         -- ]]
         elseif sPar == 7 then
             beforeJump()
-            local cl = ResaurentControllerLayer:New(getRootPos(), onBack, onHomeBack)
+            local cl = AsyncUI.new(ResaurentControllerLayer, getRootPos(), onBack, onHomeBack)
         end
     elseif sType == 17 then
         beforeJump()
-        local cl = FetterControllerLayer:New(getRootPos(), onBack, onHomeBack)
+        local cl = AsyncUI.new(FetterControllerLayer, getRootPos(), onBack, onHomeBack)
         if sPar == 1 then
             cl:ShowFetter()
         elseif sPar == 2 then
@@ -560,8 +562,10 @@ function ItemGet.onJumpClick(data, beforeJump, onBack, onHomeBack)
         end
     elseif sType == 18 then
         beforeJump()
-        local cl = InfinityControllerLayer:New(getRootPos(), onBack, onHomeBack, beforeJump)
+        local cl = AsyncUI.new(InfinityControllerLayer, getRootPos(), onBack, onHomeBack, beforeJump)
     end
+
+    end)
 end
 
 function ItemGet:OnBackHome()

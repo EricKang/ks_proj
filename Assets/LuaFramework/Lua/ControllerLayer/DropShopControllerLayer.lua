@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local DropShopControllerLayer = {
 }
 
@@ -13,15 +14,32 @@ local DropShopPopBox= import (".DropShop.DropShopPopBox");
 local RuleBoxLayer = import(".TwoStageBox.RuleBoxLayer")
 local ActiveConfig = import("Config.ActiveConfig")
 
-function DropShopControllerLayer:New(parentTransform  ,onfinished, onAllfinish) 
+function DropShopControllerLayer:New(parentTransform, onfinished, onAllfinish, onloadcomplete)
+    local self = {}
+    setmetatable(self, DropShopControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onAllfinish = onAllfinish
+    self._uiClass = DropShopControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.DropShopControllerLayer", AsyncUI.pack(parentTransform, onfinished, onAllfinish), onloadcomplete)
+end
+
+function DropShopControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/DropShop/DropShopController"
+    }, oncomplete)
+end
+
+function DropShopControllerLayer:afterpreload(parentTransform, onfinished, onAllfinish)
 
 
-    local self = {}; 
-    setmetatable(self, DropShopControllerLayer); 
+
+
     self.onfinished = onfinished;
     self.onAllfinish = onAllfinish;
 
-    LuaResManager:loadRes("DropShop",'DropShopController'  ,function ( _prefab )
+    LuaResManager:loadRes("DropShop",'DropShopController'  ,AsyncUI.action(function ( _prefab )
     	local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform
@@ -31,33 +49,33 @@ function DropShopControllerLayer:New(parentTransform  ,onfinished, onAllfinish)
         _go.transform.localScale = Vector3.one
         local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
         ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
-	end);
+	end, true, false));
 
 
-    local backBtn = Util.FindChild(self.gameObject.transform,"backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    local backBtn = Util.FindChild(self.gameObject.transform,"backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onBackBtnClick()
-    end);
-    local backHomeBtn = Util.FindChild(self.gameObject.transform,"backHome"):GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    end, true, false));
+    local backHomeBtn = Util.FindChild(self.gameObject.transform,"backHome"):GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onBackHomeBtnClick()
-    end);
+    end, true, false));
     self.roleRoot = self.transform:Find("roleRoot")
 
     self.tex_time = self.transform:Find("EventTime"):GetComponent("Text");
 
     --系统规则
     self.RuleBtn = Util.FindChild(self.gameObject.transform,"RuleBtn"):GetComponent("JButton")
-    self.RuleBtn:SetOnClickLuaCallback(function ()
+    self.RuleBtn:SetOnClickLuaCallback(AsyncUI.action(function ()
         self:onRuleBtnClick()
-    end);
+    end, true, false));
     
 
     --返回键注册
-    DD:AddBackBtn(function (  )
+    DD:AddBackBtn(AsyncUI.action(function (  )
         self:onBackBtnClick();
-    end);
+    end, true, false));
 
-    self.dropShopPopBox=DropShopPopBox:New(self.transform:Find("DropShopPopBox"),function ( id,num )
-        GBIns:buyDropShop(id,num,function (data)
+    self.dropShopPopBox=DropShopPopBox:New(self.transform:Find("DropShopPopBox"),AsyncUI.action(function ( id,num )
+        GBIns:buyDropShop(id,num,AsyncUI.action(function (data)
 
             local isHave=false;
             for i=1,#self.buy_state do
@@ -91,10 +109,10 @@ function DropShopControllerLayer:New(parentTransform  ,onfinished, onAllfinish)
 
             self:RefeshItems();
             self:RefeshIcons();
-        end, function (  )
+        end, true, false), AsyncUI.action(function (  )
             
-        end)
-    end);
+        end, true, false))
+    end, true, false));
 
 
     self.dropShopItems = {};
@@ -128,15 +146,16 @@ function DropShopControllerLayer:New(parentTransform  ,onfinished, onAllfinish)
     self:Show(true);
 
 
-    GBIns:getDropShopBuyState(function ( data )
+    GBIns:getDropShopBuyState(AsyncUI.action(function ( data )
         self.buy_state=data;
         self:RefeshItems()
-    end, function (  )
+    end, true, false), AsyncUI.action(function (  )
         
-    end)
+    end, true, false))
     self:LoadHeroFg(10023)
 
-    return self;  
+    return self
+
 end
 
 --排序
@@ -172,7 +191,7 @@ function DropShopControllerLayer:GetItemList()
 
 
     --先按照id排序
-    table.sort(self.ShowList, function(a,b)
+    table.sort(self.ShowList, AsyncUI.action(function(a,b)
 
         if a.sortIdx == b.sortIdx then
             return a.id < b.id
@@ -182,7 +201,7 @@ function DropShopControllerLayer:GetItemList()
 
 
         --return b.id > a.id
-    end)
+    end, true, false))
 
     --再按照是否完成排序
     --table.sort(self.ShowList, function(a,b)
@@ -205,10 +224,13 @@ end
 
 --显示系统规则
 function DropShopControllerLayer:onRuleBtnClick()
+    return AsyncUI.run(function()
 
-    local RuleBox = RuleBoxLayer:New(getRootPos(), 17)
+    local RuleBox = AsyncUI.new(RuleBoxLayer, getRootPos(), 17)
     RuleBox.gameObject.layer = 5
 
+
+    end)
 end
 
 function DropShopControllerLayer:GetConfig()
@@ -274,9 +296,9 @@ end
 function DropShopControllerLayer:newScroll( )
     self.tr_itemRoot=self.transform:Find("items")
     self.SCView = self.tr_itemRoot:GetComponent("SuperScrollViewController");
-    self.SCView:NewScroll(self.go_item, 0 , function ( Tr_item , _ItemId)
+    self.SCView:NewScroll(self.go_item, 0 , AsyncUI.action(function ( Tr_item , _ItemId)
         self:_onRefesh(Tr_item, _ItemId)
-    end);
+    end, true, false));
 end
 
 --刷新
@@ -296,9 +318,9 @@ function DropShopControllerLayer:_onRefesh(_transform, ID)
     end
 
 
-    local bi = DropShopItem:New(_transform, self.ShowList[ID+1],function (data )
+    local bi = DropShopItem:New(_transform, self.ShowList[ID+1],AsyncUI.action(function (data )
         self.dropShopPopBox:Show(true,data);
-    end);
+    end, true, false));
 
     table.insert(self.dropShopItems, bi);
 end
@@ -316,7 +338,7 @@ function DropShopControllerLayer:LoadHeroFg(sid)
        --加载spine
        resMgr:LoadFgHeroSelectAysn(
            fgName,
-           function(go)
+           AsyncUI.action(function(go)
                self.Spine = go
                self.Spine:SetActive(true)
                self.Spine.transform:SetParent(self.roleRoot)
@@ -327,7 +349,7 @@ function DropShopControllerLayer:LoadHeroFg(sid)
                self.Spine.transform.localScale = Vector3(1, 1, 1) * 0.8
                local a = self.Spine:GetComponent("Image")
                self.Spine:GetComponent("Image").raycastTarget = false
-           end
+           end, true, false)
        )
 end
 
@@ -343,4 +365,6 @@ function DropShopControllerLayer:UnLoadHeroFg(sid)
 end
 
 
+
+AsyncUI.install(DropShopControllerLayer, "ControllerLayer.DropShopControllerLayer", 4, true)
 return DropShopControllerLayer

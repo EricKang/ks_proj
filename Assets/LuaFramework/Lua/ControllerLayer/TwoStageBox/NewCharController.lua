@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local NewCharController = {
 }
 
@@ -11,13 +12,30 @@ local ItemDic = require "Config.ItemDic"
 local RoleCvJoDic = require "Config.RoleCvConfig"
 local ShareBoxLayer= import(".ShareBoxLayer")
 local SkinConfig = import("Config.SkinConfig")
-function NewCharController:New(parentTransform ,onfinished, onSkipClick) 
-    local self = {}; 
-    setmetatable(self, NewCharController); 
+function NewCharController:New(parentTransform, onfinished, onSkipClick, onloadcomplete)
+    local self = {}
+    setmetatable(self, NewCharController)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self.onSkipClick = onSkipClick
+    self._uiClass = NewCharController
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.NewCharController", AsyncUI.pack(parentTransform, onfinished, onSkipClick), onloadcomplete)
+end
+
+function NewCharController:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/TwoStage/NewCharController"
+    }, oncomplete)
+end
+
+function NewCharController:afterpreload(parentTransform, onfinished, onSkipClick)
+
+
     self.onfinished = onfinished;
     self.onSkipClick = onSkipClick;
 
-    LuaResManager:loadRes("TwoStage",'NewCharController'  ,function ( _prefab )
+    LuaResManager:loadRes("TwoStage",'NewCharController'  ,AsyncUI.action(function ( _prefab )
     	local _go = newObject(_prefab);
         self.gameObject = _go;
         self.transform = _go.transform;
@@ -29,15 +47,15 @@ function NewCharController:New(parentTransform ,onfinished, onSkipClick)
         local ld = self.gameObject:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
         ld:SetOnDestroyDelegate(handler( self, self.onDestroy))
 
-    end);
+    end, true, false));
 
     self.anim = self.transform:GetComponent("Animator");
 
 
     self.skipBtn = self.transform:Find("skipBtn")
-    self.skipBtn:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.skipBtn:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         self:OnSkipClick()
-    end);
+    end, true, false));
 
     self.go_niudan0_char = self.transform:Find("cniudan_1").gameObject;
     self.go_niudan0_char:SetActive(false);
@@ -59,9 +77,9 @@ function NewCharController:New(parentTransform ,onfinished, onSkipClick)
     self.tex_suipian_num = self.transform:Find("HeroBase/suipian/content/nus/num"):GetComponent("Text");
 
     self.getBtn = self.transform:Find("HeroBase/suipian/out/btn"):GetComponent("JButton");
-    self.getBtn:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.getBtn:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         -- self:OnGetClick()
-    end);
+    end, true, false));
     self.tex_get_num = self.transform:Find("HeroBase/suipian/out/num"):GetComponent("Text");
 
     self.tx_h_name = self.transform:Find("HeroBase/name"):GetComponent("Text");
@@ -89,9 +107,9 @@ function NewCharController:New(parentTransform ,onfinished, onSkipClick)
         
     local shareBtn = Util.FindChild(self.transform,"shareBtn")
     shareBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
-            ShareBoxLayer:New(getRootPos());
-        end
+        AsyncUI.action(function()
+            AsyncUI.new(ShareBoxLayer, getRootPos());
+        end, true, false)
     )
     shareBtn.gameObject:SetActive(isBiliBiliChannel())
     shareBtn.gameObject:SetActive(false)
@@ -103,24 +121,25 @@ function NewCharController:New(parentTransform ,onfinished, onSkipClick)
     self.gameObject:SetActive(false);
 
     --返回键注册
-    DD:AddBackBtn(function (  )
+    DD:AddBackBtn(AsyncUI.action(function (  )
         self:OnClose()
-    end);
+    end, true, false));
 
     self.LeftIdx=0;
     self.HeroList=nil;
 
     self.nextBtn = self.transform:Find("bg")
-    self.nextBtn:GetComponent("JButton"):SetOnClickLuaCallback(function ()
+    self.nextBtn:GetComponent("JButton"):SetOnClickLuaCallback(AsyncUI.action(function ()
         if self.LeftIdx>0 then
             self:ShowNext();
         else
             self:OnClose()
         end
-    end);
+    end, true, false));
 
 
-    return self;  
+    return self
+
 end
 
 
@@ -206,9 +225,9 @@ function NewCharController:Show(bool , Gr)
                 self.anim:Update(0);
                 DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                     funcToTweenAction(
-                        function()
+                        AsyncUI.action(function()
                             self.anim.enabled = true;        
-                        end
+                        end, true, false)
                     )    
                 ):Play();
                 
@@ -219,19 +238,19 @@ function NewCharController:Show(bool , Gr)
                 end
                 self.tw = self.transform:DOScaleZ(1,0):OnComplete(
                     funcToTweenAction(
-                        function()
+                        AsyncUI.action(function()
                             self.go_dress:SetActive(true);
                             self.anim:SetInteger("state",2);
                             self.anim.enabled = false;
                             self.anim:Update(0);
                             DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                                 funcToTweenAction(
-                                    function()
+                                    AsyncUI.action(function()
                                         self.anim.enabled = true;        
-                                    end
+                                    end, true, false)
                                 )    
                             ):Play();
-                        end
+                        end, true, false)
                     )
                 );
             end
@@ -334,9 +353,9 @@ function NewCharController:Show(bool , Gr)
                 self.anim:Update(0);
                 DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                     funcToTweenAction(
-                        function()
+                        AsyncUI.action(function()
                             self.anim.enabled = true;        
-                        end
+                        end, true, false)
                     )    
                 ):Play();
             else
@@ -344,7 +363,7 @@ function NewCharController:Show(bool , Gr)
                 self.Spine.gameObject:SetActive(false)
                 self.tw_danim = self.transform:DOScaleZ(1,0.2):OnComplete(
                     funcToTweenAction(
-                        function()
+                        AsyncUI.action(function()
                             self.Spine.gameObject:SetActive(true)
 
 
@@ -375,12 +394,12 @@ function NewCharController:Show(bool , Gr)
                             self.anim:Update(0);
                             DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
                                 funcToTweenAction(
-                                    function()
+                                    AsyncUI.action(function()
                                         self.anim.enabled = true;        
-                                    end
+                                    end, true, false)
                                 )    
                             ):Play();
-                        end
+                        end, true, false)
                     )
                 );
             end
@@ -465,4 +484,6 @@ function NewCharController:onDestroy( )
     end
 end
 
+
+AsyncUI.install(NewCharController, "ControllerLayer.TwoStageBox.NewCharController", 4, true)
 return NewCharController

@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local TeamControllerLayer = {
     relations = {}
 }
@@ -35,9 +36,32 @@ local BattleData = require "Scenes.BattleScene.BattleData"
 local ResearchControllerLayer = import("ControllerLayer.NewBase.ResearchControllerLayer")
 local TeamAIManual = import("ControllerLayer.Team.TeamAIManual")
 
-function TeamControllerLayer:New(parentTransform, onfinish, onAllfinish, needSwitchTeam, isDefence, isFromBoss, isFromFail,isFromPvp)
+function TeamControllerLayer:New(parentTransform, onfinish, onAllfinish, needSwitchTeam, isDefence, isFromBoss, isFromFail, isFromPvp, onloadcomplete)
     local self = {}
     setmetatable(self, TeamControllerLayer)
+    self.parentTransform = parentTransform
+    self.onfinish = onfinish
+    self.onAllfinish = onAllfinish
+    self.needSwitchTeam = needSwitchTeam
+    self.isDefence = isDefence
+    self.isFromBoss = isFromBoss
+    self.isFromFail = isFromFail
+    self.isFromPvp = isFromPvp
+    self._uiClass = TeamControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.TeamControllerLayer", AsyncUI.pack(parentTransform, onfinish, onAllfinish, needSwitchTeam, isDefence, isFromBoss, isFromFail, isFromPvp), onloadcomplete)
+end
+
+function TeamControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cover/blankborder",
+        "UI/Team/TeamController",
+        "UI/Team/TeamHeroItem"
+    }, oncomplete)
+end
+
+function TeamControllerLayer:afterpreload(parentTransform, onfinish, onAllfinish, needSwitchTeam, isDefence, isFromBoss, isFromFail, isFromPvp)
+
+
     self.onfinished = onfinish
     self.onAllfinish = onAllfinish
     self.needSwitchTeam = needSwitchTeam
@@ -48,7 +72,7 @@ function TeamControllerLayer:New(parentTransform, onfinish, onAllfinish, needSwi
     LuaResManager:loadRes(
         "Team",
         "TeamController",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -60,89 +84,89 @@ function TeamControllerLayer:New(parentTransform, onfinish, onAllfinish, needSwi
 
             local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
             ld:SetOnUpdateDelegate(handler(self, self.onUpdate))
-        end
+        end, true, false)
     )
 
     --返回
     local backBtn =
         Util.FindChild(self.gameObject.transform, "backBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackBtnClick()
-        end
+        end, true, false)
     )
     local backHomeBtn =
         Util.FindChild(self.gameObject.transform, "backHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
+        end, true, false)
     )
 
     self.go_elementBox = self.transform:Find("ElementBox").gameObject
     self.go_elementBox:SetActive(false)
     self.transform:Find("ElementBox/big/white"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self.canDrag = true
             self.go_elementBox:SetActive(false)
-        end
+        end, true, false)
     )
 
     self.leaderInfo =
         LeaderInfo:New(
         self.transform:Find("InTeam/LeaderInfo"),
-        function()
+        AsyncUI.action(function()
             self.canDrag = true
-        end
+        end, true, false)
     )
 
     self.dInfoBox =
         DressInfoBox:New(
         self.transform:Find("DressInfoBox"),
-        function()
+        AsyncUI.action(function()
             self.canDrag = true
-        end,
-        function(heroid)
+        end, true, false),
+        AsyncUI.action(function(heroid)
             self.gameObject:SetActive(false)
             local dorm =
                 import("ControllerLayer.DormControllerLayer"):New(
                 getRootPos(),
-                function()
+                AsyncUI.action(function()
                     self.gameObject:SetActive(true)
                     self:RefeshTeam(self.TeamIndex)
                     self.dInfoBox:RefeshDress()
-                end,
-                function()
+                end, true, false),
+                AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end
+                end, true, false)
             )
             dorm:ForceJumpToHeroRoom(heroid)
-        end,
-        function(dress)
+        end, true, false),
+        AsyncUI.action(function(dress)
             self.gameObject:SetActive(false)
             local ShowList_Dress = {}
             table.insert(ShowList_Dress, dress)
             local dressC =
                 import("ControllerLayer.DressControllerLayer"):New(
                 getRootPos(),
-                function()
+                AsyncUI.action(function()
                     self.gameObject:SetActive(true)
                     self:RefeshTeam(self.TeamIndex)
                     self.dInfoBox:RefeshDress()
-                end,
-                function()
+                end, true, false),
+                AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end
+                end, true, false)
             )
             dressC:Show(true)
             dressC:ShowInfo(ShowList_Dress, dress, dress.did)
             dressC:onLvUpClick(nil)
-        end
+        end, true, false)
     )
 
     local confirmTeamBtn =
         Util.FindChild(self.gameObject.transform, "TeamConfirmBtn").gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function(_jb)
+        AsyncUI.action(function(_jb)
             self:OnConfirmTeamClick()
-        end
+        end, true, false)
     )
 
     self.sHeroInfo1 = SelectHeroInfo:SetItem(self.transform:Find("TeamList/left/SelectHeroInfo1"))
@@ -151,9 +175,9 @@ function TeamControllerLayer:New(parentTransform, onfinish, onAllfinish, needSwi
     self.TeamId = 0
     self.btn_info =
         Util.FindChild(self.transform, "RuleBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnRuleClick()
-        end
+        end, true, false)
     )
 
     if self.isDefence then
@@ -162,16 +186,16 @@ function TeamControllerLayer:New(parentTransform, onfinish, onAllfinish, needSwi
 
     self.btn_info2 =
         Util.FindChild(self.transform, "ModuleRuleBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnRuleClick2()
-        end
+        end, true, false)
     )
 
     self.BtnInfo =
         Util.FindChild(self.transform, "FetterRuleBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnClickInfo()
-        end
+        end, true, false)
     )
     self.go_info = SystemInfoBoardLayer:New(self.transform:Find("Fetter/Info"))
     self.go_info:Show(false)
@@ -179,53 +203,54 @@ function TeamControllerLayer:New(parentTransform, onfinish, onAllfinish, needSwi
 
     self.leaveTeamBtn =
         Util.FindChild(self.transform, "BtnRemove"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnLeaveTeamClick()
-        end
+        end, true, false)
     )
 
     self.LvUpBtn =
         Util.FindChild(self.transform, "BtnUp"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:ShowCharCon(self.SelectCard2.HeroID, 2)
-        end
+        end, true, false)
     )
     self.RBtnAnims = {}
     self.teamListCloseBtn =
         Util.FindChild(self.transform, "TeamListbackBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:ShowTeamList(false)
-        end
+        end, true, false)
     )
 
     self.hideInfoBtn = Util.FindChild(self.transform, "hideinfoBtn")
 
     self.hideInfoBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnHideInfoClick(self.isHideInfo)
-        end
+        end, true, false)
     )
 
     self.aiManualBtn = Util.FindChild(self.transform, "btnAIManual")
     self.aiManualBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
-            self:SaveTeam(function()
-                GBIns:getTeamAI(self.TeamIndex, function(data)
-                    self:Show(false)
-                    TeamAIManual:New(getRootPos(), function()
+        AsyncUI.action(function()
+            self:SaveTeam(AsyncUI.action(function()
+                GBIns:getTeamAI(self.TeamIndex, AsyncUI.action(function(data)
+
+                    AsyncUI.new(TeamAIManual, getRootPos(), AsyncUI.action(function()
                         self:Show(true)
-                    end, handler(self, self.onBackHomeBtnClick), self.TeamIndex, data)
-                end, NOP)
-            end)
-        end
+                    end, true, false), handler(self, self.onBackHomeBtnClick), self.TeamIndex, data)
+    self:Show(false)
+                end, true, false), NOP)
+            end, true, false))
+        end, true, false)
     )
 
 
     self.autoteamBtn =
         Util.FindChild(self.transform, "autoteamBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnAutoTeamClick()
-        end
+        end, true, false)
     )
     self.canDrag = true
     self.isupdown = false
@@ -243,53 +268,48 @@ function TeamControllerLayer:New(parentTransform, onfinish, onAllfinish, needSwi
     self.moduleNum = self.go_module.transform:Find("bg/num").gameObject:GetComponent("Text")
     self.moduleBtn = Util.FindChild(self.transform, "moduleBtn")
     self.moduleBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             -- PopBox:ShowPopID(20070);
             self:OnModuleClick()
-        end
+        end, true, false)
     )
     self.go_teamsbg = self.transform:Find("InTeam/teambg").gameObject
     self.go_teams = self.transform:Find("InTeam/teams").gameObject
     self.go_nameedit = self.transform:Find("InTeam/nameedit").gameObject
     self.transform:Find("InTeam/nameedit"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self.canDrag = false
             local nameBox =
-                NicknameBox:New(
-                getRootPos(),
-                function(name)
+                AsyncUI.new(NicknameBox, getRootPos(), AsyncUI.action(function(name)
                     if name ~= "" then
                         self.team_name.text = name
                     end
                     self.canDrag = true
-                end,
-                2,
-                self.TeamIndex
-            )
-        end
+                end, true, false), 2, self.TeamIndex)
+        end, true, false)
     )
 
     self.transform:Find("InTeam/btnList/kezhiBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self.canDrag = false
             self.go_elementBox:SetActive(true)
-        end
+        end, true, false)
     )
 
     self.reformationBtn = Util.FindChild(self.transform, "reformationBtn")
     self.reformationBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onReformationClick()
-        end
+        end, true, false)
     )
 
     SystemLock:New(Util.FindChild(self.transform, "moduleBtn/sysLock"), "fetter", Util.FindChild(self.transform, "fetterBtn"):GetComponent("JButton"))
     self.fetterBtn = Util.FindChild(self.transform, "fetterBtn")
     self.fetterBtn:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             PopBox:ShowPopID(20070)
             --self:OnFetterClick()
-        end
+        end, true, false)
     )
     SystemLock:New(Util.FindChild(self.transform, "fetterBtn/sysLock"), "fetter", Util.FindChild(self.go_module.transform, "ModuleConfirmBtn"):GetComponent("JButton"))
     
@@ -312,27 +332,27 @@ function TeamControllerLayer:New(parentTransform, onfinish, onAllfinish, needSwi
 
     self.ModuleConfirmBtn =
         Util.FindChild(self.go_module.transform, "ModuleConfirmBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnModuleCloseClick()
-        end
+        end, true, false)
     )
     self.moduleCloseBtn =
         Util.FindChild(self.go_module.transform, "moduleCloseBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnModuleCloseClick()
-        end
+        end, true, false)
     )
     self.modulebackHome =
         Util.FindChild(self.go_module.transform, "modulebackHome"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:onModulebackHomeBtnClick()
-        end
+        end, true, false)
     )
     self.fetterCloseBtn =
         Util.FindChild(self.go_fetter.transform, "fetterCloseBtn"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnFetterCloseClick()
-        end
+        end, true, false)
     )
     local fetterBackHome = self.go_fetter.transform:Find("title/backHome"):GetComponent("JButton"):SetOnClickLuaCallback(handler(self, self.onBackHomeBtnClick))
 
@@ -340,14 +360,14 @@ function TeamControllerLayer:New(parentTransform, onfinish, onAllfinish, needSwi
     local MenuTag_power = MenuTagItem:SetItem(Util.FindChild(self.gameObject.transform, "MenuTag_power").gameObject)
     local MenuTag_fetter = MenuTagItem:SetItem(Util.FindChild(self.gameObject.transform, "MenuTag_fetter").gameObject)
     MenuTag_fetter.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect_ModuleFetter(1)
-        end
+        end, true, false)
     )
     MenuTag_power.gameObject:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:MakeSelect_ModuleFetter(2)
-        end
+        end, true, false)
     )
     self.ModuleFetterMenuTags = {}
     table.insert(self.ModuleFetterMenuTags, MenuTag_fetter)
@@ -355,9 +375,9 @@ function TeamControllerLayer:New(parentTransform, onfinish, onAllfinish, needSwi
 
     self.heroDropDown =
         Util.FindChild(self.transform, "UIDropDown"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:SortScreen()
-        end
+        end, true, false)
     )
 
     self.tex_hideInfo = Util.FindChild(self.hideInfoBtn.transform, "title"):GetComponent("Text")
@@ -367,9 +387,9 @@ function TeamControllerLayer:New(parentTransform, onfinish, onAllfinish, needSwi
     LuaResManager:loadRes(
         "Team",
         "TeamHeroItem",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             self.go_HeroItem = newObject(_prefab)
-        end
+        end, true, false)
     )
     self.go_HeroItem.transform:SetParent(self.tr_HeroRoot.transform)
     self.go_HeroItem:SetActive(false)
@@ -408,15 +428,15 @@ function TeamControllerLayer:New(parentTransform, onfinish, onAllfinish, needSwi
     self.team_name = self.transform:Find("InTeam/teamName"):GetComponent("Text")
     self.go_ArrowL = self.transform:Find("InTeam/teamBtnArrowL").gameObject
     self.transform:Find("InTeam/teamBtnArrowL"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnSwipTeam(true)
-        end
+        end, true, false)
     )
     self.go_ArrowR = self.transform:Find("InTeam/teamBtnArrowR").gameObject
     self.transform:Find("InTeam/teamBtnArrowR"):GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnSwipTeam(false)
-        end
+        end, true, false)
     )
 
     self.SelectCard = nil
@@ -489,6 +509,7 @@ function TeamControllerLayer:New(parentTransform, onfinish, onAllfinish, needSwi
     end
 
     return self
+
 end
 
 function TeamControllerLayer:OnSwipTeam(isleft)
@@ -555,14 +576,14 @@ function TeamControllerLayer:doTeamCardAnim()
 
     self.continue =
         coroutine.start(
-        function()
-            coroutine.step(2)
+        AsyncUI.action(function()
+            if not AsyncUI.step(2) then return end
             for i = 1, 4 do
                 self.cards[i].gameObject:SetActive(true)
                 self.cards[i]:doEnterAnim()
-                coroutine.step(1)
+                if not AsyncUI.step(1) then return end
             end
-        end,
+        end, true, false),
         self.transform
     )
 end
@@ -574,9 +595,9 @@ function TeamControllerLayer:DoAnims()
         v:Update(0)
         DG.Tweening.DOTween.Sequence():AppendInterval(0):AppendCallback(
             funcToTweenAction(
-                function()
+                AsyncUI.action(function()
                     v.enabled = true
-                end
+                end, true, false)
             )
         ):Play()
     end
@@ -599,9 +620,9 @@ function TeamControllerLayer:Show(bool)
     if bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:onBackBtnClick()
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -612,7 +633,7 @@ end
 function TeamControllerLayer:onBackBtnClick()
 
     self:SaveTeam(
-        function()
+        AsyncUI.action(function()
 
             self:Show(false)
             if self.isPvp~=nil then
@@ -625,14 +646,14 @@ function TeamControllerLayer:onBackBtnClick()
             end
             destroy(self.gameObject)
             self:onfinished()
-        end
+        end, true, false)
     )
 end
 
 function TeamControllerLayer:onBackHomeBtnClick()
 
     self:SaveTeam(
-        function()
+        AsyncUI.action(function()
 
             if self.isPvp~=nil then
                 if GBIns.myroomid~=nil then
@@ -649,7 +670,7 @@ function TeamControllerLayer:onBackHomeBtnClick()
             destroy(self.gameObject)
             
             self:onAllfinish()
-        end
+        end, true, false)
     )
 end
 
@@ -657,9 +678,9 @@ function TeamControllerLayer:SortScreen()
     SortScreenBox:Show(
         true,
         0,
-        function()
+        AsyncUI.action(function()
             self:screenAndSortHero()
-        end
+        end, true, false)
     )
 end
 
@@ -674,9 +695,9 @@ function TeamControllerLayer:sortHero()
     self.ShowList_Hero =
         SortScreenBox:sortHero(
         self.ShowList_Hero,
-        function(v)
+        AsyncUI.action(function(v)
             return self:inTeam(self.TeamIndex, v.hid)
-        end
+        end, true, false)
     )
 end
 
@@ -755,11 +776,11 @@ function TeamControllerLayer:SaveTeam(back)
         end
     end
 
-    local onsuccess = function()
+    local onsuccess = AsyncUI.action(function()
         if back then
             back()
         end
-    end
+    end, true, false)
 
     if needSaveTeam then
         if self.isDefence then
@@ -767,8 +788,8 @@ function TeamControllerLayer:SaveTeam(back)
                 self.TeamIndex,
                 json.encode(self.Teams["team" .. self.TeamIndex]),
                 onsuccess,
-                function()
-                end
+                AsyncUI.action(function()
+                end, true, false)
             )
         else
             if self.isPvp then
@@ -776,17 +797,17 @@ function TeamControllerLayer:SaveTeam(back)
                     self.TeamIndex,
                     json.encode(self.Teams["team" .. self.TeamIndex]),
                     onsuccess,
-                    function()
-                    end
+                    AsyncUI.action(function()
+                    end, true, false)
                 )
 
             else
               GBLua.Instance():saveAllTeam(
                   TeamJS,
                   onsuccess,
-                  function()
+                  AsyncUI.action(function()
                      print("save team faild")
-                  end
+                  end, true, false)
                 ) 
             end
         end
@@ -824,9 +845,9 @@ function TeamControllerLayer:InitTeam()
         new.transform.localPosition = Vector3.zero
         new.transform.localScale = Vector3.one
         new:GetComponent("JButton"):SetOnClickLuaCallback(
-            function()
+            AsyncUI.action(function()
                 self:MakeSelect(i)
-            end
+            end, true, false)
         )
         local newTag = MenuTagItem:CustemItem(new, i)
         self.TeamTags[i] = newTag
@@ -840,30 +861,30 @@ function TeamControllerLayer:InitTeam()
             TeamCardItem:SetItem(
             card,
             i,
-            function(_hc)
+            AsyncUI.action(function(_hc)
                 if CANCLICK then
                     self:ClickCardBtn(_hc)
                 end
-            end,
-            function(_hc)
+            end, true, false),
+            AsyncUI.action(function(_hc)
                 if CANCLICK then
                     self.canDrag = false
                     self:ShowCharCon(_hc.HeroID, 1)
                 end
-            end,
-            function(_hc)
+            end, true, false),
+            AsyncUI.action(function(_hc)
                 if CANCLICK then
                     self.canDrag = false
                     self:ShowDressCon(_hc)
                 end
-            end,
-            function(did, name, hid)
+            end, true, false),
+            AsyncUI.action(function(did, name, hid)
                 if CANCLICK then
                     self.canDrag = false
                     self.dInfoBox:SetDress(did, name, hid)
                 end
-            end,
-            function(dress)
+            end, true, false),
+            AsyncUI.action(function(dress)
                 if CANCLICK then
                     self.canDrag = false
                     self.transform.localPosition = Vector3(0, 100000, 0)
@@ -872,25 +893,25 @@ function TeamControllerLayer:InitTeam()
                     local dressC =
                         import("ControllerLayer.DressControllerLayer"):New(
                         getRootPos(),
-                        function()
+                        AsyncUI.action(function()
                             self.transform.localPosition = Vector3(0, 0, 0)
                             self:RefeshTeam(self.TeamIndex)
-                        end,
-                        function()
+                        end, true, false),
+                        AsyncUI.action(function()
                             self:onBackHomeBtnClick()
-                        end
+                        end, true, false)
                     )
                     dressC:Show(true)
                     dressC:ShowInfo(ShowList_Dress, dress, dress.did)
                     dressC:onDescClick(nil)
                 end
-            end,
-            function(txt)
+            end, true, false),
+            AsyncUI.action(function(txt)
                 if CANCLICK then
                     self.canDrag = false
                     self.leaderInfo:SetInfo(txt)
                 end
-            end
+            end, true, false)
             ,self.isPvp
         )
             if i >= 3 then
@@ -910,20 +931,20 @@ function TeamControllerLayer:OnRuleClick()
     self.canDrag = false
     TutoInfoBox:ShowMultiTutoImg(
         {37},
-        function()
+        AsyncUI.action(function()
             self.movepos = UnityEngine.Input.mousePosition.x
             self.canDrag = true
-        end
+        end, true, false)
     )
 end
 function TeamControllerLayer:OnRuleClick2()
     self.canDrag = false
     TutoInfoBox:ShowMultiTutoImg(
         {38},
-        function()
+        AsyncUI.action(function()
             self.movepos = UnityEngine.Input.mousePosition.x
             self.canDrag = true
-        end
+        end, true, false)
     )
 end
 
@@ -1055,9 +1076,9 @@ function TeamControllerLayer:refreshScroll()
     self.SCView:NewScroll(
         self.go_HeroItem,
         #self.ShowList_Hero,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshHero(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 end
 
@@ -1074,12 +1095,12 @@ function TeamControllerLayer:OnRefeshHero(_transform, ID)
         HeroItem:SetItem(
         _transform,
         self.ShowList_Hero[ID],
-        function(_hi)
+        AsyncUI.action(function(_hi)
             self:ChoseHero(_hi)
-        end,
-        function(_hi)
+        end, true, false),
+        AsyncUI.action(function(_hi)
             self:ShowCharCon(_hi.HeroID, 2)
-        end,
+        end, true, false),
         self.isFromBoss
     )
     table.insert(self.HeroItems, qi)
@@ -1116,9 +1137,10 @@ end
 
 --显示角色详情页面
 function TeamControllerLayer:ShowCharCon(_HeroID, OpenType)
+    return AsyncUI.run(function()
     --打开角色面板
     local Hero = GBLua.Instance():getHeroWithHeroId(_HeroID)
-    self.gameObject:SetActive(false)
+
 
     local idx = 1
     local hlist = {}
@@ -1143,11 +1165,7 @@ function TeamControllerLayer:ShowCharCon(_HeroID, OpenType)
     end
 
     local ccl =
-        CharControllerLayerNew:New(
-        getRootPos(),
-        hlist,
-        idx,
-        function()
+        AsyncUI.new(CharControllerLayerNew, getRootPos(), hlist, idx, AsyncUI.action(function()
             if self.go_TeamList.activeSelf then
                 self:ContiRefeshHero()
             else
@@ -1155,37 +1173,35 @@ function TeamControllerLayer:ShowCharCon(_HeroID, OpenType)
             end
             self:RefeshTitle()
             self.gameObject:SetActive(true)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:onBackHomeBtnClick()
-        end
-    )
+        end, true, false))
+    self.gameObject:SetActive(false)
+
+    end)
 end
 
 --显示更换纪年页面
 function TeamControllerLayer:ShowDressCon(_qi)
+    return AsyncUI.run(function()
     --self.gameObject:SetActive(false)
 
     self.transform.localPosition = Vector3(0, 100000, 0)
     self:HideChar(true)
     local ccl =
-        ChangeDressControllerLayer:New(
-        getRootPos(),
-        _qi.Hero,
-        function()
+        AsyncUI.new(ChangeDressControllerLayer, getRootPos(), _qi.Hero, AsyncUI.action(function()
             self.transform.localPosition = Vector3(0, 0, 0)
             --self.gameObject:SetActive(true)
             self:RefeshTeam(self.TeamIndex)
             self:RefeshTitle()
             self:HideChar(false)
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             self:Show(false)
             destroy(self.gameObject)
             self:onAllfinish()
-        end,
-        self.TeamIndex
-    )
+        end, true, false), self.TeamIndex)
+
+    end)
 end
 
 --从表里拿角色
@@ -1244,9 +1260,9 @@ function TeamControllerLayer:ShowTeamList(_bool)
     if _bool then
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:ShowTeamList(false)
-            end
+            end, true, false)
         )
     else
         --删除一个返回键
@@ -1319,7 +1335,7 @@ function TeamControllerLayer:AutoMakeTeam()
 
     table.sort(
         HeroList,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             if a.lv == b.lv then
                 if a.star == b.star then
                     if a.Rarity == b.Rarity then
@@ -1333,7 +1349,7 @@ function TeamControllerLayer:AutoMakeTeam()
             else
                 return a.lv > b.lv
             end
-        end
+        end, true, false)
     )
 
     --自动上阵角色
@@ -1380,7 +1396,7 @@ function TeamControllerLayer:AutoMakeTeam()
 
     table.sort(
         dress_clone,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             if a.lv == b.lv then
                 if a.star == b.star then
                     if a.Rarity == b.Rarity then
@@ -1394,7 +1410,7 @@ function TeamControllerLayer:AutoMakeTeam()
             else
                 return a.lv > b.lv
             end
-        end
+        end, true, false)
     )
 
     for k, v in pairs(dress_clone) do
@@ -1441,10 +1457,10 @@ function TeamControllerLayer:AutoMakeTeam()
 
     GBIns:saveAllequipDress(
         heros,
-        function()
+        AsyncUI.action(function()
             self:RefeshTeam(self.TeamIndex)
             self:InitTeamSkill()
-        end
+        end, true, false)
     )
 end
 
@@ -1488,6 +1504,7 @@ end
 
 --点击模块
 function TeamControllerLayer:OnModuleClick()
+    return AsyncUI.run(function()
     if not GBIns:doesBuildingUnlock(108) then
         PopBox:ShowPopID(20237)
         return
@@ -1509,19 +1526,17 @@ function TeamControllerLayer:OnModuleClick()
     if self.isPvp then
         team = {8}
     end
-    self.gameObject:SetActive(false)
+
     local layer =
-        ResearchControllerLayer:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(ResearchControllerLayer, getRootPos(), AsyncUI.action(function()
             self.gameObject:SetActive(true)
-        end,
-        handler(self, self.onBackHomeBtnClick),
-        team
-    )
+        end, true, false), handler(self, self.onBackHomeBtnClick), team)
+    self.gameObject:SetActive(false)
     layer:Show(true, self.TeamIndex)
     --     end
     -- )
+
+    end)
 end
 --关闭模块
 function TeamControllerLayer:OnModuleCloseClick()
@@ -1532,13 +1547,13 @@ function TeamControllerLayer:OnModuleCloseClick()
         return
     end
     self:SaveModule(
-        function()
+        AsyncUI.action(function()
             self.canDrag = true
             --删除一个返回键
             DD:DelOneBackBtn()
             self.go_module:SetActive(false)
             self:HideChar(false)
-        end
+        end, true, false)
     )
 end
 
@@ -1566,8 +1581,8 @@ function TeamControllerLayer:InitTeamSkill()
     end
 
     self:SaveModule(
-        function()
-        end
+        AsyncUI.action(function()
+        end, true, false)
     )
 end
 
@@ -1582,9 +1597,9 @@ function TeamControllerLayer:RefeshModuleSkills()
     self.SCView_ModuleSkill:NewScroll(
         self.go_ModuleSkillItem,
         #self.ShowList_ModuleSkill,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshModuleSkill(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 end
 
@@ -1601,9 +1616,9 @@ function TeamControllerLayer:OnRefeshModuleSkill(_transform, ID)
         _transform,
         self.Team,
         self.ShowList_ModuleSkill[ID],
-        function(_hi)
+        AsyncUI.action(function(_hi)
             self:ChoseModuleSkill(_hi)
-        end,
+        end, true, false),
         handler(self, self.checkModuleSkill)
     )
     table.insert(self.ModuleSkills, qi)
@@ -1744,7 +1759,7 @@ function TeamControllerLayer:GetModuleSkillList()
 
     table.sort(
         self.ShowList_ModuleSkill,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             local havea = a.id
             local haveb = b.id
 
@@ -1768,7 +1783,7 @@ function TeamControllerLayer:GetModuleSkillList()
             end
 
             return havea < haveb
-        end
+        end, true, false)
     )
 end
 
@@ -1811,9 +1826,9 @@ function TeamControllerLayer:SaveModule(back)
         end
     end
 
-    local onsuccess = function()
+    local onsuccess = AsyncUI.action(function()
         back()
-    end
+    end, true, false)
 
     if needSaveTeam then
         onsuccess()
@@ -1840,9 +1855,9 @@ end
 function TeamControllerLayer:OnFetterClick()
     --返回键注册
     DD:AddBackBtn(
-        function()
+        AsyncUI.action(function()
             self:OnFetterCloseClick()
-        end
+        end, true, false)
     )
     self.go_Title:SetActive(false)
     self.go_fetter:SetActive(true)
@@ -2009,19 +2024,15 @@ end
 
 function TeamControllerLayer:onReformationClick()
     self:SaveTeam(
-        function()
-            self.gameObject:SetActive(false)
-            ReformationControlleLayer:New(
-                getRootPos(),
-                function()
+        AsyncUI.action(function()
+
+            AsyncUI.new(ReformationControlleLayer, getRootPos(), AsyncUI.action(function()
                     self.gameObject:SetActive(true)
-                end,
-                function()
+                end, true, false), AsyncUI.action(function()
                     self:onBackHomeBtnClick()
-                end,
-                self.TeamIndex
-            )
-        end
+                end, true, false), self.TeamIndex)
+    self.gameObject:SetActive(false)
+        end, true, false)
     )
 end
 
@@ -2035,22 +2046,22 @@ function TeamControllerLayer:onPracticeClick()
     -- }
     -- BattleData.pms.
     self:saveSingleTeam(
-        function()
+        AsyncUI.action(function()
             GBIns:startBattle(
                 self.TeamIndex,
                 15,
-                function(data)
+                AsyncUI.action(function(data)
                     -- body
                     BattleSceneFrom = "teamcontroller" .. "|" .. self.TeamIndex
                     BattleData.pms = data
                     BattleData.pms.testMode = 1
                     SwitchToScene("BattleScene") --跳转到战斗场景
-                end,
-                function()
+                end, true, false),
+                AsyncUI.action(function()
                     -- body
-                end
+                end, true, false)
             )
-        end
+        end, true, false)
     )
 end
 
@@ -2074,23 +2085,25 @@ function TeamControllerLayer:saveSingleTeam(func)
         return
     end
 
-    local onsuccess = function()
+    local onsuccess = AsyncUI.action(function()
         if func then
             func()
         end
-    end
+    end, true, false)
 
     if needSave then
         GBIns:saveTeam(
             self.TeamIndex,
             json.encode(myTeam),
             onsuccess,
-            function()
-            end
+            AsyncUI.action(function()
+            end, true, false)
         )
     else
         onsuccess()
     end
 end
 
+
+AsyncUI.install(TeamControllerLayer, "ControllerLayer.TeamControllerLayer", 9, true)
 return TeamControllerLayer

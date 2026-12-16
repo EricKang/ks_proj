@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 
 local LoginScene = {}
 
@@ -27,9 +28,43 @@ local BindControllerLayer = import("ControllerLayer.BindAccount.BindControllerLa
 local Ver = require("Scenes.BattleScene.Ver")
 
 --构造体，构造体的名字是随便起的，习惯性改为New()
-function LoginScene:New() 
-    local self = {};    --初始化self，如果没有这句，那么类所建立的对象改变，其他对象都会改变
-    setmetatable(self, LoginScene);  --将self的元表设定为Class 
+function LoginScene:New(onloadcomplete)
+    local self = {}
+    setmetatable(self, LoginScene)
+
+    self._uiClass = LoginScene
+    return AsyncUI.begin(self, "Scenes.LoginScene", AsyncUI.pack(), onloadcomplete)
+end
+
+function LoginScene:preload(oncomplete)
+    AsyncUI.preload(self, {
+        AsyncUI.atlas("atlas"),
+        AsyncUI.atlas("heroatlas"),
+        AsyncUI.atlas("skillatlas"),
+        "UI/Cover/blankborder",
+        "UI/Cur/CurController",
+        "UI/TwoStage/BulletinBox",
+        "UI/TwoStage/FinishBox",
+        "UI/TwoStage/FriendPvpPopBox",
+        "UI/TwoStage/InfoBox",
+        "UI/TwoStage/PopBox",
+        "UI/TwoStage/PopRewardBox",
+        "UI/TwoStage/PopTalkBox",
+        "UI/TwoStage/PvpWaitRoom",
+        "UI/TwoStage/RealPvpBox",
+        "UI/TwoStage/ShopBox",
+        "UI/TwoStage/SkillInfo",
+        "UI/TwoStage/TutoInfoBox",
+        "UI/TwoStage/TutoInfoBoxNew",
+        "UI/click/dianji",
+        "UI/loadingview/LoadingView",
+        "UI/logo/LogoController"
+    }, oncomplete)
+end
+
+function LoginScene:afterpreload()
+        --初始化self，如果没有这句，那么类所建立的对象改变，其他对象都会改变
+      --将self的元表设定为Class
 
     
     if Util.GetRunningPlatform() == "IOS" then
@@ -97,7 +132,7 @@ function LoginScene:New()
 
     -- LoadingViewLayer:createNode();
 
-    LuaResManager:loadRes("logo",'LogoController'  ,function ( _prefab )
+    LuaResManager:loadRes("logo",'LogoController'  ,AsyncUI.action(function ( _prefab )
         --print("res manager load prefab ");
         --TODO 菊花取消
         -- LoadingViewLayer:removeNode()
@@ -140,7 +175,7 @@ function LoginScene:New()
         --判断是否已经登录
         SDKManager.instance():IsLogin();
 
-    end);
+    end, true, false));
     --[[
     LuaResManager:loadRes("ServerListPanel",'ServerListPanel'  ,function ( _prefab )
         --print("res manager load prefab ");
@@ -166,7 +201,7 @@ function LoginScene:New()
 
     LuaResManager:LoadFilesTxt();
 
-    DontDestroy.instance():resetUICam()
+    AsyncUI.instance(DontDestroy, "instance", false):resetUICam()
     FinishBox:closeMe()
 
     self.trJp = self.transform:Find("bg/JPObject")
@@ -194,30 +229,30 @@ function LoginScene:New()
         go_vivo:SetActive(true);
     end
     local yszc_btn = go_vivo.transform:Find("btn_ys"):GetComponent("JButton")
-    yszc_btn:SetOnClickLuaCallback(function ( _jb )
+    yszc_btn:SetOnClickLuaCallback(AsyncUI.action(function ( _jb )
         print 'yszc_btn click';
         local VivoLawLayer = require("ControllerLayer.VivoLawLayer")
         local pbname = "VivoLaw"
         if isCnBiliBiliChannel() then
             pbname = "BiliBiliLaw"
         end
-        VivoLawLayer:New(self.transform,pbname)
-    end);
+        AsyncUI.new(VivoLawLayer, self.transform, pbname)
+    end, true, false));
     local btn_yhxd = go_vivo.transform:Find("btn_yhxd"):GetComponent("JButton")
-    btn_yhxd:SetOnClickLuaCallback(function ( _jb )
+    btn_yhxd:SetOnClickLuaCallback(AsyncUI.action(function ( _jb )
         print 'btn_yhxd click';
         local VivoLawLayer = require("ControllerLayer.VivoLawLayer")
         local pbname = "VivoYhxy"
         if isCnBiliBiliChannel() then
             pbname = "BiliBiliYhxy"
         end
-        VivoLawLayer:New(self.transform,pbname)
-    end);
+        AsyncUI.new(VivoLawLayer, self.transform, pbname)
+    end, true, false));
     self.CheckmarkVivo = go_vivo.transform:Find("ToggleVivo/Background/Checkmark")
     self:updateVivoLawState()
 
     local toggleVivo = go_vivo.transform:Find("ToggleVivo"):GetComponent("JButton")
-    toggleVivo:SetOnClickLuaCallback(function ()
+    toggleVivo:SetOnClickLuaCallback(AsyncUI.action(function ()
         local lawState = UnityEngine.PlayerPrefs.GetInt("VivoLaw", 0)
         if lawState == 0 then
             lawState = 1
@@ -226,7 +261,7 @@ function LoginScene:New()
         end
         UnityEngine.PlayerPrefs.SetInt("VivoLaw", lawState)
         self:updateVivoLawState()
-    end)
+    end, true, false))
     --ToggleVivo
 
     --维护
@@ -235,10 +270,10 @@ function LoginScene:New()
     --拉取公告按钮
     self.BulletinBtn = Util.FindChild(self.transform,"NoticeBtn") -- _go.transform:Find("loginBtn");
     local jb2 = self.BulletinBtn:GetComponent("JButton");
-    jb2:SetOnClickLuaCallback(function ( _jb )
+    jb2:SetOnClickLuaCallback(AsyncUI.action(function ( _jb )
         self.isNotFinish=true;
         self:pullBulletin();
-    end);
+    end, true, false));
     self.BulletinBtn.gameObject:SetActive(false);
 
     --切换语言
@@ -250,7 +285,7 @@ function LoginScene:New()
     --客服中心按钮
     self.HelpBtn = Util.FindChild(self.transform,"HelpBtn") -- _go.transform:Find("loginBtn");
     local jb3 = self.HelpBtn:GetComponent("JButton");
-    jb3:SetOnClickLuaCallback(function ( _jb )
+    jb3:SetOnClickLuaCallback(AsyncUI.action(function ( _jb )
         --打开客服中心
         if not UnityEngine.Application.isEditor then
             if isBiliBiliChannel() then
@@ -271,7 +306,7 @@ function LoginScene:New()
             --SDKManager.instance():Login()
    
         end
-    end);
+    end, true, false));
     --self.HelpBtn.gameObject:SetActive(false);
 
     if isENChannel() then
@@ -289,24 +324,24 @@ function LoginScene:New()
     local loginBtn = Util.FindChild(self.transform,"loginBtn_panel") -- _go.transform:Find("loginBtn");
     loginBtn = loginBtn.gameObject;
     local jb = loginBtn:GetComponent("JButton");
-    jb:SetOnClickLuaCallback(function ( _jb )
+    jb:SetOnClickLuaCallback(AsyncUI.action(function ( _jb )
         self:onLoginClick()
-    end);
+    end, true, false));
 
 
     local regBtn = Util.FindChild(self.transform,"regBtn")
     regBtn = regBtn.gameObject
     local jb_regbtn = regBtn:GetComponent("JButton")
-    jb_regbtn:SetOnClickLuaCallback(function ( _jb )
+    jb_regbtn:SetOnClickLuaCallback(AsyncUI.action(function ( _jb )
         self:onRegClick()
-    end);
+    end, true, false));
 
     local loginBtnTest = Util.FindChild(self.transform,"loginBtn_Test")
     local jbTest = loginBtnTest:GetComponent("JButton");
-    jbTest:SetOnClickLuaCallback(function ( _jb )
+    jbTest:SetOnClickLuaCallback(AsyncUI.action(function ( _jb )
         FORCE_SCENE = "PVPTestScene"
         self:onLoginClick("PVPTestScene")
-    end);
+    end, true, false));
     self.jbTest = jbTest
     if UnityEngine.Application.isEditor then
         jbTest.gameObject:SetActive(true);
@@ -354,19 +389,24 @@ function LoginScene:New()
     
 
 
-    return self;    --返回自身
+    return self    --返回自身
+
 end
 
 function LoginScene:onLanSelectClick()
+    return AsyncUI.run(function()
     --print 'onLanSelectClick'
     
     local LanSelectControllerLayer = require("ControllerLayer.LanSelectControllerLayer")
-    LanSelectControllerLayer:New(self.transform,function ()
+    AsyncUI.new(LanSelectControllerLayer, self.transform, AsyncUI.action(function ()
         
+    end, true, false))
+
     end)
 end
 
 function LoginScene:onJpSwitchClick( )
+    return AsyncUI.run(function()
     
     if isBiliBili() then
         if not UnityEngine.Application.isEditor then
@@ -384,22 +424,24 @@ function LoginScene:onJpSwitchClick( )
         end
     elseif isENChannel() then
         --SDKManager.instance():Logout() --登出
-        self.onSDKLoginSuccessDelegate = function ()
+        self.onSDKLoginSuccessDelegate = AsyncUI.action(function ()
             SDKManager:openENUserCenter() 
-        end
+        end, true, false)
         SDKManager.instance():Login()
     elseif isJP() then
         self:BindUser()
     else
 
         
-        JPAccountControllerLayer:New(getRootPos(), function()
+        AsyncUI.new(JPAccountControllerLayer, getRootPos(), AsyncUI.action(function()
             SwitchToScene("LoginScene")
-        end, function()
+        end, true, false), AsyncUI.action(function()
             self.pwd_input.text = UnityEngine.PlayerPrefs.GetString("password", "");
-        end)
+        end, true, false))
 
     end
+
+    end)
 end
 
 
@@ -415,11 +457,11 @@ end
 
 function LoginScene:DelayInitChannelInfo( )
     coroutine.start(
-        function()
+        AsyncUI.action(function()
             -- body
-            coroutine.wait(2)
+            if not AsyncUI.wait(2) then return end
             self:initChannelInfo()
-        end
+        end, true, false)
     )
 end
 
@@ -445,15 +487,15 @@ function LoginScene:initChannelInfo()
 
 
     print(GameConfig.BG_API_ADDRESS.."/getGameConfig")
-    Util.CreateHttpDelegate(GameConfig.BG_API_ADDRESS.."/getGameConfig",{channel_key=GameConfig.channel},nil,function ( req,resp )
+    Util.CreateHttpDelegate(GameConfig.BG_API_ADDRESS.."/getGameConfig",{channel_key=GameConfig.channel},nil,AsyncUI.action(function ( req,resp )
         if resp == nil or resp.StatusCode ~= 200 then
             --print(resp.DataAsText);
             local str="Network Error.";
-            PopTalkBox:ShowContentNoCancelTex("", str, function()
+            PopTalkBox:ShowContentNoCancelTex("", str, AsyncUI.action(function()
                 
                 self:DelayInitChannelInfo()
                 
-            end)
+            end, true, false))
 
         else
             print(resp.DataAsText);
@@ -540,7 +582,7 @@ function LoginScene:initChannelInfo()
                 self.jbTest.gameObject.transform:SetParent(self.devMod.transform.parent);
             end
 
-            local afterLawConfirm = function()
+            local afterLawConfirm = AsyncUI.action(function()
                 if isCN() or isJP() or ACCOUNT_SYS == SysEnum.default or ACCOUNT_SYS == SysEnum.en then --默认和日区开放引继功能
                 --if true then
                     self.trJp.gameObject:SetActive(true)
@@ -594,41 +636,41 @@ function LoginScene:initChannelInfo()
 
 
                 NetMgr:LockUI();
-                self:initServerList(obj.group_key,function(  )
+                self:initServerList(obj.group_key,AsyncUI.action(function(  )
                     NetMgr:UnLockUI();
                     self:pullBulletin();
-                end);
+                end, true, false));
 
                 
-            end
+            end, true, false)
 
             local lawState = UnityEngine.PlayerPrefs.GetInt("LawState", 0)
             if lawState == 0 then
                 if isJP() then
                     self.LawPanel:SetActive(true)
                     local lawConfirm = self.LawPanel.transform:Find("confirm"):GetComponent("JButton")
-                    lawConfirm:SetOnClickLuaCallback(function()
+                    lawConfirm:SetOnClickLuaCallback(AsyncUI.action(function()
                         self.LawPanel:SetActive(false)
                         UnityEngine.PlayerPrefs.SetInt("LawState", 1)
                         afterLawConfirm()
-                    end)
+                    end, true, false))
                 elseif isBiliBili() then
                     self.LawPanel_Btn.gameObject:SetActive(false)
                     self.LawPanel_Kr:Show(true)
                     --CHECK POINT 43
                     SDKManager.instance():TrackEvent({event = "gameevent_43"})
-                    self.LawPanel_Kr:SetOnFinishClick(function (  )
+                    self.LawPanel_Kr:SetOnFinishClick(AsyncUI.action(function (  )
                         --CHECK POINT 44
                         SDKManager.instance():TrackEvent({event = "gameevent_44"})
                         UnityEngine.PlayerPrefs.SetInt("LawState", 1)
                         afterLawConfirm()
-                    end,function (  )
+                    end, true, false),AsyncUI.action(function (  )
                         self.LawPanel_Btn.gameObject:SetActive(true)
-                        self.LawPanel_Btn:SetOnClickLuaCallback(function()
+                        self.LawPanel_Btn:SetOnClickLuaCallback(AsyncUI.action(function()
                             self.LawPanel_Btn.gameObject:SetActive(false)
                             self.LawPanel_Kr:Show(true)
-                        end)
-                    end)
+                        end, true, false))
+                    end, true, false))
                 else
                     afterLawConfirm()
                 end
@@ -636,7 +678,7 @@ function LoginScene:initChannelInfo()
                 afterLawConfirm()
             end
         end
-	end,nil);
+	end, true, false),nil);
 
 end
 
@@ -644,30 +686,30 @@ function LoginScene:pullBulletin()
     --拉去渠道公告
     --CHECK POINT 45
     SDKManager.instance():TrackEvent({event = "gameevent_45"})
-    self:getBulletinInfo(PRESTATE,CHANNELKEY, function(gonggao) 
+    self:getBulletinInfo(PRESTATE,CHANNELKEY, AsyncUI.action(function(gonggao)
         --CHECK POINT 46
         SDKManager.instance():TrackEvent({event = "gameevent_46"})
         if #gonggao>0 then
             --公告
-            BulletinBox:SetTonggao(gonggao,function() 
+            BulletinBox:SetTonggao(gonggao,AsyncUI.action(function()
                 self:onBulletEnd();
-            end);
+            end, true, false));
         else
             
             self:onBulletEnd();
         end
 
-    end,function() 
+    end, true, false),AsyncUI.action(function()
         self:onBulletEnd();
-    end )
+    end, true, false) )
 end
 
 function LoginScene:onBulletEnd()
     self.isNotFinish = false;
 
-    self.bgBtn:SetOnClickLuaCallback(function()
+    self.bgBtn:SetOnClickLuaCallback(AsyncUI.action(function()
         self:onLoginClick()
-    end)
+    end, true, false))
     --自动点击登录
     self:AutoClickLogin();
 end
@@ -675,7 +717,7 @@ end
 
 function LoginScene:getBulletinInfo(_pre_state,_channel_key, onsuccess,onfaild)
     -- body
-    Util.CreateHttpDelegate(GameConfig.BG_API_ADDRESS  .."/getBulletinInfo",{pre_state = _pre_state,channel_key=_channel_key},nil,function ( req,resp )
+    Util.CreateHttpDelegate(GameConfig.BG_API_ADDRESS  .."/getBulletinInfo",{pre_state = _pre_state,channel_key=_channel_key},nil,AsyncUI.action(function ( req,resp )
         if resp == nil or resp.StatusCode ~= 200 then
             if onfaild ~= nil then
                 onfaild();
@@ -699,14 +741,14 @@ function LoginScene:getBulletinInfo(_pre_state,_channel_key, onsuccess,onfaild)
                 end
             end
         end
-    end,nil);
+    end, true, false),nil);
 end
 
 
 function LoginScene:initServerList(server_key,onfinish)
     -- body
     
-    Util.CreateHttpDelegate(GameConfig.BG_API_ADDRESS  .."/getServerGroup",{group_key=server_key},nil,function ( req,resp )
+    Util.CreateHttpDelegate(GameConfig.BG_API_ADDRESS  .."/getServerGroup",{group_key=server_key},nil,AsyncUI.action(function ( req,resp )
         if resp == nil or resp.StatusCode ~= 200 then
             self:initChannelInfo()
         else
@@ -731,7 +773,7 @@ function LoginScene:initServerList(server_key,onfinish)
             end
             onfinish();
         end
-	end,nil);
+	end, true, false),nil);
 
 end
 
@@ -773,7 +815,7 @@ function LoginScene:onSDKLoginSuccess(data)
         local onSDKLoginSuccessDelegate = self.onSDKLoginSuccessDelegate
         self.onSDKLoginSuccessDelegate = nil
         onSDKLoginSuccessDelegate();
-        return;
+        return
     end
     --CHECK POINT 52
     SDKManager.instance():TrackEvent({event = "gameevent_52"})
@@ -837,6 +879,7 @@ end
 
 
 function LoginScene:onLoginClick(nextscene)
+    return AsyncUI.run(function()
     print("onLoginClick");
 
     self.onSDKLoginSuccessDelegate = nil
@@ -862,11 +905,11 @@ function LoginScene:onLoginClick(nextscene)
     if GameConfig.server_list == nil or self.isNotFinish == true then
         PopBox:ShowPopTex(GetUITransTex(10773))
         --10705
-        return;
+        return
     else
         if  not UnityEngine.Application.isEditor  then
 
-            local doLogin = function ( )
+            local doLogin = AsyncUI.action(function ( )
                 
                 if isJP() then
                     
@@ -878,12 +921,12 @@ function LoginScene:onLoginClick(nextscene)
 
                     SDKManager.instance():Login()
                 else
-                    local sl = ServerListLayer:New(function (serverdata)
+                    local sl = AsyncUI.new(ServerListLayer, AsyncUI.action(function (serverdata)
                         self:initServerDataWithData(serverdata)
                         self:afterLoginClick(nextscene)
-                    end);
+                    end, true, false));
                 end    
-            end
+            end, true, false)
             if MinVersionNum ~= nil and MinVersionNum ~= "" then
                 local app_ver = UnityEngine.Application.version
                 local app_ver_arr = string.split(app_ver,'.')
@@ -899,10 +942,10 @@ function LoginScene:onLoginClick(nextscene)
             end
 
             if PRESTATE == 1 then
-                local sl = ServerListLayer:New(function (serverdata)
+                local sl = AsyncUI.new(ServerListLayer, AsyncUI.action(function (serverdata)
                     self:initServerDataWithData(serverdata)
                     doLogin()
-                end);
+                end, true, false));
             else
                 doLogin()
             end
@@ -911,21 +954,24 @@ function LoginScene:onLoginClick(nextscene)
 
             
             
-            local sl = ServerListLayer:New(function (serverdata)
+            local sl = AsyncUI.new(ServerListLayer, AsyncUI.action(function (serverdata)
                 self:initServerDataWithData(serverdata)
                 self:afterLoginClick(nextscene)
-            end);
+            end, true, false));
         end
 
 
 
     end
 
+
+    end)
 end
 
 function LoginScene:BindUser()
+    return AsyncUI.run(function()
 
-    BindControllerLayer:New(getRootPos(),function (rs)
+    AsyncUI.new(BindControllerLayer, getRootPos(), AsyncUI.action(function (rs)
         local UID = UnityEngine.PlayerPrefs.GetString("UserId", "")
         if not string.IsNullOrEmpty(UID) then
             self.jpAccountTex.text = "UID: " .. UID
@@ -942,9 +988,11 @@ function LoginScene:BindUser()
             self:afterLoginClick("MainScene")  
         end
         
-    end);
+    end, true, false));
 
     
+
+    end)
 end
 
 
@@ -969,7 +1017,7 @@ end
 function LoginScene:afterLoginClick(nextscene)
     -- body
 
-    ActiveConfig:initCfg(function ()
+    ActiveConfig:initCfg(AsyncUI.action(function ()
 
         SoundUtil.instance():stopBGM();
 
@@ -985,9 +1033,9 @@ function LoginScene:afterLoginClick(nextscene)
             UnityEngine.PlayerPrefs.SetInt("JPSwitchCodeFlag", 0)
         end
 
-        local afterJPSDKLogin = function ()
+        local afterJPSDKLogin = AsyncUI.action(function ()
                 
-            GBLua.Instance():login({account = _account, password = _password },function ( )
+            GBLua.Instance():login({account = _account, password = _password },AsyncUI.action(function ( )
                 --SceneManager.LoadScene("MainScene")
                 if self.isLogOut == true then
                     return
@@ -996,25 +1044,25 @@ function LoginScene:afterLoginClick(nextscene)
                 UnityEngine.PlayerPrefs.SetString("account", GBLua.Instance().account);
                 UnityEngine.PlayerPrefs.SetString("password", GBLua.Instance().password);
 
-                local afterActive = function()
+                local afterActive = AsyncUI.action(function()
                     if GBLua.Instance():isRunningShowTuto() then
                         self:switchToBattleShow()
                         --SwitchToScene(nextscene);
                     else
                         SwitchToScene(nextscene);
                     end
-                end
+                end, true, false)
 
                 if (isCnChannel() or isENChannel()) and GBIns.is_activation ~= 0 and GBIns.activation == 0 then
                 -- if true then
-                    ActiveCodeBox:New(afterActive)
+                    AsyncUI.new(ActiveCodeBox, afterActive)
                 else
                     afterActive()
                 end
                 
                 
                 
-            end,function (code)
+            end, true, false),AsyncUI.action(function (code)
                 --[[if msg == nil then
                     msg = "网络错误"
                 end
@@ -1025,9 +1073,9 @@ function LoginScene:afterLoginClick(nextscene)
                     self.id_input.text = ""
                     self.pwd_input.text = ""
                 end
-            end,self.sdk_data );
+            end, true, false),self.sdk_data );
             
-        end
+        end, true, false)
 
         
         
@@ -1052,7 +1100,7 @@ function LoginScene:afterLoginClick(nextscene)
         if tar_platform ~= nil then
 
 
-            SDKManager.instance():LoginToPlatform(tar_platform , function (sdkcode , sdkdata)
+            SDKManager.instance():LoginToPlatform(tar_platform , AsyncUI.action(function (sdkcode , sdkdata)
                 if sdkcode ~= 0 then
                     PopBox:ShowPopID(20239)
                 else
@@ -1061,14 +1109,14 @@ function LoginScene:afterLoginClick(nextscene)
                     self.pwd_input.text = tar_platform.."_"..self.sdk_data.unid
                     afterJPSDKLogin()
                 end
-            end)
+            end, true, false))
             
         else
             afterJPSDKLogin();
         end
 
 
-    end);
+    end, true, false));
 
     
 end
@@ -1130,4 +1178,6 @@ function LoginScene:test()
     logWarn("x:>" .. self.x .. " y:>" .. self.y);
 end
 
-return LoginScene;
+
+AsyncUI.install(LoginScene, "Scenes.LoginScene", 1, true)
+return LoginScene

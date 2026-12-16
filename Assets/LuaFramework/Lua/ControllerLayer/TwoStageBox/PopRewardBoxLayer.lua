@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local PopRewardBoxLayer = {
     isInited = false
 }
@@ -25,20 +26,35 @@ function PopRewardBoxLayer.instance()
     return PopRewardBoxLayer.__instance
 end
 
-function PopRewardBoxLayer:New(parentTransform, onfinished)
+function PopRewardBoxLayer:New(parentTransform, onfinished, onloadcomplete)
+    local self = {}
+    setmetatable(self, PopRewardBoxLayer)
+    self.parentTransform = parentTransform
+    self.onfinished = onfinished
+    self._uiClass = PopRewardBoxLayer
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.PopRewardBoxLayer", AsyncUI.pack(parentTransform, onfinished), onloadcomplete)
+end
+
+function PopRewardBoxLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/PopRewardBox"
+    }, oncomplete)
+end
+
+function PopRewardBoxLayer:afterpreload(parentTransform, onfinished)
     if self.isInited then
         return
     end
     self.isInited = true
 
-    local self = {}
-    setmetatable(self, PopRewardBoxLayer)
+
+
     self.onfinished = onfinished
 
     LuaResManager:loadRes(
         "TwoStage",
         "PopRewardBox",
-        function(_prefab)
+        AsyncUI.action(function(_prefab)
             local _go = newObject(_prefab)
             self.gameObject = _go
             self.transform = _go.transform
@@ -46,7 +62,7 @@ function PopRewardBoxLayer:New(parentTransform, onfinished)
             _go.transform.localPosition = Vector3.zero
             _go.transform.localScale = Vector3.one
             _go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     self.anim = self.transform:GetComponent("Animator")
@@ -54,10 +70,10 @@ function PopRewardBoxLayer:New(parentTransform, onfinished)
 
     self.confirm =self.transform:GetComponent("JButton");
     self.confirm:SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self.confirm.enabled=false;
             self:OnCloseClick()
-        end
+        end, true, false)
     )
 
 
@@ -93,6 +109,7 @@ function PopRewardBoxLayer:New(parentTransform, onfinished)
     self.gameObject:SetActive(false)
 
     return self
+
 end
 
 function PopRewardBoxLayer:OnCloseClick()
@@ -105,10 +122,10 @@ function PopRewardBoxLayer:OnCloseClick()
     self.tw =
         self.transform:DOScaleZ(1, 0):SetDelay(0.2):OnComplete(
         funcToTweenAction(
-            function()
+            AsyncUI.action(function()
                 self:Show(false)
                 self:AfterPlay()
-            end
+            end, true, false)
         )
     )
 end
@@ -299,26 +316,25 @@ function PopRewardBoxLayer:ShowPopItems(data, onend, title)
 end
 
 function PopRewardBoxLayer:PopHero()
+    return AsyncUI.run(function()
 
     local heros=self.popHeroList;
 
     local charInfo22 =
-        NewCharController:New(
-        getRootPos(),
-        function()
+        AsyncUI.new(NewCharController, getRootPos(), AsyncUI.action(function()
             --完成回调
             if self.onend ~= nil then
                 self.onend() --执行显示后续操作
             end
-        end,
-        function()
+        end, true, false), AsyncUI.action(function()
             --跳过回调
             if self.onend ~= nil then
                 self.onend() --执行显示后续操作
             end
-        end
-    )
+        end, true, false))
     charInfo22:ShowList(heros)
+
+    end)
 end
 
 function PopRewardBoxLayer:Show(b)
@@ -333,9 +349,9 @@ function PopRewardBoxLayer:Show(b)
         self.confirm.enabled=true;
         --返回键注册
         DD:AddBackBtn(
-            function()
+            AsyncUI.action(function()
                 self:OnCloseClick()
-            end
+            end, true, false)
         )
     else
         self.itemPool:RecycleAll()
@@ -347,4 +363,6 @@ function PopRewardBoxLayer:Show(b)
     end
 end
 
+
+AsyncUI.install(PopRewardBoxLayer, "ControllerLayer.TwoStageBox.PopRewardBoxLayer", 3, true)
 return PopRewardBoxLayer

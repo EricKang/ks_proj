@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local StartOffPanel = {}
 
 StartOffPanel.__index = StartOffPanel
@@ -9,9 +10,23 @@ local ActiveConfig = import("Config.ActiveConfig")
 local ItemDic = require "Config.ItemDic"
 local SimpleItem = import("..Bag.SimpleItem")
 
-function StartOffPanel:New(transform)
+function StartOffPanel:New(transform, onloadcomplete)
     local self = {}
     setmetatable(self, StartOffPanel)
+    self.transform = transform
+    self._uiClass = StartOffPanel
+    return AsyncUI.begin(self, "ControllerLayer.Cash.StartOffPanel", AsyncUI.pack(transform), onloadcomplete)
+end
+
+function StartOffPanel:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/Cash/QiChengItem"
+    }, oncomplete)
+end
+
+function StartOffPanel:afterpreload(transform)
+
+
 
     self.gameObject = transform.gameObject
     self.transform = transform
@@ -26,20 +41,20 @@ function StartOffPanel:New(transform)
         LuaResManager:loadRes(
             "Cash",
             "QiChengItem",
-            function(_prefab)
+            AsyncUI.action(function(_prefab)
                 self.QiCheng_Item = newObject(_prefab)
                 self.QiCheng_Item.transform:SetParent(self.transform)
                 self.QiCheng_Item.transform.localScale = Vector3(1, 1, 1)
-            end
+            end, true, false)
         )
     end
     self.QiCheng_Item.transform:SetParent(self.tr_QiChengRoot.transform)
     self.QiCheng_Item:SetActive(false)
     self.BuyQiCheng = Util.FindChild(self.transform, "QiChengBuyBtn")
     self.BuyQiCheng:GetComponent("JButton"):SetOnClickLuaCallback(
-        function()
+        AsyncUI.action(function()
             self:OnQiChengBuy()
-        end
+        end, true, false)
     )
     self.QiChengText = Util.FindChild(self.BuyQiCheng.transform, "t"):GetComponent("Text")
     self.QiChengItemRewards = {}
@@ -54,6 +69,7 @@ function StartOffPanel:New(transform)
     self.QiChengDesc = self.transform:Find("desc"):GetComponent("Text")
     self.QiChengDesc.text = ActiveConfig.qichengCfg.descr
     return self
+
 end
 
 --刷新启程
@@ -63,9 +79,9 @@ function StartOffPanel:RefeshQiCheng()
     self.SCView_QiCheng:NewScroll(
         self.QiCheng_Item,
         #self.ShowList_QiCheng,
-        function(Tr_item, _ItemId)
+        AsyncUI.action(function(Tr_item, _ItemId)
             self:OnRefeshQiCheng(Tr_item, _ItemId + 1)
-        end
+        end, true, false)
     )
 
     local HaveOpen = false
@@ -109,9 +125,9 @@ function StartOffPanel:OnRefeshQiCheng(_transform, ID)
         QiChengItem:SetItem(
         _transform,
         self.ShowList_QiCheng[ID],
-        function(_qi)
+        AsyncUI.action(function(_qi)
             self:OnQiChengItemClick(_qi)
-        end
+        end, true, false)
     )
     table.insert(self.QiChengItems, qi)
 end
@@ -130,9 +146,9 @@ function StartOffPanel:GetQiChengList()
     --按ID排序
     table.sort(
         self.ShowList_QiCheng,
-        function(a, b)
+        AsyncUI.action(function(a, b)
             return a.id < b.id
-        end
+        end, true, false)
     )
 end
 
@@ -162,14 +178,14 @@ function StartOffPanel:ShowQiChengInfo()
             self.QiChengItemRewards[index],
             v,
             tonumber(k),
-            function(_bi)
+            AsyncUI.action(function(_bi)
                 -- self.onClick(self)
-            end,
-            function(_bi)
+            end, true, false),
+            AsyncUI.action(function(_bi)
                 local itemJo = ItemDic.instance():getItemCfgWithId(tonumber(k))
                 local txt = "<color=#ff0>" .. itemJo.name .. ":</color>" .. itemJo.desc
                 InfoBox:ShowContent(txt, _bi.transform.position)
-            end
+            end, true, false)
         )
         bi.gameObject:SetActive(true)
         index = index + 1
@@ -204,9 +220,9 @@ function StartOffPanel:OnQiChengBuy()
 
     GBIns:buyRMBItem(
         self.SelectQiChengNow.ItemId,
-        function()
+        AsyncUI.action(function()
             self:BuyFail()
-        end
+        end, true, false)
     )
 end
 
@@ -220,4 +236,6 @@ function StartOffPanel:onPayServerMsg()
     self:OnQiChengItemClick(self.SelectQiChengNow)
 end
 
+
+AsyncUI.install(StartOffPanel, "ControllerLayer.Cash.StartOffPanel", 2, true)
 return StartOffPanel

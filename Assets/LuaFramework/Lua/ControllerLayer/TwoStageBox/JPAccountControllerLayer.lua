@@ -1,3 +1,4 @@
+local AsyncUI = require("Utils.AsyncUI")
 local JPAccountControllerLayer = {}
 
 JPAccountControllerLayer.__index = JPAccountControllerLayer
@@ -6,21 +7,37 @@ local LuaResManager = require("Utils.LuaResManager")
 local GBLua = import("Entity.GBLua")
 local SDKManager = require("Utils.SDKManager")
 
-function JPAccountControllerLayer:New(parent, onInheritEnd, onResetEnd)
+function JPAccountControllerLayer:New(parent, onInheritEnd, onResetEnd, onloadcomplete)
     local self = {}
     setmetatable(self, JPAccountControllerLayer)
+    self.parent = parent
+    self.onInheritEnd = onInheritEnd
+    self.onResetEnd = onResetEnd
+    self._uiClass = JPAccountControllerLayer
+    return AsyncUI.begin(self, "ControllerLayer.TwoStageBox.JPAccountControllerLayer", AsyncUI.pack(parent, onInheritEnd, onResetEnd), onloadcomplete)
+end
+
+function JPAccountControllerLayer:preload(oncomplete)
+    AsyncUI.preload(self, {
+        "UI/TwoStage/JPAccountController"
+    }, oncomplete)
+end
+
+function JPAccountControllerLayer:afterpreload(parent, onInheritEnd, onResetEnd)
+
+
 
     LuaResManager:loadRes(
         "TwoStage",
         "JPAccountController",
-        function(prefab)
+        AsyncUI.action(function(prefab)
             local go = newObject(prefab)
             self.gameObject = go
             self.transform = go.transform
             go.transform:SetParent(parent)
             go.transform.localScale = Vector3.one
             go.transform.localPosition = Vector3(0, 0, 0)
-        end
+        end, true, false)
     )
 
     self.onInheritEnd = onInheritEnd
@@ -65,30 +82,31 @@ function JPAccountControllerLayer:New(parent, onInheritEnd, onResetEnd)
     self.accountInput = trInherit:Find("accountInput"):GetComponent("InputField")
     self.pwdInput2 = trInherit:Find("pwdInput"):GetComponent("InputField")
     local btnInheritCon = trInherit:Find("confirmBtn"):GetComponent("JButton")
-    btnInheritCon:SetOnClickLuaCallback(function(  )
+    btnInheritCon:SetOnClickLuaCallback(AsyncUI.action(function(  )
         self:ShowInherCon(true)
-    end)
+    end, true, false))
     local trInherCon = tr:Find("InheritConfirm")
     self.goInherCon = trInherCon.gameObject
     local btnInherConBack = trInherCon:Find("backBtn"):GetComponent("JButton")
-    btnInherConBack:SetOnClickLuaCallback(function(  )
+    btnInherConBack:SetOnClickLuaCallback(AsyncUI.action(function(  )
         self:ShowInherCon(false)
-    end)
+    end, true, false))
     local btnInherConBack2 = trInherCon:Find("cancelBtn"):GetComponent("JButton")
-    btnInherConBack2:SetOnClickLuaCallback(function(  )
+    btnInherConBack2:SetOnClickLuaCallback(AsyncUI.action(function(  )
         self:ShowInherCon(false)
-    end)
+    end, true, false))
     local btnInheritConfirm = trInherCon:Find("confirmBtn"):GetComponent("JButton")
     btnInheritConfirm:SetOnClickLuaCallback(handler(self,self.onInheritConfirm))
 
     --self.gameObject:SetActive(false)
 
     --返回键注册
-    DD:AddBackBtn(function (  )
+    DD:AddBackBtn(AsyncUI.action(function (  )
         self:closeMe();
-    end);
+    end, true, false));
 
     return self
+
 end
 
 function JPAccountControllerLayer:Show(b)
@@ -166,17 +184,17 @@ function JPAccountControllerLayer:onDeviceConfirm()
 
     GBLua.Instance():JPResetPassword(
         pwd,
-        function()
+        AsyncUI.action(function()
             -- PopBox:ShowPopTex("引继码设置成功")
             self.goDeviceSuc:SetActive(true)
             self:refreshDevicePage()
             if self.onResetEnd then
                 self.onResetEnd()
             end
-        end,
-        function()
+        end, true, false),
+        AsyncUI.action(function()
             PopBox:ShowPopID(20179)
-        end
+        end, true, false)
     )
 end
 
@@ -207,25 +225,25 @@ function JPAccountControllerLayer:onInheritConfirm()
         return
     end
 
-    local onYesClick = function()
+    local onYesClick = AsyncUI.action(function()
         GBLua.Instance():JPGetPasswordAccount(
             pms,
-            function()
+            AsyncUI.action(function()
                 DD:HideAllPopBox();
                 PopTalkBox:ShowContentNoCancel(
                     20181,
-                    function()
+                    AsyncUI.action(function()
                         if self.onInheritEnd then
                             self.onInheritEnd()
                         end
-                    end
+                    end, true, false)
                 )
-            end,
-            function()
+            end, true, false),
+            AsyncUI.action(function()
                 PopBox:ShowPopID(20182)
-            end
+            end, true, false)
         )
-    end
+    end, true, false)
 
     local switchFlag = GetJPSwitchCodeFlag()
     if switchFlag == 0 then
@@ -250,4 +268,6 @@ function JPAccountControllerLayer:ShowInherCon(_bool)
     self.goInherit:SetActive(not _bool)
 end
 
+
+AsyncUI.install(JPAccountControllerLayer, "ControllerLayer.TwoStageBox.JPAccountControllerLayer", 4, true)
 return JPAccountControllerLayer
