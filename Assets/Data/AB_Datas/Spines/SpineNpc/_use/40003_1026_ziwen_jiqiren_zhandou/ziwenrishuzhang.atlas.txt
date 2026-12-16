@@ -1,0 +1,153 @@
+
+ziwenrishuzhang.png
+size: 2016,364
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: true
+  xy: 413, 92
+  size: 270, 247
+  orig: 270, 247
+  offset: 0, 0
+  index: -1
+10
+  rotate: true
+  xy: 937, 5
+  size: 127, 121
+  orig: 127, 121
+  offset: 0, 0
+  index: -1
+11
+  rotate: false
+  xy: 1710, 56
+  size: 105, 99
+  orig: 105, 99
+  offset: 0, 0
+  index: -1
+12
+  rotate: true
+  xy: 890, 134
+  size: 228, 212
+  orig: 228, 212
+  offset: 0, 0
+  index: -1
+13
+  rotate: true
+  xy: 1104, 136
+  size: 226, 73
+  orig: 226, 73
+  offset: 0, 0
+  index: -1
+14
+  rotate: false
+  xy: 740, 2
+  size: 103, 120
+  orig: 103, 120
+  offset: 0, 0
+  index: -1
+15
+  rotate: false
+  xy: 1509, 40
+  size: 99, 115
+  orig: 99, 115
+  offset: 0, 0
+  index: -1
+16
+  rotate: false
+  xy: 1402, 31
+  size: 105, 124
+  orig: 105, 124
+  offset: 0, 0
+  index: -1
+17
+  rotate: false
+  xy: 1610, 44
+  size: 98, 111
+  orig: 98, 111
+  offset: 0, 0
+  index: -1
+18
+  rotate: true
+  xy: 1060, 6
+  size: 126, 112
+  orig: 126, 112
+  offset: 0, 0
+  index: -1
+19
+  rotate: false
+  xy: 845, 5
+  size: 90, 117
+  orig: 90, 117
+  offset: 0, 0
+  index: -1
+2
+  rotate: true
+  xy: 492, 17
+  size: 73, 246
+  orig: 73, 246
+  offset: 0, 0
+  index: -1
+20
+  rotate: false
+  xy: 1288, 10
+  size: 112, 145
+  orig: 112, 145
+  offset: 0, 0
+  index: -1
+21
+  rotate: false
+  xy: 1283, 157
+  size: 567, 205
+  orig: 567, 205
+  offset: 0, 0
+  index: -1
+3
+  rotate: false
+  xy: 1179, 150
+  size: 102, 212
+  orig: 102, 212
+  offset: 0, 0
+  index: -1
+4
+  rotate: true
+  xy: 1852, 13
+  size: 181, 157
+  orig: 181, 157
+  offset: 0, 0
+  index: -1
+5
+  rotate: false
+  xy: 2, 10
+  size: 409, 352
+  orig: 409, 352
+  offset: 0, 0
+  index: -1
+6
+  rotate: true
+  xy: 1852, 196
+  size: 166, 162
+  orig: 166, 162
+  offset: 0, 0
+  index: -1
+7
+  rotate: true
+  xy: 662, 124
+  size: 238, 226
+  orig: 238, 226
+  offset: 0, 0
+  index: -1
+8
+  rotate: true
+  xy: 413, 3
+  size: 87, 77
+  orig: 87, 77
+  offset: 0, 0
+  index: -1
+9
+  rotate: false
+  xy: 1174, 10
+  size: 112, 124
+  orig: 112, 124
+  offset: 0, 0
+  index: -1

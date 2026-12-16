@@ -1,0 +1,181 @@
+
+fuzhuweishi.png
+size: 1223,401
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: true
+  xy: 162, 3
+  size: 116, 148
+  orig: 116, 148
+  offset: 0, 0
+  index: -1
+2
+  rotate: false
+  xy: 1067, 65
+  size: 73, 48
+  orig: 73, 48
+  offset: 0, 0
+  index: -1
+3
+  rotate: true
+  xy: 312, 3
+  size: 116, 141
+  orig: 116, 141
+  offset: 0, 0
+  index: -1
+4
+  rotate: false
+  xy: 1075, 251
+  size: 120, 148
+  orig: 120, 148
+  offset: 0, 0
+  index: -1
+5
+  rotate: false
+  xy: 1075, 115
+  size: 83, 52
+  orig: 83, 52
+  offset: 0, 0
+  index: -1
+6
+  rotate: true
+  xy: 600, 28
+  size: 110, 125
+  orig: 110, 125
+  offset: 0, 0
+  index: -1
+dianlan11
+  rotate: true
+  xy: 739, 79
+  size: 73, 168
+  orig: 73, 168
+  offset: 0, 0
+  index: -1
+dianlan12
+  rotate: true
+  xy: 2, 6
+  size: 113, 158
+  orig: 113, 158
+  offset: 0, 0
+  index: -1
+dianlan13
+  rotate: true
+  xy: 1147, 49
+  size: 64, 74
+  orig: 64, 74
+  offset: 0, 0
+  index: -1
+dianred11
+  rotate: true
+  xy: 954, 7
+  size: 52, 121
+  orig: 52, 121
+  offset: 0, 0
+  index: -1
+dianred12
+  rotate: true
+  xy: 1075, 169
+  size: 80, 143
+  orig: 80, 143
+  offset: 0, 0
+  index: -1
+dianred13
+  rotate: true
+  xy: 1077, 17
+  size: 46, 68
+  orig: 46, 68
+  offset: 0, 0
+  index: -1
+light00
+  rotate: true
+  xy: 739, 154
+  size: 245, 334
+  orig: 245, 334
+  offset: 0, 0
+  index: -1
+light1
+  rotate: false
+  xy: 1147, 21
+  size: 25, 26
+  orig: 25, 26
+  offset: 0, 0
+  index: -1
+light11
+  rotate: true
+  xy: 727, 8
+  size: 69, 127
+  orig: 69, 127
+  offset: 0, 0
+  index: -1
+light12
+  rotate: true
+  xy: 909, 61
+  size: 91, 156
+  orig: 91, 156
+  offset: 0, 0
+  index: -1
+light13
+  rotate: true
+  xy: 856, 2
+  size: 57, 96
+  orig: 57, 96
+  offset: 0, 0
+  index: -1
+light2
+  rotate: false
+  xy: 1160, 139
+  size: 29, 28
+  orig: 29, 28
+  offset: 0, 0
+  index: -1
+light3
+  rotate: false
+  xy: 1160, 115
+  size: 29, 22
+  orig: 29, 22
+  offset: 0, 0
+  index: -1
+red00
+  rotate: true
+  xy: 415, 140
+  size: 259, 322
+  orig: 259, 322
+  offset: 0, 0
+  index: -1
+red1
+  rotate: false
+  xy: 455, 3
+  size: 20, 23
+  orig: 20, 23
+  offset: 0, 0
+  index: -1
+red2
+  rotate: false
+  xy: 1191, 145
+  size: 18, 22
+  orig: 18, 22
+  offset: 0, 0
+  index: -1
+red3
+  rotate: true
+  xy: 1197, 371
+  size: 28, 22
+  orig: 28, 22
+  offset: 0, 0
+  index: -1
+tubiao
+  rotate: false
+  xy: 455, 28
+  size: 143, 110
+  orig: 143, 110
+  offset: 0, 0
+  index: -1
+zhugan
+  rotate: true
+  xy: 2, 121
+  size: 278, 411
+  orig: 278, 411
+  offset: 0, 0
+  index: -1

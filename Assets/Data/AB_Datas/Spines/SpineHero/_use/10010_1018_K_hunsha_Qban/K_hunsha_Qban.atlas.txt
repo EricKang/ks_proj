@@ -1,0 +1,293 @@
+
+K_hunsha_Qban.png
+size: 2048,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: true
+  xy: 1309, 302
+  size: 110, 261
+  orig: 110, 261
+  offset: 0, 0
+  index: -1
+13
+  rotate: false
+  xy: 1929, 125
+  size: 39, 37
+  orig: 39, 37
+  offset: 0, 0
+  index: -1
+14
+  rotate: true
+  xy: 1814, 124
+  size: 46, 62
+  orig: 46, 62
+  offset: 0, 0
+  index: -1
+16
+  rotate: true
+  xy: 1701, 145
+  size: 43, 66
+  orig: 43, 66
+  offset: 0, 0
+  index: -1
+17
+  rotate: true
+  xy: 1309, 181
+  size: 119, 151
+  orig: 119, 151
+  offset: 0, 0
+  index: -1
+18
+  rotate: false
+  xy: 1572, 315
+  size: 59, 97
+  orig: 59, 97
+  offset: 0, 0
+  index: -1
+19
+  rotate: true
+  xy: 1816, 172
+  size: 47, 95
+  orig: 47, 95
+  offset: 0, 0
+  index: -1
+2
+  rotate: true
+  xy: 1309, 414
+  size: 90, 322
+  orig: 90, 322
+  offset: 0, 0
+  index: -1
+20
+  rotate: false
+  xy: 973, 170
+  size: 64, 103
+  orig: 64, 103
+  offset: 0, 0
+  index: -1
+21
+  rotate: true
+  xy: 592, 176
+  size: 68, 122
+  orig: 68, 122
+  offset: 0, 0
+  index: -1
+24
+  rotate: true
+  xy: 1271, 188
+  size: 33, 36
+  orig: 33, 36
+  offset: 0, 0
+  index: -1
+25
+  rotate: false
+  xy: 1878, 109
+  size: 49, 61
+  orig: 49, 61
+  offset: 0, 0
+  index: -1
+27
+  rotate: true
+  xy: 1954, 164
+  size: 40, 76
+  orig: 40, 76
+  offset: 0, 0
+  index: -1
+3
+  rotate: true
+  xy: 345, 185
+  size: 59, 245
+  orig: 59, 245
+  offset: 0, 0
+  index: -1
+30
+  rotate: false
+  xy: 707, 275
+  size: 335, 229
+  orig: 335, 229
+  offset: 0, 0
+  index: -1
+34
+  rotate: false
+  xy: 2, 200
+  size: 341, 304
+  orig: 341, 304
+  offset: 0, 0
+  index: -1
+4
+  rotate: false
+  xy: 1954, 206
+  size: 75, 105
+  orig: 75, 105
+  offset: 0, 0
+  index: -1
+5
+  rotate: true
+  xy: 253, 22
+  size: 161, 198
+  orig: 161, 198
+  offset: 0, 0
+  index: -1
+6
+  rotate: false
+  xy: 1271, 223
+  size: 36, 42
+  orig: 36, 42
+  offset: 0, 0
+  index: -1
+7
+  rotate: false
+  xy: 1633, 329
+  size: 223, 175
+  orig: 223, 175
+  offset: 0, 0
+  index: -1
+8
+  rotate: true
+  xy: 1858, 313
+  size: 191, 171
+  orig: 191, 171
+  offset: 0, 0
+  index: -1
+dj
+  rotate: false
+  xy: 573, 90
+  size: 134, 84
+  orig: 134, 84
+  offset: 0, 0
+  index: -1
+gj
+  rotate: false
+  xy: 1816, 221
+  size: 136, 90
+  orig: 136, 90
+  offset: 0, 0
+  index: -1
+hongpiaodai1
+  rotate: true
+  xy: 2, 11
+  size: 14, 77
+  orig: 14, 77
+  offset: 0, 0
+  index: -1
+hongpiaodai2
+  rotate: true
+  xy: 1913, 177
+  size: 42, 39
+  orig: 42, 39
+  offset: 0, 0
+  index: -1
+hongpiaodai3
+  rotate: false
+  xy: 1631, 132
+  size: 42, 37
+  orig: 42, 37
+  offset: 0, 0
+  index: -1
+huangguan
+  rotate: true
+  xy: 1462, 158
+  size: 142, 116
+  orig: 142, 116
+  offset: 0, 0
+  index: -1
+meigui
+  rotate: true
+  xy: 1769, 132
+  size: 56, 43
+  orig: 56, 43
+  offset: 0, 0
+  index: -1
+meiguidaizi
+  rotate: true
+  xy: 1580, 136
+  size: 33, 49
+  orig: 33, 49
+  offset: 0, 0
+  index: -1
+qunbaihou
+  rotate: true
+  xy: 453, 2
+  size: 181, 118
+  orig: 181, 118
+  offset: 0, 0
+  index: -1
+qunbaiyou
+  rotate: false
+  xy: 1701, 190
+  size: 113, 137
+  orig: 113, 137
+  offset: 0, 0
+  index: -1
+qunbaiyou2
+  rotate: true
+  xy: 1155, 175
+  size: 90, 114
+  orig: 90, 114
+  offset: 0, 0
+  index: -1
+qunbaiyou23
+  rotate: true
+  xy: 1039, 171
+  size: 94, 114
+  orig: 94, 114
+  offset: 0, 0
+  index: -1
+qunbaizuo1
+  rotate: false
+  xy: 1580, 171
+  size: 119, 142
+  orig: 119, 142
+  offset: 0, 0
+  index: -1
+sj
+  rotate: false
+  xy: 573, 2
+  size: 130, 86
+  orig: 130, 86
+  offset: 0, 0
+  index: -1
+sl
+  rotate: false
+  xy: 716, 188
+  size: 128, 85
+  orig: 128, 85
+  offset: 0, 0
+  index: -1
+toushahou
+  rotate: false
+  xy: 345, 246
+  size: 360, 258
+  orig: 360, 258
+  offset: 0, 0
+  index: -1
+toushayou
+  rotate: true
+  xy: 1044, 267
+  size: 237, 263
+  orig: 237, 263
+  offset: 0, 0
+  index: -1
+toushazuo
+  rotate: true
+  xy: 2, 27
+  size: 171, 249
+  orig: 171, 249
+  offset: 0, 0
+  index: -1
+zb1
+  rotate: false
+  xy: 1970, 131
+  size: 39, 31
+  orig: 39, 31
+  offset: 0, 0
+  index: -1
+zb2
+  rotate: false
+  xy: 846, 187
+  size: 125, 86
+  orig: 125, 86
+  offset: 0, 0
+  index: -1

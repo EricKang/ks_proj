@@ -1,0 +1,279 @@
+
+Yiyi_fanxin_lihui.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+10
+  rotate: false
+  xy: 1416, 855
+  size: 132, 133
+  orig: 132, 133
+  offset: 0, 0
+  index: -1
+11
+  rotate: false
+  xy: 967, 968
+  size: 236, 393
+  orig: 236, 393
+  offset: 0, 0
+  index: -1
+12
+  rotate: false
+  xy: 1095, 26
+  size: 116, 193
+  orig: 116, 193
+  offset: 0, 0
+  index: -1
+13
+  rotate: false
+  xy: 1205, 990
+  size: 453, 321
+  orig: 453, 321
+  offset: 0, 0
+  index: -1
+14
+  rotate: false
+  xy: 1160, 586
+  size: 90, 166
+  orig: 90, 166
+  offset: 0, 0
+  index: -1
+15
+  rotate: false
+  xy: 718, 17
+  size: 138, 212
+  orig: 138, 212
+  offset: 0, 0
+  index: -1
+16
+  rotate: true
+  xy: 1227, 1313
+  size: 286, 519
+  orig: 286, 519
+  offset: 0, 0
+  index: -1
+17
+  rotate: false
+  xy: 954, 443
+  size: 204, 523
+  orig: 204, 523
+  offset: 0, 0
+  index: -1
+18
+  rotate: true
+  xy: 1306, 1601
+  size: 442, 686
+  orig: 442, 686
+  offset: 0, 0
+  index: -1
+19
+  rotate: true
+  xy: 372, 28
+  size: 201, 344
+  orig: 201, 344
+  offset: 0, 0
+  index: -1
+20
+  rotate: false
+  xy: 394, 640
+  size: 139, 243
+  orig: 139, 243
+  offset: 0, 0
+  index: -1
+21
+  rotate: false
+  xy: 394, 885
+  size: 156, 498
+  orig: 156, 498
+  offset: 0, 0
+  index: -1
+22
+  rotate: true
+  xy: 660, 231
+  size: 342, 246
+  orig: 342, 246
+  offset: 0, 0
+  index: -1
+23
+  rotate: false
+  xy: 2, 604
+  size: 390, 779
+  orig: 390, 779
+  offset: 0, 0
+  index: -1
+24
+  rotate: false
+  xy: 908, 221
+  size: 291, 220
+  orig: 291, 220
+  offset: 0, 0
+  index: -1
+25
+  rotate: false
+  xy: 2, 148
+  size: 368, 454
+  orig: 368, 454
+  offset: 0, 0
+  index: -1
+26
+  rotate: false
+  xy: 2, 1385
+  size: 592, 658
+  orig: 592, 658
+  offset: 0, 0
+  index: -1
+27
+  rotate: false
+  xy: 372, 231
+  size: 286, 342
+  orig: 286, 342
+  offset: 0, 0
+  index: -1
+28
+  rotate: false
+  xy: 596, 1619
+  size: 708, 424
+  orig: 708, 424
+  offset: 0, 0
+  index: -1
+4
+  rotate: false
+  xy: 1201, 259
+  size: 62, 62
+  orig: 62, 62
+  offset: 0, 0
+  index: -1
+5
+  rotate: false
+  xy: 1160, 754
+  size: 85, 212
+  orig: 85, 212
+  offset: 0, 0
+  index: -1
+6
+  rotate: true
+  xy: 2, 17
+  size: 129, 355
+  orig: 129, 355
+  offset: 0, 0
+  index: -1
+7
+  rotate: false
+  xy: 1788, 1137
+  size: 250, 216
+  orig: 250, 216
+  offset: 0, 0
+  index: -1
+8
+  rotate: false
+  xy: 1788, 942
+  size: 254, 193
+  orig: 254, 193
+  offset: 0, 0
+  index: -1
+9
+  rotate: false
+  xy: 552, 970
+  size: 413, 391
+  orig: 413, 391
+  offset: 0, 0
+  index: -1
+baijing1
+  rotate: true
+  xy: 372, 575
+  size: 27, 39
+  orig: 27, 39
+  offset: 0, 0
+  index: -1
+biaoqing1
+  rotate: false
+  xy: 1160, 456
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+biaoqing2
+  rotate: true
+  xy: 1201, 323
+  size: 131, 81
+  orig: 131, 81
+  offset: 0, 0
+  index: -1
+biaoqing3
+  rotate: true
+  xy: 1550, 883
+  size: 105, 108
+  orig: 105, 108
+  offset: 0, 0
+  index: -1
+erduo
+  rotate: false
+  xy: 1247, 761
+  size: 91, 71
+  orig: 91, 71
+  offset: 0, 0
+  index: -1
+guang
+  rotate: true
+  xy: 1660, 984
+  size: 327, 126
+  orig: 327, 126
+  offset: 0, 0
+  index: -1
+guangquan
+  rotate: true
+  xy: 552, 575
+  size: 393, 400
+  orig: 393, 400
+  offset: 0, 0
+  index: -1
+houtoufa
+  rotate: false
+  xy: 1748, 1355
+  size: 298, 244
+  orig: 298, 244
+  offset: 0, 0
+  index: -1
+liuhai
+  rotate: false
+  xy: 858, 2
+  size: 235, 217
+  orig: 235, 217
+  offset: 0, 0
+  index: -1
+xingxing
+  rotate: true
+  xy: 596, 1363
+  size: 254, 629
+  orig: 254, 629
+  offset: 0, 0
+  index: -1
+yanjing
+  rotate: true
+  xy: 1994, 1969
+  size: 74, 47
+  orig: 74, 47
+  offset: 0, 0
+  index: -1
+yanjingbu
+  rotate: false
+  xy: 908, 525
+  size: 44, 48
+  orig: 44, 48
+  offset: 0, 0
+  index: -1
+zuoerduo
+  rotate: false
+  xy: 1660, 923
+  size: 70, 59
+  orig: 70, 59
+  offset: 0, 0
+  index: -1
+zuoshou
+  rotate: false
+  xy: 1247, 834
+  size: 167, 154
+  orig: 167, 154
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,216 @@
+
+Ling_lihui_feihexie.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: false
+  xy: 434, 252
+  size: 118, 252
+  orig: 118, 252
+  offset: 0, 0
+  index: -1
+10
+  rotate: false
+  xy: 554, 290
+  size: 131, 214
+  orig: 131, 214
+  offset: 0, 0
+  index: -1
+11
+  rotate: true
+  xy: 674, 593
+  size: 62, 527
+  orig: 62, 527
+  offset: 0, 0
+  index: -1
+12
+  rotate: false
+  xy: 687, 378
+  size: 141, 154
+  orig: 141, 154
+  offset: 0, 0
+  index: -1
+13
+  rotate: true
+  xy: 1356, 956
+  size: 53, 75
+  orig: 53, 75
+  offset: 0, 0
+  index: -1
+14
+  rotate: true
+  xy: 674, 534
+  size: 57, 381
+  orig: 57, 381
+  offset: 0, 0
+  index: -1
+16
+  rotate: false
+  xy: 403, 506
+  size: 269, 327
+  orig: 269, 327
+  offset: 0, 0
+  index: -1
+19
+  rotate: false
+  xy: 990, 454
+  size: 71, 78
+  orig: 71, 78
+  offset: 0, 0
+  index: -1
+2
+  rotate: true
+  xy: 687, 272
+  size: 104, 141
+  orig: 104, 141
+  offset: 0, 0
+  index: -1
+20
+  rotate: true
+  xy: 1470, 1375
+  size: 103, 317
+  orig: 103, 317
+  offset: 0, 0
+  index: -1
+21
+  rotate: false
+  xy: 2, 2
+  size: 208, 471
+  orig: 208, 471
+  offset: 0, 0
+  index: -1
+22
+  rotate: true
+  xy: 747, 830
+  size: 124, 620
+  orig: 124, 620
+  offset: 0, 0
+  index: -1
+23
+  rotate: false
+  xy: 1470, 1480
+  size: 321, 537
+  orig: 321, 537
+  offset: 0, 0
+  index: -1
+24
+  rotate: false
+  xy: 212, 76
+  size: 139, 397
+  orig: 139, 397
+  offset: 0, 0
+  index: -1
+25
+  rotate: true
+  xy: 747, 956
+  size: 197, 607
+  orig: 197, 607
+  offset: 0, 0
+  index: -1
+26
+  rotate: false
+  xy: 353, 139
+  size: 79, 334
+  orig: 79, 334
+  offset: 0, 0
+  index: -1
+28
+  rotate: false
+  xy: 2, 475
+  size: 399, 1542
+  orig: 399, 1542
+  offset: 0, 0
+  index: -1
+29
+  rotate: false
+  xy: 2003, 1981
+  size: 19, 36
+  orig: 19, 36
+  offset: 0, 0
+  index: -1
+30
+  rotate: false
+  xy: 434, 145
+  size: 102, 105
+  orig: 102, 105
+  offset: 0, 0
+  index: -1
+31
+  rotate: true
+  xy: 747, 1155
+  size: 149, 828
+  orig: 149, 828
+  offset: 0, 0
+  index: -1
+32
+  rotate: false
+  xy: 747, 1306
+  size: 721, 711
+  orig: 721, 711
+  offset: 0, 0
+  index: -1
+33
+  rotate: false
+  xy: 403, 835
+  size: 342, 1182
+  orig: 342, 1182
+  offset: 0, 0
+  index: -1
+35
+  rotate: true
+  xy: 674, 657
+  size: 171, 597
+  orig: 171, 597
+  offset: 0, 0
+  index: -1
+36
+  rotate: false
+  xy: 830, 398
+  size: 158, 134
+  orig: 158, 134
+  offset: 0, 0
+  index: -1
+4
+  rotate: false
+  xy: 1273, 645
+  size: 83, 183
+  orig: 83, 183
+  offset: 0, 0
+  index: -1
+5
+  rotate: false
+  xy: 830, 309
+  size: 118, 87
+  orig: 118, 87
+  offset: 0, 0
+  index: -1
+6
+  rotate: true
+  xy: 1356, 1011
+  size: 142, 205
+  orig: 142, 205
+  offset: 0, 0
+  index: -1
+7
+  rotate: true
+  xy: 212, 13
+  size: 61, 111
+  orig: 61, 111
+  offset: 0, 0
+  index: -1
+8
+  rotate: false
+  xy: 1793, 1490
+  size: 208, 527
+  orig: 208, 527
+  offset: 0, 0
+  index: -1
+9
+  rotate: true
+  xy: 1057, 539
+  size: 52, 140
+  orig: 52, 140
+  offset: 0, 0
+  index: -1

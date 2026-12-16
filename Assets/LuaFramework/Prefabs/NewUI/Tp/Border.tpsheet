@@ -1,0 +1,26 @@
+#
+# Sprite sheet data for Unity.
+#
+# To import these sprites into your Unity project, download "TexturePackerImporter":
+# http://www.codeandweb.com/texturepacker/unity
+#
+# $TexturePacker:SmartUpdate:671e44acb0b1e8fcc8047406c13f4453:ec1bf10ede77d169aa20e9933cf1bfb4:7ea136d96caaa593a68292e784e1d17f$
+#
+:format=40300
+:texture=Border.png
+:size=256x512
+:pivotpoints=enabled
+:borders=disabled
+
+b0;0;82;64;64; 0.5;0.5; 0;0;0;0
+b1;0;16;64;64; 0.5;0.5; 0;0;0;0
+b3;132;82;64;64; 0.5;0.5; 0;0;0;0
+b4;132;16;64;64; 0.5;0.5; 0;0;0;0
+b21;66;82;64;64; 0.5;0.5; 0;0;0;0
+b22;66;16;64;64; 0.5;0.5; 0;0;0;0
+m1;0;392;120;120; 0.5;0.5; 0;0;0;0
+m3;122;270;120;120; 0.5;0.5; 0;0;0;0
+m21;122;392;120;120; 0.5;0.5; 0;0;0;0
+m22;0;270;120;120; 0.5;0.5; 0;0;0;0
+s0;0;148;120;120; 0.5;0.5; 0;0;0;0
+s1;122;148;120;120; 0.5;0.5; 0;0;0;0

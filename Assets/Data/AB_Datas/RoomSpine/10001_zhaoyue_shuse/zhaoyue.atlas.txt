@@ -1,0 +1,286 @@
+
+zhaoyue.png
+size: 1428,406
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+03
+  rotate: true
+  xy: 1164, 137
+  size: 30, 109
+  orig: 30, 109
+  offset: 0, 0
+  index: -1
+05
+  rotate: false
+  xy: 969, 47
+  size: 108, 91
+  orig: 108, 91
+  offset: 0, 0
+  index: -1
+attack
+  rotate: true
+  xy: 313, 3
+  size: 135, 95
+  orig: 135, 95
+  offset: 0, 0
+  index: -1
+dazui
+  rotate: true
+  xy: 1046, 2
+  size: 43, 29
+  orig: 43, 29
+  offset: 0, 0
+  index: -1
+fail
+  rotate: false
+  xy: 634, 12
+  size: 125, 92
+  orig: 125, 92
+  offset: 0, 0
+  index: -1
+hit
+  rotate: false
+  xy: 761, 70
+  size: 124, 88
+  orig: 124, 88
+  offset: 0, 0
+  index: -1
+idle
+  rotate: true
+  xy: 219, 2
+  size: 136, 92
+  orig: 136, 92
+  offset: 0, 0
+  index: -1
+win
+  rotate: false
+  xy: 503, 6
+  size: 129, 99
+  orig: 129, 99
+  offset: 0, 0
+  index: -1
+youbianmaoling
+  rotate: true
+  xy: 1275, 100
+  size: 67, 82
+  orig: 67, 82
+  offset: 0, 0
+  index: -1
+youlingzibu
+  rotate: false
+  xy: 1164, 68
+  size: 73, 67
+  orig: 73, 67
+  offset: 0, 0
+  index: -1
+youyifubumian
+  rotate: false
+  xy: 1359, 98
+  size: 67, 78
+  orig: 67, 78
+  offset: 0, 0
+  index: -1
+youyifudaizi1
+  rotate: false
+  xy: 1239, 85
+  size: 20, 50
+  orig: 20, 50
+  offset: 0, 0
+  index: -1
+zuohoumaobian
+  rotate: true
+  xy: 410, 2
+  size: 103, 91
+  orig: 103, 91
+  offset: 0, 0
+  index: -1
+zuotuidaizi
+  rotate: false
+  xy: 1261, 62
+  size: 61, 36
+  orig: 61, 36
+  offset: 0, 0
+  index: -1
+zuoyifubumian
+  rotate: true
+  xy: 887, 69
+  size: 89, 80
+  orig: 89, 80
+  offset: 0, 0
+  index: -1
+zuoyifupiaodai
+  rotate: true
+  xy: 1159, 19
+  size: 47, 69
+  orig: 47, 69
+  offset: 0, 0
+  index: -1
+zwlw_ed1
+  rotate: false
+  xy: 1012, 2
+  size: 32, 43
+  orig: 32, 43
+  offset: 0, 0
+  index: -1
+zwlw_j2
+  rotate: true
+  xy: 1176, 282
+  size: 122, 185
+  orig: 122, 185
+  offset: 0, 0
+  index: -1
+zwlw_jt1
+  rotate: true
+  xy: 1176, 169
+  size: 111, 181
+  orig: 111, 181
+  offset: 0, 0
+  index: -1
+zwlw_jt2
+  rotate: true
+  xy: 1230, 18
+  size: 42, 46
+  orig: 42, 46
+  offset: 0, 0
+  index: -1
+zwlw_ps3
+  rotate: false
+  xy: 901, 160
+  size: 71, 70
+  orig: 71, 70
+  offset: 0, 0
+  index: -1
+zwlw_qz1
+  rotate: true
+  xy: 1363, 281
+  size: 123, 58
+  orig: 123, 58
+  offset: 0, 0
+  index: -1
+zwlw_st1
+  rotate: true
+  xy: 974, 140
+  size: 87, 115
+  orig: 87, 115
+  offset: 0, 0
+  index: -1
+zwlw_t1
+  rotate: false
+  xy: 978, 229
+  size: 196, 175
+  orig: 196, 175
+  offset: 0, 0
+  index: -1
+zwlw_tf1
+  rotate: true
+  xy: 742, 232
+  size: 172, 234
+  orig: 172, 234
+  offset: 0, 0
+  index: -1
+zwlw_tf3
+  rotate: true
+  xy: 2, 6
+  size: 132, 215
+  orig: 132, 215
+  offset: 0, 0
+  index: -1
+zwlw_tf4
+  rotate: true
+  xy: 742, 160
+  size: 70, 157
+  orig: 70, 157
+  offset: 0, 0
+  index: -1
+zwlw_tf5
+  rotate: false
+  xy: 447, 219
+  size: 293, 185
+  orig: 293, 185
+  offset: 0, 0
+  index: -1
+zwlw_wq1
+  rotate: true
+  xy: 447, 107
+  size: 110, 192
+  orig: 110, 192
+  offset: 0, 0
+  index: -1
+zwlw_wq2
+  rotate: false
+  xy: 2, 140
+  size: 443, 264
+  orig: 443, 264
+  offset: 0, 0
+  index: -1
+zwlw_ydt1
+  rotate: false
+  xy: 1091, 129
+  size: 71, 98
+  orig: 71, 98
+  offset: 0, 0
+  index: -1
+zwlw_ygb1
+  rotate: true
+  xy: 1079, 2
+  size: 45, 63
+  orig: 45, 63
+  offset: 0, 0
+  index: -1
+zwlw_ys1
+  rotate: false
+  xy: 1278, 24
+  size: 38, 36
+  orig: 38, 36
+  offset: 0, 0
+  index: -1
+zwlw_yxb1
+  rotate: false
+  xy: 641, 106
+  size: 95, 111
+  orig: 95, 111
+  offset: 0, 0
+  index: -1
+zwlw_yxt1
+  rotate: true
+  xy: 761, 12
+  size: 56, 94
+  orig: 56, 94
+  offset: 0, 0
+  index: -1
+zwlw_zdt1
+  rotate: false
+  xy: 1359, 178
+  size: 60, 101
+  orig: 60, 101
+  offset: 0, 0
+  index: -1
+zwlw_zgb1
+  rotate: true
+  xy: 946, 2
+  size: 43, 64
+  orig: 43, 64
+  offset: 0, 0
+  index: -1
+zwlw_zs1
+  rotate: false
+  xy: 1318, 24
+  size: 36, 36
+  orig: 36, 36
+  offset: 0, 0
+  index: -1
+zwlw_zxb1
+  rotate: false
+  xy: 1079, 49
+  size: 78, 78
+  orig: 78, 78
+  offset: 0, 0
+  index: -1
+zwlw_zxt1
+  rotate: true
+  xy: 857, 17
+  size: 50, 87
+  orig: 50, 87
+  offset: 0, 0
+  index: -1

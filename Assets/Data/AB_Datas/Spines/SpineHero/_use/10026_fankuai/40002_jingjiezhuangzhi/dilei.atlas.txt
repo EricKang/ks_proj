@@ -1,0 +1,62 @@
+
+dilei.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+fk_dl_1
+  rotate: false
+  xy: 287, 78
+  size: 20, 17
+  orig: 20, 17
+  offset: 0, 0
+  index: -1
+fk_dl_2
+  rotate: false
+  xy: 2, 43
+  size: 181, 83
+  orig: 181, 83
+  offset: 0, 0
+  index: -1
+fk_dl_3
+  rotate: false
+  xy: 185, 69
+  size: 100, 57
+  orig: 100, 57
+  offset: 0, 0
+  index: -1
+fk_dl_4
+  rotate: false
+  xy: 2, 4
+  size: 98, 37
+  orig: 98, 37
+  offset: 0, 0
+  index: -1
+fk_dl_5
+  rotate: false
+  xy: 123, 8
+  size: 42, 33
+  orig: 42, 33
+  offset: 0, 0
+  index: -1
+fk_dl_6
+  rotate: true
+  xy: 102, 2
+  size: 39, 19
+  orig: 39, 19
+  offset: 0, 0
+  index: -1
+fk_dl_7
+  rotate: false
+  xy: 287, 97
+  size: 99, 29
+  orig: 99, 29
+  offset: 0, 0
+  index: -1
+fk_dl_8
+  rotate: false
+  xy: 185, 53
+  size: 25, 14
+  orig: 25, 14
+  offset: 0, 0
+  index: -1

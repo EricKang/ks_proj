@@ -1,0 +1,170 @@
+fileFormatVersion: 2
+guid: eec8746ea40fd874dbfcb6fffc3afe22
+timeCreated: 1502031957
+licenseType: Pro
+ModelImporter:
+  serializedVersion: 19
+  fileIDToRecycleName:
+    100000: //RootNode
+    100002: bingjingA01_frag_264
+    100004: bingjingA01_frag_265
+    100006: bingjingA01_frag_285
+    100008: bingjingA01_frag_295
+    100010: bingjingA01_frag_308
+    100012: bingjingA01_frag_319
+    100014: bingjingA01_frag_332
+    100016: bingjingA01_frag_350
+    100018: bingjingA01_frag_362
+    100020: bingjingA01_frag_363
+    100022: bingjingA01_frag_365
+    100024: bingjingA01_frag_366
+    100026: bingjingA01_frag_367
+    100028: bingjingA01_frag_384
+    100030: bingjingA01_frag_402
+    100032: bingjingA01_frag_403
+    100034: bingjingA01_frag_408
+    100036: bingjingA01_frag_409
+    100038: bingjingA01_frag_410
+    400000: //RootNode
+    400002: bingjingA01_frag_264
+    400004: bingjingA01_frag_265
+    400006: bingjingA01_frag_285
+    400008: bingjingA01_frag_295
+    400010: bingjingA01_frag_308
+    400012: bingjingA01_frag_319
+    400014: bingjingA01_frag_332
+    400016: bingjingA01_frag_350
+    400018: bingjingA01_frag_362
+    400020: bingjingA01_frag_363
+    400022: bingjingA01_frag_365
+    400024: bingjingA01_frag_366
+    400026: bingjingA01_frag_367
+    400028: bingjingA01_frag_384
+    400030: bingjingA01_frag_402
+    400032: bingjingA01_frag_403
+    400034: bingjingA01_frag_408
+    400036: bingjingA01_frag_409
+    400038: bingjingA01_frag_410
+    2300000: bingjingA01_frag_264
+    2300002: bingjingA01_frag_265
+    2300004: bingjingA01_frag_285
+    2300006: bingjingA01_frag_295
+    2300008: bingjingA01_frag_308
+    2300010: bingjingA01_frag_319
+    2300012: bingjingA01_frag_332
+    2300014: bingjingA01_frag_350
+    2300016: bingjingA01_frag_362
+    2300018: bingjingA01_frag_363
+    2300020: bingjingA01_frag_365
+    2300022: bingjingA01_frag_366
+    2300024: bingjingA01_frag_367
+    2300026: bingjingA01_frag_384
+    2300028: bingjingA01_frag_402
+    2300030: bingjingA01_frag_403
+    2300032: bingjingA01_frag_408
+    2300034: bingjingA01_frag_409
+    2300036: bingjingA01_frag_410
+    3300000: bingjingA01_frag_264
+    3300002: bingjingA01_frag_265
+    3300004: bingjingA01_frag_285
+    3300006: bingjingA01_frag_295
+    3300008: bingjingA01_frag_308
+    3300010: bingjingA01_frag_319
+    3300012: bingjingA01_frag_332
+    3300014: bingjingA01_frag_350
+    3300016: bingjingA01_frag_362
+    3300018: bingjingA01_frag_363
+    3300020: bingjingA01_frag_365
+    3300022: bingjingA01_frag_366
+    3300024: bingjingA01_frag_367
+    3300026: bingjingA01_frag_384
+    3300028: bingjingA01_frag_402
+    3300030: bingjingA01_frag_403
+    3300032: bingjingA01_frag_408
+    3300034: bingjingA01_frag_409
+    3300036: bingjingA01_frag_410
+    4300000: bingjingA01_frag_264
+    4300002: bingjingA01_frag_265
+    4300004: bingjingA01_frag_285
+    4300006: bingjingA01_frag_295
+    4300008: bingjingA01_frag_308
+    4300010: bingjingA01_frag_319
+    4300012: bingjingA01_frag_332
+    4300014: bingjingA01_frag_350
+    4300016: bingjingA01_frag_362
+    4300018: bingjingA01_frag_363
+    4300020: bingjingA01_frag_365
+    4300022: bingjingA01_frag_366
+    4300024: bingjingA01_frag_367
+    4300026: bingjingA01_frag_384
+    4300028: bingjingA01_frag_402
+    4300030: bingjingA01_frag_403
+    4300032: bingjingA01_frag_408
+    4300034: bingjingA01_frag_409
+    4300036: bingjingA01_frag_410
+    7400000: Take 001
+    9500000: //RootNode
+  materials:
+    importMaterials: 0
+    materialName: 0
+    materialSearch: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    importBlendShapes: 1
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    optimizeMeshForGPU: 1
+    keepQuads: 0
+    weldVertices: 1
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+  importAnimation: 1
+  copyAvatar: 0
+  humanDescription:
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  animationType: 2
+  humanoidOversampling: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

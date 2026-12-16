@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: Glow_cpdr_22_A02_01
+  m_Shader: {fileID: 4800000, guid: 3909156e976eeda48af22c4ac52b5119, type: 3}
+  m_ShaderKeywords: 
+  m_LightmapFlags: 5
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Diffuse:
+        m_Texture: {fileID: 2800000, guid: 6321d65be84f41a439071655458b35be, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DissolveSrc:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DissolveSrcBump:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 79057c0404662864d9e689d38b734125, type: 3}
+        m_Scale: {x: 0.85, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MaskTexture:
+        m_Texture: {fileID: 2800000, guid: 71bba3d68274f5c44993b672d95b978b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Noise:
+        m_Texture: {fileID: 2800000, guid: 6aef4905209946548bcab04d5dd09381, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NoiseTex:
+        m_Texture: {fileID: 2800000, guid: 71bba3d68274f5c44993b672d95b978b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - _0_: 0.1
+    - _1_: 0
+    - _2_diffuse: 1
+    - _4_: 0
+    - _Amount: 0.5
+    - _Cutoff: 0.5
+    - _ForceX: 0.23
+    - _ForceY: 0.66
+    - _HeatTime: 0
+    - _Illuminate: 0.5
+    - _InvFade: 1
+    - _N_BY_KD: 0.01
+    - _N_BY_QD: 3
+    - _N_mask: 0.3
+    - _Shininess: 0.078125
+    - _StartAmount: 0.1
+    - _Tile: 1
+    m_Colors:
+    - _3_color: {r: 0, g: 0.021551728, b: 0.125, a: 1}
+    - _C_BYcolor: {r: 1, g: 1, b: 1, a: 1}
+    - _Center: {r: 0, g: 0, b: 0, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorAnimate: {r: 1, g: 1, b: 1, a: 1}
+    - _DissColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Normal: {r: 0, g: 0, b: 1, a: 0}
+    - _Scale: {r: 1, g: 1, b: 1, a: 1}
+    - _SpecColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    - _TintColor: {r: 0.7794118, g: 0.736805, b: 0.4985943, a: 0.722}

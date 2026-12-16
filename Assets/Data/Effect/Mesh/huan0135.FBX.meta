@@ -1,0 +1,126 @@
+fileFormatVersion: 2
+guid: c95b4feee1be52648aff38663a6f0bc3
+timeCreated: 1547045402
+licenseType: Pro
+ModelImporter:
+  serializedVersion: 19
+  fileIDToRecycleName:
+    100000: "??\xD7y\xD7?"
+    100002: Circle001
+    100004: Helix001
+    100006: Helix002
+    100008: Helix003
+    100010: //RootNode
+    100012: Plane003
+    100014: Plane004
+    100016: Plane005
+    100018: Plane007
+    100020: "\xD7t\xD7\xFC"
+    100022: "\u5BF9\u8C61001"
+    100024: "\u5BF9\u8C61002"
+    400000: "??\xD7y\xD7?"
+    400002: Circle001
+    400004: Helix001
+    400006: Helix002
+    400008: Helix003
+    400010: //RootNode
+    400012: Plane003
+    400014: Plane004
+    400016: Plane005
+    400018: Plane007
+    400020: "\xD7t\xD7\xFC"
+    400022: "\u5BF9\u8C61001"
+    400024: "\u5BF9\u8C61002"
+    2300000: Circle001
+    2300002: Plane003
+    2300004: Plane004
+    2300006: Plane005
+    2300008: Plane007
+    2300010: "\u5BF9\u8C61001"
+    2300012: "\u5BF9\u8C61002"
+    2300014: //RootNode
+    3300000: Circle001
+    3300002: Plane003
+    3300004: Plane004
+    3300006: Plane005
+    3300008: Plane007
+    3300010: "\u5BF9\u8C61001"
+    3300012: "\u5BF9\u8C61002"
+    3300014: //RootNode
+    4300000: Plane003
+    4300002: "\u5BF9\u8C61001"
+    4300004: Plane004
+    4300006: "\u5BF9\u8C61002"
+    4300008: Plane005
+    4300010: Plane007
+    4300012: Circle001
+  materials:
+    importMaterials: 0
+    materialName: 0
+    materialSearch: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    importBlendShapes: 0
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    optimizeMeshForGPU: 1
+    keepQuads: 0
+    weldVertices: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+  importAnimation: 1
+  copyAvatar: 0
+  humanDescription:
+    serializedVersion: 2
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    rootMotionBoneName: 
+    rootMotionBoneRotation: {x: 0, y: 0, z: 0, w: 1}
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  animationType: 0
+  humanoidOversampling: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

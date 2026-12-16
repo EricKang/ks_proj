@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 9124252cd9d28d645b1f77d8d0305f22
+timeCreated: 1521530113
+licenseType: Pro
+TrueTypeFontImporter:
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: MF BoHei (Noncommercial)
+  fontNames:
+  - MF BoHei (Noncommercial)
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 682088e4f3cf4314e8e6050df9163a11, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

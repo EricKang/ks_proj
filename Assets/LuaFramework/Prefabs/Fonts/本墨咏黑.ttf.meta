@@ -1,0 +1,21 @@
+fileFormatVersion: 2
+guid: 852111ba46d20c44ebf097ab4c6be58d
+timeCreated: 1521530113
+licenseType: Pro
+TrueTypeFontImporter:
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: Benmo Yonghei
+  fontNames:
+  - Benmo Yonghei
+  fallbackFontReferences: []
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

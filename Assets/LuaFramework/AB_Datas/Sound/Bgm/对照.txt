@@ -1,0 +1,9 @@
+battle1 		- 战斗 城市
+battle2 		- 战斗 废墟
+boss1		- 战斗 小boss
+boss2 		- 战斗 大boss
+everlong		- 日常悠扬
+solitude		- 日常孤独
+fightsdone 	- 基地2
+heartgate		- 基地3
+heartgateoffmain	- 基地3无主旋律

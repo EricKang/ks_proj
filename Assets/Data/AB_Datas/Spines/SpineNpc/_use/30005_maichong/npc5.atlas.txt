@@ -1,0 +1,139 @@
+
+npc5.png
+size: 512,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+e
+  rotate: true
+  xy: 442, 106
+  size: 72, 56
+  orig: 72, 56
+  offset: 0, 0
+  index: -1
+q
+  rotate: false
+  xy: 0, 239
+  size: 306, 186
+  orig: 306, 186
+  offset: 0, 0
+  index: -1
+w
+  rotate: false
+  xy: 345, 292
+  size: 80, 44
+  orig: 80, 44
+  offset: 0, 0
+  index: -1
+yj1
+  rotate: false
+  xy: 224, 190
+  size: 117, 39
+  orig: 117, 39
+  offset: 0, 0
+  index: -1
+yj2
+  rotate: true
+  xy: 306, 229
+  size: 117, 39
+  orig: 117, 39
+  offset: 0, 0
+  index: -1
+zabing1_st1
+  rotate: true
+  xy: 224, 0
+  size: 147, 218
+  orig: 147, 218
+  offset: 0, 0
+  index: -1
+zabing1_t1
+  rotate: false
+  xy: 0, 0
+  size: 224, 239
+  orig: 224, 239
+  offset: 0, 0
+  index: -1
+zabing1_yd1
+  rotate: false
+  xy: 224, 147
+  size: 156, 43
+  orig: 156, 43
+  offset: 0, 0
+  index: -1
+zabing1_ydt1
+  rotate: false
+  xy: 345, 190
+  size: 107, 102
+  orig: 107, 102
+  offset: 0, 0
+  index: -1
+zabing1_ygb1
+  rotate: true
+  xy: 306, 346
+  size: 71, 110
+  orig: 71, 110
+  offset: 0, 0
+  index: -1
+zabing1_yjj1
+  rotate: false
+  xy: 0, 425
+  size: 93, 80
+  orig: 93, 80
+  offset: 0, 0
+  index: -1
+zabing1_ys1
+  rotate: false
+  xy: 380, 147
+  size: 62, 40
+  orig: 62, 40
+  offset: 0, 0
+  index: -1
+zabing1_yxb1
+  rotate: true
+  xy: 442, 0
+  size: 106, 63
+  orig: 106, 63
+  offset: 0, 0
+  index: -1
+zabing1_yxt1
+  rotate: false
+  xy: 416, 336
+  size: 77, 105
+  orig: 77, 105
+  offset: 0, 0
+  index: -1
+zabing1_zdt1
+  rotate: true
+  xy: 306, 417
+  size: 93, 94
+  orig: 93, 94
+  offset: 0, 0
+  index: -1
+zabing1_zgb1
+  rotate: true
+  xy: 400, 441
+  size: 70, 105
+  orig: 70, 105
+  offset: 0, 0
+  index: -1
+zabing1_zs1
+  rotate: false
+  xy: 425, 292
+  size: 53, 40
+  orig: 53, 40
+  offset: 0, 0
+  index: -1
+zabing1_zxb1
+  rotate: true
+  xy: 186, 425
+  size: 72, 82
+  orig: 72, 82
+  offset: 0, 0
+  index: -1
+zabing1_zxt1
+  rotate: true
+  xy: 93, 425
+  size: 74, 93
+  orig: 74, 93
+  offset: 0, 0
+  index: -1

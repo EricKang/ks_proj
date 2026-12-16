@@ -1,0 +1,146 @@
+
+jigang.png
+size: 2048,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+jigang_ed1
+  rotate: false
+  xy: 2, 2
+  size: 24, 40
+  orig: 24, 40
+  offset: 0, 0
+  index: -1
+jigang_ld1
+  rotate: false
+  xy: 1335, 747
+  size: 206, 96
+  orig: 206, 96
+  offset: 0, 0
+  index: -1
+jigang_pd1
+  rotate: false
+  xy: 647, 209
+  size: 124, 96
+  orig: 124, 96
+  offset: 0, 0
+  index: -1
+jigang_pd2
+  rotate: true
+  xy: 824, 568
+  size: 85, 58
+  orig: 85, 58
+  offset: 0, 0
+  index: -1
+jigang_ps1
+  rotate: true
+  xy: 373, 45
+  size: 67, 247
+  orig: 67, 247
+  offset: 0, 0
+  index: -1
+jigang_ps2
+  rotate: true
+  xy: 588, 655
+  size: 71, 300
+  orig: 71, 300
+  offset: 0, 0
+  index: -1
+jigang_qz1
+  rotate: false
+  xy: 1573, 825
+  size: 240, 188
+  orig: 240, 188
+  offset: 0, 0
+  index: -1
+jigang_st1
+  rotate: true
+  xy: 373, 114
+  size: 194, 272
+  orig: 194, 272
+  offset: 0, 0
+  index: -1
+jigang_t1
+  rotate: true
+  xy: 659, 421
+  size: 232, 163
+  orig: 232, 163
+  offset: 0, 0
+  index: -1
+jigang_tf1
+  rotate: false
+  xy: 1815, 870
+  size: 182, 143
+  orig: 182, 143
+  offset: 0, 0
+  index: -1
+jigang_tf2
+  rotate: false
+  xy: 588, 626
+  size: 34, 27
+  orig: 34, 27
+  offset: 0, 0
+  index: -1
+jigang_tf3
+  rotate: false
+  xy: 1316, 845
+  size: 255, 168
+  orig: 255, 168
+  offset: 0, 0
+  index: -1
+jigang_yf1
+  rotate: true
+  xy: 647, 131
+  size: 76, 96
+  orig: 76, 96
+  offset: 0, 0
+  index: -1
+jigang_yf2
+  rotate: true
+  xy: 890, 656
+  size: 70, 107
+  orig: 70, 107
+  offset: 0, 0
+  index: -1
+jigang_yf3
+  rotate: false
+  xy: 659, 307
+  size: 188, 112
+  orig: 188, 112
+  offset: 0, 0
+  index: -1
+jigang_yf4
+  rotate: true
+  xy: 373, 310
+  size: 312, 284
+  orig: 312, 284
+  offset: 0, 0
+  index: -1
+jigang_ys1
+  rotate: false
+  xy: 2, 624
+  size: 584, 389
+  orig: 584, 389
+  offset: 0, 0
+  index: -1
+jigang_yt1
+  rotate: true
+  xy: 588, 842
+  size: 171, 726
+  orig: 171, 726
+  offset: 0, 0
+  index: -1
+jigang_zs1
+  rotate: false
+  xy: 2, 44
+  size: 369, 578
+  orig: 369, 578
+  offset: 0, 0
+  index: -1
+jigang_zt1
+  rotate: true
+  xy: 588, 728
+  size: 112, 745
+  orig: 112, 745
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,307 @@
+
+Alian_sushe.png
+size: 1024,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+dai ji
+  rotate: true
+  xy: 56, 191
+  size: 102, 73
+  orig: 102, 73
+  offset: 0, 0
+  index: -1
+er
+  rotate: true
+  xy: 369, 709
+  size: 26, 32
+  orig: 26, 32
+  offset: 0, 0
+  index: -1
+fa-D
+  rotate: false
+  xy: 268, 885
+  size: 164, 138
+  orig: 164, 138
+  offset: 0, 0
+  index: -1
+fa-H
+  rotate: false
+  xy: 0, 716
+  size: 268, 307
+  orig: 268, 307
+  offset: 0, 0
+  index: -1
+fa-Y
+  rotate: true
+  xy: 762, 966
+  size: 57, 146
+  orig: 57, 146
+  offset: 0, 0
+  index: -1
+fa-Y2
+  rotate: false
+  xy: 569, 796
+  size: 38, 91
+  orig: 38, 91
+  offset: 0, 0
+  index: -1
+fa-Z
+  rotate: true
+  xy: 610, 930
+  size: 93, 152
+  orig: 93, 152
+  offset: 0, 0
+  index: -1
+gong ji
+  rotate: false
+  xy: 56, 116
+  size: 102, 75
+  orig: 102, 75
+  offset: 0, 0
+  index: -1
+huan da-Y
+  rotate: false
+  xy: 268, 735
+  size: 133, 150
+  orig: 133, 150
+  offset: 0, 0
+  index: -1
+huan da-Z
+  rotate: false
+  xy: 0, 565
+  size: 152, 151
+  orig: 152, 151
+  offset: 0, 0
+  index: -1
+huan xiao-Y
+  rotate: false
+  xy: 481, 788
+  size: 88, 99
+  orig: 88, 99
+  offset: 0, 0
+  index: -1
+huan xiao-Z
+  rotate: false
+  xy: 53, 17
+  size: 99, 99
+  orig: 99, 99
+  offset: 0, 0
+  index: -1
+jian tou-Y
+  rotate: false
+  xy: 762, 924
+  size: 101, 42
+  orig: 101, 42
+  offset: 0, 0
+  index: -1
+jian tou-Z
+  rotate: false
+  xy: 112, 324
+  size: 41, 104
+  orig: 41, 104
+  offset: 0, 0
+  index: -1
+jiao huan-Y
+  rotate: false
+  xy: 401, 707
+  size: 51, 16
+  orig: 51, 16
+  offset: 0, 0
+  index: -1
+jiao huan-Z
+  rotate: false
+  xy: 0, 0
+  size: 52, 16
+  orig: 52, 16
+  offset: 0, 0
+  index: -1
+jiao-Y
+  rotate: true
+  xy: 592, 711
+  size: 34, 73
+  orig: 34, 73
+  offset: 0, 0
+  index: -1
+jiao-Z
+  rotate: true
+  xy: 607, 781
+  size: 31, 81
+  orig: 31, 81
+  offset: 0, 0
+  index: -1
+lian
+  rotate: false
+  xy: 0, 428
+  size: 149, 137
+  orig: 149, 137
+  offset: 0, 0
+  index: -1
+liu hai-Y
+  rotate: true
+  xy: 401, 723
+  size: 61, 90
+  orig: 61, 90
+  offset: 0, 0
+  index: -1
+liu hai-Z1
+  rotate: false
+  xy: 0, 16
+  size: 53, 107
+  orig: 53, 107
+  offset: 0, 0
+  index: -1
+liu hai-Z2
+  rotate: true
+  xy: 594, 890
+  size: 40, 114
+  orig: 40, 114
+  offset: 0, 0
+  index: -1
+piao ai-Z2
+  rotate: false
+  xy: 759, 890
+  size: 67, 34
+  orig: 67, 34
+  offset: 0, 0
+  index: -1
+piao dai-Y1
+  rotate: true
+  xy: 193, 469
+  size: 74, 38
+  orig: 74, 38
+  offset: 0, 0
+  index: -1
+piao dai-Y2
+  rotate: false
+  xy: 592, 745
+  size: 72, 36
+  orig: 72, 36
+  offset: 0, 0
+  index: -1
+piao dai-Z1
+  rotate: false
+  xy: 607, 854
+  size: 90, 36
+  orig: 90, 36
+  offset: 0, 0
+  index: -1
+qun
+  rotate: false
+  xy: 152, 543
+  size: 84, 33
+  orig: 84, 33
+  offset: 0, 0
+  index: -1
+shen ti
+  rotate: false
+  xy: 262, 578
+  size: 64, 82
+  orig: 64, 82
+  offset: 0, 0
+  index: -1
+sheng li
+  rotate: true
+  xy: 401, 784
+  size: 101, 80
+  orig: 101, 80
+  offset: 0, 0
+  index: -1
+shi bai
+  rotate: false
+  xy: 491, 713
+  size: 101, 75
+  orig: 101, 75
+  offset: 0, 0
+  index: -1
+shou bi-Z
+  rotate: true
+  xy: 753, 854
+  size: 36, 53
+  orig: 36, 53
+  offset: 0, 0
+  index: -1
+shou bi-y
+  rotate: true
+  xy: 708, 890
+  size: 40, 51
+  orig: 40, 51
+  offset: 0, 0
+  index: -1
+shou chuang
+  rotate: false
+  xy: 268, 660
+  size: 101, 75
+  orig: 101, 75
+  offset: 0, 0
+  index: -1
+tou shi-Y
+  rotate: true
+  xy: 432, 887
+  size: 43, 162
+  orig: 43, 162
+  offset: 0, 0
+  index: -1
+tou shi-Z
+  rotate: true
+  xy: 432, 930
+  size: 93, 178
+  orig: 93, 178
+  offset: 0, 0
+  index: -1
+tui-Y
+  rotate: false
+  xy: 149, 470
+  size: 44, 73
+  orig: 44, 73
+  offset: 0, 0
+  index: -1
+tui-Z
+  rotate: true
+  xy: 607, 812
+  size: 42, 78
+  orig: 42, 78
+  offset: 0, 0
+  index: -1
+xia bai-Y1
+  rotate: false
+  xy: 0, 293
+  size: 112, 135
+  orig: 112, 135
+  offset: 0, 0
+  index: -1
+xia bai-Y2
+  rotate: true
+  xy: 908, 936
+  size: 87, 115
+  orig: 87, 115
+  offset: 0, 0
+  index: -1
+xia bai-Z
+  rotate: false
+  xy: 152, 576
+  size: 110, 140
+  orig: 110, 140
+  offset: 0, 0
+  index: -1
+xiu zi-Y
+  rotate: true
+  xy: 697, 844
+  size: 46, 56
+  orig: 46, 56
+  offset: 0, 0
+  index: -1
+xiu zi-Z
+  rotate: true
+  xy: 326, 578
+  size: 82, 61
+  orig: 82, 61
+  offset: 0, 0
+  index: -1
+yi bai
+  rotate: false
+  xy: 0, 123
+  size: 56, 170
+  orig: 56, 170
+  offset: 0, 0
+  index: -1

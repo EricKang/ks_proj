@@ -1,0 +1,188 @@
+
+Suqin.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+suqin_bz1
+  rotate: false
+  xy: 1984, 1974
+  size: 60, 72
+  orig: 60, 72
+  offset: 0, 0
+  index: -1
+suqin_ed1
+  rotate: true
+  xy: 405, 803
+  size: 25, 53
+  orig: 25, 53
+  offset: 0, 0
+  index: -1
+suqin_lh1
+  rotate: false
+  xy: 302, 62
+  size: 63, 127
+  orig: 63, 127
+  offset: 0, 0
+  index: -1
+suqin_ps1
+  rotate: true
+  xy: 302, 2
+  size: 58, 51
+  orig: 58, 51
+  offset: 0, 0
+  index: -1
+suqin_ps2
+  rotate: false
+  xy: 818, 218
+  size: 71, 53
+  orig: 71, 53
+  offset: 0, 0
+  index: -1
+suqin_ps3
+  rotate: false
+  xy: 1396, 792
+  size: 88, 120
+  orig: 88, 120
+  offset: 0, 0
+  index: -1
+suqin_ps4
+  rotate: false
+  xy: 1709, 1119
+  size: 95, 89
+  orig: 95, 89
+  offset: 0, 0
+  index: -1
+suqin_ps5
+  rotate: false
+  xy: 740, 208
+  size: 76, 63
+  orig: 76, 63
+  offset: 0, 0
+  index: -1
+suqin_ps6
+  rotate: true
+  xy: 405, 197
+  size: 74, 161
+  orig: 74, 161
+  offset: 0, 0
+  index: -1
+suqin_st1
+  rotate: false
+  xy: 405, 273
+  size: 497, 516
+  orig: 497, 516
+  offset: 0, 0
+  index: -1
+suqin_st2
+  rotate: true
+  xy: 904, 296
+  size: 493, 209
+  orig: 493, 209
+  offset: 0, 0
+  index: -1
+suqin_t1
+  rotate: false
+  xy: 2, 11
+  size: 160, 178
+  orig: 160, 178
+  offset: 0, 0
+  index: -1
+suqin_tf1
+  rotate: false
+  xy: 2, 830
+  size: 492, 1216
+  orig: 492, 1216
+  offset: 0, 0
+  index: -1
+suqin_tf2
+  rotate: false
+  xy: 1178, 1210
+  size: 650, 836
+  orig: 650, 836
+  offset: 0, 0
+  index: -1
+suqin_tf3
+  rotate: false
+  xy: 1115, 565
+  size: 245, 224
+  orig: 245, 224
+  offset: 0, 0
+  index: -1
+suqin_tf4
+  rotate: false
+  xy: 1115, 343
+  size: 206, 220
+  orig: 206, 220
+  offset: 0, 0
+  index: -1
+suqin_tf5
+  rotate: false
+  xy: 568, 180
+  size: 93, 91
+  orig: 93, 91
+  offset: 0, 0
+  index: -1
+suqin_x1
+  rotate: false
+  xy: 1560, 1073
+  size: 147, 135
+  orig: 147, 135
+  offset: 0, 0
+  index: -1
+suqin_x2
+  rotate: true
+  xy: 1396, 914
+  size: 174, 129
+  orig: 174, 129
+  offset: 0, 0
+  index: -1
+suqin_yd1
+  rotate: false
+  xy: 663, 186
+  size: 75, 85
+  orig: 75, 85
+  offset: 0, 0
+  index: -1
+suqin_yd2
+  rotate: false
+  xy: 164, 33
+  size: 136, 156
+  orig: 136, 156
+  offset: 0, 0
+  index: -1
+suqin_ydt1
+  rotate: true
+  xy: 496, 791
+  size: 297, 898
+  orig: 297, 898
+  offset: 0, 0
+  index: -1
+suqin_ys1
+  rotate: false
+  xy: 496, 1090
+  size: 680, 956
+  orig: 680, 956
+  offset: 0, 0
+  index: -1
+suqin_zdt1
+  rotate: false
+  xy: 1830, 995
+  size: 152, 1051
+  orig: 152, 1051
+  offset: 0, 0
+  index: -1
+suqin_zgb1
+  rotate: false
+  xy: 1178, 1090
+  size: 380, 118
+  orig: 380, 118
+  offset: 0, 0
+  index: -1
+suqin_zs1
+  rotate: true
+  xy: 2, 191
+  size: 637, 401
+  orig: 637, 401
+  offset: 0, 0
+  index: -1

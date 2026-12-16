@@ -1,0 +1,970 @@
+fileFormatVersion: 2
+guid: 4c24d273d74fe6a4f8455467ad318724
+timeCreated: 1497067940
+licenseType: Pro
+ModelImporter:
+  serializedVersion: 19
+  fileIDToRecycleName:
+    100000: bingjingA01_frag_253
+    100002: bingjingA01_frag_255
+    100004: bingjingA01_frag_256
+    100006: bingjingA01_frag_257
+    100008: bingjingA01_frag_258
+    100010: bingjingA01_frag_259
+    100012: bingjingA01_frag_260
+    100014: bingjingA01_frag_263
+    100016: bingjingA01_frag_264
+    100018: bingjingA01_frag_265
+    100020: bingjingA01_frag_266
+    100022: bingjingA01_frag_267
+    100024: bingjingA01_frag_268
+    100026: bingjingA01_frag_269
+    100028: bingjingA01_frag_270
+    100030: bingjingA01_frag_271
+    100032: bingjingA01_frag_272
+    100034: bingjingA01_frag_276
+    100036: bingjingA01_frag_277
+    100038: bingjingA01_frag_278
+    100040: bingjingA01_frag_279
+    100042: bingjingA01_frag_280
+    100044: bingjingA01_frag_281
+    100046: bingjingA01_frag_282
+    100048: bingjingA01_frag_284
+    100050: bingjingA01_frag_285
+    100052: bingjingA01_frag_286
+    100054: bingjingA01_frag_287
+    100056: bingjingA01_frag_288
+    100058: bingjingA01_frag_290
+    100060: bingjingA01_frag_292
+    100062: bingjingA01_frag_293
+    100064: bingjingA01_frag_294
+    100066: bingjingA01_frag_295
+    100068: bingjingA01_frag_296
+    100070: bingjingA01_frag_297
+    100072: bingjingA01_frag_299
+    100074: bingjingA01_frag_301
+    100076: bingjingA01_frag_302
+    100078: bingjingA01_frag_303
+    100080: bingjingA01_frag_305
+    100082: bingjingA01_frag_306
+    100084: bingjingA01_frag_307
+    100086: bingjingA01_frag_308
+    100088: bingjingA01_frag_310
+    100090: bingjingA01_frag_311
+    100092: bingjingA01_frag_314
+    100094: bingjingA01_frag_315
+    100096: bingjingA01_frag_316
+    100098: bingjingA01_frag_317
+    100100: bingjingA01_frag_318
+    100102: bingjingA01_frag_319
+    100104: bingjingA01_frag_320
+    100106: bingjingA01_frag_321
+    100108: bingjingA01_frag_323
+    100110: bingjingA01_frag_324
+    100112: bingjingA01_frag_325
+    100114: bingjingA01_frag_326
+    100116: bingjingA01_frag_327
+    100118: bingjingA01_frag_329
+    100120: bingjingA01_frag_332
+    100122: bingjingA01_frag_333
+    100124: bingjingA01_frag_334
+    100126: bingjingA01_frag_335
+    100128: bingjingA01_frag_337
+    100130: bingjingA01_frag_338
+    100132: bingjingA01_frag_341
+    100134: bingjingA01_frag_342
+    100136: bingjingA01_frag_343
+    100138: bingjingA01_frag_344
+    100140: bingjingA01_frag_345
+    100142: bingjingA01_frag_346
+    100144: bingjingA01_frag_348
+    100146: bingjingA01_frag_349
+    100148: bingjingA01_frag_350
+    100150: bingjingA01_frag_351
+    100152: bingjingA01_frag_352
+    100154: bingjingA01_frag_353
+    100156: bingjingA01_frag_354
+    100158: bingjingA01_frag_355
+    100160: bingjingA01_frag_356
+    100162: bingjingA01_frag_358
+    100164: bingjingA01_frag_359
+    100166: bingjingA01_frag_360
+    100168: bingjingA01_frag_361
+    100170: bingjingA01_frag_362
+    100172: bingjingA01_frag_363
+    100174: bingjingA01_frag_365
+    100176: bingjingA01_frag_366
+    100178: bingjingA01_frag_367
+    100180: bingjingA01_frag_371
+    100182: bingjingA01_frag_372
+    100184: bingjingA01_frag_373
+    100186: bingjingA01_frag_374
+    100188: bingjingA01_frag_375
+    100190: bingjingA01_frag_376
+    100192: bingjingA01_frag_377
+    100194: bingjingA01_frag_379
+    100196: bingjingA01_frag_380
+    100198: bingjingA01_frag_381
+    100200: bingjingA01_frag_382
+    100202: bingjingA01_frag_383
+    100204: bingjingA01_frag_384
+    100206: bingjingA01_frag_385
+    100208: bingjingA01_frag_386
+    100210: bingjingA01_frag_387
+    100212: bingjingA01_frag_388
+    100214: bingjingA01_frag_390
+    100216: bingjingA01_frag_391
+    100218: bingjingA01_frag_392
+    100220: bingjingA01_frag_393
+    100222: bingjingA01_frag_395
+    100224: bingjingA01_frag_396
+    100226: bingjingA01_frag_397
+    100228: bingjingA01_frag_398
+    100230: bingjingA01_frag_402
+    100232: bingjingA01_frag_403
+    100234: bingjingA01_frag_404
+    100236: bingjingA01_frag_405
+    100238: bingjingA01_frag_408
+    100240: bingjingA01_frag_409
+    100242: bingjingA01_frag_410
+    100244: bingjingA01_frag_411
+    100246: Camera001.Target
+    100248: //RootNode
+    400000: bingjingA01_frag_253
+    400002: bingjingA01_frag_255
+    400004: bingjingA01_frag_256
+    400006: bingjingA01_frag_257
+    400008: bingjingA01_frag_258
+    400010: bingjingA01_frag_259
+    400012: bingjingA01_frag_260
+    400014: bingjingA01_frag_263
+    400016: bingjingA01_frag_264
+    400018: bingjingA01_frag_265
+    400020: bingjingA01_frag_266
+    400022: bingjingA01_frag_267
+    400024: bingjingA01_frag_268
+    400026: bingjingA01_frag_269
+    400028: bingjingA01_frag_270
+    400030: bingjingA01_frag_271
+    400032: bingjingA01_frag_272
+    400034: bingjingA01_frag_276
+    400036: bingjingA01_frag_277
+    400038: bingjingA01_frag_278
+    400040: bingjingA01_frag_279
+    400042: bingjingA01_frag_280
+    400044: bingjingA01_frag_281
+    400046: bingjingA01_frag_282
+    400048: bingjingA01_frag_284
+    400050: bingjingA01_frag_285
+    400052: bingjingA01_frag_286
+    400054: bingjingA01_frag_287
+    400056: bingjingA01_frag_288
+    400058: bingjingA01_frag_290
+    400060: bingjingA01_frag_292
+    400062: bingjingA01_frag_293
+    400064: bingjingA01_frag_294
+    400066: bingjingA01_frag_295
+    400068: bingjingA01_frag_296
+    400070: bingjingA01_frag_297
+    400072: bingjingA01_frag_299
+    400074: bingjingA01_frag_301
+    400076: bingjingA01_frag_302
+    400078: bingjingA01_frag_303
+    400080: bingjingA01_frag_305
+    400082: bingjingA01_frag_306
+    400084: bingjingA01_frag_307
+    400086: bingjingA01_frag_308
+    400088: bingjingA01_frag_310
+    400090: bingjingA01_frag_311
+    400092: bingjingA01_frag_314
+    400094: bingjingA01_frag_315
+    400096: bingjingA01_frag_316
+    400098: bingjingA01_frag_317
+    400100: bingjingA01_frag_318
+    400102: bingjingA01_frag_319
+    400104: bingjingA01_frag_320
+    400106: bingjingA01_frag_321
+    400108: bingjingA01_frag_323
+    400110: bingjingA01_frag_324
+    400112: bingjingA01_frag_325
+    400114: bingjingA01_frag_326
+    400116: bingjingA01_frag_327
+    400118: bingjingA01_frag_329
+    400120: bingjingA01_frag_332
+    400122: bingjingA01_frag_333
+    400124: bingjingA01_frag_334
+    400126: bingjingA01_frag_335
+    400128: bingjingA01_frag_337
+    400130: bingjingA01_frag_338
+    400132: bingjingA01_frag_341
+    400134: bingjingA01_frag_342
+    400136: bingjingA01_frag_343
+    400138: bingjingA01_frag_344
+    400140: bingjingA01_frag_345
+    400142: bingjingA01_frag_346
+    400144: bingjingA01_frag_348
+    400146: bingjingA01_frag_349
+    400148: bingjingA01_frag_350
+    400150: bingjingA01_frag_351
+    400152: bingjingA01_frag_352
+    400154: bingjingA01_frag_353
+    400156: bingjingA01_frag_354
+    400158: bingjingA01_frag_355
+    400160: bingjingA01_frag_356
+    400162: bingjingA01_frag_358
+    400164: bingjingA01_frag_359
+    400166: bingjingA01_frag_360
+    400168: bingjingA01_frag_361
+    400170: bingjingA01_frag_362
+    400172: bingjingA01_frag_363
+    400174: bingjingA01_frag_365
+    400176: bingjingA01_frag_366
+    400178: bingjingA01_frag_367
+    400180: bingjingA01_frag_371
+    400182: bingjingA01_frag_372
+    400184: bingjingA01_frag_373
+    400186: bingjingA01_frag_374
+    400188: bingjingA01_frag_375
+    400190: bingjingA01_frag_376
+    400192: bingjingA01_frag_377
+    400194: bingjingA01_frag_379
+    400196: bingjingA01_frag_380
+    400198: bingjingA01_frag_381
+    400200: bingjingA01_frag_382
+    400202: bingjingA01_frag_383
+    400204: bingjingA01_frag_384
+    400206: bingjingA01_frag_385
+    400208: bingjingA01_frag_386
+    400210: bingjingA01_frag_387
+    400212: bingjingA01_frag_388
+    400214: bingjingA01_frag_390
+    400216: bingjingA01_frag_391
+    400218: bingjingA01_frag_392
+    400220: bingjingA01_frag_393
+    400222: bingjingA01_frag_395
+    400224: bingjingA01_frag_396
+    400226: bingjingA01_frag_397
+    400228: bingjingA01_frag_398
+    400230: bingjingA01_frag_402
+    400232: bingjingA01_frag_403
+    400234: bingjingA01_frag_404
+    400236: bingjingA01_frag_405
+    400238: bingjingA01_frag_408
+    400240: bingjingA01_frag_409
+    400242: bingjingA01_frag_410
+    400244: bingjingA01_frag_411
+    400246: Camera001.Target
+    400248: //RootNode
+    2300000: bingjingA01_frag_253
+    2300002: bingjingA01_frag_255
+    2300004: bingjingA01_frag_256
+    2300006: bingjingA01_frag_257
+    2300008: bingjingA01_frag_258
+    2300010: bingjingA01_frag_259
+    2300012: bingjingA01_frag_260
+    2300014: bingjingA01_frag_263
+    2300016: bingjingA01_frag_264
+    2300018: bingjingA01_frag_265
+    2300020: bingjingA01_frag_266
+    2300022: bingjingA01_frag_267
+    2300024: bingjingA01_frag_268
+    2300026: bingjingA01_frag_269
+    2300028: bingjingA01_frag_270
+    2300030: bingjingA01_frag_271
+    2300032: bingjingA01_frag_272
+    2300034: bingjingA01_frag_276
+    2300036: bingjingA01_frag_277
+    2300038: bingjingA01_frag_278
+    2300040: bingjingA01_frag_279
+    2300042: bingjingA01_frag_280
+    2300044: bingjingA01_frag_281
+    2300046: bingjingA01_frag_282
+    2300048: bingjingA01_frag_284
+    2300050: bingjingA01_frag_285
+    2300052: bingjingA01_frag_286
+    2300054: bingjingA01_frag_287
+    2300056: bingjingA01_frag_288
+    2300058: bingjingA01_frag_290
+    2300060: bingjingA01_frag_292
+    2300062: bingjingA01_frag_293
+    2300064: bingjingA01_frag_294
+    2300066: bingjingA01_frag_295
+    2300068: bingjingA01_frag_296
+    2300070: bingjingA01_frag_297
+    2300072: bingjingA01_frag_299
+    2300074: bingjingA01_frag_301
+    2300076: bingjingA01_frag_302
+    2300078: bingjingA01_frag_303
+    2300080: bingjingA01_frag_305
+    2300082: bingjingA01_frag_306
+    2300084: bingjingA01_frag_307
+    2300086: bingjingA01_frag_308
+    2300088: bingjingA01_frag_310
+    2300090: bingjingA01_frag_311
+    2300092: bingjingA01_frag_314
+    2300094: bingjingA01_frag_315
+    2300096: bingjingA01_frag_316
+    2300098: bingjingA01_frag_317
+    2300100: bingjingA01_frag_318
+    2300102: bingjingA01_frag_319
+    2300104: bingjingA01_frag_320
+    2300106: bingjingA01_frag_321
+    2300108: bingjingA01_frag_323
+    2300110: bingjingA01_frag_324
+    2300112: bingjingA01_frag_325
+    2300114: bingjingA01_frag_326
+    2300116: bingjingA01_frag_327
+    2300118: bingjingA01_frag_329
+    2300120: bingjingA01_frag_332
+    2300122: bingjingA01_frag_333
+    2300124: bingjingA01_frag_334
+    2300126: bingjingA01_frag_335
+    2300128: bingjingA01_frag_337
+    2300130: bingjingA01_frag_338
+    2300132: bingjingA01_frag_341
+    2300134: bingjingA01_frag_342
+    2300136: bingjingA01_frag_343
+    2300138: bingjingA01_frag_344
+    2300140: bingjingA01_frag_345
+    2300142: bingjingA01_frag_346
+    2300144: bingjingA01_frag_348
+    2300146: bingjingA01_frag_349
+    2300148: bingjingA01_frag_350
+    2300150: bingjingA01_frag_351
+    2300152: bingjingA01_frag_352
+    2300154: bingjingA01_frag_353
+    2300156: bingjingA01_frag_354
+    2300158: bingjingA01_frag_355
+    2300160: bingjingA01_frag_356
+    2300162: bingjingA01_frag_358
+    2300164: bingjingA01_frag_359
+    2300166: bingjingA01_frag_360
+    2300168: bingjingA01_frag_361
+    2300170: bingjingA01_frag_362
+    2300172: bingjingA01_frag_363
+    2300174: bingjingA01_frag_365
+    2300176: bingjingA01_frag_366
+    2300178: bingjingA01_frag_367
+    2300180: bingjingA01_frag_371
+    2300182: bingjingA01_frag_372
+    2300184: bingjingA01_frag_373
+    2300186: bingjingA01_frag_374
+    2300188: bingjingA01_frag_375
+    2300190: bingjingA01_frag_376
+    2300192: bingjingA01_frag_377
+    2300194: bingjingA01_frag_379
+    2300196: bingjingA01_frag_380
+    2300198: bingjingA01_frag_381
+    2300200: bingjingA01_frag_382
+    2300202: bingjingA01_frag_383
+    2300204: bingjingA01_frag_384
+    2300206: bingjingA01_frag_385
+    2300208: bingjingA01_frag_386
+    2300210: bingjingA01_frag_387
+    2300212: bingjingA01_frag_388
+    2300214: bingjingA01_frag_390
+    2300216: bingjingA01_frag_391
+    2300218: bingjingA01_frag_392
+    2300220: bingjingA01_frag_393
+    2300222: bingjingA01_frag_395
+    2300224: bingjingA01_frag_396
+    2300226: bingjingA01_frag_397
+    2300228: bingjingA01_frag_398
+    2300230: bingjingA01_frag_402
+    2300232: bingjingA01_frag_403
+    2300234: bingjingA01_frag_404
+    2300236: bingjingA01_frag_405
+    2300238: bingjingA01_frag_408
+    2300240: bingjingA01_frag_409
+    2300242: bingjingA01_frag_410
+    2300244: bingjingA01_frag_411
+    3300000: bingjingA01_frag_253
+    3300002: bingjingA01_frag_255
+    3300004: bingjingA01_frag_256
+    3300006: bingjingA01_frag_257
+    3300008: bingjingA01_frag_258
+    3300010: bingjingA01_frag_259
+    3300012: bingjingA01_frag_260
+    3300014: bingjingA01_frag_263
+    3300016: bingjingA01_frag_264
+    3300018: bingjingA01_frag_265
+    3300020: bingjingA01_frag_266
+    3300022: bingjingA01_frag_267
+    3300024: bingjingA01_frag_268
+    3300026: bingjingA01_frag_269
+    3300028: bingjingA01_frag_270
+    3300030: bingjingA01_frag_271
+    3300032: bingjingA01_frag_272
+    3300034: bingjingA01_frag_276
+    3300036: bingjingA01_frag_277
+    3300038: bingjingA01_frag_278
+    3300040: bingjingA01_frag_279
+    3300042: bingjingA01_frag_280
+    3300044: bingjingA01_frag_281
+    3300046: bingjingA01_frag_282
+    3300048: bingjingA01_frag_284
+    3300050: bingjingA01_frag_285
+    3300052: bingjingA01_frag_286
+    3300054: bingjingA01_frag_287
+    3300056: bingjingA01_frag_288
+    3300058: bingjingA01_frag_290
+    3300060: bingjingA01_frag_292
+    3300062: bingjingA01_frag_293
+    3300064: bingjingA01_frag_294
+    3300066: bingjingA01_frag_295
+    3300068: bingjingA01_frag_296
+    3300070: bingjingA01_frag_297
+    3300072: bingjingA01_frag_299
+    3300074: bingjingA01_frag_301
+    3300076: bingjingA01_frag_302
+    3300078: bingjingA01_frag_303
+    3300080: bingjingA01_frag_305
+    3300082: bingjingA01_frag_306
+    3300084: bingjingA01_frag_307
+    3300086: bingjingA01_frag_308
+    3300088: bingjingA01_frag_310
+    3300090: bingjingA01_frag_311
+    3300092: bingjingA01_frag_314
+    3300094: bingjingA01_frag_315
+    3300096: bingjingA01_frag_316
+    3300098: bingjingA01_frag_317
+    3300100: bingjingA01_frag_318
+    3300102: bingjingA01_frag_319
+    3300104: bingjingA01_frag_320
+    3300106: bingjingA01_frag_321
+    3300108: bingjingA01_frag_323
+    3300110: bingjingA01_frag_324
+    3300112: bingjingA01_frag_325
+    3300114: bingjingA01_frag_326
+    3300116: bingjingA01_frag_327
+    3300118: bingjingA01_frag_329
+    3300120: bingjingA01_frag_332
+    3300122: bingjingA01_frag_333
+    3300124: bingjingA01_frag_334
+    3300126: bingjingA01_frag_335
+    3300128: bingjingA01_frag_337
+    3300130: bingjingA01_frag_338
+    3300132: bingjingA01_frag_341
+    3300134: bingjingA01_frag_342
+    3300136: bingjingA01_frag_343
+    3300138: bingjingA01_frag_344
+    3300140: bingjingA01_frag_345
+    3300142: bingjingA01_frag_346
+    3300144: bingjingA01_frag_348
+    3300146: bingjingA01_frag_349
+    3300148: bingjingA01_frag_350
+    3300150: bingjingA01_frag_351
+    3300152: bingjingA01_frag_352
+    3300154: bingjingA01_frag_353
+    3300156: bingjingA01_frag_354
+    3300158: bingjingA01_frag_355
+    3300160: bingjingA01_frag_356
+    3300162: bingjingA01_frag_358
+    3300164: bingjingA01_frag_359
+    3300166: bingjingA01_frag_360
+    3300168: bingjingA01_frag_361
+    3300170: bingjingA01_frag_362
+    3300172: bingjingA01_frag_363
+    3300174: bingjingA01_frag_365
+    3300176: bingjingA01_frag_366
+    3300178: bingjingA01_frag_367
+    3300180: bingjingA01_frag_371
+    3300182: bingjingA01_frag_372
+    3300184: bingjingA01_frag_373
+    3300186: bingjingA01_frag_374
+    3300188: bingjingA01_frag_375
+    3300190: bingjingA01_frag_376
+    3300192: bingjingA01_frag_377
+    3300194: bingjingA01_frag_379
+    3300196: bingjingA01_frag_380
+    3300198: bingjingA01_frag_381
+    3300200: bingjingA01_frag_382
+    3300202: bingjingA01_frag_383
+    3300204: bingjingA01_frag_384
+    3300206: bingjingA01_frag_385
+    3300208: bingjingA01_frag_386
+    3300210: bingjingA01_frag_387
+    3300212: bingjingA01_frag_388
+    3300214: bingjingA01_frag_390
+    3300216: bingjingA01_frag_391
+    3300218: bingjingA01_frag_392
+    3300220: bingjingA01_frag_393
+    3300222: bingjingA01_frag_395
+    3300224: bingjingA01_frag_396
+    3300226: bingjingA01_frag_397
+    3300228: bingjingA01_frag_398
+    3300230: bingjingA01_frag_402
+    3300232: bingjingA01_frag_403
+    3300234: bingjingA01_frag_404
+    3300236: bingjingA01_frag_405
+    3300238: bingjingA01_frag_408
+    3300240: bingjingA01_frag_409
+    3300242: bingjingA01_frag_410
+    3300244: bingjingA01_frag_411
+    4300000: bingjingA01_frag_253
+    4300002: bingjingA01_frag_255
+    4300004: bingjingA01_frag_256
+    4300006: bingjingA01_frag_257
+    4300008: bingjingA01_frag_258
+    4300010: bingjingA01_frag_259
+    4300012: bingjingA01_frag_260
+    4300014: bingjingA01_frag_263
+    4300016: bingjingA01_frag_264
+    4300018: bingjingA01_frag_265
+    4300020: bingjingA01_frag_266
+    4300022: bingjingA01_frag_267
+    4300024: bingjingA01_frag_268
+    4300026: bingjingA01_frag_269
+    4300028: bingjingA01_frag_270
+    4300030: bingjingA01_frag_271
+    4300032: bingjingA01_frag_272
+    4300034: bingjingA01_frag_276
+    4300036: bingjingA01_frag_277
+    4300038: bingjingA01_frag_278
+    4300040: bingjingA01_frag_279
+    4300042: bingjingA01_frag_280
+    4300044: bingjingA01_frag_281
+    4300046: bingjingA01_frag_282
+    4300048: bingjingA01_frag_284
+    4300050: bingjingA01_frag_285
+    4300052: bingjingA01_frag_286
+    4300054: bingjingA01_frag_287
+    4300056: bingjingA01_frag_288
+    4300058: bingjingA01_frag_290
+    4300060: bingjingA01_frag_292
+    4300062: bingjingA01_frag_293
+    4300064: bingjingA01_frag_294
+    4300066: bingjingA01_frag_295
+    4300068: bingjingA01_frag_296
+    4300070: bingjingA01_frag_297
+    4300072: bingjingA01_frag_299
+    4300074: bingjingA01_frag_301
+    4300076: bingjingA01_frag_302
+    4300078: bingjingA01_frag_303
+    4300080: bingjingA01_frag_305
+    4300082: bingjingA01_frag_306
+    4300084: bingjingA01_frag_307
+    4300086: bingjingA01_frag_308
+    4300088: bingjingA01_frag_310
+    4300090: bingjingA01_frag_311
+    4300092: bingjingA01_frag_314
+    4300094: bingjingA01_frag_315
+    4300096: bingjingA01_frag_316
+    4300098: bingjingA01_frag_317
+    4300100: bingjingA01_frag_318
+    4300102: bingjingA01_frag_319
+    4300104: bingjingA01_frag_320
+    4300106: bingjingA01_frag_321
+    4300108: bingjingA01_frag_323
+    4300110: bingjingA01_frag_324
+    4300112: bingjingA01_frag_325
+    4300114: bingjingA01_frag_326
+    4300116: bingjingA01_frag_327
+    4300118: bingjingA01_frag_329
+    4300120: bingjingA01_frag_332
+    4300122: bingjingA01_frag_333
+    4300124: bingjingA01_frag_334
+    4300126: bingjingA01_frag_335
+    4300128: bingjingA01_frag_337
+    4300130: bingjingA01_frag_338
+    4300132: bingjingA01_frag_341
+    4300134: bingjingA01_frag_342
+    4300136: bingjingA01_frag_343
+    4300138: bingjingA01_frag_344
+    4300140: bingjingA01_frag_345
+    4300142: bingjingA01_frag_346
+    4300144: bingjingA01_frag_348
+    4300146: bingjingA01_frag_349
+    4300148: bingjingA01_frag_350
+    4300150: bingjingA01_frag_351
+    4300152: bingjingA01_frag_352
+    4300154: bingjingA01_frag_353
+    4300156: bingjingA01_frag_354
+    4300158: bingjingA01_frag_355
+    4300160: bingjingA01_frag_356
+    4300162: bingjingA01_frag_358
+    4300164: bingjingA01_frag_359
+    4300166: bingjingA01_frag_360
+    4300168: bingjingA01_frag_361
+    4300170: bingjingA01_frag_362
+    4300172: bingjingA01_frag_363
+    4300174: bingjingA01_frag_365
+    4300176: bingjingA01_frag_366
+    4300178: bingjingA01_frag_367
+    4300180: bingjingA01_frag_371
+    4300182: bingjingA01_frag_372
+    4300184: bingjingA01_frag_373
+    4300186: bingjingA01_frag_374
+    4300188: bingjingA01_frag_375
+    4300190: bingjingA01_frag_376
+    4300192: bingjingA01_frag_377
+    4300194: bingjingA01_frag_379
+    4300196: bingjingA01_frag_380
+    4300198: bingjingA01_frag_381
+    4300200: bingjingA01_frag_382
+    4300202: bingjingA01_frag_383
+    4300204: bingjingA01_frag_384
+    4300206: bingjingA01_frag_385
+    4300208: bingjingA01_frag_386
+    4300210: bingjingA01_frag_387
+    4300212: bingjingA01_frag_388
+    4300214: bingjingA01_frag_390
+    4300216: bingjingA01_frag_391
+    4300218: bingjingA01_frag_392
+    4300220: bingjingA01_frag_393
+    4300222: bingjingA01_frag_395
+    4300224: bingjingA01_frag_396
+    4300226: bingjingA01_frag_397
+    4300228: bingjingA01_frag_398
+    4300230: bingjingA01_frag_402
+    4300232: bingjingA01_frag_403
+    4300234: bingjingA01_frag_404
+    4300236: bingjingA01_frag_405
+    4300238: bingjingA01_frag_408
+    4300240: bingjingA01_frag_409
+    4300242: bingjingA01_frag_410
+    4300244: bingjingA01_frag_411
+    7400000: Take 001
+    9500000: //RootNode
+  materials:
+    importMaterials: 0
+    materialName: 0
+    materialSearch: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    clipAnimations:
+    - serializedVersion: 16
+      name: Take 001
+      takeName: Take 001
+      firstFrame: 0
+      lastFrame: 110
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask:
+      - path: 
+        weight: 1
+      - path: bingjingA01_frag_253
+        weight: 1
+      - path: bingjingA01_frag_255
+        weight: 1
+      - path: bingjingA01_frag_256
+        weight: 1
+      - path: bingjingA01_frag_257
+        weight: 1
+      - path: bingjingA01_frag_258
+        weight: 1
+      - path: bingjingA01_frag_259
+        weight: 1
+      - path: bingjingA01_frag_260
+        weight: 1
+      - path: bingjingA01_frag_263
+        weight: 1
+      - path: bingjingA01_frag_264
+        weight: 1
+      - path: bingjingA01_frag_265
+        weight: 1
+      - path: bingjingA01_frag_266
+        weight: 1
+      - path: bingjingA01_frag_267
+        weight: 1
+      - path: bingjingA01_frag_268
+        weight: 1
+      - path: bingjingA01_frag_269
+        weight: 1
+      - path: bingjingA01_frag_270
+        weight: 1
+      - path: bingjingA01_frag_271
+        weight: 1
+      - path: bingjingA01_frag_272
+        weight: 1
+      - path: bingjingA01_frag_276
+        weight: 1
+      - path: bingjingA01_frag_277
+        weight: 1
+      - path: bingjingA01_frag_278
+        weight: 1
+      - path: bingjingA01_frag_279
+        weight: 1
+      - path: bingjingA01_frag_280
+        weight: 1
+      - path: bingjingA01_frag_281
+        weight: 1
+      - path: bingjingA01_frag_282
+        weight: 1
+      - path: bingjingA01_frag_284
+        weight: 1
+      - path: bingjingA01_frag_285
+        weight: 1
+      - path: bingjingA01_frag_286
+        weight: 1
+      - path: bingjingA01_frag_287
+        weight: 1
+      - path: bingjingA01_frag_288
+        weight: 1
+      - path: bingjingA01_frag_290
+        weight: 1
+      - path: bingjingA01_frag_292
+        weight: 1
+      - path: bingjingA01_frag_293
+        weight: 1
+      - path: bingjingA01_frag_294
+        weight: 1
+      - path: bingjingA01_frag_295
+        weight: 1
+      - path: bingjingA01_frag_296
+        weight: 1
+      - path: bingjingA01_frag_297
+        weight: 1
+      - path: bingjingA01_frag_299
+        weight: 1
+      - path: bingjingA01_frag_301
+        weight: 1
+      - path: bingjingA01_frag_302
+        weight: 1
+      - path: bingjingA01_frag_303
+        weight: 1
+      - path: bingjingA01_frag_305
+        weight: 1
+      - path: bingjingA01_frag_306
+        weight: 1
+      - path: bingjingA01_frag_307
+        weight: 1
+      - path: bingjingA01_frag_308
+        weight: 1
+      - path: bingjingA01_frag_310
+        weight: 1
+      - path: bingjingA01_frag_311
+        weight: 1
+      - path: bingjingA01_frag_314
+        weight: 1
+      - path: bingjingA01_frag_315
+        weight: 1
+      - path: bingjingA01_frag_316
+        weight: 1
+      - path: bingjingA01_frag_317
+        weight: 1
+      - path: bingjingA01_frag_318
+        weight: 1
+      - path: bingjingA01_frag_319
+        weight: 1
+      - path: bingjingA01_frag_320
+        weight: 1
+      - path: bingjingA01_frag_321
+        weight: 1
+      - path: bingjingA01_frag_323
+        weight: 1
+      - path: bingjingA01_frag_324
+        weight: 1
+      - path: bingjingA01_frag_325
+        weight: 1
+      - path: bingjingA01_frag_326
+        weight: 1
+      - path: bingjingA01_frag_327
+        weight: 1
+      - path: bingjingA01_frag_329
+        weight: 1
+      - path: bingjingA01_frag_332
+        weight: 1
+      - path: bingjingA01_frag_333
+        weight: 1
+      - path: bingjingA01_frag_334
+        weight: 1
+      - path: bingjingA01_frag_335
+        weight: 1
+      - path: bingjingA01_frag_337
+        weight: 1
+      - path: bingjingA01_frag_338
+        weight: 1
+      - path: bingjingA01_frag_341
+        weight: 1
+      - path: bingjingA01_frag_342
+        weight: 1
+      - path: bingjingA01_frag_343
+        weight: 1
+      - path: bingjingA01_frag_344
+        weight: 1
+      - path: bingjingA01_frag_345
+        weight: 1
+      - path: bingjingA01_frag_346
+        weight: 1
+      - path: bingjingA01_frag_348
+        weight: 1
+      - path: bingjingA01_frag_349
+        weight: 1
+      - path: bingjingA01_frag_350
+        weight: 1
+      - path: bingjingA01_frag_351
+        weight: 1
+      - path: bingjingA01_frag_352
+        weight: 1
+      - path: bingjingA01_frag_353
+        weight: 1
+      - path: bingjingA01_frag_354
+        weight: 1
+      - path: bingjingA01_frag_355
+        weight: 1
+      - path: bingjingA01_frag_356
+        weight: 1
+      - path: bingjingA01_frag_358
+        weight: 1
+      - path: bingjingA01_frag_359
+        weight: 1
+      - path: bingjingA01_frag_360
+        weight: 1
+      - path: bingjingA01_frag_361
+        weight: 1
+      - path: bingjingA01_frag_362
+        weight: 1
+      - path: bingjingA01_frag_363
+        weight: 1
+      - path: bingjingA01_frag_365
+        weight: 1
+      - path: bingjingA01_frag_366
+        weight: 1
+      - path: bingjingA01_frag_367
+        weight: 1
+      - path: bingjingA01_frag_371
+        weight: 1
+      - path: bingjingA01_frag_372
+        weight: 1
+      - path: bingjingA01_frag_373
+        weight: 1
+      - path: bingjingA01_frag_374
+        weight: 1
+      - path: bingjingA01_frag_375
+        weight: 1
+      - path: bingjingA01_frag_376
+        weight: 1
+      - path: bingjingA01_frag_377
+        weight: 1
+      - path: bingjingA01_frag_379
+        weight: 1
+      - path: bingjingA01_frag_380
+        weight: 1
+      - path: bingjingA01_frag_381
+        weight: 1
+      - path: bingjingA01_frag_382
+        weight: 1
+      - path: bingjingA01_frag_383
+        weight: 1
+      - path: bingjingA01_frag_384
+        weight: 1
+      - path: bingjingA01_frag_385
+        weight: 1
+      - path: bingjingA01_frag_386
+        weight: 1
+      - path: bingjingA01_frag_387
+        weight: 1
+      - path: bingjingA01_frag_388
+        weight: 1
+      - path: bingjingA01_frag_390
+        weight: 1
+      - path: bingjingA01_frag_391
+        weight: 1
+      - path: bingjingA01_frag_392
+        weight: 1
+      - path: bingjingA01_frag_393
+        weight: 1
+      - path: bingjingA01_frag_395
+        weight: 1
+      - path: bingjingA01_frag_396
+        weight: 1
+      - path: bingjingA01_frag_397
+        weight: 1
+      - path: bingjingA01_frag_398
+        weight: 1
+      - path: bingjingA01_frag_402
+        weight: 1
+      - path: bingjingA01_frag_403
+        weight: 1
+      - path: bingjingA01_frag_404
+        weight: 1
+      - path: bingjingA01_frag_405
+        weight: 1
+      - path: bingjingA01_frag_408
+        weight: 1
+      - path: bingjingA01_frag_409
+        weight: 1
+      - path: bingjingA01_frag_410
+        weight: 1
+      - path: bingjingA01_frag_411
+        weight: 1
+      - path: Camera001.Target
+        weight: 1
+      maskType: 0
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    importBlendShapes: 0
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    optimizeMeshForGPU: 1
+    keepQuads: 0
+    weldVertices: 1
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+  importAnimation: 1
+  copyAvatar: 0
+  humanDescription:
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  animationType: 2
+  humanoidOversampling: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

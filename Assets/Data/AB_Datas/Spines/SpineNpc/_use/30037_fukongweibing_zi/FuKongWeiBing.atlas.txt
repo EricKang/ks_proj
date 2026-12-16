@@ -1,0 +1,83 @@
+
+FuKongWeiBing.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+01
+  rotate: false
+  xy: 790, 342
+  size: 179, 156
+  orig: 179, 156
+  offset: 0, 0
+  index: -1
+02
+  rotate: false
+  xy: 554, 188
+  size: 234, 310
+  orig: 234, 310
+  offset: 0, 0
+  index: -1
+03
+  rotate: false
+  xy: 2, 137
+  size: 550, 361
+  orig: 550, 361
+  offset: 0, 0
+  index: -1
+04
+  rotate: true
+  xy: 2, 2
+  size: 23, 64
+  orig: 23, 64
+  offset: 0, 0
+  index: -1
+05
+  rotate: false
+  xy: 971, 393
+  size: 46, 105
+  orig: 46, 105
+  offset: 0, 0
+  index: -1
+06
+  rotate: true
+  xy: 713, 87
+  size: 99, 72
+  orig: 99, 72
+  offset: 0, 0
+  index: -1
+07
+  rotate: false
+  xy: 2, 27
+  size: 97, 108
+  orig: 97, 108
+  offset: 0, 0
+  index: -1
+08
+  rotate: false
+  xy: 101, 74
+  size: 68, 61
+  orig: 68, 61
+  offset: 0, 0
+  index: -1
+09
+  rotate: false
+  xy: 554, 38
+  size: 157, 148
+  orig: 157, 148
+  offset: 0, 0
+  index: -1
+10
+  rotate: true
+  xy: 962, 278
+  size: 62, 60
+  orig: 62, 60
+  offset: 0, 0
+  index: -1
+11
+  rotate: false
+  xy: 790, 181
+  size: 170, 159
+  orig: 170, 159
+  offset: 0, 0
+  index: -1

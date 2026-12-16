@@ -1,0 +1,209 @@
+
+huoqubing.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+huoqubing_mm1
+  rotate: false
+  xy: 2014, 2019
+  size: 23, 21
+  orig: 23, 21
+  offset: 0, 0
+  index: -1
+huoqubing_mm2
+  rotate: false
+  xy: 1977, 1648
+  size: 24, 11
+  orig: 24, 11
+  offset: 0, 0
+  index: -1
+huoqubing_pf1
+  rotate: false
+  xy: 2, 1204
+  size: 908, 836
+  orig: 908, 836
+  offset: 0, 0
+  index: -1
+huoqubing_pf2
+  rotate: true
+  xy: 2, 407
+  size: 335, 771
+  orig: 335, 771
+  offset: 0, 0
+  index: -1
+huoqubing_pf3
+  rotate: false
+  xy: 2, 744
+  size: 898, 458
+  orig: 898, 458
+  offset: 0, 0
+  index: -1
+huoqubing_pf4
+  rotate: false
+  xy: 574, 22
+  size: 368, 383
+  orig: 368, 383
+  offset: 0, 0
+  index: -1
+huoqubing_ps1
+  rotate: false
+  xy: 1211, 777
+  size: 256, 312
+  orig: 256, 312
+  offset: 0, 0
+  index: -1
+huoqubing_ps2
+  rotate: false
+  xy: 775, 462
+  size: 145, 280
+  orig: 145, 280
+  offset: 0, 0
+  index: -1
+huoqubing_st1
+  rotate: false
+  xy: 1753, 1661
+  size: 259, 379
+  orig: 259, 379
+  offset: 0, 0
+  index: -1
+huoqubing_st2
+  rotate: true
+  xy: 2, 2
+  size: 63, 120
+  orig: 63, 120
+  offset: 0, 0
+  index: -1
+huoqubing_st3
+  rotate: false
+  xy: 1480, 1133
+  size: 88, 130
+  orig: 88, 130
+  offset: 0, 0
+  index: -1
+huoqubing_st4
+  rotate: true
+  xy: 124, 7
+  size: 58, 86
+  orig: 58, 86
+  offset: 0, 0
+  index: -1
+huoqubing_st4_1
+  rotate: false
+  xy: 1240, 673
+  size: 76, 102
+  orig: 76, 102
+  offset: 0, 0
+  index: -1
+huoqubing_st5
+  rotate: false
+  xy: 1165, 502
+  size: 83, 111
+  orig: 83, 111
+  offset: 0, 0
+  index: -1
+huoqubing_t1
+  rotate: false
+  xy: 1343, 1091
+  size: 135, 172
+  orig: 135, 172
+  offset: 0, 0
+  index: -1
+huoqubing_tf1
+  rotate: false
+  xy: 1701, 1466
+  size: 274, 193
+  orig: 274, 193
+  offset: 0, 0
+  index: -1
+huoqubing_tf2
+  rotate: false
+  xy: 922, 503
+  size: 241, 242
+  orig: 241, 242
+  offset: 0, 0
+  index: -1
+huoqubing_tf3
+  rotate: false
+  xy: 1165, 615
+  size: 73, 130
+  orig: 73, 130
+  offset: 0, 0
+  index: -1
+huoqubing_tf4
+  rotate: false
+  xy: 2, 67
+  size: 570, 338
+  orig: 570, 338
+  offset: 0, 0
+  index: -1
+huoqubing_tf5
+  rotate: false
+  xy: 1568, 1304
+  size: 90, 172
+  orig: 90, 172
+  offset: 0, 0
+  index: -1
+huoqubing_wq1
+  rotate: true
+  xy: 912, 1667
+  size: 373, 839
+  orig: 373, 839
+  offset: 0, 0
+  index: -1
+huoqubing_ydt1
+  rotate: true
+  xy: 912, 1265
+  size: 211, 654
+  orig: 211, 654
+  offset: 0, 0
+  index: -1
+huoqubing_ys1
+  rotate: true
+  xy: 912, 1091
+  size: 172, 429
+  orig: 172, 429
+  offset: 0, 0
+  index: -1
+huoqubing_ys2
+  rotate: false
+  xy: 775, 425
+  size: 37, 35
+  orig: 37, 35
+  offset: 0, 0
+  index: -1
+huoqubing_yy1
+  rotate: true
+  xy: 1660, 1420
+  size: 56, 39
+  orig: 56, 39
+  offset: 0, 0
+  index: -1
+huoqubing_z1
+  rotate: true
+  xy: 2039, 2026
+  size: 14, 7
+  orig: 14, 7
+  offset: 0, 0
+  index: -1
+huoqubing_zdt1
+  rotate: true
+  xy: 912, 1478
+  size: 187, 787
+  orig: 187, 787
+  offset: 0, 0
+  index: -1
+huoqubing_zs1
+  rotate: false
+  xy: 902, 747
+  size: 307, 342
+  orig: 307, 342
+  offset: 0, 0
+  index: -1
+huoqubing_zy1
+  rotate: true
+  xy: 1568, 1265
+  size: 37, 39
+  orig: 37, 39
+  offset: 0, 0
+  index: -1

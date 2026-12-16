@@ -1,0 +1,111 @@
+
+HunHun.png
+size: 1566,474
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+hunhun1
+  rotate: true
+  xy: 1457, 244
+  size: 99, 102
+  orig: 99, 102
+  offset: 0, 0
+  index: -1
+hunhun10
+  rotate: true
+  xy: 1214, 313
+  size: 159, 151
+  orig: 159, 151
+  offset: 0, 0
+  index: -1
+hunhun11
+  rotate: false
+  xy: 1081, 2
+  size: 151, 165
+  orig: 151, 165
+  offset: 0, 0
+  index: -1
+hunhun12
+  rotate: true
+  xy: 1461, 150
+  size: 92, 103
+  orig: 92, 103
+  offset: 0, 0
+  index: -1
+hunhun13
+  rotate: true
+  xy: 1234, 57
+  size: 128, 122
+  orig: 128, 122
+  offset: 0, 0
+  index: -1
+hunhun14
+  rotate: false
+  xy: 1366, 192
+  size: 89, 119
+  orig: 89, 119
+  offset: 0, 0
+  index: -1
+hunhun15
+  rotate: false
+  xy: 1214, 187
+  size: 150, 124
+  orig: 150, 124
+  offset: 0, 0
+  index: -1
+hunhun2
+  rotate: true
+  xy: 1358, 43
+  size: 142, 101
+  orig: 142, 101
+  offset: 0, 0
+  index: -1
+hunhun3
+  rotate: false
+  xy: 484, 41
+  size: 425, 431
+  orig: 425, 431
+  offset: 0, 0
+  index: -1
+hunhun4
+  rotate: true
+  xy: 911, 2
+  size: 165, 168
+  orig: 165, 168
+  offset: 0, 0
+  index: -1
+hunhun5
+  rotate: false
+  xy: 2, 12
+  size: 480, 460
+  orig: 480, 460
+  offset: 0, 0
+  index: -1
+hunhun6
+  rotate: true
+  xy: 911, 169
+  size: 303, 301
+  orig: 303, 301
+  offset: 0, 0
+  index: -1
+hunhun7
+  rotate: true
+  xy: 1461, 77
+  size: 71, 76
+  orig: 71, 76
+  offset: 0, 0
+  index: -1
+hunhun8
+  rotate: false
+  xy: 1367, 366
+  size: 88, 106
+  orig: 88, 106
+  offset: 0, 0
+  index: -1
+hunhun9
+  rotate: false
+  xy: 1457, 345
+  size: 83, 127
+  orig: 83, 127
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,48 @@
+
+fangyu.png
+size: 256,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+fy_1
+  rotate: true
+  xy: 122, 0
+  size: 116, 109
+  orig: 116, 109
+  offset: 0, 0
+  index: -1
+fy_2
+  rotate: true
+  xy: 106, 116
+  size: 76, 89
+  orig: 76, 89
+  offset: 0, 0
+  index: -1
+fy_3
+  rotate: false
+  xy: 0, 115
+  size: 106, 110
+  orig: 106, 110
+  offset: 0, 0
+  index: -1
+fy_4
+  rotate: true
+  xy: 106, 192
+  size: 64, 69
+  orig: 64, 69
+  offset: 0, 0
+  index: -1
+fy_5
+  rotate: true
+  xy: 195, 116
+  size: 100, 32
+  orig: 100, 32
+  offset: 0, 0
+  index: -1
+fy_6
+  rotate: false
+  xy: 0, 0
+  size: 122, 115
+  orig: 122, 115
+  offset: 0, 0
+  index: -1

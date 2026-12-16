@@ -1,0 +1,141 @@
+fileFormatVersion: 2
+guid: e140e843dc3fa984995f3e54049e4fb4
+timeCreated: 1520773535
+licenseType: Pro
+ModelImporter:
+  serializedVersion: 21
+  fileIDToRecycleName:
+    100000: Sphere001_frag_012
+    100002: Sphere001_frag_013
+    100004: Sphere001_frag_014
+    100006: Sphere001_frag_015
+    100008: Sphere001_frag_016
+    100010: Sphere001_frag_017
+    100012: Sphere001_frag_018
+    100014: Sphere001_frag_019
+    100016: Sphere001_frag_020
+    100018: Sphere001_frag_021
+    100020: Sphere001_frag_022
+    100022: //RootNode
+    400000: Sphere001_frag_012
+    400002: Sphere001_frag_013
+    400004: Sphere001_frag_014
+    400006: Sphere001_frag_015
+    400008: Sphere001_frag_016
+    400010: Sphere001_frag_017
+    400012: Sphere001_frag_018
+    400014: Sphere001_frag_019
+    400016: Sphere001_frag_020
+    400018: Sphere001_frag_021
+    400020: Sphere001_frag_022
+    400022: //RootNode
+    2300000: Sphere001_frag_012
+    2300002: Sphere001_frag_013
+    2300004: Sphere001_frag_014
+    2300006: Sphere001_frag_015
+    2300008: Sphere001_frag_016
+    2300010: Sphere001_frag_017
+    2300012: Sphere001_frag_018
+    2300014: Sphere001_frag_019
+    2300016: Sphere001_frag_020
+    2300018: Sphere001_frag_021
+    2300020: Sphere001_frag_022
+    3300000: Sphere001_frag_012
+    3300002: Sphere001_frag_013
+    3300004: Sphere001_frag_014
+    3300006: Sphere001_frag_015
+    3300008: Sphere001_frag_016
+    3300010: Sphere001_frag_017
+    3300012: Sphere001_frag_018
+    3300014: Sphere001_frag_019
+    3300016: Sphere001_frag_020
+    3300018: Sphere001_frag_021
+    3300020: Sphere001_frag_022
+    4300000: Sphere001_frag_012
+    4300002: Sphere001_frag_013
+    4300004: Sphere001_frag_014
+    4300006: Sphere001_frag_015
+    4300008: Sphere001_frag_016
+    4300010: Sphere001_frag_017
+    4300012: Sphere001_frag_018
+    4300014: Sphere001_frag_019
+    4300016: Sphere001_frag_020
+    4300018: Sphere001_frag_021
+    4300020: Sphere001_frag_022
+    7400000: Take 001
+    9500000: //RootNode
+  materials:
+    importMaterials: 0
+    materialName: 0
+    materialSearch: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    optimizeMeshForGPU: 1
+    keepQuads: 0
+    weldVertices: 1
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+  importAnimation: 1
+  copyAvatar: 0
+  humanDescription:
+    serializedVersion: 2
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    rootMotionBoneName: 
+    rootMotionBoneRotation: {x: 0, y: 0, z: 0, w: 1}
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  animationType: 2
+  humanoidOversampling: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

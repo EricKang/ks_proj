@@ -1,0 +1,13 @@
+
+wanhu.png
+size: 47,51
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+guang2
+  rotate: false
+  xy: 2, 2
+  size: 43, 47
+  orig: 43, 47
+  offset: 0, 0
+  index: -1

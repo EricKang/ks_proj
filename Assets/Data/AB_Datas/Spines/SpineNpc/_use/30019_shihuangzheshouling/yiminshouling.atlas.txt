@@ -1,0 +1,181 @@
+
+yiminshouling.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: false
+  xy: 1649, 1322
+  size: 339, 340
+  orig: 339, 340
+  offset: 0, 0
+  index: -1
+2
+  rotate: false
+  xy: 1181, 887
+  size: 303, 290
+  orig: 303, 290
+  offset: 0, 0
+  index: -1
+ymsl_hj1
+  rotate: true
+  xy: 1309, 1179
+  size: 193, 313
+  orig: 193, 313
+  offset: 0, 0
+  index: -1
+ymsl_hj2
+  rotate: true
+  xy: 1877, 1769
+  size: 242, 124
+  orig: 242, 124
+  offset: 0, 0
+  index: -1
+ymsl_hj3
+  rotate: false
+  xy: 1486, 886
+  size: 282, 291
+  orig: 282, 291
+  offset: 0, 0
+  index: -1
+ymsl_st1
+  rotate: false
+  xy: 2, 907
+  size: 711, 820
+  orig: 711, 820
+  offset: 0, 0
+  index: -1
+ymsl_t1
+  rotate: false
+  xy: 1349, 1664
+  size: 526, 347
+  orig: 526, 347
+  offset: 0, 0
+  index: -1
+ymsl_t2
+  rotate: false
+  xy: 302, 27
+  size: 286, 198
+  orig: 286, 198
+  offset: 0, 0
+  index: -1
+ymsl_t3
+  rotate: false
+  xy: 1129, 1216
+  size: 178, 155
+  orig: 178, 155
+  offset: 0, 0
+  index: -1
+ymsl_t4
+  rotate: true
+  xy: 1009, 483
+  size: 338, 297
+  orig: 338, 297
+  offset: 0, 0
+  index: -1
+ymsl_wq1
+  rotate: false
+  xy: 2, 227
+  size: 606, 678
+  orig: 606, 678
+  offset: 0, 0
+  index: -1
+ymsl_wq2
+  rotate: false
+  xy: 2, 1729
+  size: 1345, 282
+  orig: 1345, 282
+  offset: 0, 0
+  index: -1
+ymsl_wq3
+  rotate: true
+  xy: 590, 7
+  size: 146, 206
+  orig: 146, 206
+  offset: 0, 0
+  index: -1
+ymsl_ydt1
+  rotate: false
+  xy: 610, 491
+  size: 397, 330
+  orig: 397, 330
+  offset: 0, 0
+  index: -1
+ymsl_ygb1
+  rotate: false
+  xy: 715, 1211
+  size: 412, 516
+  orig: 412, 516
+  offset: 0, 0
+  index: -1
+ymsl_yj1
+  rotate: true
+  xy: 1129, 1373
+  size: 354, 170
+  orig: 354, 170
+  offset: 0, 0
+  index: -1
+ymsl_yj11
+  rotate: false
+  xy: 1308, 649
+  size: 233, 235
+  orig: 233, 235
+  offset: 0, 0
+  index: -1
+ymsl_ys1
+  rotate: false
+  xy: 1299, 147
+  size: 291, 334
+  orig: 291, 334
+  offset: 0, 0
+  index: -1
+ymsl_yxb1
+  rotate: false
+  xy: 1301, 1374
+  size: 346, 288
+  orig: 346, 288
+  offset: 0, 0
+  index: -1
+ymsl_zdt1
+  rotate: false
+  xy: 960, 145
+  size: 337, 336
+  orig: 337, 336
+  offset: 0, 0
+  index: -1
+ymsl_zgb1
+  rotate: true
+  xy: 715, 823
+  size: 386, 464
+  orig: 386, 464
+  offset: 0, 0
+  index: -1
+ymsl_zj1
+  rotate: true
+  xy: 1770, 1055
+  size: 265, 259
+  orig: 265, 259
+  offset: 0, 0
+  index: -1
+ymsl_zs1
+  rotate: false
+  xy: 1770, 851
+  size: 261, 202
+  orig: 261, 202
+  offset: 0, 0
+  index: -1
+ymsl_zs2
+  rotate: false
+  xy: 2, 2
+  size: 298, 223
+  orig: 298, 223
+  offset: 0, 0
+  index: -1
+ymsl_zxb1
+  rotate: true
+  xy: 610, 155
+  size: 334, 348
+  orig: 334, 348
+  offset: 0, 0
+  index: -1

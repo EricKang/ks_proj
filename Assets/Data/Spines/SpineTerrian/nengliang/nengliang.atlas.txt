@@ -1,0 +1,27 @@
+
+nengliang.png
+size: 256,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+nl_1
+  rotate: true
+  xy: 181, 0
+  size: 177, 44
+  orig: 177, 44
+  offset: 0, 0
+  index: -1
+nl_2
+  rotate: false
+  xy: 0, 105
+  size: 164, 151
+  orig: 164, 151
+  offset: 0, 0
+  index: -1
+nl_3
+  rotate: false
+  xy: 0, 0
+  size: 181, 105
+  orig: 181, 105
+  offset: 0, 0
+  index: -1

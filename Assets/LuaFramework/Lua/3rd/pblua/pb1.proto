@@ -1,0 +1,328 @@
+syntax = "proto3";
+package protobuf;
+
+
+message BattleInfo {
+    int64 ID = 1;
+    int32 StageID = 2;
+    string Addr = 3;
+    int64 P1 = 4;
+    int64 P2 = 5;
+    int32 Round = 6;
+    int64 Winner = 7;
+    int32 Gain = 8;
+    int32 Cond1 = 9;
+    int32 Cond2 = 10;
+    int32 Cond3 = 11;
+    int64 StartTime = 12;
+    int64 EndTime = 13;
+    int32 P1ELO = 14;
+    int32 P2ELO = 15;
+}
+
+message UserBattleInfo {
+    int32 CurTeamIdx = 1;
+    int64 CurBattle = 2;
+    BattleInfo BInfo = 3;
+}
+
+message UserTiliInfo {
+    bool Changed = 1;
+    int64 TiliTime = 2;
+}
+
+message UserLvInfo {
+    int32 Lv = 1;
+    int32 Exp = 2;
+}
+
+message UserTutoInfo {
+    int32 Tuto = 1;
+}
+
+message PVPRankInfo {
+    int64 ID = 1;
+    string Name = 2;
+    int32 Lv = 3;
+    int32 Score = 4;
+    int32 Count = 5;
+    int32 Win = 6;
+    int32 RankID = 7;
+    int32 RankStar = 8;
+    int32 RankCWin = 9;
+    int32 H0 = 10;
+    int32 H1 = 11;
+    int32 H2 = 12;
+    int32 H3 = 13;
+}
+
+message TowerRankInfo {
+    int64 ID = 1;
+    string Name = 2;
+    int32 Lv = 3;
+    int32 Score = 4;
+    int32 MaxLv = 5;
+}
+
+message TowerBuff {
+    int32 Level = 1;
+    int32 Buff = 2;
+}
+
+message UserTowerInfo {
+    int32 Level = 1;
+    int32 SDLevel = 2;
+    int32 CanReset = 3;
+    int32 Ready = 4;
+    repeated TowerBuff Buffs = 5;
+    int32 CanFail = 6;
+    int32 MaxLevel = 7;
+    int32 SN = 8;
+    bool Changed = 9;
+    int32 MaxLevelBefore = 10;
+}
+
+message UserToken {
+    string Token = 1;
+}
+
+message UserCap {
+    int32 TeamCap = 1;
+    int32 HeroCap = 2;
+    int32 DressCap = 3;
+    int32 ItemCap = 4;
+}
+
+message UserStr {
+    string Name = 1;
+}
+
+message Team {
+    int32 Index = 1;
+    int32 Pos = 2;
+    int32 H0 = 3;
+    int32 H1 = 4;
+    int32 H2 = 5;
+    int32 H3 = 6;
+    int32 S1 = 7;
+    int32 S2 = 8;
+    int32 S3 = 9;
+    int32 S4 = 10;
+    int32 S5 = 11;
+    int32 S6 = 12;
+    bool Changed = 13;
+}
+
+message Chap {
+    int32 ChapID = 1;
+    int32 RewardX2 = 2;
+    bool Changed = 3;
+}
+
+message Stage {
+    int32 StageID = 1;
+    int32 Played = 2;
+    int32 Cond1 = 3;
+    int32 Cond2 = 4;
+    int32 Cond3 = 5;
+    int32 DailyPlayed = 6;
+    bool Changed = 7;
+    int32 Cond1Before = 8;
+    int32 Cond2Before = 9;
+}
+
+message Dress {
+    int64 ID = 1;
+    int32 DressID = 2;
+    int32 EquipedOn = 3;
+    int32 TowerEquipedOn = 4;
+    int32 Star = 5;
+    int32 Lv = 6;
+    int32 GachaNew = 7;
+    int32 Lock = 8;
+    int32 Attr1 = 9;
+    int32 Attr2 = 10;
+    int32 Attr3 = 11;
+    int32 Attr4 = 12;
+    int32 Affix = 13;
+    int32 NewLock = 14;
+    int32 NewAttr1 = 15;
+    int32 NewAttr2 = 16;
+    int32 NewAttr3 = 17;
+    int32 NewAttr4 = 18;
+    int32 NewAffix = 19;
+    bool Changed = 20;
+    int32 LvBefore = 21;
+    int32 StarBefore = 22;
+    int32 GlogID = 23;
+    string GlogR1 = 24;
+    string GlogR2 = 25;
+}
+
+message Quest {
+    int32 QuestID = 1;
+    int32 Progress = 2;
+    int32 Done = 3;
+    int32 Gained = 4;
+    int64 StartTime = 5;
+    int64 DoneTime = 6;
+    bool Changed = 7;
+    int32 Goal = 8;
+    int64 ExpireAt = 9;
+}
+
+message Hero {
+    int32 UnitID = 1;
+    int32 Exp = 2;
+    int32 StarExp = 3;
+    int32 Lv = 4;
+    int32 Star = 5;
+    int32 SkillLevel = 6;
+    int32 UltLevel = 7;
+    int32 GachaNew = 8;
+    int32 Win = 9;
+    int32 TowerSN = 10;
+    int32 Skin = 11;
+    int32 C1 = 12;
+    int32 C2 = 13;
+    int32 C3 = 14;
+    int32 C4 = 15;
+    int32 C5 = 16;
+    int32 HP = 17;
+    int32 UP = 18;
+    int32 TowerHP = 19;
+    int32 TowerUP = 20;
+    bool Changed = 21;
+    int32 LvBefore = 22;
+    int32 StarBefore = 23;
+    int32 SlvBefore = 24;
+    int32 UlvBefore = 25;
+    int32 GlogID  = 26;
+    string GlogR1 = 27;
+    string GlogR2 = 28;
+}
+
+message Item {
+    int32 ItemID = 1;
+    int32 Count = 2;
+    int32 Var = 3;
+    int32 Gain = 4;
+    int32 Cost = 5;
+    int32 CountBefore = 6;
+    int32 GainBefore = 7;
+}
+
+message Jiban {
+    int32 JibanID = 1;
+    int32 Exp = 2;
+    int32 ExpBefore = 3;
+}
+
+message ShopStock {
+    int32 ShopID = 1;
+    int32 StockID = 2;
+    int32 BuyCnt = 3;
+    int32 BuyCntBefore = 4;
+    int64 RefreshTs = 5;
+}
+
+message Shop {
+    int32 ShopID = 1;
+    repeated ShopStock Stocks = 2;
+    int32 ResetTimes = 3;
+    int32 Ver = 4;
+    int32 BuyCount = 5;
+    int64 AutoRefreshTs = 6;
+    string RandomStockStr = 7;
+    repeated int32 RandomStocks = 8;
+}
+
+
+message MailTemplate {
+    string Title = 1;
+    string Msg = 2;
+    string RewardStr = 3;
+    string Url = 4;
+    int64 CTime = 5;
+    int64 ExpireAt = 6;
+    string Receivers = 7;
+    int32 Level = 8;
+    int64 TemplateID = 9;
+    int32 Pass = 10;
+}
+
+message Mail {
+    MailTemplate Template = 1;
+    int64 ID = 2;
+    int64 TID = 3;
+    int32 Read = 4;
+}
+
+message UserLogin {
+    int64 OnlineTime = 1;
+    int32 LoginDays = 2;
+    int32 CLoginDays = 3;
+    int32 WLoginDays = 4;
+    int32 MLoginDays = 5;
+    int32 WWLoginDays = 6;
+    int32 MMLoginDays = 7;
+    int32 LoginCount = 8;
+    int64 RegD = 9;
+    int64 MonD = 10;
+}
+
+message UserSetting {
+    int32 Head = 1;
+    int32 Title = 2;
+    int32 Kanban = 3;
+}
+
+message UserGallery {
+    repeated int32 Hero = 1; 
+    repeated int32 Dress = 2; 
+}
+
+message GachaResult {
+    repeated Hero Heros = 1;
+    repeated Dress Dresses = 2;
+    string Type = 3;
+    int32 CostType = 4;
+    string CostName = 5;
+    int32 CostNum = 6;
+}
+
+message UserRankInfo {
+    PVPRankInfo PVP = 1;
+    TowerRankInfo Tower = 2;
+}
+
+message RankInfo {
+    repeated PVPRankInfo PVPRanks = 1;
+    repeated TowerRankInfo TowerRanks = 2;
+}
+
+message ScrollNotice {
+    int32 ID = 1;
+    string Content = 2;
+    string Ops = 3;
+    int32 Interval = 4;
+    string StartTime = 5;
+    string EndTime = 6;
+    int32 status = 7;
+    int32 LoopTimes = 8;
+    int32 Priority = 9;
+
+}
+
+message Friend {
+    string Name = 1;
+    string UID = 2;
+    int32 Lv = 3;
+    int32 Avatar = 4;
+    int32 Online = 5;
+    int64 LastLoginTime = 6;
+}
+
+message Huodong {
+    int64 StartTime = 1;
+}

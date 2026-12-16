@@ -1,0 +1,30 @@
+#
+# Sprite sheet data for Unity.
+#
+# To import these sprites into your Unity project, download "TexturePackerImporter":
+# https://www.codeandweb.com/texturepacker/unity
+#
+# $TexturePacker:SmartUpdate:3a2ea6dd9cc3ac95f2921a2c9441e9f5:8b8a8452f5bf8dd5e8b46ca5663973b6:e21c33235dd2861d2c71cc5dec9fffd8$
+#
+:format=40300
+:texture=Shuibo.png
+:size=512x1024
+:pivotpoints=enabled
+:borders=disabled
+
+shuibowen_00000;1;956;197;67; 0.5;0.5; 0;0;0;0
+shuibowen_00001;200;956;197;67; 0.5;0.5; 0;0;0;0
+shuibowen_00002;1;887;197;67; 0.5;0.5; 0;0;0;0
+shuibowen_00003;200;887;197;67; 0.5;0.5; 0;0;0;0
+shuibowen_00004;1;818;197;67; 0.5;0.5; 0;0;0;0
+shuibowen_00005;200;818;197;67; 0.5;0.5; 0;0;0;0
+shuibowen_00006;1;749;197;67; 0.5;0.5; 0;0;0;0
+shuibowen_00007;200;749;197;67; 0.5;0.5; 0;0;0;0
+shuibowen_00008;1;680;197;67; 0.5;0.5; 0;0;0;0
+shuibowen_00009;200;680;197;67; 0.5;0.5; 0;0;0;0
+shuibowen_00010;1;611;197;67; 0.5;0.5; 0;0;0;0
+shuibowen_00011;200;611;197;67; 0.5;0.5; 0;0;0;0
+shuibowen_00012;1;542;197;67; 0.5;0.5; 0;0;0;0
+shuibowen_00013;200;542;197;67; 0.5;0.5; 0;0;0;0
+shuibowen_00014;1;473;197;67; 0.5;0.5; 0;0;0;0
+shuibowen_00015;200;473;197;67; 0.5;0.5; 0;0;0;0

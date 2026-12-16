@@ -1,0 +1,287 @@
+fileFormatVersion: 2
+guid: 82b2b5625d18280488ea19e47bf0e03d
+ModelImporter:
+  serializedVersion: 23
+  fileIDToRecycleName:
+    100000: jiugang_frag_001
+    100002: jiugang_frag_002
+    100004: jiugang_frag_004
+    100006: jiugang_frag_005
+    100008: jiugang_frag_007
+    100010: jiugang_frag_008
+    100012: jiugang_frag_009
+    100014: jiugang_frag_010
+    100016: jiugang_frag_011
+    100018: jiugang_frag_012
+    100020: jiugang_frag_013
+    100022: jiugang_frag_014
+    100024: jiugang_frag_015
+    100026: jiugang_frag_016
+    100028: jiugang_frag_017
+    100030: jiugang_frag_018
+    100032: jiugang_frag_019
+    100034: jiugang_frag_020
+    100036: jiugang_frag_023
+    100038: jiugang_frag_025
+    100040: jiugang_frag_026
+    100042: jiugang_frag_027
+    100044: jiugang_frag_028
+    100046: //RootNode
+    400000: jiugang_frag_001
+    400002: jiugang_frag_002
+    400004: jiugang_frag_004
+    400006: jiugang_frag_005
+    400008: jiugang_frag_007
+    400010: jiugang_frag_008
+    400012: jiugang_frag_009
+    400014: jiugang_frag_010
+    400016: jiugang_frag_011
+    400018: jiugang_frag_012
+    400020: jiugang_frag_013
+    400022: jiugang_frag_014
+    400024: jiugang_frag_015
+    400026: jiugang_frag_016
+    400028: jiugang_frag_017
+    400030: jiugang_frag_018
+    400032: jiugang_frag_019
+    400034: jiugang_frag_020
+    400036: jiugang_frag_023
+    400038: jiugang_frag_025
+    400040: jiugang_frag_026
+    400042: jiugang_frag_027
+    400044: jiugang_frag_028
+    400046: //RootNode
+    2300000: jiugang_frag_001
+    2300002: jiugang_frag_002
+    2300004: jiugang_frag_004
+    2300006: jiugang_frag_005
+    2300008: jiugang_frag_007
+    2300010: jiugang_frag_008
+    2300012: jiugang_frag_009
+    2300014: jiugang_frag_010
+    2300016: jiugang_frag_011
+    2300018: jiugang_frag_012
+    2300020: jiugang_frag_013
+    2300022: jiugang_frag_014
+    2300024: jiugang_frag_015
+    2300026: jiugang_frag_016
+    2300028: jiugang_frag_017
+    2300030: jiugang_frag_018
+    2300032: jiugang_frag_019
+    2300034: jiugang_frag_020
+    2300036: jiugang_frag_023
+    2300038: jiugang_frag_025
+    2300040: jiugang_frag_026
+    2300042: jiugang_frag_027
+    2300044: jiugang_frag_028
+    3300000: jiugang_frag_001
+    3300002: jiugang_frag_002
+    3300004: jiugang_frag_004
+    3300006: jiugang_frag_005
+    3300008: jiugang_frag_007
+    3300010: jiugang_frag_008
+    3300012: jiugang_frag_009
+    3300014: jiugang_frag_010
+    3300016: jiugang_frag_011
+    3300018: jiugang_frag_012
+    3300020: jiugang_frag_013
+    3300022: jiugang_frag_014
+    3300024: jiugang_frag_015
+    3300026: jiugang_frag_016
+    3300028: jiugang_frag_017
+    3300030: jiugang_frag_018
+    3300032: jiugang_frag_019
+    3300034: jiugang_frag_020
+    3300036: jiugang_frag_023
+    3300038: jiugang_frag_025
+    3300040: jiugang_frag_026
+    3300042: jiugang_frag_027
+    3300044: jiugang_frag_028
+    4300000: jiugang_frag_001
+    4300002: jiugang_frag_002
+    4300004: jiugang_frag_004
+    4300006: jiugang_frag_005
+    4300008: jiugang_frag_007
+    4300010: jiugang_frag_008
+    4300012: jiugang_frag_009
+    4300014: jiugang_frag_010
+    4300016: jiugang_frag_011
+    4300018: jiugang_frag_012
+    4300020: jiugang_frag_013
+    4300022: jiugang_frag_014
+    4300024: jiugang_frag_015
+    4300026: jiugang_frag_016
+    4300028: jiugang_frag_017
+    4300030: jiugang_frag_018
+    4300032: jiugang_frag_019
+    4300034: jiugang_frag_020
+    4300036: jiugang_frag_023
+    4300038: jiugang_frag_025
+    4300040: jiugang_frag_026
+    4300042: jiugang_frag_027
+    4300044: jiugang_frag_028
+    7400000: Take 001
+    9500000: //RootNode
+    2186277476908879412: ImportLogs
+  externalObjects: {}
+  materials:
+    importMaterials: 0
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations:
+    - serializedVersion: 16
+      name: Take 001
+      takeName: Take 001
+      firstFrame: 1
+      lastFrame: 60
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask:
+      - path: 
+        weight: 1
+      - path: jiugang_frag_001
+        weight: 1
+      - path: jiugang_frag_002
+        weight: 1
+      - path: jiugang_frag_004
+        weight: 1
+      - path: jiugang_frag_005
+        weight: 1
+      - path: jiugang_frag_007
+        weight: 1
+      - path: jiugang_frag_008
+        weight: 1
+      - path: jiugang_frag_009
+        weight: 1
+      - path: jiugang_frag_010
+        weight: 1
+      - path: jiugang_frag_011
+        weight: 1
+      - path: jiugang_frag_012
+        weight: 1
+      - path: jiugang_frag_013
+        weight: 1
+      - path: jiugang_frag_014
+        weight: 1
+      - path: jiugang_frag_015
+        weight: 1
+      - path: jiugang_frag_016
+        weight: 1
+      - path: jiugang_frag_017
+        weight: 1
+      - path: jiugang_frag_018
+        weight: 1
+      - path: jiugang_frag_019
+        weight: 1
+      - path: jiugang_frag_020
+        weight: 1
+      - path: jiugang_frag_023
+        weight: 1
+      - path: jiugang_frag_025
+        weight: 1
+      - path: jiugang_frag_026
+        weight: 1
+      - path: jiugang_frag_027
+        weight: 1
+      - path: jiugang_frag_028
+        weight: 1
+      maskType: 0
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    importVisibility: 0
+    importBlendShapes: 0
+    importCameras: 0
+    importLights: 0
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    optimizeMeshForGPU: 1
+    keepQuads: 0
+    weldVertices: 1
+    preserveHierarchy: 0
+    indexFormat: 1
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    previousCalculatedGlobalScale: 1
+    hasPreviousCalculatedGlobalScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 0
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 1
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  importAnimation: 1
+  copyAvatar: 0
+  humanDescription:
+    serializedVersion: 2
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 0
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  animationType: 2
+  humanoidOversampling: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

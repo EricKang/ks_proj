@@ -1,0 +1,272 @@
+
+yufeinvtongzijun.png
+size: 973,534
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: false
+  xy: 695, 45
+  size: 64, 88
+  orig: 64, 88
+  offset: 0, 0
+  index: -1
+10
+  rotate: false
+  xy: 784, 146
+  size: 71, 118
+  orig: 71, 118
+  offset: 0, 0
+  index: -1
+11
+  rotate: false
+  xy: 870, 96
+  size: 61, 64
+  orig: 61, 64
+  offset: 0, 0
+  index: -1
+12
+  rotate: false
+  xy: 913, 162
+  size: 50, 60
+  orig: 50, 60
+  offset: 0, 0
+  index: -1
+13
+  rotate: false
+  xy: 511, 7
+  size: 88, 95
+  orig: 88, 95
+  offset: 0, 0
+  index: -1
+14
+  rotate: true
+  xy: 230, 143
+  size: 88, 158
+  orig: 88, 158
+  offset: 0, 0
+  index: -1
+15
+  rotate: false
+  xy: 590, 130
+  size: 102, 129
+  orig: 102, 129
+  offset: 0, 0
+  index: -1
+16
+  rotate: true
+  xy: 728, 368
+  size: 26, 33
+  orig: 26, 33
+  offset: 0, 0
+  index: -1
+17
+  rotate: true
+  xy: 162, 14
+  size: 98, 112
+  orig: 98, 112
+  offset: 0, 0
+  index: -1
+18
+  rotate: true
+  xy: 728, 266
+  size: 99, 152
+  orig: 99, 152
+  offset: 0, 0
+  index: -1
+19
+  rotate: false
+  xy: 798, 72
+  size: 70, 72
+  orig: 70, 72
+  offset: 0, 0
+  index: -1
+2
+  rotate: false
+  xy: 390, 99
+  size: 102, 132
+  orig: 102, 132
+  offset: 0, 0
+  index: -1
+20
+  rotate: false
+  xy: 857, 167
+  size: 54, 97
+  orig: 54, 97
+  offset: 0, 0
+  index: -1
+21
+  rotate: false
+  xy: 492, 242
+  size: 67, 167
+  orig: 67, 167
+  offset: 0, 0
+  index: -1
+22
+  rotate: false
+  xy: 230, 233
+  size: 60, 73
+  orig: 60, 73
+  offset: 0, 0
+  index: -1
+23
+  rotate: false
+  xy: 870, 51
+  size: 46, 43
+  orig: 46, 43
+  offset: 0, 0
+  index: -1
+24
+  rotate: true
+  xy: 933, 126
+  size: 34, 32
+  orig: 34, 32
+  offset: 0, 0
+  index: -1
+25
+  rotate: false
+  xy: 882, 287
+  size: 89, 78
+  orig: 89, 78
+  offset: 0, 0
+  index: -1
+26
+  rotate: false
+  xy: 761, 43
+  size: 35, 90
+  orig: 35, 90
+  offset: 0, 0
+  index: -1
+27
+  rotate: true
+  xy: 561, 261
+  size: 133, 165
+  orig: 133, 165
+  offset: 0, 0
+  index: -1
+28
+  rotate: true
+  xy: 567, 396
+  size: 136, 207
+  orig: 136, 207
+  offset: 0, 0
+  index: -1
+29
+  rotate: false
+  xy: 2, 308
+  size: 290, 224
+  orig: 290, 224
+  offset: 0, 0
+  index: -1
+3
+  rotate: false
+  xy: 294, 411
+  size: 271, 121
+  orig: 271, 121
+  offset: 0, 0
+  index: -1
+30
+  rotate: false
+  xy: 695, 5
+  size: 49, 38
+  orig: 49, 38
+  offset: 0, 0
+  index: -1
+31
+  rotate: false
+  xy: 913, 224
+  size: 51, 61
+  orig: 51, 61
+  offset: 0, 0
+  index: -1
+32
+  rotate: false
+  xy: 746, 5
+  size: 50, 36
+  orig: 50, 36
+  offset: 0, 0
+  index: -1
+33
+  rotate: false
+  xy: 933, 92
+  size: 34, 32
+  orig: 34, 32
+  offset: 0, 0
+  index: -1
+4
+  rotate: true
+  xy: 776, 367
+  size: 165, 191
+  orig: 165, 191
+  offset: 0, 0
+  index: -1
+5
+  rotate: true
+  xy: 870, 17
+  size: 32, 43
+  orig: 32, 43
+  offset: 0, 0
+  index: -1
+6
+  rotate: true
+  xy: 2, 13
+  size: 99, 158
+  orig: 99, 158
+  offset: 0, 0
+  index: -1
+7
+  rotate: false
+  xy: 2, 114
+  size: 226, 192
+  orig: 226, 192
+  offset: 0, 0
+  index: -1
+8
+  rotate: false
+  xy: 294, 233
+  size: 196, 176
+  orig: 196, 176
+  offset: 0, 0
+  index: -1
+9
+  rotate: true
+  xy: 798, 10
+  size: 60, 70
+  orig: 60, 70
+  offset: 0, 0
+  index: -1
+daiji
+  rotate: true
+  xy: 494, 104
+  size: 136, 94
+  orig: 136, 94
+  offset: 0, 0
+  index: -1
+gongji
+  rotate: false
+  xy: 376, 2
+  size: 133, 95
+  orig: 133, 95
+  offset: 0, 0
+  index: -1
+shengli
+  rotate: true
+  xy: 276, 13
+  size: 128, 98
+  orig: 128, 98
+  offset: 0, 0
+  index: -1
+shouchuang
+  rotate: true
+  xy: 694, 135
+  size: 124, 88
+  orig: 124, 88
+  offset: 0, 0
+  index: -1
+zhanbai
+  rotate: true
+  xy: 601, 4
+  size: 124, 92
+  orig: 124, 92
+  offset: 0, 0
+  index: -1

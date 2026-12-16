@@ -1,0 +1,244 @@
+
+diaobao.png
+size: 512,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+zibaozhe_1
+  rotate: false
+  xy: 184, 380
+  size: 78, 62
+  orig: 78, 62
+  offset: 0, 0
+  index: -1
+zibaozhe_2
+  rotate: false
+  xy: 0, 279
+  size: 99, 109
+  orig: 99, 109
+  offset: 0, 0
+  index: -1
+zibaozhe_3
+  rotate: true
+  xy: 179, 442
+  size: 49, 69
+  orig: 49, 69
+  offset: 0, 0
+  index: -1
+zibaozhe_4
+  rotate: true
+  xy: 353, 0
+  size: 96, 109
+  orig: 96, 109
+  offset: 0, 0
+  index: -1
+zibaozhe_5
+  rotate: false
+  xy: 134, 129
+  size: 88, 106
+  orig: 88, 106
+  offset: 0, 0
+  index: -1
+zibaozhe_6
+  rotate: true
+  xy: 222, 213
+  size: 66, 62
+  orig: 66, 62
+  offset: 0, 0
+  index: -1
+zibaozhe_7
+  rotate: false
+  xy: 262, 383
+  size: 64, 63
+  orig: 64, 63
+  offset: 0, 0
+  index: -1
+zibaozhe_8
+  rotate: false
+  xy: 326, 385
+  size: 64, 61
+  orig: 64, 61
+  offset: 0, 0
+  index: -1
+zibaozhe_10
+  rotate: true
+  xy: 318, 128
+  size: 88, 105
+  orig: 88, 105
+  offset: 0, 0
+  index: -1
+zibaozhe_11
+  rotate: false
+  xy: 269, 304
+  size: 95, 79
+  orig: 95, 79
+  offset: 0, 0
+  index: -1
+zibaozhe_12
+  rotate: false
+  xy: 383, 216
+  size: 77, 85
+  orig: 77, 85
+  offset: 0, 0
+  index: -1
+zibaozhe_13
+  rotate: true
+  xy: 462, 0
+  size: 96, 46
+  orig: 96, 46
+  offset: 0, 0
+  index: -1
+zibaozhe_14
+  rotate: false
+  xy: 0, 0
+  size: 218, 129
+  orig: 218, 129
+  offset: 0, 0
+  index: -1
+zibaozhe_15
+  rotate: true
+  xy: 218, 0
+  size: 108, 135
+  orig: 108, 135
+  offset: 0, 0
+  index: -1
+zibaozhe_16
+  rotate: false
+  xy: 284, 216
+  size: 99, 88
+  orig: 99, 88
+  offset: 0, 0
+  index: -1
+zibaozhe_17
+  rotate: false
+  xy: 364, 304
+  size: 65, 81
+  orig: 65, 81
+  offset: 0, 0
+  index: -1
+zibaozhe_18
+  rotate: false
+  xy: 0, 129
+  size: 134, 150
+  orig: 134, 150
+  offset: 0, 0
+  index: -1
+zibaozhe_19
+  rotate: true
+  xy: 99, 380
+  size: 48, 85
+  orig: 48, 85
+  offset: 0, 0
+  index: -1
+zibaozhe_20
+  rotate: false
+  xy: 375, 446
+  size: 42, 59
+  orig: 42, 59
+  offset: 0, 0
+  index: -1
+zibaozhe_21
+  rotate: false
+  xy: 248, 446
+  size: 65, 53
+  orig: 65, 53
+  offset: 0, 0
+  index: -1
+zibaozhe_22
+  rotate: true
+  xy: 423, 128
+  size: 55, 89
+  orig: 55, 89
+  offset: 0, 0
+  index: -1
+zibaozhe_23
+  rotate: true
+  xy: 353, 96
+  size: 32, 131
+  orig: 32, 131
+  offset: 0, 0
+  index: -1
+zibaozhe_24
+  rotate: false
+  xy: 460, 183
+  size: 52, 64
+  orig: 52, 64
+  offset: 0, 0
+  index: -1
+zibaozhe_25
+  rotate: false
+  xy: 134, 235
+  size: 78, 44
+  orig: 78, 44
+  offset: 0, 0
+  index: -1
+zibaozhe_26
+  rotate: false
+  xy: 0, 388
+  size: 98, 104
+  orig: 98, 104
+  offset: 0, 0
+  index: -1
+zibaozhe_27
+  rotate: false
+  xy: 460, 247
+  size: 52, 64
+  orig: 52, 64
+  offset: 0, 0
+  index: -1
+zibaozhe_28
+  rotate: false
+  xy: 222, 108
+  size: 96, 105
+  orig: 96, 105
+  offset: 0, 0
+  index: -1
+zibaozhe_29
+  rotate: false
+  xy: 99, 279
+  size: 85, 101
+  orig: 85, 101
+  offset: 0, 0
+  index: -1
+zibaozhe_30
+  rotate: false
+  xy: 313, 446
+  size: 62, 61
+  orig: 62, 61
+  offset: 0, 0
+  index: -1
+zibaozhe_31
+  rotate: false
+  xy: 390, 385
+  size: 62, 61
+  orig: 62, 61
+  offset: 0, 0
+  index: -1
+zibaozhe_32
+  rotate: false
+  xy: 452, 375
+  size: 60, 60
+  orig: 60, 60
+  offset: 0, 0
+  index: -1
+zibaozhe_33
+  rotate: false
+  xy: 184, 279
+  size: 85, 101
+  orig: 85, 101
+  offset: 0, 0
+  index: -1
+zibaozhe_34
+  rotate: false
+  xy: 98, 428
+  size: 81, 64
+  orig: 81, 64
+  offset: 0, 0
+  index: -1
+zibaozhe_35
+  rotate: false
+  xy: 429, 311
+  size: 82, 64
+  orig: 82, 64
+  offset: 0, 0
+  index: -1

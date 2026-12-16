@@ -1,0 +1,90 @@
+
+weiqing.png
+size: 2048,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+hanxin_bz1
+  rotate: false
+  xy: 309, 103
+  size: 53, 59
+  orig: 53, 59
+  offset: 0, 0
+  index: -1
+hanxin_d1
+  rotate: true
+  xy: 1068, 708
+  size: 310, 855
+  orig: 310, 855
+  offset: 0, 0
+  index: -1
+hanxin_ma1
+  rotate: false
+  xy: 1925, 930
+  size: 102, 88
+  orig: 102, 88
+  offset: 0, 0
+  index: -1
+hanxin_st1
+  rotate: false
+  xy: 1691, 386
+  size: 295, 320
+  orig: 295, 320
+  offset: 0, 0
+  index: -1
+hanxin_t1
+  rotate: false
+  xy: 185, 18
+  size: 122, 144
+  orig: 122, 144
+  offset: 0, 0
+  index: -1
+hanxin_tf1
+  rotate: false
+  xy: 2, 2
+  size: 181, 160
+  orig: 181, 160
+  offset: 0, 0
+  index: -1
+hanxin_tf2
+  rotate: false
+  xy: 1068, 326
+  size: 52, 83
+  orig: 52, 83
+  offset: 0, 0
+  index: -1
+hanxin_wq1
+  rotate: true
+  xy: 2, 288
+  size: 730, 1064
+  orig: 730, 1064
+  offset: 0, 0
+  index: -1
+hanxin_yf2
+  rotate: false
+  xy: 978, 241
+  size: 85, 45
+  orig: 85, 45
+  offset: 0, 0
+  index: -1
+hanxin_yt1
+  rotate: true
+  xy: 2, 164
+  size: 122, 646
+  orig: 122, 646
+  offset: 0, 0
+  index: -1
+hanxin_zs1
+  rotate: true
+  xy: 650, 80
+  size: 206, 326
+  orig: 206, 326
+  offset: 0, 0
+  index: -1
+hanxin_zt1
+  rotate: true
+  xy: 1068, 411
+  size: 295, 621
+  orig: 295, 621
+  offset: 0, 0
+  index: -1

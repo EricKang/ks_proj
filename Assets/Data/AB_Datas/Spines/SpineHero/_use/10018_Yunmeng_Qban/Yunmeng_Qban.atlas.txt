@@ -1,0 +1,258 @@
+
+Yunmeng_Qban.png
+size: 2048,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+atk
+  rotate: false
+  xy: 1096, 416
+  size: 146, 93
+  orig: 146, 93
+  offset: 0, 0
+  index: -1
+fail
+  rotate: false
+  xy: 1681, 422
+  size: 129, 87
+  orig: 129, 87
+  offset: 0, 0
+  index: -1
+hanxin_ed1
+  rotate: false
+  xy: 784, 4
+  size: 36, 43
+  orig: 36, 43
+  offset: 0, 0
+  index: -1
+hanxin_hdj1
+  rotate: false
+  xy: 767, 294
+  size: 143, 118
+  orig: 143, 118
+  offset: 0, 0
+  index: -1
+hanxin_lh1
+  rotate: true
+  xy: 935, 413
+  size: 96, 159
+  orig: 96, 159
+  offset: 0, 0
+  index: -1
+hanxin_lh2
+  rotate: true
+  xy: 408, 31
+  size: 100, 169
+  orig: 100, 169
+  offset: 0, 0
+  index: -1
+hanxin_lh3
+  rotate: false
+  xy: 997, 293
+  size: 71, 118
+  orig: 71, 118
+  offset: 0, 0
+  index: -1
+hanxin_pf1
+  rotate: false
+  xy: 1397, 420
+  size: 145, 89
+  orig: 145, 89
+  offset: 0, 0
+  index: -1
+hanxin_qz1
+  rotate: false
+  xy: 767, 232
+  size: 123, 60
+  orig: 123, 60
+  offset: 0, 0
+  index: -1
+hanxin_st1
+  rotate: false
+  xy: 912, 296
+  size: 83, 115
+  orig: 83, 115
+  offset: 0, 0
+  index: -1
+hanxin_t1
+  rotate: true
+  xy: 589, 265
+  size: 196, 176
+  orig: 196, 176
+  offset: 0, 0
+  index: -1
+hanxin_tf1
+  rotate: false
+  xy: 360, 276
+  size: 227, 185
+  orig: 227, 185
+  offset: 0, 0
+  index: -1
+hanxin_tf2
+  rotate: true
+  xy: 360, 463
+  size: 46, 406
+  orig: 46, 406
+  offset: 0, 0
+  index: -1
+hanxin_tf3
+  rotate: true
+  xy: 579, 15
+  size: 135, 148
+  orig: 135, 148
+  offset: 0, 0
+  index: -1
+hanxin_tf4
+  rotate: true
+  xy: 768, 414
+  size: 95, 165
+  orig: 95, 165
+  offset: 0, 0
+  index: -1
+hanxin_tf6
+  rotate: false
+  xy: 247, 32
+  size: 159, 215
+  orig: 159, 215
+  offset: 0, 0
+  index: -1
+hanxin_wq1
+  rotate: false
+  xy: 2, 249
+  size: 356, 260
+  orig: 356, 260
+  offset: 0, 0
+  index: -1
+hanxin_wq2
+  rotate: false
+  xy: 408, 133
+  size: 152, 141
+  orig: 152, 141
+  offset: 0, 0
+  index: -1
+hanxin_wq3
+  rotate: false
+  xy: 562, 152
+  size: 167, 111
+  orig: 167, 111
+  offset: 0, 0
+  index: -1
+hanxin_wq4
+  rotate: false
+  xy: 2, 9
+  size: 243, 238
+  orig: 243, 238
+  offset: 0, 0
+  index: -1
+hanxin_ydt1
+  rotate: true
+  xy: 1938, 425
+  size: 84, 96
+  orig: 84, 96
+  offset: 0, 0
+  index: -1
+hanxin_ygb1
+  rotate: true
+  xy: 842, 49
+  size: 41, 56
+  orig: 41, 56
+  offset: 0, 0
+  index: -1
+hanxin_yj1
+  rotate: false
+  xy: 784, 49
+  size: 56, 101
+  orig: 56, 101
+  offset: 0, 0
+  index: -1
+hanxin_ys1
+  rotate: false
+  xy: 1177, 378
+  size: 37, 36
+  orig: 37, 36
+  offset: 0, 0
+  index: -1
+hanxin_yxb1
+  rotate: false
+  xy: 842, 92
+  size: 49, 60
+  orig: 49, 60
+  offset: 0, 0
+  index: -1
+hanxin_yyx1
+  rotate: false
+  xy: 1070, 355
+  size: 52, 56
+  orig: 52, 56
+  offset: 0, 0
+  index: -1
+hanxin_zdt1
+  rotate: true
+  xy: 731, 152
+  size: 78, 100
+  orig: 78, 100
+  offset: 0, 0
+  index: -1
+hanxin_zgb1
+  rotate: false
+  xy: 1124, 362
+  size: 51, 52
+  orig: 51, 52
+  offset: 0, 0
+  index: -1
+hanxin_zj1
+  rotate: false
+  xy: 729, 45
+  size: 53, 105
+  orig: 53, 105
+  offset: 0, 0
+  index: -1
+hanxin_zs1
+  rotate: false
+  xy: 822, 9
+  size: 35, 38
+  orig: 35, 38
+  offset: 0, 0
+  index: -1
+hanxin_zxb1
+  rotate: false
+  xy: 1070, 298
+  size: 54, 55
+  orig: 54, 55
+  offset: 0, 0
+  index: -1
+hanxin_zyx1
+  rotate: true
+  xy: 729, 2
+  size: 41, 53
+  orig: 41, 53
+  offset: 0, 0
+  index: -1
+hit
+  rotate: false
+  xy: 1812, 421
+  size: 124, 88
+  orig: 124, 88
+  offset: 0, 0
+  index: -1
+idle
+  rotate: false
+  xy: 1544, 424
+  size: 135, 85
+  orig: 135, 85
+  offset: 0, 0
+  index: -1
+shutiao
+  rotate: false
+  xy: 833, 154
+  size: 51, 76
+  orig: 51, 76
+  offset: 0, 0
+  index: -1
+win
+  rotate: false
+  xy: 1244, 421
+  size: 151, 88
+  orig: 151, 88
+  offset: 0, 0
+  index: -1

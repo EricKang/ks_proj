@@ -1,0 +1,59 @@
+# Unity-generated files
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uild/
+/[Bb]uilds/
+/UWA_Builds/
+/.gradle/
+/.vs/
+/.idea/
+/MemoryCaptures/
+/Recordings/
+/MigrationBackup/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+**/.svn/
+**/.hg/
+# Local signing keys, certificates and Unity license files
+/君临之境-Keystore/
+/MultipleLanguageFiles/KeyStore/
+/MultipleLanguageFiles/KeyStore.zip
+*.keystore
+*.keystore.meta
+*.jks
+*.jks.meta
+*.p12
+*.p12.meta
+*.pfx
+*.pfx.meta
+*.alf
+*.ulf
+.env
+.env.*
+# Stray AssetBundle manifest exported at the project root
+/1
+
+# Generated content is managed separately
+/Assets/StreamingAssets/
+/Assets/StreamingAssets.meta
+
+# Local Git LFS support directories
+/lfs/
+/hooks/

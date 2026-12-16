@@ -1,0 +1,132 @@
+
+NPC 基础杂兵.png
+size: 2048,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+zabing1_st1
+  rotate: true
+  xy: 840, 752
+  size: 256, 379
+  orig: 256, 379
+  offset: 0, 0
+  index: -1
+zabing1_t1
+  rotate: true
+  xy: 2, 2
+  size: 389, 416
+  orig: 389, 416
+  offset: 0, 0
+  index: -1
+zabing1_tx1
+  rotate: false
+  xy: 2, 393
+  size: 614, 244
+  orig: 614, 244
+  offset: 0, 0
+  index: -1
+zabing1_wq1
+  rotate: false
+  xy: 2, 639
+  size: 836, 369
+  orig: 836, 369
+  offset: 0, 0
+  index: -1
+zabing1_wq2
+  rotate: false
+  xy: 1221, 753
+  size: 140, 89
+  orig: 140, 89
+  offset: 0, 0
+  index: -1
+zabing1_wq3
+  rotate: false
+  xy: 638, 347
+  size: 135, 111
+  orig: 135, 111
+  offset: 0, 0
+  index: -1
+zabing1_yd1
+  rotate: true
+  xy: 420, 119
+  size: 272, 75
+  orig: 272, 75
+  offset: 0, 0
+  index: -1
+zabing1_ydt1
+  rotate: false
+  xy: 618, 460
+  size: 186, 177
+  orig: 186, 177
+  offset: 0, 0
+  index: -1
+zabing1_ygb1
+  rotate: true
+  xy: 1570, 884
+  size: 124, 191
+  orig: 124, 191
+  offset: 0, 0
+  index: -1
+zabing1_yjj1
+  rotate: true
+  xy: 497, 230
+  size: 161, 139
+  orig: 161, 139
+  offset: 0, 0
+  index: -1
+zabing1_ys1
+  rotate: true
+  xy: 1948, 901
+  size: 107, 69
+  orig: 107, 69
+  offset: 0, 0
+  index: -1
+zabing1_yxb1
+  rotate: false
+  xy: 840, 640
+  size: 184, 110
+  orig: 184, 110
+  offset: 0, 0
+  index: -1
+zabing1_yxt1
+  rotate: true
+  xy: 1385, 874
+  size: 134, 183
+  orig: 134, 183
+  offset: 0, 0
+  index: -1
+zabing1_zdt1
+  rotate: false
+  xy: 1221, 844
+  size: 162, 164
+  orig: 162, 164
+  offset: 0, 0
+  index: -1
+zabing1_zgb1
+  rotate: true
+  xy: 1763, 886
+  size: 122, 183
+  orig: 122, 183
+  offset: 0, 0
+  index: -1
+zabing1_zs1
+  rotate: true
+  xy: 420, 24
+  size: 93, 70
+  orig: 93, 70
+  offset: 0, 0
+  index: -1
+zabing1_zxb1
+  rotate: true
+  xy: 497, 102
+  size: 126, 142
+  orig: 126, 142
+  offset: 0, 0
+  index: -1
+zabing1_zxt1
+  rotate: true
+  xy: 1026, 622
+  size: 128, 161
+  orig: 128, 161
+  offset: 0, 0
+  index: -1

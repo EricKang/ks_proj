@@ -1,0 +1,223 @@
+
+yuefei.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+js
+  rotate: false
+  xy: 1732, 1994
+  size: 36, 42
+  orig: 36, 42
+  offset: 0, 0
+  index: -1
+ps
+  rotate: false
+  xy: 1021, 922
+  size: 28, 62
+  orig: 28, 62
+  offset: 0, 0
+  index: -1
+pss
+  rotate: false
+  xy: 1061, 1196
+  size: 24, 67
+  orig: 24, 67
+  offset: 0, 0
+  index: -1
+yf_x
+  rotate: true
+  xy: 1232, 1485
+  size: 150, 118
+  orig: 150, 118
+  offset: 0, 0
+  index: -1
+yuefei_mz1
+  rotate: false
+  xy: 2, 2
+  size: 126, 92
+  orig: 126, 92
+  offset: 0, 0
+  index: -1
+yuefei_nk1
+  rotate: true
+  xy: 651, 402
+  size: 92, 52
+  orig: 92, 52
+  offset: 0, 0
+  index: -1
+yuefei_pd1
+  rotate: true
+  xy: 404, 118
+  size: 92, 28
+  orig: 92, 28
+  offset: 0, 0
+  index: -1
+yuefei_pd2
+  rotate: false
+  xy: 818, 667
+  size: 60, 45
+  orig: 60, 45
+  offset: 0, 0
+  index: -1
+yuefei_pf1
+  rotate: false
+  xy: 2, 212
+  size: 441, 666
+  orig: 441, 666
+  offset: 0, 0
+  index: -1
+yuefei_ps1
+  rotate: true
+  xy: 1328, 1940
+  size: 96, 402
+  orig: 96, 402
+  offset: 0, 0
+  index: -1
+yuefei_ps2_1
+  rotate: true
+  xy: 2, 96
+  size: 114, 400
+  orig: 114, 400
+  offset: 0, 0
+  index: -1
+yuefei_ps2_2
+  rotate: false
+  xy: 722, 628
+  size: 94, 250
+  orig: 94, 250
+  offset: 0, 0
+  index: -1
+yuefei_ps3
+  rotate: false
+  xy: 722, 517
+  size: 70, 109
+  orig: 70, 109
+  offset: 0, 0
+  index: -1
+yuefei_ps4
+  rotate: true
+  xy: 1100, 1273
+  size: 52, 117
+  orig: 52, 117
+  offset: 0, 0
+  index: -1
+yuefei_ps5
+  rotate: true
+  xy: 1454, 1760
+  size: 27, 56
+  orig: 27, 56
+  offset: 0, 0
+  index: -1
+yuefei_st1
+  rotate: false
+  xy: 1100, 1637
+  size: 226, 399
+  orig: 226, 399
+  offset: 0, 0
+  index: -1
+yuefei_t1
+  rotate: true
+  xy: 1580, 1818
+  size: 120, 152
+  orig: 120, 152
+  offset: 0, 0
+  index: -1
+yuefei_tf1
+  rotate: false
+  xy: 826, 986
+  size: 233, 277
+  orig: 233, 277
+  offset: 0, 0
+  index: -1
+yuefei_tf2
+  rotate: true
+  xy: 826, 880
+  size: 104, 193
+  orig: 104, 193
+  offset: 0, 0
+  index: -1
+yuefei_tf3
+  rotate: false
+  xy: 942, 824
+  size: 43, 54
+  orig: 43, 54
+  offset: 0, 0
+  index: -1
+yuefei_tf4
+  rotate: true
+  xy: 1580, 1792
+  size: 24, 47
+  orig: 24, 47
+  offset: 0, 0
+  index: -1
+yuefei_tf5
+  rotate: false
+  xy: 1732, 1940
+  size: 18, 52
+  orig: 18, 52
+  offset: 0, 0
+  index: -1
+yuefei_tf6
+  rotate: false
+  xy: 445, 308
+  size: 204, 186
+  orig: 204, 186
+  offset: 0, 0
+  index: -1
+yuefei_wq1
+  rotate: false
+  xy: 2, 880
+  size: 822, 1156
+  orig: 822, 1156
+  offset: 0, 0
+  index: -1
+yuefei_ys1
+  rotate: false
+  xy: 445, 496
+  size: 275, 382
+  orig: 275, 382
+  offset: 0, 0
+  index: -1
+yuefei_yt1
+  rotate: false
+  xy: 826, 1265
+  size: 272, 771
+  orig: 272, 771
+  offset: 0, 0
+  index: -1
+yuefei_yt1_1
+  rotate: true
+  xy: 445, 225
+  size: 81, 108
+  orig: 81, 108
+  offset: 0, 0
+  index: -1
+yuefei_zdt1
+  rotate: false
+  xy: 1100, 1327
+  size: 130, 308
+  orig: 130, 308
+  offset: 0, 0
+  index: -1
+yuefei_zgb1
+  rotate: false
+  xy: 1328, 1758
+  size: 124, 180
+  orig: 124, 180
+  offset: 0, 0
+  index: -1
+yuefei_zxb1
+  rotate: false
+  xy: 1454, 1789
+  size: 124, 149
+  orig: 124, 149
+  offset: 0, 0
+  index: -1
+yuefei_zxt1
+  rotate: false
+  xy: 818, 714
+  size: 122, 164
+  orig: 122, 164
+  offset: 0, 0
+  index: -1

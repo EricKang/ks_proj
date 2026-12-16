@@ -1,0 +1,335 @@
+
+SunMiaoMiao.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+Ai
+  rotate: false
+  xy: 940, 874
+  size: 102, 85
+  orig: 102, 85
+  offset: 0, 0
+  index: -1
+BiYan
+  rotate: false
+  xy: 824, 649
+  size: 106, 81
+  orig: 106, 81
+  offset: 0, 0
+  index: -1
+Bu
+  rotate: false
+  xy: 912, 1738
+  size: 704, 308
+  orig: 704, 308
+  offset: 0, 0
+  index: -1
+Bu2
+  rotate: false
+  xy: 912, 1492
+  size: 497, 244
+  orig: 497, 244
+  offset: 0, 0
+  index: -1
+FBaoQing
+  rotate: true
+  xy: 565, 185
+  size: 102, 81
+  orig: 102, 81
+  offset: 0, 0
+  index: -1
+HeZi
+  rotate: true
+  xy: 1411, 1480
+  size: 256, 230
+  orig: 256, 230
+  offset: 0, 0
+  index: -1
+Le
+  rotate: false
+  xy: 1149, 1005
+  size: 104, 85
+  orig: 104, 85
+  offset: 0, 0
+  index: -1
+Lian
+  rotate: false
+  xy: 940, 961
+  size: 129, 143
+  orig: 129, 143
+  offset: 0, 0
+  index: -1
+LingDang
+  rotate: false
+  xy: 844, 454
+  size: 30, 31
+  orig: 30, 31
+  offset: 0, 0
+  index: -1
+LiuHai
+  rotate: false
+  xy: 618, 309
+  size: 131, 129
+  orig: 131, 129
+  offset: 0, 0
+  index: -1
+MaWei
+  rotate: false
+  xy: 1345, 1210
+  size: 168, 268
+  orig: 168, 268
+  offset: 0, 0
+  index: -1
+MaoQuGan
+  rotate: false
+  xy: 1515, 1234
+  size: 100, 244
+  orig: 100, 244
+  offset: 0, 0
+  index: -1
+MaoShen
+  rotate: true
+  xy: 1149, 945
+  size: 58, 95
+  orig: 58, 95
+  offset: 0, 0
+  index: -1
+MaoTou
+  rotate: false
+  xy: 751, 320
+  size: 118, 118
+  orig: 118, 118
+  offset: 0, 0
+  index: -1
+NaoDai
+  rotate: false
+  xy: 1766, 1341
+  size: 168, 134
+  orig: 168, 134
+  offset: 0, 0
+  index: -1
+Nu
+  rotate: false
+  xy: 929, 782
+  size: 102, 90
+  orig: 102, 90
+  offset: 0, 0
+  index: -1
+Qiu
+  rotate: false
+  xy: 635, 440
+  size: 207, 207
+  orig: 207, 207
+  offset: 0, 0
+  index: -1
+QuGan
+  rotate: false
+  xy: 334, 47
+  size: 229, 393
+  orig: 229, 393
+  offset: 0, 0
+  index: -1
+San
+  rotate: false
+  xy: 2, 1098
+  size: 908, 948
+  orig: 908, 948
+  offset: 0, 0
+  index: -1
+Sha
+  rotate: true
+  xy: 2, 52
+  size: 1044, 330
+  orig: 1044, 330
+  offset: 0, 0
+  index: -1
+TouHua
+  rotate: true
+  xy: 1255, 1015
+  size: 75, 63
+  orig: 75, 63
+  offset: 0, 0
+  index: -1
+WeiBa
+  rotate: true
+  xy: 912, 1192
+  size: 298, 431
+  orig: 298, 431
+  offset: 0, 0
+  index: -1
+WeiDai1
+  rotate: false
+  xy: 565, 289
+  size: 51, 151
+  orig: 51, 151
+  offset: 0, 0
+  index: -1
+WeiDai2
+  rotate: true
+  xy: 2, 19
+  size: 31, 159
+  orig: 31, 159
+  offset: 0, 0
+  index: -1
+WeiHuDie
+  rotate: false
+  xy: 648, 206
+  size: 81, 101
+  orig: 81, 101
+  offset: 0, 0
+  index: -1
+WeiLingDang
+  rotate: false
+  xy: 1938, 1546
+  size: 56, 56
+  orig: 56, 56
+  offset: 0, 0
+  index: -1
+WeiSheng
+  rotate: true
+  xy: 163, 2
+  size: 48, 33
+  orig: 48, 33
+  offset: 0, 0
+  index: -1
+Xi
+  rotate: true
+  xy: 565, 81
+  size: 102, 84
+  orig: 102, 84
+  offset: 0, 0
+  index: -1
+Xie
+  rotate: false
+  xy: 1617, 1312
+  size: 147, 163
+  orig: 147, 163
+  offset: 0, 0
+  index: -1
+YouCeFa
+  rotate: false
+  xy: 1773, 1199
+  size: 126, 140
+  orig: 126, 140
+  offset: 0, 0
+  index: -1
+YouCeFa2
+  rotate: true
+  xy: 912, 1106
+  size: 84, 237
+  orig: 84, 237
+  offset: 0, 0
+  index: -1
+YouDaTui
+  rotate: false
+  xy: 1618, 1746
+  size: 335, 300
+  orig: 335, 300
+  offset: 0, 0
+  index: -1
+YouEr
+  rotate: true
+  xy: 1071, 1020
+  size: 84, 76
+  orig: 84, 76
+  offset: 0, 0
+  index: -1
+YouShangBi
+  rotate: true
+  xy: 1901, 1197
+  size: 120, 143
+  orig: 120, 143
+  offset: 0, 0
+  index: -1
+YouShou
+  rotate: false
+  xy: 1071, 947
+  size: 76, 71
+  orig: 76, 71
+  offset: 0, 0
+  index: -1
+YouXiaoBi
+  rotate: false
+  xy: 824, 732
+  size: 103, 174
+  orig: 103, 174
+  offset: 0, 0
+  index: -1
+YouXiaoTui
+  rotate: true
+  xy: 635, 649
+  size: 447, 187
+  orig: 447, 187
+  offset: 0, 0
+  index: -1
+YouXiong
+  rotate: true
+  xy: 1617, 1196
+  size: 114, 154
+  orig: 114, 154
+  offset: 0, 0
+  index: -1
+YouYongQuan
+  rotate: true
+  xy: 334, 442
+  size: 654, 299
+  orig: 654, 299
+  offset: 0, 0
+  index: -1
+ZuoCeFa
+  rotate: false
+  xy: 844, 487
+  size: 94, 160
+  orig: 94, 160
+  offset: 0, 0
+  index: -1
+ZuoCeFa2
+  rotate: false
+  xy: 824, 908
+  size: 114, 188
+  orig: 114, 188
+  offset: 0, 0
+  index: -1
+ZuoDaTui
+  rotate: false
+  xy: 1643, 1604
+  size: 344, 140
+  orig: 344, 140
+  offset: 0, 0
+  index: -1
+ZuoEr
+  rotate: true
+  xy: 1955, 1751
+  size: 73, 70
+  orig: 73, 70
+  offset: 0, 0
+  index: -1
+ZuoShangBi
+  rotate: false
+  xy: 1955, 1826
+  size: 50, 220
+  orig: 50, 220
+  offset: 0, 0
+  index: -1
+ZuoXiaoBi
+  rotate: false
+  xy: 1936, 1319
+  size: 110, 156
+  orig: 110, 156
+  offset: 0, 0
+  index: -1
+ZuoXiaoTui
+  rotate: false
+  xy: 1643, 1477
+  size: 293, 125
+  orig: 293, 125
+  offset: 0, 0
+  index: -1
+ZuoXiong
+  rotate: true
+  xy: 1151, 1092
+  size: 98, 161
+  orig: 98, 161
+  offset: 0, 0
+  index: -1

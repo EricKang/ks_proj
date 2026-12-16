@@ -1,0 +1,10 @@
+fileFormatVersion: 2
+guid: d2937b9ab86090547accd4e64371d83e
+timeCreated: 1452936340
+licenseType: Pro
+ShaderImporter:
+  defaultTextures:
+  - _MainTex: {fileID: 2800000, guid: d69743bb6d6778b499b9cf1dbc7ce3b6, type: 3}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

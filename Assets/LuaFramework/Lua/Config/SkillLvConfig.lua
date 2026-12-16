@@ -1,0 +1,57 @@
+local SkillLvConfig = {}
+
+
+
+SkillLvConfig.__index = SkillLvConfig;
+
+local skilldata = import(".data.SkillLevel");
+
+function SkillLvConfig.instance()
+	-- body
+	if SkillLvConfig.__instance == nil then
+		SkillLvConfig.__instance = SkillLvConfig:New();
+	end
+
+	return SkillLvConfig.__instance;
+end
+
+function SkillLvConfig:New()
+	local self = {}; 
+    setmetatable(self, SkillLvConfig); 
+
+    self.cfgs = {}
+    for k,v in pairs(skilldata) do
+		self.cfgs["skill_"..v.id] = v;
+
+		for i2,v2 in ipairs(v.unlock) do
+			v2["UnlockItems"] = {}
+			if v2.unlock_item ~= "" then
+				if string.find(v2.unlock_item , "}{") == nil then
+					v2.unlock_item = string.gsub(v2.unlock_item,'{','')
+					v2.unlock_item = string.gsub(v2.unlock_item,'}','')
+					local itemStr = string.split( v2.unlock_item , '#' )
+					local Item = JSToItem(itemStr[1])
+					table.insert( v2.UnlockItems, Item)
+				else
+					local src_arr = string.split( v2.unlock_item , '}{' )
+					for k3,v3 in pairs(src_arr) do
+						local itemStr = string.gsub(v3,'{','')
+					  itemStr = string.gsub(itemStr,'}','')
+						--logError(itemStr)
+						local Item = JSToItem(itemStr)
+						table.insert( v2.UnlockItems, Item)
+					end
+				end	
+			end
+		end
+    end
+    return self
+end
+
+
+
+function SkillLvConfig:getCfgWithId(id)
+	return self.cfgs["skill_"..id];
+end
+
+return SkillLvConfig;

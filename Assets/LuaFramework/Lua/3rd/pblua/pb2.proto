@@ -1,0 +1,355 @@
+syntax = "proto3";
+import "pb1.proto";
+
+package protobuf;
+
+
+message WannaBattleResp {
+    string Addr = 1;
+}
+message CommonResp {
+    UserToken Token = 1;
+    UserTiliInfo TiliInfo = 2;
+    UserBattleInfo UserBInfo = 3;
+    UserLvInfo LvInfo = 4;
+    UserTutoInfo TutoInfo = 5;
+    UserRankInfo Rank = 6;
+    UserCap Cap = 7;
+    UserStr Str = 8;
+    UserTowerInfo Tower = 9;
+    WannaBattleResp WannaBattle = 10;
+    GachaResult Gacha = 11;
+    UserGallery Gallery = 12;
+    repeated Item Items = 13;
+    repeated Quest Quests = 14;
+    repeated Hero Heros = 15;
+    repeated Dress Dresses = 16;
+    repeated Chap Chaps = 17;
+    repeated Stage Stages = 18;
+    repeated Team Teams = 19;
+    repeated Mail Mails = 20;
+    repeated Shop Shops = 21;
+    repeated Jiban Jibans = 22;
+    repeated ScrollNotice ScrollNotice = 23;
+}
+
+message Int64ListParam {
+    repeated int64 List = 1;
+}
+
+message UInt16ListParam {
+    repeated int32 List = 1;
+}
+
+message UseItem {
+    int32 ItemID = 1;
+    int32 Count = 2;
+    int64 Var = 3;
+}
+
+message HeroStarUpParam {
+    int32 HeroID = 1;
+    repeated UseItem UseItems = 2;
+}
+
+message HeroSkillUnlockParam {
+    int32 HeroID = 1;
+}
+
+message HeroSkillChoseParam {
+    int32 HeroID = 1;
+    int32 ContentID = 2;
+}
+
+message ProcessHeroReq {
+    int32 Type = 1; // 1升星 9分解
+    HeroStarUpParam StarUp = 2;
+    HeroSkillUnlockParam SkillUnlock = 3;
+    HeroSkillChoseParam SkillChose = 4;
+    Int64ListParam Fenjie = 5;
+    UInt16ListParam Lock = 6;
+    UInt16ListParam Unlock = 7;
+    UInt16ListParam ChangeSkin = 8;
+}
+
+message DressLevelUpParam {
+    int64 DressID = 1;
+    int32 ToLevel = 2;
+}
+
+message DressStarUpParam {
+    int64 DressID  = 1;
+    repeated int64 Cost = 2;
+}
+
+message DressRefreshParam {
+    int64 DressID = 1;
+    int32 Lock = 2;
+    int32 Affix = 3;
+}
+
+message ConfirmDressRefreshParam {
+    int64 DressID = 1;
+}
+
+message HeroLockParam {
+    repeated int32 Lock = 1;
+}
+
+message DressEquipOn {
+    int64 DressID = 1;
+    int32 EquipOn = 2;
+}
+
+message DressEquipParam {
+    repeated DressEquipOn Equip = 1;
+}
+
+message ProcessDressReq {
+    int32 Type = 1; //0升级 1升星 2刷属性 9分解
+    DressLevelUpParam LevelUp = 2;
+    DressStarUpParam StarUp = 3;
+    DressRefreshParam Refresh = 4;
+    DressEquipParam Equip = 5;
+    Int64ListParam Fenjie = 6;
+    Int64ListParam Lock = 7;
+    UInt16ListParam Unlock = 8;
+    ConfirmDressRefreshParam Confirm = 9;
+}
+
+message ProcessItemReq {
+    repeated UseItem UseItems = 1;
+    repeated UseItem SaleItems = 2;
+}
+
+message PurchaseReq {
+    int32 Type = 1;
+    repeated int32 Cost = 2;
+    int32 Var = 3;
+}
+
+message ProcessQuestReq {
+    int32 Type = 1;
+    UInt16ListParam AwardQuest = 2;
+}
+
+message SaveTeamReq {
+    repeated Team Teams = 1;
+}
+
+message ProcessTowerReq {
+    Team Team = 1;
+    int32 Reset = 2;
+    repeated int32 InitHeros = 3;
+    DressEquipParam Equip = 4;
+    int32 ChoseBuff = 5;
+    int32 GainReward = 6;
+    int32 Buy = 7;
+}
+
+message ProcessCDKeyReq {
+    bytes KeyCode = 1;
+}
+
+message ProcessShopReq {
+    int32 ShopId = 1;
+    int32 StockId = 2;
+    int32 Opcode = 3;
+    int32 Cnt = 4;
+}
+
+message ProcessFriendResp {
+    repeated Friend Friends = 1;
+    repeated string DelFriends = 2;
+    repeated Friend Blacklist = 3;
+    repeated string DelBlack = 4;
+    repeated Friend Requests = 5;
+    repeated string DelReq = 6;
+    repeated Friend Recommends = 7;
+    int32 Ver = 8;
+    Friend SingleFriend = 9;
+    repeated Quest Quests = 10;
+}
+
+message Point {
+    int32 X = 1;
+    int32 Y = 2;
+}
+
+message Buff {
+    int32 UID = 1;
+    int32 JID = 2;
+    int32 From = 3;
+    int32 CCount = 4;
+    int32 CValue = 5;
+    int32 COverlay = 6;
+    int32 CVar = 7;
+}
+
+message TileObj {
+    int32 UID = 1;
+    int32 X = 2;
+    int32 Y = 3;
+    int32 JID = 4;
+    int32 From = 5;
+    int32 CCount = 6;
+    int32 CVar = 7;
+    int32 WindLv = 8;
+    repeated int32 WindCarry = 9;
+    int32 CCD = 10;
+}
+
+message Skill {
+    int32 JID = 1;
+    int32 UID = 2;
+    int32 Owner = 3;
+    int32 CCD = 4;
+    int32 Initial = 5; //是否是初始的/而不是生成的
+}
+
+message BattleReq {
+    int32 UID = 1;
+    int32 SkillID = 2;
+    int32 CastType = 3;
+    Point MousePoint = 4;
+    repeated Point Tars = 5;
+    repeated int32 WillCounter = 6; //反击的目标
+    repeated int32 Assist = 7; //一起合击
+    int32 Taunt = 8; //嘲讽目标
+}
+
+message HeroInitPos {
+    int32 HeroID = 1;
+    int32 X = 2;
+    int32 Y = 3;
+}
+
+message UnitReadyReq {
+    repeated HeroInitPos InitPos = 1;
+}
+
+message BattleStartReq {
+    int32 StageID = 1;
+    int32 RespIdx = 2;
+    string Token = 3;
+    string RavelID = 4; 
+}
+
+message UMove {
+    int32 X = 1;
+    int32 Y = 2;
+    int32 Type = 3;
+}
+
+message PropValue {
+    int32 ID = 1;
+    int32 Value = 2;
+}
+
+message CreatedUnit {
+    int32 UnitID = 1;
+    int32 UID = 2;
+    int64 UserID = 3;
+    repeated Skill FSkills = 4;
+}
+
+message UnitChange {
+    int32 ID = 1;
+    UMove Move = 2;
+    repeated Buff NewBuff = 3;
+    repeated PropValue PropChange = 4;
+    repeated int32 RemoveBuff = 5;
+    repeated Skill UpdatedFSkill = 6;
+    int32 NewPhantom = 7;
+    CreatedUnit Created = 8; //新刷出来的单位
+    int32 Drop = 9;
+}
+
+message DamageInfo {
+    int32 BuffType = 1;
+    int32 From = 2;
+    int32 To = 3;
+    int32 DType = 4;
+    int32 DValue = 5;
+}
+
+message PlayerChange {
+    int64 UserID = 1;
+    int32 MP = 2;
+    repeated Skill NewHand = 3;
+    repeated int32 RemoveHand = 4;
+    repeated Skill UpdatedHand = 5;
+}
+
+message ActGroup {
+    int32 Actor = 1;
+    int32 ActorType = 2;
+    int32 SkillID = 3;
+    int32 ActType = 4;
+    UnitChange ActorChange = 5;
+    repeated UnitChange UChangeList = 6;
+    repeated DamageInfo DInfoList = 7;
+    repeated PlayerChange PlayerChange = 8;
+    repeated TileObj NewTileObj = 9;
+    repeated int32 RemoveObj = 10;
+}
+
+message BattleResp {
+    int64 NewRoundPlayer = 1;
+    Point MousePoint = 2;
+    repeated ActGroup ActGroupList = 3;
+    repeated Point Tars = 4;
+    int64 PVPTime = 5;
+    int64 Winner = 6;
+    repeated Quest Quests = 7;
+}
+
+message InitUnit {
+    int32 HeroID = 1;
+    int32 UID = 2;
+    int64 UserID = 3;
+    int32 UnitID = 4;
+    int32 X = 5;
+    int32 Y = 6;
+    Skill Ult = 7;
+    repeated PropValue Props = 8;
+    repeated Skill FSkill = 9;
+    Dress Dress = 10;
+}
+
+message InitBattle {
+    int64 BattleID = 1;
+    int32 StageID = 2;
+    int64 P1ID = 3;
+    int64 P2ID = 4;
+    int64 AI = 5;
+    int32 Width = 6;
+    int32 Height = 7;
+    int32 BattleType = 8;
+    repeated InitUnit Units = 9;
+    repeated TileObj TileObjs = 10;
+    string P1Name = 11;
+    string P2Name = 12;
+    int32 Weather = 13;
+    int64 Seed = 14;
+}
+
+message BattleRecord {
+    InitBattle InitBattle = 1;
+    repeated BattleResp FullRespList = 2;
+    repeated BattleResp IncrRespList = 3;
+}
+
+message CheatToggle {
+    bool InfMov = 1;
+    bool InfPingA = 2;
+    bool InfMP = 3;
+    bool NoDamage = 4;
+}
+
+message CheatReq {
+    CheatToggle Toggle = 1;
+    bool KillAll = 2;
+    int32 NewEnemy = 3;
+    bool Draw = 4; 
+}

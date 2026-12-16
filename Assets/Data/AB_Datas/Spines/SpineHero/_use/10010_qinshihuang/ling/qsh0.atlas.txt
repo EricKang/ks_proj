@@ -1,0 +1,76 @@
+
+qsh0.png
+size: 512,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+beihouling_st1
+  rotate: false
+  xy: 0, 297
+  size: 193, 215
+  orig: 193, 215
+  offset: 0, 0
+  index: -1
+beihouling_t1
+  rotate: true
+  xy: 314, 124
+  size: 174, 182
+  orig: 174, 182
+  offset: 0, 0
+  index: -1
+beihouling_tf1
+  rotate: false
+  xy: 382, 438
+  size: 122, 60
+  orig: 122, 60
+  offset: 0, 0
+  index: -1
+beihouling_tf2
+  rotate: true
+  xy: 314, 0
+  size: 124, 189
+  orig: 124, 189
+  offset: 0, 0
+  index: -1
+beihouling_wq1
+  rotate: false
+  xy: 0, 0
+  size: 314, 297
+  orig: 314, 297
+  offset: 0, 0
+  index: -1
+beihouling_ygb1
+  rotate: true
+  xy: 193, 297
+  size: 100, 106
+  orig: 100, 106
+  offset: 0, 0
+  index: -1
+beihouling_yjj1
+  rotate: true
+  xy: 193, 397
+  size: 102, 91
+  orig: 102, 91
+  offset: 0, 0
+  index: -1
+beihouling_yxb1
+  rotate: true
+  xy: 382, 298
+  size: 140, 126
+  orig: 140, 126
+  offset: 0, 0
+  index: -1
+beihouling_zs1
+  rotate: false
+  xy: 299, 298
+  size: 77, 76
+  orig: 77, 76
+  offset: 0, 0
+  index: -1
+beihouling_zxb1
+  rotate: true
+  xy: 284, 397
+  size: 101, 98
+  orig: 101, 98
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,160 @@
+
+jtjs.png
+size: 2048,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+jtjs_bz1
+  rotate: false
+  xy: 185, 74
+  size: 170, 65
+  orig: 170, 65
+  offset: 0, 0
+  index: -1
+jtjs_qj1
+  rotate: true
+  xy: 952, 160
+  size: 94, 111
+  orig: 94, 111
+  offset: 0, 0
+  index: -1
+jtjs_qj2
+  rotate: false
+  xy: 1165, 226
+  size: 127, 28
+  orig: 127, 28
+  offset: 0, 0
+  index: -1
+jtjs_qj3
+  rotate: false
+  xy: 1294, 201
+  size: 54, 53
+  orig: 54, 53
+  offset: 0, 0
+  index: -1
+jtjs_st1
+  rotate: true
+  xy: 2, 9
+  size: 130, 181
+  orig: 130, 181
+  offset: 0, 0
+  index: -1
+jtjs_t1
+  rotate: true
+  xy: 503, 25
+  size: 229, 260
+  orig: 229, 260
+  offset: 0, 0
+  index: -1
+jtjs_wq1
+  rotate: true
+  xy: 2, 141
+  size: 113, 499
+  orig: 113, 499
+  offset: 0, 0
+  index: -1
+jtjs_y1
+  rotate: false
+  xy: 357, 74
+  size: 118, 65
+  orig: 118, 65
+  offset: 0, 0
+  index: -1
+jtjs_ydt1
+  rotate: true
+  xy: 1065, 183
+  size: 71, 98
+  orig: 71, 98
+  offset: 0, 0
+  index: -1
+jtjs_ygb1
+  rotate: true
+  xy: 358, 16
+  size: 56, 89
+  orig: 56, 89
+  offset: 0, 0
+  index: -1
+jtjs_yjj1
+  rotate: false
+  xy: 824, 147
+  size: 126, 107
+  orig: 126, 107
+  offset: 0, 0
+  index: -1
+jtjs_ypd1
+  rotate: true
+  xy: 765, 2
+  size: 58, 180
+  orig: 58, 180
+  offset: 0, 0
+  index: -1
+jtjs_ys1
+  rotate: true
+  xy: 1409, 218
+  size: 36, 41
+  orig: 36, 41
+  offset: 0, 0
+  index: -1
+jtjs_yxb1
+  rotate: true
+  xy: 1350, 216
+  size: 38, 57
+  orig: 38, 57
+  offset: 0, 0
+  index: -1
+jtjs_yxt1
+  rotate: false
+  xy: 917, 71
+  size: 57, 74
+  orig: 57, 74
+  offset: 0, 0
+  index: -1
+jtjs_zdt1
+  rotate: true
+  xy: 258, 10
+  size: 62, 98
+  orig: 62, 98
+  offset: 0, 0
+  index: -1
+jtjs_zgb1
+  rotate: false
+  xy: 185, 2
+  size: 71, 70
+  orig: 71, 70
+  offset: 0, 0
+  index: -1
+jtjs_zjj1
+  rotate: true
+  xy: 824, 62
+  size: 83, 91
+  orig: 83, 91
+  offset: 0, 0
+  index: -1
+jtjs_zpd1
+  rotate: false
+  xy: 765, 62
+  size: 57, 192
+  orig: 57, 192
+  offset: 0, 0
+  index: -1
+jtjs_zs1
+  rotate: false
+  xy: 1294, 161
+  size: 40, 38
+  orig: 40, 38
+  offset: 0, 0
+  index: -1
+jtjs_zxb1
+  rotate: true
+  xy: 1247, 159
+  size: 65, 45
+  orig: 65, 45
+  offset: 0, 0
+  index: -1
+jtjs_zxt1
+  rotate: true
+  xy: 1165, 166
+  size: 58, 80
+  orig: 58, 80
+  offset: 0, 0
+  index: -1

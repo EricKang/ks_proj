@@ -1,0 +1,167 @@
+
+fuhao.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+fuhao_ps1
+  rotate: true
+  xy: 495, 187
+  size: 138, 421
+  orig: 138, 421
+  offset: 0, 0
+  index: -1
+fuhao_ps2
+  rotate: false
+  xy: 1232, 241
+  size: 40, 48
+  orig: 40, 48
+  offset: 0, 0
+  index: -1
+fuhao_ps3
+  rotate: false
+  xy: 1062, 222
+  size: 72, 103
+  orig: 72, 103
+  offset: 0, 0
+  index: -1
+fuhao_ps4
+  rotate: false
+  xy: 1613, 438
+  size: 247, 212
+  orig: 247, 212
+  offset: 0, 0
+  index: -1
+fuhao_ps5
+  rotate: true
+  xy: 1136, 225
+  size: 64, 94
+  orig: 64, 94
+  offset: 0, 0
+  index: -1
+fuhao_st1
+  rotate: false
+  xy: 1445, 652
+  size: 443, 546
+  orig: 443, 546
+  offset: 0, 0
+  index: -1
+fuhao_t1
+  rotate: true
+  xy: 1613, 255
+  size: 181, 233
+  orig: 181, 233
+  offset: 0, 0
+  index: -1
+fuhao_t2
+  rotate: true
+  xy: 495, 4
+  size: 181, 233
+  orig: 181, 233
+  offset: 0, 0
+  index: -1
+fuhao_tf1
+  rotate: false
+  xy: 1757, 1226
+  size: 256, 267
+  orig: 256, 267
+  offset: 0, 0
+  index: -1
+fuhao_tf2
+  rotate: true
+  xy: 495, 662
+  size: 196, 226
+  orig: 196, 226
+  offset: 0, 0
+  index: -1
+fuhao_wq1
+  rotate: false
+  xy: 2, 860
+  size: 739, 1170
+  orig: 739, 1170
+  offset: 0, 0
+  index: -1
+fuhao_yf1
+  rotate: true
+  xy: 1136, 291
+  size: 359, 475
+  orig: 359, 475
+  offset: 0, 0
+  index: -1
+fuhao_yf2
+  rotate: false
+  xy: 1445, 1200
+  size: 310, 830
+  orig: 310, 830
+  offset: 0, 0
+  index: -1
+fuhao_yf3
+  rotate: false
+  xy: 2, 24
+  size: 491, 834
+  orig: 491, 834
+  offset: 0, 0
+  index: -1
+fuhao_yl1
+  rotate: true
+  xy: 1890, 1003
+  size: 221, 126
+  orig: 221, 126
+  offset: 0, 0
+  index: -1
+fuhao_yl2
+  rotate: false
+  xy: 1890, 923
+  size: 111, 78
+  orig: 111, 78
+  offset: 0, 0
+  index: -1
+fuhao_yl3
+  rotate: false
+  xy: 730, 2
+  size: 231, 183
+  orig: 231, 183
+  offset: 0, 0
+  index: -1
+fuhao_ys1
+  rotate: false
+  xy: 1890, 813
+  size: 44, 108
+  orig: 44, 108
+  offset: 0, 0
+  index: -1
+fuhao_ysb1
+  rotate: false
+  xy: 1757, 1495
+  size: 282, 535
+  orig: 282, 535
+  offset: 0, 0
+  index: -1
+fuhao_yt1
+  rotate: false
+  xy: 1203, 683
+  size: 240, 1347
+  orig: 240, 1347
+  offset: 0, 0
+  index: -1
+fuhao_zs1
+  rotate: true
+  xy: 918, 216
+  size: 109, 142
+  orig: 109, 142
+  offset: 0, 0
+  index: -1
+fuhao_zsb1
+  rotate: true
+  xy: 495, 327
+  size: 333, 639
+  orig: 333, 639
+  offset: 0, 0
+  index: -1
+fuhao_zt1
+  rotate: false
+  xy: 743, 662
+  size: 458, 1368
+  orig: 458, 1368
+  offset: 0, 0
+  index: -1

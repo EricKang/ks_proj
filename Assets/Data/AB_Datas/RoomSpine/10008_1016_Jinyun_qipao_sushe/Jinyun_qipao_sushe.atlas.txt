@@ -1,0 +1,244 @@
+
+Jinyun_qipao_sushe.png
+size: 2048,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: true
+  xy: 1095, 168
+  size: 86, 214
+  orig: 86, 214
+  offset: 0, 0
+  index: -1
+10
+  rotate: false
+  xy: 1311, 132
+  size: 161, 122
+  orig: 161, 122
+  offset: 0, 0
+  index: -1
+11
+  rotate: true
+  xy: 889, 16
+  size: 42, 66
+  orig: 42, 66
+  offset: 0, 0
+  index: -1
+16
+  rotate: true
+  xy: 889, 153
+  size: 101, 204
+  orig: 101, 204
+  offset: 0, 0
+  index: -1
+17
+  rotate: true
+  xy: 1389, 77
+  size: 53, 72
+  orig: 53, 72
+  offset: 0, 0
+  index: -1
+18
+  rotate: false
+  xy: 2, 11
+  size: 306, 243
+  orig: 306, 243
+  offset: 0, 0
+  index: -1
+19
+  rotate: false
+  xy: 1637, 107
+  size: 153, 147
+  orig: 153, 147
+  offset: 0, 0
+  index: -1
+2
+  rotate: true
+  xy: 715, 116
+  size: 138, 172
+  orig: 138, 172
+  offset: 0, 0
+  index: -1
+20
+  rotate: false
+  xy: 508, 2
+  size: 135, 88
+  orig: 135, 88
+  offset: 0, 0
+  index: -1
+22
+  rotate: false
+  xy: 310, 79
+  size: 196, 175
+  orig: 196, 175
+  offset: 0, 0
+  index: -1
+23
+  rotate: true
+  xy: 889, 60
+  size: 91, 145
+  orig: 91, 145
+  offset: 0, 0
+  index: -1
+24
+  rotate: false
+  xy: 1221, 37
+  size: 37, 38
+  orig: 37, 38
+  offset: 0, 0
+  index: -1
+25
+  rotate: false
+  xy: 957, 17
+  size: 62, 41
+  orig: 62, 41
+  offset: 0, 0
+  index: -1
+27
+  rotate: false
+  xy: 1474, 132
+  size: 161, 122
+  orig: 161, 122
+  offset: 0, 0
+  index: -1
+28
+  rotate: true
+  xy: 1463, 81
+  size: 49, 72
+  orig: 49, 72
+  offset: 0, 0
+  index: -1
+29
+  rotate: true
+  xy: 310, 12
+  size: 65, 95
+  orig: 65, 95
+  offset: 0, 0
+  index: -1
+30
+  rotate: true
+  xy: 1125, 30
+  size: 45, 94
+  orig: 45, 94
+  offset: 0, 0
+  index: -1
+31
+  rotate: true
+  xy: 407, 18
+  size: 59, 97
+  orig: 59, 97
+  offset: 0, 0
+  index: -1
+33
+  rotate: false
+  xy: 1254, 79
+  size: 49, 87
+  orig: 49, 87
+  offset: 0, 0
+  index: -1
+4
+  rotate: false
+  xy: 1699, 53
+  size: 59, 52
+  orig: 59, 52
+  offset: 0, 0
+  index: -1
+5
+  rotate: false
+  xy: 1537, 81
+  size: 61, 49
+  orig: 61, 49
+  offset: 0, 0
+  index: -1
+6
+  rotate: false
+  xy: 1260, 40
+  size: 36, 37
+  orig: 36, 37
+  offset: 0, 0
+  index: -1
+7
+  rotate: true
+  xy: 1636, 53
+  size: 52, 61
+  orig: 52, 61
+  offset: 0, 0
+  index: -1
+gj
+  rotate: true
+  xy: 1945, 129
+  size: 125, 98
+  orig: 125, 98
+  offset: 0, 0
+  index: -1
+houqunbai1
+  rotate: true
+  xy: 757, 20
+  size: 94, 130
+  orig: 94, 130
+  offset: 0, 0
+  index: -1
+houqunbai2
+  rotate: true
+  xy: 1792, 138
+  size: 116, 151
+  orig: 116, 151
+  offset: 0, 0
+  index: -1
+qianqunbai
+  rotate: true
+  xy: 1792, 53
+  size: 83, 139
+  orig: 83, 139
+  offset: 0, 0
+  index: -1
+qunzihudiejie
+  rotate: false
+  xy: 1600, 75
+  size: 34, 55
+  orig: 34, 55
+  offset: 0, 0
+  index: -1
+sb
+  rotate: true
+  xy: 1036, 22
+  size: 129, 87
+  orig: 129, 87
+  offset: 0, 0
+  index: -1
+shanzi1
+  rotate: false
+  xy: 645, 2
+  size: 110, 88
+  orig: 110, 88
+  offset: 0, 0
+  index: -1
+shanzi2
+  rotate: false
+  xy: 1305, 64
+  size: 82, 66
+  orig: 82, 66
+  offset: 0, 0
+  index: -1
+sj
+  rotate: true
+  xy: 1933, 5
+  size: 122, 96
+  orig: 122, 96
+  offset: 0, 0
+  index: -1
+sl
+  rotate: false
+  xy: 1125, 77
+  size: 127, 89
+  orig: 127, 89
+  offset: 0, 0
+  index: -1
+toushi
+  rotate: false
+  xy: 508, 92
+  size: 205, 162
+  orig: 205, 162
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,272 @@
+
+Huangfuhao-sushe.png
+size: 2048,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+00
+  rotate: false
+  xy: 1848, 77
+  size: 39, 29
+  orig: 39, 29
+  offset: 0, 0
+  index: -1
+11
+  rotate: false
+  xy: 1848, 108
+  size: 52, 53
+  orig: 52, 53
+  offset: 0, 0
+  index: -1
+atk
+  rotate: false
+  xy: 1771, 163
+  size: 124, 91
+  orig: 124, 91
+  offset: 0, 0
+  index: -1
+dao
+  rotate: false
+  xy: 2, 11
+  size: 330, 243
+  orig: 330, 243
+  offset: 0, 0
+  index: -1
+fail
+  rotate: false
+  xy: 1645, 161
+  size: 124, 93
+  orig: 124, 93
+  offset: 0, 0
+  index: -1
+fuhao_d1
+  rotate: true
+  xy: 594, 50
+  size: 204, 205
+  orig: 204, 205
+  offset: 0, 0
+  index: -1
+fuhao_ed1
+  rotate: false
+  xy: 1311, 28
+  size: 32, 44
+  orig: 32, 44
+  offset: 0, 0
+  index: -1
+fuhao_ej1
+  rotate: false
+  xy: 1216, 2
+  size: 93, 70
+  orig: 93, 70
+  offset: 0, 0
+  index: -1
+fuhao_ps1
+  rotate: true
+  xy: 334, 11
+  size: 46, 84
+  orig: 46, 84
+  offset: 0, 0
+  index: -1
+fuhao_ps12
+  rotate: true
+  xy: 1902, 97
+  size: 28, 33
+  orig: 28, 33
+  offset: 0, 0
+  index: -1
+fuhao_sq1
+  rotate: false
+  xy: 1782, 114
+  size: 64, 47
+  orig: 64, 47
+  offset: 0, 0
+  index: -1
+fuhao_st1
+  rotate: true
+  xy: 1123, 14
+  size: 80, 91
+  orig: 80, 91
+  offset: 0, 0
+  index: -1
+fuhao_t1
+  rotate: false
+  xy: 801, 54
+  size: 204, 200
+  orig: 204, 200
+  offset: 0, 0
+  index: -1
+fuhao_tf1
+  rotate: true
+  xy: 1007, 96
+  size: 158, 211
+  orig: 158, 211
+  offset: 0, 0
+  index: -1
+fuhao_tf2
+  rotate: false
+  xy: 334, 59
+  size: 258, 195
+  orig: 258, 195
+  offset: 0, 0
+  index: -1
+fuhao_tf3
+  rotate: true
+  xy: 1362, 180
+  size: 74, 151
+  orig: 74, 151
+  offset: 0, 0
+  index: -1
+fuhao_yd1
+  rotate: false
+  xy: 420, 20
+  size: 86, 37
+  orig: 86, 37
+  offset: 0, 0
+  index: -1
+fuhao_ydt1
+  rotate: true
+  xy: 1348, 39
+  size: 75, 106
+  orig: 75, 106
+  offset: 0, 0
+  index: -1
+fuhao_ygb1
+  rotate: true
+  xy: 591, 2
+  size: 46, 65
+  orig: 46, 65
+  offset: 0, 0
+  index: -1
+fuhao_yibai1
+  rotate: true
+  xy: 1007, 21
+  size: 73, 114
+  orig: 73, 114
+  offset: 0, 0
+  index: -1
+fuhao_yibai2
+  rotate: true
+  xy: 1605, 72
+  size: 83, 66
+  orig: 83, 66
+  offset: 0, 0
+  index: -1
+fuhao_yibai3
+  rotate: false
+  xy: 1515, 68
+  size: 88, 87
+  orig: 88, 87
+  offset: 0, 0
+  index: -1
+fuhao_yjj1
+  rotate: false
+  xy: 658, 2
+  size: 46, 46
+  orig: 46, 46
+  offset: 0, 0
+  index: -1
+fuhao_yl2
+  rotate: false
+  xy: 508, 19
+  size: 81, 38
+  orig: 81, 38
+  offset: 0, 0
+  index: -1
+fuhao_ys1
+  rotate: false
+  xy: 1902, 127
+  size: 41, 37
+  orig: 41, 37
+  offset: 0, 0
+  index: -1
+fuhao_ys12
+  rotate: false
+  xy: 1945, 128
+  size: 40, 36
+  orig: 40, 36
+  offset: 0, 0
+  index: -1
+fuhao_yxb1
+  rotate: true
+  xy: 1782, 86
+  size: 26, 64
+  orig: 26, 64
+  offset: 0, 0
+  index: -1
+fuhao_yxt1
+  rotate: false
+  xy: 1731, 90
+  size: 49, 69
+  orig: 49, 69
+  offset: 0, 0
+  index: -1
+fuhao_zdt1
+  rotate: true
+  xy: 1362, 116
+  size: 62, 110
+  orig: 62, 110
+  offset: 0, 0
+  index: -1
+fuhao_zgb1
+  rotate: false
+  xy: 1474, 111
+  size: 39, 67
+  orig: 39, 67
+  offset: 0, 0
+  index: -1
+fuhao_zjj1
+  rotate: false
+  xy: 770, 2
+  size: 27, 46
+  orig: 27, 46
+  offset: 0, 0
+  index: -1
+fuhao_zs1
+  rotate: false
+  xy: 1987, 128
+  size: 39, 36
+  orig: 39, 36
+  offset: 0, 0
+  index: -1
+fuhao_zxb1
+  rotate: false
+  xy: 1673, 85
+  size: 56, 74
+  orig: 56, 74
+  offset: 0, 0
+  index: -1
+fuhao_zxt1
+  rotate: true
+  xy: 706, 4
+  size: 44, 62
+  orig: 44, 62
+  offset: 0, 0
+  index: -1
+hit
+  rotate: false
+  xy: 1897, 166
+  size: 125, 88
+  orig: 125, 88
+  offset: 0, 0
+  index: -1
+idle
+  rotate: false
+  xy: 1220, 74
+  size: 126, 87
+  orig: 126, 87
+  offset: 0, 0
+  index: -1
+win
+  rotate: false
+  xy: 1515, 157
+  size: 128, 97
+  orig: 128, 97
+  offset: 0, 0
+  index: -1
+zhangzui
+  rotate: false
+  xy: 1220, 163
+  size: 140, 91
+  orig: 140, 91
+  offset: 0, 0
+  index: -1

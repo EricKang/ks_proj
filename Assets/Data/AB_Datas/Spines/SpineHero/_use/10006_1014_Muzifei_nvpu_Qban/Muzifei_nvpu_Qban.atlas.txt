@@ -1,0 +1,363 @@
+
+Muzifei_nvpu_Qban.png
+size: 2048,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+attack
+  rotate: true
+  xy: 843, 111
+  size: 133, 95
+  orig: 133, 95
+  offset: 0, 0
+  index: -1
+baiseweiqun
+  rotate: true
+  xy: 622, 47
+  size: 162, 103
+  orig: 162, 103
+  offset: 0, 0
+  index: -1
+dazui
+  rotate: true
+  xy: 694, 3
+  size: 42, 28
+  orig: 42, 28
+  offset: 0, 0
+  index: -1
+fail
+  rotate: false
+  xy: 1814, 326
+  size: 124, 92
+  orig: 124, 92
+  offset: 0, 0
+  index: -1
+heiqunzi
+  rotate: false
+  xy: 229, 61
+  size: 213, 148
+  orig: 213, 148
+  offset: 0, 0
+  index: -1
+hit
+  rotate: false
+  xy: 1814, 236
+  size: 124, 88
+  orig: 124, 88
+  offset: 0, 0
+  index: -1
+idle
+  rotate: false
+  xy: 1612, 333
+  size: 136, 92
+  orig: 136, 92
+  offset: 0, 0
+  index: -1
+maotoufa
+  rotate: true
+  xy: 1021, 276
+  size: 65, 49
+  orig: 65, 49
+  offset: 0, 0
+  index: -1
+touku1
+  rotate: false
+  xy: 1029, 50
+  size: 58, 111
+  orig: 58, 111
+  offset: 0, 0
+  index: -1
+touku2
+  rotate: true
+  xy: 1940, 299
+  size: 59, 103
+  orig: 59, 103
+  offset: 0, 0
+  index: -1
+win
+  rotate: false
+  xy: 835, 11
+  size: 128, 98
+  orig: 128, 98
+  offset: 0, 0
+  index: -1
+xiaosuifa
+  rotate: false
+  xy: 727, 111
+  size: 114, 133
+  orig: 114, 133
+  offset: 0, 0
+  index: -1
+youbianzi
+  rotate: false
+  xy: 1424, 349
+  size: 186, 87
+  orig: 186, 87
+  offset: 0, 0
+  index: -1
+youbishou1
+  rotate: true
+  xy: 1750, 315
+  size: 110, 62
+  orig: 110, 62
+  offset: 0, 0
+  index: -1
+youbishou2
+  rotate: false
+  xy: 1072, 280
+  size: 84, 88
+  orig: 84, 88
+  offset: 0, 0
+  index: -1
+youhudiejie
+  rotate: true
+  xy: 1940, 212
+  size: 85, 102
+  orig: 85, 102
+  offset: 0, 0
+  index: -1
+youjianbang
+  rotate: true
+  xy: 375, 8
+  size: 51, 67
+  orig: 51, 67
+  offset: 0, 0
+  index: -1
+yuefei_cb2
+  rotate: false
+  xy: 1273, 361
+  size: 149, 149
+  orig: 149, 149
+  offset: 0, 0
+  index: -1
+yuefei_cb3
+  rotate: true
+  xy: 1110, 182
+  size: 96, 69
+  orig: 96, 69
+  offset: 0, 0
+  index: -1
+yuefei_ed1
+  rotate: false
+  xy: 1334, 316
+  size: 32, 43
+  orig: 32, 43
+  offset: 0, 0
+  index: -1
+yuefei_mz1
+  rotate: false
+  xy: 899, 378
+  size: 199, 132
+  orig: 199, 132
+  offset: 0, 0
+  index: -1
+yuefei_pd1
+  rotate: true
+  xy: 2, 13
+  size: 15, 57
+  orig: 15, 57
+  offset: 0, 0
+  index: -1
+yuefei_ps1
+  rotate: false
+  xy: 513, 2
+  size: 36, 51
+  orig: 36, 51
+  offset: 0, 0
+  index: -1
+yuefei_ps2
+  rotate: true
+  xy: 965, 17
+  size: 32, 51
+  orig: 32, 51
+  offset: 0, 0
+  index: -1
+yuefei_ps3
+  rotate: true
+  xy: 727, 2
+  size: 107, 106
+  orig: 107, 106
+  offset: 0, 0
+  index: -1
+yuefei_ps5
+  rotate: true
+  xy: 899, 343
+  size: 33, 144
+  orig: 33, 144
+  offset: 0, 0
+  index: -1
+yuefei_st1
+  rotate: false
+  xy: 940, 163
+  size: 93, 109
+  orig: 93, 109
+  offset: 0, 0
+  index: -1
+yuefei_t1
+  rotate: false
+  xy: 706, 333
+  size: 191, 177
+  orig: 191, 177
+  offset: 0, 0
+  index: -1
+yuefei_tf1
+  rotate: false
+  xy: 444, 55
+  size: 176, 154
+  orig: 176, 154
+  offset: 0, 0
+  index: -1
+yuefei_tf2
+  rotate: true
+  xy: 1815, 420
+  size: 90, 177
+  orig: 90, 177
+  offset: 0, 0
+  index: -1
+yuefei_tf3
+  rotate: false
+  xy: 2, 30
+  size: 225, 179
+  orig: 225, 179
+  offset: 0, 0
+  index: -1
+yuefei_tf4
+  rotate: true
+  xy: 1630, 427
+  size: 83, 183
+  orig: 83, 183
+  offset: 0, 0
+  index: -1
+yuefei_tf5
+  rotate: true
+  xy: 1424, 438
+  size: 72, 204
+  orig: 72, 204
+  offset: 0, 0
+  index: -1
+yuefei_tf6
+  rotate: false
+  xy: 1100, 370
+  size: 171, 140
+  orig: 171, 140
+  offset: 0, 0
+  index: -1
+yuefei_tf7
+  rotate: true
+  xy: 706, 246
+  size: 85, 189
+  orig: 85, 189
+  offset: 0, 0
+  index: -1
+yuefei_tf8
+  rotate: true
+  xy: 899, 274
+  size: 67, 120
+  orig: 67, 120
+  offset: 0, 0
+  index: -1
+yuefei_wq1
+  rotate: false
+  xy: 2, 211
+  size: 702, 299
+  orig: 702, 299
+  offset: 0, 0
+  index: -1
+yuefei_ydt1
+  rotate: true
+  xy: 1940, 360
+  size: 58, 106
+  orig: 58, 106
+  offset: 0, 0
+  index: -1
+yuefei_ygb1
+  rotate: true
+  xy: 622, 5
+  size: 40, 70
+  orig: 40, 70
+  offset: 0, 0
+  index: -1
+yuefei_yj1
+  rotate: false
+  xy: 1994, 421
+  size: 50, 89
+  orig: 50, 89
+  offset: 0, 0
+  index: -1
+yuefei_ys1
+  rotate: false
+  xy: 1368, 321
+  size: 35, 38
+  orig: 35, 38
+  offset: 0, 0
+  index: -1
+yuefei_yxb1
+  rotate: false
+  xy: 1158, 284
+  size: 83, 84
+  orig: 83, 84
+  offset: 0, 0
+  index: -1
+yuefei_zdt1
+  rotate: false
+  xy: 1035, 175
+  size: 73, 99
+  orig: 73, 99
+  offset: 0, 0
+  index: -1
+yuefei_zgb1
+  rotate: true
+  xy: 551, 10
+  size: 43, 69
+  orig: 43, 69
+  offset: 0, 0
+  index: -1
+yuefei_zj1
+  rotate: false
+  xy: 1260, 194
+  size: 54, 95
+  orig: 54, 95
+  offset: 0, 0
+  index: -1
+yuefei_zs1
+  rotate: false
+  xy: 1018, 12
+  size: 36, 36
+  orig: 36, 36
+  offset: 0, 0
+  index: -1
+yuefei_zxb1
+  rotate: true
+  xy: 1181, 192
+  size: 90, 77
+  orig: 90, 77
+  offset: 0, 0
+  index: -1
+zuobishou1
+  rotate: true
+  xy: 965, 51
+  size: 110, 62
+  orig: 110, 62
+  offset: 0, 0
+  index: -1
+zuobishou2
+  rotate: false
+  xy: 1243, 291
+  size: 89, 68
+  orig: 89, 68
+  offset: 0, 0
+  index: -1
+zuocedaizi
+  rotate: true
+  xy: 229, 27
+  size: 32, 144
+  orig: 32, 144
+  offset: 0, 0
+  index: -1
+zuojianbang
+  rotate: true
+  xy: 444, 2
+  size: 51, 67
+  orig: 51, 67
+  offset: 0, 0
+  index: -1

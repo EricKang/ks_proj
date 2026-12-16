@@ -1,0 +1,419 @@
+
+Zijing_sushe.png
+size: 2048,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: true
+  xy: 812, 27
+  size: 41, 25
+  orig: 41, 25
+  offset: 0, 0
+  index: -1
+2
+  rotate: true
+  xy: 1578, 78
+  size: 37, 139
+  orig: 37, 139
+  offset: 0, 0
+  index: -1
+sms_dj_ymm1
+  rotate: false
+  xy: 1912, 2
+  size: 37, 18
+  orig: 37, 18
+  offset: 0, 0
+  index: -1
+sms_dj_yy1
+  rotate: true
+  xy: 540, 19
+  size: 40, 44
+  orig: 40, 44
+  offset: 0, 0
+  index: -1
+sms_dj_z1
+  rotate: false
+  xy: 726, 27
+  size: 18, 10
+  orig: 18, 10
+  offset: 0, 0
+  index: -1
+sms_dj_zmm1
+  rotate: false
+  xy: 1948, 22
+  size: 28, 17
+  orig: 28, 17
+  offset: 0, 0
+  index: -1
+sms_dj_zy1
+  rotate: true
+  xy: 1719, 2
+  size: 61, 52
+  orig: 61, 52
+  offset: 0, 0
+  index: -1
+sms_e1
+  rotate: true
+  xy: 683, 3
+  size: 34, 41
+  orig: 34, 41
+  offset: 0, 0
+  index: -1
+sms_gj_ymm1
+  rotate: false
+  xy: 1948, 41
+  size: 33, 27
+  orig: 33, 27
+  offset: 0, 0
+  index: -1
+sms_gj_yy1
+  rotate: true
+  xy: 1773, 2
+  size: 61, 52
+  orig: 61, 52
+  offset: 0, 0
+  index: -1
+sms_gj_z1
+  rotate: true
+  xy: 633, 39
+  size: 20, 11
+  orig: 20, 11
+  offset: 0, 0
+  index: -1
+sms_gj_zmm1
+  rotate: false
+  xy: 1983, 46
+  size: 25, 22
+  orig: 25, 22
+  offset: 0, 0
+  index: -1
+sms_gj_zy1
+  rotate: true
+  xy: 586, 20
+  size: 39, 45
+  orig: 39, 45
+  offset: 0, 0
+  index: -1
+sms_kz1
+  rotate: false
+  xy: 1409, 105
+  size: 167, 149
+  orig: 167, 149
+  offset: 0, 0
+  index: -1
+sms_kz2
+  rotate: true
+  xy: 1719, 68
+  size: 47, 33
+  orig: 47, 33
+  offset: 0, 0
+  index: -1
+sms_kz3
+  rotate: true
+  xy: 1754, 65
+  size: 71, 147
+  orig: 71, 147
+  offset: 0, 0
+  index: -1
+sms_nmsx1
+  rotate: false
+  xy: 1573, 2
+  size: 49, 74
+  orig: 49, 74
+  offset: 0, 0
+  index: -1
+sms_sb_ymm1
+  rotate: false
+  xy: 1943, 70
+  size: 42, 28
+  orig: 42, 28
+  offset: 0, 0
+  index: -1
+sms_sb_yy1
+  rotate: false
+  xy: 2, 2
+  size: 52, 16
+  orig: 52, 16
+  offset: 0, 0
+  index: -1
+sms_sb_z1
+  rotate: true
+  xy: 2033, 215
+  size: 39, 13
+  orig: 39, 13
+  offset: 0, 0
+  index: -1
+sms_sb_zmm1
+  rotate: false
+  xy: 1883, 2
+  size: 27, 23
+  orig: 27, 23
+  offset: 0, 0
+  index: -1
+sms_sb_zy1
+  rotate: false
+  xy: 476, 2
+  size: 43, 14
+  orig: 43, 14
+  offset: 0, 0
+  index: -1
+sms_sj_ymm1
+  rotate: false
+  xy: 1987, 70
+  size: 44, 19
+  orig: 44, 19
+  offset: 0, 0
+  index: -1
+sms_sj_yy1
+  rotate: false
+  xy: 633, 2
+  size: 48, 35
+  orig: 48, 35
+  offset: 0, 0
+  index: -1
+sms_sj_z1
+  rotate: true
+  xy: 839, 2
+  size: 20, 17
+  orig: 20, 17
+  offset: 0, 0
+  index: -1
+sms_sj_zmm1
+  rotate: true
+  xy: 2010, 40
+  size: 28, 19
+  orig: 28, 19
+  offset: 0, 0
+  index: -1
+sms_sj_zy1
+  rotate: false
+  xy: 1903, 65
+  size: 38, 33
+  orig: 38, 33
+  offset: 0, 0
+  index: -1
+sms_sl_ ymm1
+  rotate: false
+  xy: 1356, 2
+  size: 33, 29
+  orig: 33, 29
+  offset: 0, 0
+  index: -1
+sms_sl_ yy1
+  rotate: false
+  xy: 1001, 97
+  size: 146, 46
+  orig: 146, 46
+  offset: 0, 0
+  index: -1
+sms_sl_ z1
+  rotate: false
+  xy: 56, 7
+  size: 21, 11
+  orig: 21, 11
+  offset: 0, 0
+  index: -1
+sms_sl_ zmm1
+  rotate: false
+  xy: 812, 2
+  size: 25, 23
+  orig: 25, 23
+  offset: 0, 0
+  index: -1
+sms_sl_ zy1
+  rotate: true
+  xy: 1921, 22
+  size: 41, 25
+  orig: 41, 25
+  offset: 0, 0
+  index: -1
+sms_st1
+  rotate: true
+  xy: 1754, 138
+  size: 116, 148
+  orig: 116, 148
+  offset: 0, 0
+  index: -1
+sms_t1
+  rotate: false
+  xy: 1213, 80
+  size: 194, 174
+  orig: 194, 174
+  offset: 0, 0
+  index: -1
+sms_tf1
+  rotate: true
+  xy: 243, 2
+  size: 67, 144
+  orig: 67, 144
+  offset: 0, 0
+  index: -1
+sms_tf2
+  rotate: false
+  xy: 243, 71
+  size: 232, 183
+  orig: 232, 183
+  offset: 0, 0
+  index: -1
+sms_tf3
+  rotate: true
+  xy: 1001, 145
+  size: 109, 210
+  orig: 109, 210
+  offset: 0, 0
+  index: -1
+sms_tf4
+  rotate: true
+  xy: 738, 130
+  size: 124, 261
+  orig: 124, 261
+  offset: 0, 0
+  index: -1
+sms_tf5
+  rotate: false
+  xy: 1987, 91
+  size: 44, 163
+  orig: 44, 163
+  offset: 0, 0
+  index: -1
+sms_tf6
+  rotate: true
+  xy: 477, 124
+  size: 130, 259
+  orig: 130, 259
+  offset: 0, 0
+  index: -1
+sms_tf7
+  rotate: false
+  xy: 2, 20
+  size: 239, 234
+  orig: 239, 234
+  offset: 0, 0
+  index: -1
+sms_ts1
+  rotate: true
+  xy: 477, 61
+  size: 61, 172
+  orig: 61, 172
+  offset: 0, 0
+  index: -1
+sms_ts2
+  rotate: true
+  xy: 1578, 117
+  size: 137, 174
+  orig: 137, 174
+  offset: 0, 0
+  index: -1
+sms_ydt1
+  rotate: false
+  xy: 1486, 8
+  size: 85, 95
+  orig: 85, 95
+  offset: 0, 0
+  index: -1
+sms_yf1
+  rotate: true
+  xy: 1149, 59
+  size: 84, 62
+  orig: 84, 62
+  offset: 0, 0
+  index: -1
+sms_yf2
+  rotate: false
+  xy: 389, 9
+  size: 85, 60
+  orig: 85, 60
+  offset: 0, 0
+  index: -1
+sms_yf3
+  rotate: true
+  xy: 1624, 5
+  size: 71, 93
+  orig: 71, 93
+  offset: 0, 0
+  index: -1
+sms_yf4
+  rotate: true
+  xy: 651, 39
+  size: 83, 93
+  orig: 83, 93
+  offset: 0, 0
+  index: -1
+sms_yf5
+  rotate: false
+  xy: 1213, 24
+  size: 141, 54
+  orig: 141, 54
+  offset: 0, 0
+  index: -1
+sms_ygb1
+  rotate: false
+  xy: 929, 78
+  size: 60, 50
+  orig: 60, 50
+  offset: 0, 0
+  index: -1
+sms_ys1
+  rotate: false
+  xy: 1883, 27
+  size: 36, 36
+  orig: 36, 36
+  offset: 0, 0
+  index: -1
+sms_yxb1
+  rotate: false
+  xy: 1827, 7
+  size: 54, 56
+  orig: 54, 56
+  offset: 0, 0
+  index: -1
+sms_yxt1
+  rotate: true
+  xy: 746, 70
+  size: 58, 92
+  orig: 58, 92
+  offset: 0, 0
+  index: -1
+sms_yz1
+  rotate: true
+  xy: 1904, 100
+  size: 154, 81
+  orig: 154, 81
+  offset: 0, 0
+  index: -1
+sms_zdt1
+  rotate: false
+  xy: 1409, 2
+  size: 75, 101
+  orig: 75, 101
+  offset: 0, 0
+  index: -1
+sms_zgb1
+  rotate: true
+  xy: 476, 18
+  size: 41, 62
+  orig: 41, 62
+  offset: 0, 0
+  index: -1
+sms_zs1
+  rotate: false
+  xy: 1356, 33
+  size: 40, 45
+  orig: 40, 45
+  offset: 0, 0
+  index: -1
+sms_zxb1
+  rotate: false
+  xy: 746, 2
+  size: 64, 66
+  orig: 64, 66
+  offset: 0, 0
+  index: -1
+sms_zxt1
+  rotate: true
+  xy: 840, 76
+  size: 52, 87
+  orig: 52, 87
+  offset: 0, 0
+  index: -1

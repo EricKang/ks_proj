@@ -1,0 +1,160 @@
+
+npc6.png
+size: 512,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boss1_st1
+  rotate: true
+  xy: 0, 163
+  size: 131, 198
+  orig: 131, 198
+  offset: 0, 0
+  index: -1
+boss1_t1
+  rotate: true
+  xy: 268, 294
+  size: 132, 97
+  orig: 132, 97
+  offset: 0, 0
+  index: -1
+boss1_wq1
+  rotate: true
+  xy: 0, 294
+  size: 191, 126
+  orig: 191, 126
+  offset: 0, 0
+  index: -1
+boss1_wq2
+  rotate: false
+  xy: 126, 294
+  size: 142, 144
+  orig: 142, 144
+  offset: 0, 0
+  index: -1
+boss1_ydt1
+  rotate: true
+  xy: 231, 438
+  size: 66, 96
+  orig: 66, 96
+  offset: 0, 0
+  index: -1
+boss1_yf1
+  rotate: false
+  xy: 253, 0
+  size: 246, 237
+  orig: 246, 237
+  offset: 0, 0
+  index: -1
+boss1_ygb1
+  rotate: false
+  xy: 411, 237
+  size: 101, 107
+  orig: 101, 107
+  offset: 0, 0
+  index: -1
+boss1_yjj1
+  rotate: true
+  xy: 327, 426
+  size: 77, 63
+  orig: 77, 63
+  offset: 0, 0
+  index: -1
+boss1_ysj1
+  rotate: true
+  xy: 365, 286
+  size: 65, 35
+  orig: 65, 35
+  offset: 0, 0
+  index: -1
+boss1_ysj2
+  rotate: false
+  xy: 198, 221
+  size: 54, 48
+  orig: 54, 48
+  offset: 0, 0
+  index: -1
+boss1_ysj3
+  rotate: false
+  xy: 350, 237
+  size: 61, 49
+  orig: 61, 49
+  offset: 0, 0
+  index: -1
+boss1_ysj4
+  rotate: true
+  xy: 194, 438
+  size: 67, 37
+  orig: 67, 37
+  offset: 0, 0
+  index: -1
+boss1_yxb1
+  rotate: false
+  xy: 0, 0
+  size: 253, 163
+  orig: 253, 163
+  offset: 0, 0
+  index: -1
+boss1_yxt1
+  rotate: false
+  xy: 198, 163
+  size: 55, 58
+  orig: 55, 58
+  offset: 0, 0
+  index: -1
+boss1_zdt1
+  rotate: true
+  xy: 390, 432
+  size: 58, 91
+  orig: 58, 91
+  offset: 0, 0
+  index: -1
+boss1_zgb1
+  rotate: false
+  xy: 400, 344
+  size: 106, 88
+  orig: 106, 88
+  offset: 0, 0
+  index: -1
+boss1_zj1
+  rotate: false
+  xy: 252, 237
+  size: 51, 57
+  orig: 51, 57
+  offset: 0, 0
+  index: -1
+boss1_zs1
+  rotate: true
+  xy: 303, 237
+  size: 50, 47
+  orig: 50, 47
+  offset: 0, 0
+  index: -1
+boss1_zxb1
+  rotate: true
+  xy: 126, 438
+  size: 72, 68
+  orig: 72, 68
+  offset: 0, 0
+  index: -1
+yj1
+  rotate: false
+  xy: 0, 485
+  size: 39, 26
+  orig: 39, 26
+  offset: 0, 0
+  index: -1
+yj2
+  rotate: false
+  xy: 39, 485
+  size: 39, 26
+  orig: 39, 26
+  offset: 0, 0
+  index: -1
+图层 1 副本 2
+  rotate: false
+  xy: 78, 485
+  size: 39, 26
+  orig: 39, 26
+  offset: 0, 0
+  index: -1

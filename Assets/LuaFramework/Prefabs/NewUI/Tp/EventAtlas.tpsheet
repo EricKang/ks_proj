@@ -1,0 +1,22 @@
+#
+# Sprite sheet data for Unity.
+#
+# To import these sprites into your Unity project, download "TexturePackerImporter":
+# https://www.codeandweb.com/texturepacker/unity
+#
+# $TexturePacker:SmartUpdate:85ce2fcc4e98baae797de395a5998c39:8ef9a17c1e82dde0294254aa0831aa1e:a760b04757fc8f8c1130f682d356c296$
+#
+:format=40300
+:texture=EventAtlas.png
+:size=2048x2048
+:pivotpoints=enabled
+:borders=disabled
+
+build_bottom;1;66;402;154; 0.5;0.5; 0;0;0;0
+build_m1;405;347;402;149; 0.5;0.5; 0;0;0;0
+build_m2;405;196;402;149; 0.5;0.5; 0;0;0;0
+build_m3;405;45;402;149; 0.5;0.5; 0;0;0;0
+build_top;1;222;402;274; 0.5;0.5; 0;0;0;0
+stage_bg1;1;679;1920;449; 0.5;0.5; 0;0;0;0
+stage_bg2;1;1130;1920;917; 0.5;0.5; 0;0;0;0
+stage_bg3;1;498;1920;179; 0.5;0.5; 0;0;0;0

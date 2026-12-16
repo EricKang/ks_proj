@@ -1,0 +1,146 @@
+
+npc1.png
+size: 512,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+yj1
+  rotate: false
+  xy: 408, 202
+  size: 100, 34
+  orig: 100, 34
+  offset: 0, 0
+  index: -1
+yj2
+  rotate: false
+  xy: 408, 236
+  size: 100, 34
+  orig: 100, 34
+  offset: 0, 0
+  index: -1
+zabing1_st1
+  rotate: true
+  xy: 158, 374
+  size: 126, 187
+  orig: 126, 187
+  offset: 0, 0
+  index: -1
+zabing1_t1
+  rotate: true
+  xy: 121, 182
+  size: 192, 206
+  orig: 192, 206
+  offset: 0, 0
+  index: -1
+zabing1_tx1
+  rotate: true
+  xy: 0, 202
+  size: 303, 121
+  orig: 303, 121
+  offset: 0, 0
+  index: -1
+zabing1_wq1
+  rotate: false
+  xy: 0, 0
+  size: 413, 182
+  orig: 413, 182
+  offset: 0, 0
+  index: -1
+zabing1_wq2
+  rotate: false
+  xy: 407, 396
+  size: 69, 44
+  orig: 69, 44
+  offset: 0, 0
+  index: -1
+zabing1_wq3
+  rotate: false
+  xy: 345, 454
+  size: 67, 55
+  orig: 67, 55
+  offset: 0, 0
+  index: -1
+zabing1_yd1
+  rotate: true
+  xy: 121, 374
+  size: 134, 37
+  orig: 134, 37
+  offset: 0, 0
+  index: -1
+zabing1_ydt1
+  rotate: false
+  xy: 413, 61
+  size: 92, 87
+  orig: 92, 87
+  offset: 0, 0
+  index: -1
+zabing1_ygb1
+  rotate: true
+  xy: 413, 0
+  size: 61, 94
+  orig: 61, 94
+  offset: 0, 0
+  index: -1
+zabing1_yjj1
+  rotate: false
+  xy: 327, 262
+  size: 80, 69
+  orig: 80, 69
+  offset: 0, 0
+  index: -1
+zabing1_ys1
+  rotate: true
+  xy: 373, 331
+  size: 53, 34
+  orig: 53, 34
+  offset: 0, 0
+  index: -1
+zabing1_yxb1
+  rotate: false
+  xy: 413, 148
+  size: 91, 54
+  orig: 91, 54
+  offset: 0, 0
+  index: -1
+zabing1_yxt1
+  rotate: true
+  xy: 407, 270
+  size: 66, 90
+  orig: 66, 90
+  offset: 0, 0
+  index: -1
+zabing1_zdt1
+  rotate: true
+  xy: 327, 182
+  size: 80, 81
+  orig: 80, 81
+  offset: 0, 0
+  index: -1
+zabing1_zgb1
+  rotate: true
+  xy: 407, 336
+  size: 60, 90
+  orig: 60, 90
+  offset: 0, 0
+  index: -1
+zabing1_zs1
+  rotate: false
+  xy: 327, 331
+  size: 46, 35
+  orig: 46, 35
+  offset: 0, 0
+  index: -1
+zabing1_zxb1
+  rotate: false
+  xy: 345, 384
+  size: 62, 70
+  orig: 62, 70
+  offset: 0, 0
+  index: -1
+zabing1_zxt1
+  rotate: true
+  xy: 412, 440
+  size: 63, 80
+  orig: 63, 80
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,3655 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!74 &7400000
+AnimationClip:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: WY_FS_dimianxiaoguoA01
+  serializedVersion: 6
+  m_Legacy: 0
+  m_Compressed: 0
+  m_UseHighQualityCurve: 1
+  m_RotationCurves: []
+  m_CompressedRotationCurves: []
+  m_EulerCurves:
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: {x: -90, y: 0, z: 0}
+        inSlope: {x: 0, y: 0, z: 71.05264}
+        outSlope: {x: 0, y: 0, z: 71.05264}
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 5.1666665
+        value: {x: -90, y: 0, z: 180}
+        inSlope: {x: 0, y: 0, z: 71.05264}
+        outSlope: {x: 0, y: 0, z: 71.05264}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    path: guangzhuB01
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: {x: -90, y: 130, z: 0}
+        inSlope: {x: 0, y: 0, z: -106.57896}
+        outSlope: {x: 0, y: 0, z: -106.57896}
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 5.1666665
+        value: {x: -90, y: 130, z: -270}
+        inSlope: {x: 0, y: 0, z: -106.57896}
+        outSlope: {x: 0, y: 0, z: -106.57896}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    path: guangzhuB02
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: {x: -90, y: 60, z: 0}
+        inSlope: {x: 0, y: 0, z: 142.10529}
+        outSlope: {x: 0, y: 0, z: 142.10529}
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 5.1666665
+        value: {x: -90, y: 60, z: 360}
+        inSlope: {x: 0, y: 0, z: 142.10529}
+        outSlope: {x: 0, y: 0, z: 142.10529}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    path: guangzhuB03
+  m_PositionCurves: []
+  m_ScaleCurves:
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: {x: 1.5, y: 0.5, z: 1.5}
+        inSlope: {x: 0, y: 22.664946, z: 0}
+        outSlope: {x: 0, y: 22.664946, z: 0}
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 2.9
+        value: {x: 1.5, y: 7.2, z: 1.5}
+        inSlope: {x: 0, y: 25.125, z: 0}
+        outSlope: {x: 0, y: -1.7647061, z: -0}
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 4.6
+        value: {x: 1.5, y: 4.2, z: 1.5}
+        inSlope: {x: 0, y: -1.7647061, z: 0}
+        outSlope: {x: -0, y: -0, z: -0}
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 4.9333334
+        value: {x: 1.5, y: 4.2, z: 1.5}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: -5.571434, y: 13.7143, z: -5.571434}
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 5.1666665
+        value: {x: 0.2, y: 7.4, z: 0.2}
+        inSlope: {x: -5.571434, y: 13.7143, z: -5.571434}
+        outSlope: {x: -9.643198, y: 0, z: -10.487924}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    path: guangzhuA01
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: {x: 3, y: 3, z: 0}
+        inSlope: {x: 0, y: 0, z: 11.5000105}
+        outSlope: {x: 0, y: 0, z: 11.5000105}
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 2.8333333
+        value: {x: 3, y: 3, z: 2.3}
+        inSlope: {x: 0, y: 0, z: 11.5000105}
+        outSlope: {x: 0, y: 0, z: 0.25}
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 3.6333334
+        value: {x: 3, y: 3, z: 2.5}
+        inSlope: {x: 0, y: 0, z: 0.25}
+        outSlope: {x: 0, y: 0, z: -0}
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 5.1666665
+        value: {x: 3, y: 3, z: 2.5}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    path: guangzhuB01
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: {x: 4.5, y: 4.5, z: 0}
+        inSlope: {x: 0, y: 0, z: 6.000006}
+        outSlope: {x: 0, y: 0, z: 6.000006}
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 2.8333333
+        value: {x: 4.5, y: 4.5, z: 1.2}
+        inSlope: {x: 0, y: 0, z: 6.000006}
+        outSlope: {x: 0, y: 0, z: 0.37499985}
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 3.6333334
+        value: {x: 4.5, y: 4.5, z: 1.5}
+        inSlope: {x: 0, y: 0, z: 0.37499985}
+        outSlope: {x: 0, y: 0, z: -0}
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 5.1666665
+        value: {x: 4.5, y: 4.5, z: 1.5}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    path: guangzhuB02
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: {x: 6, y: 6, z: 0}
+        inSlope: {x: 0, y: 0, z: 2.5000024}
+        outSlope: {x: 0, y: 0, z: 2.5000024}
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 2.8333333
+        value: {x: 6, y: 6, z: 0.5}
+        inSlope: {x: 0, y: 0, z: 2.5000024}
+        outSlope: {x: 0, y: 0, z: 0.24999993}
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 3.6333334
+        value: {x: 6, y: 6, z: 0.7}
+        inSlope: {x: 0, y: 0, z: 0.24999993}
+        outSlope: {x: 0, y: 0, z: -0}
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 5.1666665
+        value: {x: 6, y: 6, z: 0.7}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    path: guangzhuB03
+  m_FloatCurves:
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0.29
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0.29
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.x
+    path: guangzhuA01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0.73
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0.73
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.y
+    path: guangzhuA01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.z
+    path: guangzhuA01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0.33
+        inSlope: -1.444737
+        outSlope: -1.444737
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: -3.33
+        inSlope: -1.444737
+        outSlope: -1.444737
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.w
+    path: guangzhuA01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -2.5000024
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.r
+    path: guangzhuA01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -2.5000024
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.g
+    path: guangzhuA01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -2.5000024
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.b
+    path: guangzhuA01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6
+        value: 0
+        inSlope: 29.999815
+        outSlope: 29.999815
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: 29.999815
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -1.5000014
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0
+        inSlope: -1.5000014
+        outSlope: -1.5000014
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.a
+    path: guangzhuA01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -1.000001
+        outSlope: -1.000001
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.8
+        inSlope: -1.000001
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.8
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.r
+    path: guangzhuB01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -1.000001
+        outSlope: -1.000001
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.8
+        inSlope: -1.000001
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.8
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.g
+    path: guangzhuB01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -1.000001
+        outSlope: -1.000001
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.8
+        inSlope: -1.000001
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.8
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.b
+    path: guangzhuB01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6
+        value: 0
+        inSlope: 29.999815
+        outSlope: 29.999815
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: 29.999815
+        outSlope: -2.000002
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.6
+        inSlope: -2.000002
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.6
+        inSlope: 0
+        outSlope: -1.8000017
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0
+        inSlope: -1.8000017
+        outSlope: -1.8000017
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.a
+    path: guangzhuB01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -2.5000024
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.r
+    path: guangzhuB02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -2.5000024
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.g
+    path: guangzhuB02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -2.5000024
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.b
+    path: guangzhuB02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6
+        value: 0
+        inSlope: 29.999815
+        outSlope: 29.999815
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: 29.999815
+        outSlope: -2.000002
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.6
+        inSlope: -2.000002
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.6
+        inSlope: 0
+        outSlope: -1.8000017
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0
+        inSlope: -1.8000017
+        outSlope: -1.5000014
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.a
+    path: guangzhuB02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -2.5000024
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.r
+    path: guangzhuB03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -2.5000024
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.g
+    path: guangzhuB03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -2.5000024
+        outSlope: -5.000005
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0
+        inSlope: -5.000005
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.b
+    path: guangzhuB03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6
+        value: 0
+        inSlope: 29.999815
+        outSlope: 29.999815
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: 29.999815
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -1.5000014
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0
+        inSlope: -1.5000014
+        outSlope: -1.5000014
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.a
+    path: guangzhuB03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.x
+    path: yuanhuan01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.y
+    path: yuanhuan01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.z
+    path: yuanhuan01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0.23
+        inSlope: -2.6852462
+        outSlope: -2.6852462
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: -5.23
+        inSlope: -1.6608849
+        outSlope: -1.6608849
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 5.8333335
+        value: -6.23
+        inSlope: -0.13580585
+        outSlope: -0.13580585
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.w
+    path: yuanhuan01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.x
+    path: yuanhuan02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.y
+    path: yuanhuan02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.z
+    path: yuanhuan02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0.23
+        inSlope: -2.3121307
+        outSlope: -2.3121307
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: -4.4713316
+        inSlope: -1.2527328
+        outSlope: -1.2527328
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 5.8333335
+        value: -5.23
+        inSlope: -0.22064209
+        outSlope: -0.22064209
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.w
+    path: yuanhuan02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.x
+    path: yuanhuan03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.y
+    path: yuanhuan03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.z
+    path: yuanhuan03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0.23
+        inSlope: -1.7016395
+        outSlope: -1.7016395
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: -3.23
+        inSlope: -1.279391
+        outSlope: -1.279391
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 5.8333335
+        value: -4.23
+        inSlope: -0.40356734
+        outSlope: -0.40356734
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.w
+    path: yuanhuan03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.r
+    path: yuanhuan01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.g
+    path: yuanhuan01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.b
+    path: yuanhuan01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.7333333
+        value: 0
+        inSlope: 14.9999075
+        outSlope: 2.142857
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 2.142857
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -0.7500002
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.5
+        value: 0
+        inSlope: -0.7500002
+        outSlope: -1.5000014
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.a
+    path: yuanhuan01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.r
+    path: yuanhuan02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.g
+    path: yuanhuan02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.b
+    path: yuanhuan02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.7333333
+        value: 0
+        inSlope: 14.9999075
+        outSlope: 2.142857
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 2.142857
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -0.7500002
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.5
+        value: 0
+        inSlope: -0.7500002
+        outSlope: -1.5000014
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.a
+    path: yuanhuan02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.r
+    path: yuanhuan03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.g
+    path: yuanhuan03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.b
+    path: yuanhuan03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.7333333
+        value: 0
+        inSlope: 14.9999075
+        outSlope: 2.142857
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 2.142857
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -0.7500002
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.5
+        value: 0
+        inSlope: -0.7500002
+        outSlope: -1.5000014
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.a
+    path: yuanhuan03
+    classID: 23
+    script: {fileID: 0}
+  m_PPtrCurves: []
+  m_SampleRate: 30
+  m_WrapMode: 0
+  m_Bounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  m_ClipBindingConstant:
+    genericBindings:
+    - serializedVersion: 2
+      path: 1627128940
+      attribute: 4
+      script: {fileID: 0}
+      typeID: 4
+      customType: 14
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 4193605078
+      attribute: 4
+      script: {fileID: 0}
+      typeID: 4
+      customType: 14
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 2398250304
+      attribute: 4
+      script: {fileID: 0}
+      typeID: 4
+      customType: 14
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 1656404533
+      attribute: 3
+      script: {fileID: 0}
+      typeID: 4
+      customType: 0
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 1627128940
+      attribute: 3
+      script: {fileID: 0}
+      typeID: 4
+      customType: 0
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 4193605078
+      attribute: 3
+      script: {fileID: 0}
+      typeID: 4
+      customType: 0
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 2398250304
+      attribute: 3
+      script: {fileID: 0}
+      typeID: 4
+      customType: 0
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 1656404533
+      attribute: 914802057
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 1656404533
+      attribute: 1090582214
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 1656404533
+      attribute: 1359017670
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 1656404533
+      attribute: 1627453126
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 1656404533
+      attribute: 1895888582
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 1627128940
+      attribute: 1090582214
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 1627128940
+      attribute: 1359017670
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 1627128940
+      attribute: 1627453126
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 1627128940
+      attribute: 1895888582
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 4193605078
+      attribute: 1090582214
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 4193605078
+      attribute: 1359017670
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 4193605078
+      attribute: 1627453126
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 4193605078
+      attribute: 1895888582
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 2398250304
+      attribute: 1090582214
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 2398250304
+      attribute: 1359017670
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 2398250304
+      attribute: 1627453126
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 2398250304
+      attribute: 1895888582
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 250901806
+      attribute: 914802057
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 2549949588
+      attribute: 914802057
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 3774485506
+      attribute: 914802057
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 250901806
+      attribute: 1895888582
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 2549949588
+      attribute: 1895888582
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 3774485506
+      attribute: 1895888582
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 1656404533
+      attribute: 109495689
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 1656404533
+      attribute: 377931145
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 1656404533
+      attribute: 646366601
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 250901806
+      attribute: 109495689
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 250901806
+      attribute: 377931145
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 250901806
+      attribute: 646366601
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 2549949588
+      attribute: 109495689
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 2549949588
+      attribute: 377931145
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 2549949588
+      attribute: 646366601
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 3774485506
+      attribute: 109495689
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 3774485506
+      attribute: 377931145
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 3774485506
+      attribute: 646366601
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 250901806
+      attribute: 1090582214
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 250901806
+      attribute: 1359017670
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 250901806
+      attribute: 1627453126
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 2549949588
+      attribute: 1090582214
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 2549949588
+      attribute: 1359017670
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 2549949588
+      attribute: 1627453126
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 3774485506
+      attribute: 1090582214
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 3774485506
+      attribute: 1359017670
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    - serializedVersion: 2
+      path: 3774485506
+      attribute: 1627453126
+      script: {fileID: 0}
+      typeID: 23
+      customType: 22
+      isPPtrCurve: 0
+    pptrCurveMapping: []
+  m_AnimationClipSettings:
+    serializedVersion: 2
+    m_AdditiveReferencePoseClip: {fileID: 0}
+    m_AdditiveReferencePoseTime: 0
+    m_StartTime: 0
+    m_StopTime: 5.8333335
+    m_OrientationOffsetY: 0
+    m_Level: 0
+    m_CycleOffset: 0
+    m_HasAdditiveReferencePose: 0
+    m_LoopTime: 0
+    m_LoopBlend: 0
+    m_LoopBlendOrientation: 0
+    m_LoopBlendPositionY: 0
+    m_LoopBlendPositionXZ: 0
+    m_KeepOriginalOrientation: 0
+    m_KeepOriginalPositionY: 1
+    m_KeepOriginalPositionXZ: 0
+    m_HeightFromFeet: 0
+    m_Mirror: 0
+  m_EditorCurves:
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9
+        value: 1.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6
+        value: 1.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.9333334
+        value: 1.5
+        inSlope: 0
+        outSlope: -5.571434
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0.2
+        inSlope: -5.571434
+        outSlope: -9.643198
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalScale.x
+    path: guangzhuA01
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0.5
+        inSlope: 22.664946
+        outSlope: 22.664946
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 2.9
+        value: 7.2
+        inSlope: 25.125
+        outSlope: -1.7647061
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.6
+        value: 4.2
+        inSlope: -1.7647061
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.9333334
+        value: 4.2
+        inSlope: 0
+        outSlope: 13.7143
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 7.4
+        inSlope: 13.7143
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalScale.y
+    path: guangzhuA01
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9
+        value: 1.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.6
+        value: 1.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.9333334
+        value: 1.5
+        inSlope: 0
+        outSlope: -5.571434
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0.2
+        inSlope: -5.571434
+        outSlope: -10.487924
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalScale.z
+    path: guangzhuA01
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0.29
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0.29
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.x
+    path: guangzhuA01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0.73
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0.73
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.y
+    path: guangzhuA01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.z
+    path: guangzhuA01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0.33
+        inSlope: -1.444737
+        outSlope: -1.444737
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: -3.33
+        inSlope: -1.444737
+        outSlope: -1.444737
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.w
+    path: guangzhuA01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -2.5000024
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.r
+    path: guangzhuA01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -2.5000024
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.g
+    path: guangzhuA01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -2.5000024
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.b
+    path: guangzhuA01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6
+        value: 0
+        inSlope: 29.999815
+        outSlope: 29.999815
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: 29.999815
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -1.5000014
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0
+        inSlope: -1.5000014
+        outSlope: -1.5000014
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.a
+    path: guangzhuA01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 3
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 3
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 3.6333334
+        value: 3
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 3
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalScale.x
+    path: guangzhuB01
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 3
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 3
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 3.6333334
+        value: 3
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 3
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalScale.y
+    path: guangzhuB01
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0
+        inSlope: 11.5000105
+        outSlope: 11.5000105
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 2.3
+        inSlope: 11.5000105
+        outSlope: 0.25
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 3.6333334
+        value: 2.5
+        inSlope: 0.25
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 2.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalScale.z
+    path: guangzhuB01
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: -90
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: -90
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: localEulerAnglesRaw.x
+    path: guangzhuB01
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: localEulerAnglesRaw.y
+    path: guangzhuB01
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0
+        inSlope: 71.05264
+        outSlope: 71.05264
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 180
+        inSlope: 71.05264
+        outSlope: 71.05264
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: localEulerAnglesRaw.z
+    path: guangzhuB01
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -1.000001
+        outSlope: -1.000001
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.8
+        inSlope: -1.000001
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.8
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.r
+    path: guangzhuB01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -1.000001
+        outSlope: -1.000001
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.8
+        inSlope: -1.000001
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.8
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.g
+    path: guangzhuB01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -1.000001
+        outSlope: -1.000001
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.8
+        inSlope: -1.000001
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.8
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.b
+    path: guangzhuB01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6
+        value: 0
+        inSlope: 29.999815
+        outSlope: 29.999815
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: 29.999815
+        outSlope: -2.000002
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.6
+        inSlope: -2.000002
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.6
+        inSlope: 0
+        outSlope: -1.8000017
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0
+        inSlope: -1.8000017
+        outSlope: -1.8000017
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.a
+    path: guangzhuB01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: -90
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: -90
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: localEulerAnglesRaw.x
+    path: guangzhuB02
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 130
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 130
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: localEulerAnglesRaw.y
+    path: guangzhuB02
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0
+        inSlope: -106.57896
+        outSlope: -106.57896
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: -270
+        inSlope: -106.57896
+        outSlope: -106.57896
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: localEulerAnglesRaw.z
+    path: guangzhuB02
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 3.6333334
+        value: 4.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 4.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalScale.x
+    path: guangzhuB02
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 3.6333334
+        value: 4.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 4.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalScale.y
+    path: guangzhuB02
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0
+        inSlope: 6.000006
+        outSlope: 6.000006
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 1.2
+        inSlope: 6.000006
+        outSlope: 0.37499985
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 3.6333334
+        value: 1.5
+        inSlope: 0.37499985
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 1.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalScale.z
+    path: guangzhuB02
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -2.5000024
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.r
+    path: guangzhuB02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -2.5000024
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.g
+    path: guangzhuB02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -2.5000024
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.b
+    path: guangzhuB02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6
+        value: 0
+        inSlope: 29.999815
+        outSlope: 29.999815
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: 29.999815
+        outSlope: -2.000002
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.6
+        inSlope: -2.000002
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.6
+        inSlope: 0
+        outSlope: -1.8000017
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0
+        inSlope: -1.8000017
+        outSlope: -1.5000014
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.a
+    path: guangzhuB02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: -90
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: -90
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: localEulerAnglesRaw.x
+    path: guangzhuB03
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 60
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 60
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: localEulerAnglesRaw.y
+    path: guangzhuB03
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0
+        inSlope: 142.10529
+        outSlope: 142.10529
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 360
+        inSlope: 142.10529
+        outSlope: 142.10529
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: localEulerAnglesRaw.z
+    path: guangzhuB03
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 3.6333334
+        value: 6
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 6
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalScale.x
+    path: guangzhuB03
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 3.6333334
+        value: 6
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 6
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalScale.y
+    path: guangzhuB03
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0
+        inSlope: 2.5000024
+        outSlope: 2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: 2.5000024
+        outSlope: 0.24999993
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 3.6333334
+        value: 0.7
+        inSlope: 0.24999993
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0.7
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalScale.z
+    path: guangzhuB03
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -2.5000024
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.r
+    path: guangzhuB03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -2.5000024
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.g
+    path: guangzhuB03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: -2.5000024
+        outSlope: -5.000005
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0
+        inSlope: -5.000005
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.b
+    path: guangzhuB03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6
+        value: 0
+        inSlope: 29.999815
+        outSlope: 29.999815
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: 29.999815
+        outSlope: -2.5000024
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.8333333
+        value: 0.5
+        inSlope: -2.5000024
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -1.5000014
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.1666665
+        value: 0
+        inSlope: -1.5000014
+        outSlope: -1.5000014
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.a
+    path: guangzhuB03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.x
+    path: yuanhuan01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.y
+    path: yuanhuan01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.z
+    path: yuanhuan01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0.23
+        inSlope: -2.6852462
+        outSlope: -2.6852462
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: -5.23
+        inSlope: -1.6608849
+        outSlope: -1.6608849
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 5.8333335
+        value: -6.23
+        inSlope: -0.13580585
+        outSlope: -0.13580585
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.w
+    path: yuanhuan01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.x
+    path: yuanhuan02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.y
+    path: yuanhuan02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.z
+    path: yuanhuan02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0.23
+        inSlope: -2.3121307
+        outSlope: -2.3121307
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: -4.4713316
+        inSlope: -1.2527328
+        outSlope: -1.2527328
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 5.8333335
+        value: -5.23
+        inSlope: -0.22064209
+        outSlope: -0.22064209
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.w
+    path: yuanhuan02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.x
+    path: yuanhuan03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.y
+    path: yuanhuan03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.z
+    path: yuanhuan03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.6333334
+        value: 0.23
+        inSlope: -1.7016395
+        outSlope: -1.7016395
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.6666665
+        value: -3.23
+        inSlope: -1.279391
+        outSlope: -1.279391
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 5.8333335
+        value: -4.23
+        inSlope: -0.40356734
+        outSlope: -0.40356734
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._MainTex_ST.w
+    path: yuanhuan03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.r
+    path: yuanhuan01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.g
+    path: yuanhuan01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.b
+    path: yuanhuan01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.7333333
+        value: 0
+        inSlope: 14.9999075
+        outSlope: 2.142857
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 2.142857
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -0.7500002
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.5
+        value: 0
+        inSlope: -0.7500002
+        outSlope: -1.5000014
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.a
+    path: yuanhuan01
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.r
+    path: yuanhuan02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.g
+    path: yuanhuan02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 0
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.b
+    path: yuanhuan02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.7333333
+        value: 0
+        inSlope: 14.9999075
+        outSlope: 2.142857
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 2.142857
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -0.7500002
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.5
+        value: 0
+        inSlope: -0.7500002
+        outSlope: -1.5000014
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.a
+    path: yuanhuan02
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.r
+    path: yuanhuan03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.g
+    path: yuanhuan03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.b
+    path: yuanhuan03
+    classID: 23
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: 2.7333333
+        value: 0
+        inSlope: 14.9999075
+        outSlope: 2.142857
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 2.9666667
+        value: 0.5
+        inSlope: 2.142857
+        outSlope: -0
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 4.8333335
+        value: 0.5
+        inSlope: 0
+        outSlope: -0.7500002
+        tangentMode: 69
+      - serializedVersion: 2
+        time: 5.5
+        value: 0
+        inSlope: -0.7500002
+        outSlope: -1.5000014
+        tangentMode: 69
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: material._TintColor.a
+    path: yuanhuan03
+    classID: 23
+    script: {fileID: 0}
+  m_EulerEditorCurves:
+  - curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.x
+    path: guangzhuB01
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.y
+    path: guangzhuB01
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.z
+    path: guangzhuB01
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.x
+    path: guangzhuB02
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.y
+    path: guangzhuB02
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.z
+    path: guangzhuB02
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.x
+    path: guangzhuB03
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.y
+    path: guangzhuB03
+    classID: 4
+    script: {fileID: 0}
+  - curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.z
+    path: guangzhuB03
+    classID: 4
+    script: {fileID: 0}
+  m_HasGenericRootTransform: 0
+  m_HasMotionFloatCurves: 0
+  m_GenerateMotionCurves: 0
+  m_Events: []

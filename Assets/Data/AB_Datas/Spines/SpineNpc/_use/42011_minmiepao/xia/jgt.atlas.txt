@@ -1,0 +1,20 @@
+
+jgt.png
+size: 512,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+off
+  rotate: false
+  xy: 2, 2
+  size: 138, 153
+  orig: 138, 153
+  offset: 0, 0
+  index: -1
+on
+  rotate: false
+  xy: 142, 2
+  size: 138, 153
+  orig: 138, 153
+  offset: 0, 0
+  index: -1

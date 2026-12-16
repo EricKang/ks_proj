@@ -1,0 +1,13 @@
+
+XiangZi.png
+size: 256,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+xiangzi
+  rotate: false
+  xy: 2, 2
+  size: 190, 221
+  orig: 190, 221
+  offset: 0, 0
+  index: -1

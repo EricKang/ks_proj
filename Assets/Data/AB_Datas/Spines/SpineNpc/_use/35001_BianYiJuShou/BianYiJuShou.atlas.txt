@@ -1,0 +1,202 @@
+
+BianYiJuShou.png
+size: 1016,269
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: false
+  xy: 650, 17
+  size: 122, 103
+  orig: 122, 103
+  offset: 0, 0
+  index: -1
+10
+  rotate: false
+  xy: 684, 127
+  size: 86, 140
+  orig: 86, 140
+  offset: 0, 0
+  index: -1
+11
+  rotate: true
+  xy: 981, 211
+  size: 56, 33
+  orig: 56, 33
+  offset: 0, 0
+  index: -1
+12
+  rotate: false
+  xy: 590, 122
+  size: 92, 145
+  orig: 92, 145
+  offset: 0, 0
+  index: -1
+13
+  rotate: false
+  xy: 349, 110
+  size: 84, 157
+  orig: 84, 157
+  offset: 0, 0
+  index: -1
+14
+  rotate: false
+  xy: 513, 121
+  size: 75, 146
+  orig: 75, 146
+  offset: 0, 0
+  index: -1
+15
+  rotate: false
+  xy: 360, 3
+  size: 81, 105
+  orig: 81, 105
+  offset: 0, 0
+  index: -1
+16
+  rotate: true
+  xy: 858, 149
+  size: 60, 65
+  orig: 60, 65
+  offset: 0, 0
+  index: -1
+17
+  rotate: false
+  xy: 2, 16
+  size: 190, 251
+  orig: 190, 251
+  offset: 0, 0
+  index: -1
+18
+  rotate: false
+  xy: 443, 5
+  size: 73, 107
+  orig: 73, 107
+  offset: 0, 0
+  index: -1
+19
+  rotate: true
+  xy: 935, 79
+  size: 57, 65
+  orig: 57, 65
+  offset: 0, 0
+  index: -1
+2
+  rotate: true
+  xy: 772, 145
+  size: 122, 84
+  orig: 122, 84
+  offset: 0, 0
+  index: -1
+20
+  rotate: false
+  xy: 24, 2
+  size: 14, 12
+  orig: 14, 12
+  offset: 0, 0
+  index: -1
+21
+  rotate: true
+  xy: 2, 2
+  size: 12, 20
+  orig: 12, 20
+  offset: 0, 0
+  index: -1
+22
+  rotate: true
+  xy: 774, 2
+  size: 25, 26
+  orig: 25, 26
+  offset: 0, 0
+  index: -1
+23
+  rotate: true
+  xy: 772, 124
+  size: 19, 23
+  orig: 19, 23
+  offset: 0, 0
+  index: -1
+24
+  rotate: false
+  xy: 846, 56
+  size: 87, 87
+  orig: 87, 87
+  offset: 0, 0
+  index: -1
+25
+  rotate: false
+  xy: 435, 114
+  size: 76, 153
+  orig: 76, 153
+  offset: 0, 0
+  index: -1
+26
+  rotate: false
+  xy: 774, 29
+  size: 70, 93
+  orig: 70, 93
+  offset: 0, 0
+  index: -1
+27
+  rotate: true
+  xy: 846, 2
+  size: 52, 75
+  orig: 52, 75
+  offset: 0, 0
+  index: -1
+28
+  rotate: false
+  xy: 930, 230
+  size: 37, 37
+  orig: 37, 37
+  offset: 0, 0
+  index: -1
+3
+  rotate: false
+  xy: 935, 138
+  size: 78, 71
+  orig: 78, 71
+  offset: 0, 0
+  index: -1
+4
+  rotate: true
+  xy: 923, 3
+  size: 51, 56
+  orig: 51, 56
+  offset: 0, 0
+  index: -1
+5
+  rotate: true
+  xy: 194, 2
+  size: 101, 91
+  orig: 101, 91
+  offset: 0, 0
+  index: -1
+6
+  rotate: false
+  xy: 194, 105
+  size: 153, 162
+  orig: 153, 162
+  offset: 0, 0
+  index: -1
+7
+  rotate: true
+  xy: 518, 15
+  size: 104, 130
+  orig: 104, 130
+  offset: 0, 0
+  index: -1
+8
+  rotate: false
+  xy: 287, 8
+  size: 71, 95
+  orig: 71, 95
+  offset: 0, 0
+  index: -1
+9
+  rotate: true
+  xy: 858, 211
+  size: 56, 70
+  orig: 56, 70
+  offset: 0, 0
+  index: -1

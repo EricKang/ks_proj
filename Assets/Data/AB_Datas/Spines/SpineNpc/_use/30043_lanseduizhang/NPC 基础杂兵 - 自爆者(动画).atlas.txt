@@ -1,0 +1,139 @@
+
+NPC 基础杂兵 - 自爆者(动画).png
+size: 2048,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boss1_st1
+  rotate: false
+  xy: 2, 4
+  size: 296, 448
+  orig: 296, 448
+  offset: 0, 0
+  index: -1
+boss1_t1
+  rotate: true
+  xy: 300, 154
+  size: 298, 224
+  orig: 298, 224
+  offset: 0, 0
+  index: -1
+boss1_wq1
+  rotate: false
+  xy: 1136, 706
+  size: 431, 285
+  orig: 431, 285
+  offset: 0, 0
+  index: -1
+boss1_wq2
+  rotate: true
+  xy: 1569, 669
+  size: 322, 343
+  orig: 322, 343
+  offset: 0, 0
+  index: -1
+boss1_ydt1
+  rotate: true
+  xy: 300, 2
+  size: 150, 218
+  orig: 150, 218
+  offset: 0, 0
+  index: -1
+boss1_yf1
+  rotate: false
+  xy: 2, 454
+  size: 557, 537
+  orig: 557, 537
+  offset: 0, 0
+  index: -1
+boss1_ygb1
+  rotate: true
+  xy: 561, 392
+  size: 229, 242
+  orig: 229, 242
+  offset: 0, 0
+  index: -1
+boss1_yjj1
+  rotate: true
+  xy: 691, 216
+  size: 174, 142
+  orig: 174, 142
+  offset: 0, 0
+  index: -1
+boss1_ysj1
+  rotate: false
+  xy: 1136, 625
+  size: 146, 79
+  orig: 146, 79
+  offset: 0, 0
+  index: -1
+boss1_ysj2
+  rotate: false
+  xy: 526, 125
+  size: 123, 109
+  orig: 123, 109
+  offset: 0, 0
+  index: -1
+boss1_ysj3
+  rotate: false
+  xy: 835, 308
+  size: 138, 111
+  orig: 138, 111
+  offset: 0, 0
+  index: -1
+boss1_ysj4
+  rotate: true
+  xy: 1046, 469
+  size: 152, 83
+  orig: 152, 83
+  offset: 0, 0
+  index: -1
+boss1_yxb1
+  rotate: false
+  xy: 561, 623
+  size: 573, 368
+  orig: 573, 368
+  offset: 0, 0
+  index: -1
+boss1_yxt1
+  rotate: true
+  xy: 1914, 660
+  size: 124, 131
+  orig: 124, 131
+  offset: 0, 0
+  index: -1
+boss1_zdt1
+  rotate: false
+  xy: 1914, 786
+  size: 131, 205
+  orig: 131, 205
+  offset: 0, 0
+  index: -1
+boss1_zgb1
+  rotate: false
+  xy: 805, 421
+  size: 239, 200
+  orig: 239, 200
+  offset: 0, 0
+  index: -1
+boss1_zj1
+  rotate: true
+  xy: 835, 191
+  size: 115, 130
+  orig: 115, 130
+  offset: 0, 0
+  index: -1
+boss1_zs1
+  rotate: false
+  xy: 520, 17
+  size: 114, 106
+  orig: 114, 106
+  offset: 0, 0
+  index: -1
+boss1_zxb1
+  rotate: false
+  xy: 526, 236
+  size: 163, 154
+  orig: 163, 154
+  offset: 0, 0
+  index: -1

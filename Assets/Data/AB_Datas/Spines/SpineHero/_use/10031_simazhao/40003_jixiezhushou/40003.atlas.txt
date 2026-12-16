@@ -1,0 +1,83 @@
+
+40003.png
+size: 2048,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+smz_h1_ed1
+  rotate: true
+  xy: 558, 124
+  size: 109, 264
+  orig: 109, 264
+  offset: 0, 0
+  index: -1
+smz_h1_ed2
+  rotate: true
+  xy: 558, 41
+  size: 81, 163
+  orig: 81, 163
+  offset: 0, 0
+  index: -1
+smz_h1_m1
+  rotate: false
+  xy: 2, 2
+  size: 188, 231
+  orig: 188, 231
+  offset: 0, 0
+  index: -1
+smz_h1_m2
+  rotate: false
+  xy: 1045, 71
+  size: 210, 162
+  orig: 210, 162
+  offset: 0, 0
+  index: -1
+smz_h1_m3
+  rotate: true
+  xy: 1257, 75
+  size: 158, 163
+  orig: 158, 163
+  offset: 0, 0
+  index: -1
+smz_h1_m4
+  rotate: false
+  xy: 1422, 107
+  size: 151, 126
+  orig: 151, 126
+  offset: 0, 0
+  index: -1
+smz_h1_m5
+  rotate: false
+  xy: 192, 4
+  size: 178, 229
+  orig: 178, 229
+  offset: 0, 0
+  index: -1
+smz_h1_st1
+  rotate: true
+  xy: 824, 125
+  size: 108, 219
+  orig: 108, 219
+  offset: 0, 0
+  index: -1
+smz_h1_t1
+  rotate: false
+  xy: 372, 30
+  size: 184, 203
+  orig: 184, 203
+  offset: 0, 0
+  index: -1
+smz_h1_ys1
+  rotate: false
+  xy: 1575, 123
+  size: 106, 110
+  orig: 106, 110
+  offset: 0, 0
+  index: -1
+smz_h1_zs1
+  rotate: false
+  xy: 1683, 136
+  size: 93, 97
+  orig: 93, 97
+  offset: 0, 0
+  index: -1

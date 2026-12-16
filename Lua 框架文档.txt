@@ -1,0 +1,60 @@
+LUA 框架文档
+
+
+
+音效，英雄 改为读取AB
+
+新的界面使用lua， 改为读取AB
+
+
+Lua 文件夹说明
+
+Luaframework  --框架目录 ，  后期需要把文件都放到这个目录下， 
+
+Luaframework/Lua  脚本文件
+
+
+Luaframework/Lua/Scenes  所有的场景入口
+Luaframework/Lua/ControllerLayer 所有的UI入口
+Luaframework/Lua/Controller 引擎自带的解决方案， 不好用， 已经废弃
+Luaframework/Lua/View 引擎自带的解决方案， 不好用， 已经废弃
+
+Luaframework/Lua/Logic 入口文件 基本不用修改
+Luaframework/Lua/Common 公用的定义
+Luaframework/Lua/Utils 工具类物品文件夹
+
+Luaframework/Lua/Entity 实体类目录， 所有实体文件都写在这里
+
+
+Luaframework/Lua/Utils/ExportResManager.json   需要导出的prefab文件 导出成AB 只有这里注册了才会被导出
+
+
+Luaframework/Data --资源目录 目前 英雄的 spine 文件 prefab 都存放在这里，  音效也存放在这里， 这里再ab 打包的时候会自动打包成ab 文件， 只要放在这下面即可
+
+
+
+
+重要的配置说明
+define.lua  --  IS_EDITING  true 表示测试阶段， 会读取ExportResManager中配置的prefab文件，  不需要重新打AB 测试
+							false 将会读取AB， 该参数只在 编辑器环境下有效果， 发布环境中无效
+							当功能完成后， 必须打包AB 将该参数设置为false 来模拟真实环境测试， 确认无误
+							
+
+							
+							
+重要的类和方法说明
+functions.lua SwitchToScene 跳转场景
+			   newObject 新建对象
+			   
+Utils/LuaResManager
+	--loadRes 读取 ab 或者 prefab 根据define 中的 IS_EDITING
+	--loadHeroRes 读取 英雄PREFAB 或者 ab文件 配置如上
+	
+	
+Utils/SoundUtil  
+	--音效，音乐管理文件 ， 只能读取AB
+	
+	
+
+
+							

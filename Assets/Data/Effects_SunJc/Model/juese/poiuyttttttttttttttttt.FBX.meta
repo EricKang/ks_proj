@@ -1,0 +1,587 @@
+fileFormatVersion: 2
+guid: fcbca91cfd894e54caf723aebdfc27ec
+timeCreated: 1534161819
+licenseType: Pro
+ModelImporter:
+  serializedVersion: 21
+  fileIDToRecycleName:
+    100000: Bip001
+    100002: Bip001 1
+    100004: Bip001 Footsteps
+    100006: Bip001 Footsteps 1
+    100008: Bip001 Head
+    100010: Bip001 Head 1
+    100012: Bip001 L Calf
+    100014: Bip001 L Calf 1
+    100016: Bip001 L Clavicle
+    100018: Bip001 L Clavicle 1
+    100020: Bip001 L Finger0
+    100022: Bip001 L Finger0 1
+    100024: Bip001 L Finger01
+    100026: Bip001 L Finger01 1
+    100028: Bip001 L Finger02
+    100030: Bip001 L Finger02 1
+    100032: Bip001 L Finger1
+    100034: Bip001 L Finger1 1
+    100036: Bip001 L Finger11
+    100038: Bip001 L Finger11 1
+    100040: Bip001 L Finger12
+    100042: Bip001 L Finger12 1
+    100044: Bip001 L Finger2
+    100046: Bip001 L Finger2 1
+    100048: Bip001 L Finger21
+    100050: Bip001 L Finger21 1
+    100052: Bip001 L Finger22
+    100054: Bip001 L Finger22 1
+    100056: Bip001 L Finger3
+    100058: Bip001 L Finger3 1
+    100060: Bip001 L Finger31
+    100062: Bip001 L Finger31 1
+    100064: Bip001 L Finger32
+    100066: Bip001 L Finger32 1
+    100068: Bip001 L Finger4
+    100070: Bip001 L Finger4 1
+    100072: Bip001 L Finger41
+    100074: Bip001 L Finger41 1
+    100076: Bip001 L Finger42
+    100078: Bip001 L Finger42 1
+    100080: Bip001 L Foot
+    100082: Bip001 L Foot 1
+    100084: Bip001 L Forearm
+    100086: Bip001 L Forearm 1
+    100088: Bip001 L Hand
+    100090: Bip001 L Hand 1
+    100092: Bip001 L Thigh
+    100094: Bip001 L Thigh 1
+    100096: Bip001 L Toe0
+    100098: Bip001 L Toe0 1
+    100100: Bip001 L UpperArm
+    100102: Bip001 L UpperArm 1
+    100104: Bip001 Neck
+    100106: Bip001 Neck 1
+    100108: Bip001 Pelvis
+    100110: Bip001 Pelvis 1
+    100112: Bip001 R Calf
+    100114: Bip001 R Calf 1
+    100116: Bip001 R Clavicle
+    100118: Bip001 R Clavicle 1
+    100120: Bip001 R Finger0
+    100122: Bip001 R Finger0 1
+    100124: Bip001 R Finger01
+    100126: Bip001 R Finger01 1
+    100128: Bip001 R Finger02
+    100130: Bip001 R Finger02 1
+    100132: Bip001 R Finger1
+    100134: Bip001 R Finger1 1
+    100136: Bip001 R Finger11
+    100138: Bip001 R Finger11 1
+    100140: Bip001 R Finger12
+    100142: Bip001 R Finger12 1
+    100144: Bip001 R Finger2
+    100146: Bip001 R Finger2 1
+    100148: Bip001 R Finger21
+    100150: Bip001 R Finger21 1
+    100152: Bip001 R Finger22
+    100154: Bip001 R Finger22 1
+    100156: Bip001 R Finger3
+    100158: Bip001 R Finger3 1
+    100160: Bip001 R Finger31
+    100162: Bip001 R Finger31 1
+    100164: Bip001 R Finger32
+    100166: Bip001 R Finger32 1
+    100168: Bip001 R Finger4
+    100170: Bip001 R Finger4 1
+    100172: Bip001 R Finger41
+    100174: Bip001 R Finger41 1
+    100176: Bip001 R Finger42
+    100178: Bip001 R Finger42 1
+    100180: Bip001 R Foot
+    100182: Bip001 R Foot 1
+    100184: Bip001 R Forearm
+    100186: Bip001 R Forearm 1
+    100188: Bip001 R Hand
+    100190: Bip001 R Hand 1
+    100192: Bip001 R Thigh
+    100194: Bip001 R Thigh 1
+    100196: Bip001 R Toe0
+    100198: Bip001 R Toe0 1
+    100200: Bip001 R UpperArm
+    100202: Bip001 R UpperArm 1
+    100204: Bip001 Spine
+    100206: Bip001 Spine 1
+    100208: Bip001 Spine1
+    100210: Bip001 Spine1 1
+    100212: Bip001 Spine2
+    100214: Bip001 Spine2 1
+    100216: Bone011
+    100218: Bone011 1
+    100220: Bone012b
+    100222: Bone012b 1
+    100224: Bone_LeftHand
+    100226: Bone_LeftHand 1
+    100228: Bone_RightHand
+    100230: Bone_RightHand 1
+    100232: Camera003
+    100234: Cone001
+    100236: hiarbone00
+    100238: hiarbone00 1
+    100240: hiarbone01
+    100242: hiarbone01 1
+    100244: hiarbone02
+    100246: hiarbone02 1
+    100248: hiarbone03
+    100250: hiarbone03 1
+    100252: hiarbone04
+    100254: hiarbone04 1
+    100256: hiarbone05
+    100258: hiarbone05 1
+    100260: hiarbone06
+    100262: hiarbone06 1
+    100264: hiarbone07
+    100266: hiarbone07 1
+    100268: hiarbone08
+    100270: hiarbone08 1
+    100272: hiarbone09
+    100274: hiarbone09 1
+    100276: hiarbone10
+    100278: hiarbone10 1
+    100280: hiarbone11
+    100282: hiarbone11 1
+    100284: hiarbone12
+    100286: hiarbone12 1
+    100288: hiarbone13
+    100290: hiarbone13 1
+    100292: hiarbone14
+    100294: hiarbone14 1
+    100296: piaodai
+    100298: PM06_H_Body
+    100300: PM06_H_Body1
+    100302: PM06_H_Hair
+    100304: //RootNode
+    100306: polySurface160
+    100308: polySurface161
+    100310: polySurface168
+    100312: polySurface172
+    100314: polySurface174
+    100316: polySurface192
+    100318: polySurface195
+    100320: polySurface196
+    100322: polySurface201
+    100324: polySurface207
+    100326: polySurface213
+    100328: polySurface216
+    100330: polySurface218
+    100332: polySurface226
+    100334: polySurface236
+    100336: polySurface240
+    100338: polySurface244
+    100340: polySurface246
+    100342: polySurface248
+    100344: polySurface250
+    100346: polySurface257
+    100348: polySurface258
+    100350: polySurface268
+    100352: polySurface269
+    100354: polySurface277
+    100356: polySurface280
+    100358: polySurface281
+    100360: polySurface285
+    100362: polySurface286
+    100364: polySurface292
+    100366: polySurface302
+    100368: polySurface308
+    100370: polySurface310
+    100372: polySurface311
+    100374: polySurface316
+    100376: RIFLE_03H
+    100378: Root
+    100380: Root 1
+    100382: yingbiao
+    400000: Bip001
+    400002: Bip001 1
+    400004: Bip001 Footsteps
+    400006: Bip001 Footsteps 1
+    400008: Bip001 Head
+    400010: Bip001 Head 1
+    400012: Bip001 L Calf
+    400014: Bip001 L Calf 1
+    400016: Bip001 L Clavicle
+    400018: Bip001 L Clavicle 1
+    400020: Bip001 L Finger0
+    400022: Bip001 L Finger0 1
+    400024: Bip001 L Finger01
+    400026: Bip001 L Finger01 1
+    400028: Bip001 L Finger02
+    400030: Bip001 L Finger02 1
+    400032: Bip001 L Finger1
+    400034: Bip001 L Finger1 1
+    400036: Bip001 L Finger11
+    400038: Bip001 L Finger11 1
+    400040: Bip001 L Finger12
+    400042: Bip001 L Finger12 1
+    400044: Bip001 L Finger2
+    400046: Bip001 L Finger2 1
+    400048: Bip001 L Finger21
+    400050: Bip001 L Finger21 1
+    400052: Bip001 L Finger22
+    400054: Bip001 L Finger22 1
+    400056: Bip001 L Finger3
+    400058: Bip001 L Finger3 1
+    400060: Bip001 L Finger31
+    400062: Bip001 L Finger31 1
+    400064: Bip001 L Finger32
+    400066: Bip001 L Finger32 1
+    400068: Bip001 L Finger4
+    400070: Bip001 L Finger4 1
+    400072: Bip001 L Finger41
+    400074: Bip001 L Finger41 1
+    400076: Bip001 L Finger42
+    400078: Bip001 L Finger42 1
+    400080: Bip001 L Foot
+    400082: Bip001 L Foot 1
+    400084: Bip001 L Forearm
+    400086: Bip001 L Forearm 1
+    400088: Bip001 L Hand
+    400090: Bip001 L Hand 1
+    400092: Bip001 L Thigh
+    400094: Bip001 L Thigh 1
+    400096: Bip001 L Toe0
+    400098: Bip001 L Toe0 1
+    400100: Bip001 L UpperArm
+    400102: Bip001 L UpperArm 1
+    400104: Bip001 Neck
+    400106: Bip001 Neck 1
+    400108: Bip001 Pelvis
+    400110: Bip001 Pelvis 1
+    400112: Bip001 R Calf
+    400114: Bip001 R Calf 1
+    400116: Bip001 R Clavicle
+    400118: Bip001 R Clavicle 1
+    400120: Bip001 R Finger0
+    400122: Bip001 R Finger0 1
+    400124: Bip001 R Finger01
+    400126: Bip001 R Finger01 1
+    400128: Bip001 R Finger02
+    400130: Bip001 R Finger02 1
+    400132: Bip001 R Finger1
+    400134: Bip001 R Finger1 1
+    400136: Bip001 R Finger11
+    400138: Bip001 R Finger11 1
+    400140: Bip001 R Finger12
+    400142: Bip001 R Finger12 1
+    400144: Bip001 R Finger2
+    400146: Bip001 R Finger2 1
+    400148: Bip001 R Finger21
+    400150: Bip001 R Finger21 1
+    400152: Bip001 R Finger22
+    400154: Bip001 R Finger22 1
+    400156: Bip001 R Finger3
+    400158: Bip001 R Finger3 1
+    400160: Bip001 R Finger31
+    400162: Bip001 R Finger31 1
+    400164: Bip001 R Finger32
+    400166: Bip001 R Finger32 1
+    400168: Bip001 R Finger4
+    400170: Bip001 R Finger4 1
+    400172: Bip001 R Finger41
+    400174: Bip001 R Finger41 1
+    400176: Bip001 R Finger42
+    400178: Bip001 R Finger42 1
+    400180: Bip001 R Foot
+    400182: Bip001 R Foot 1
+    400184: Bip001 R Forearm
+    400186: Bip001 R Forearm 1
+    400188: Bip001 R Hand
+    400190: Bip001 R Hand 1
+    400192: Bip001 R Thigh
+    400194: Bip001 R Thigh 1
+    400196: Bip001 R Toe0
+    400198: Bip001 R Toe0 1
+    400200: Bip001 R UpperArm
+    400202: Bip001 R UpperArm 1
+    400204: Bip001 Spine
+    400206: Bip001 Spine 1
+    400208: Bip001 Spine1
+    400210: Bip001 Spine1 1
+    400212: Bip001 Spine2
+    400214: Bip001 Spine2 1
+    400216: Bone011
+    400218: Bone011 1
+    400220: Bone012b
+    400222: Bone012b 1
+    400224: Bone_LeftHand
+    400226: Bone_LeftHand 1
+    400228: Bone_RightHand
+    400230: Bone_RightHand 1
+    400232: Camera003
+    400234: Cone001
+    400236: hiarbone00
+    400238: hiarbone00 1
+    400240: hiarbone01
+    400242: hiarbone01 1
+    400244: hiarbone02
+    400246: hiarbone02 1
+    400248: hiarbone03
+    400250: hiarbone03 1
+    400252: hiarbone04
+    400254: hiarbone04 1
+    400256: hiarbone05
+    400258: hiarbone05 1
+    400260: hiarbone06
+    400262: hiarbone06 1
+    400264: hiarbone07
+    400266: hiarbone07 1
+    400268: hiarbone08
+    400270: hiarbone08 1
+    400272: hiarbone09
+    400274: hiarbone09 1
+    400276: hiarbone10
+    400278: hiarbone10 1
+    400280: hiarbone11
+    400282: hiarbone11 1
+    400284: hiarbone12
+    400286: hiarbone12 1
+    400288: hiarbone13
+    400290: hiarbone13 1
+    400292: hiarbone14
+    400294: hiarbone14 1
+    400296: piaodai
+    400298: PM06_H_Body
+    400300: PM06_H_Body1
+    400302: PM06_H_Hair
+    400304: //RootNode
+    400306: polySurface160
+    400308: polySurface161
+    400310: polySurface168
+    400312: polySurface172
+    400314: polySurface174
+    400316: polySurface192
+    400318: polySurface195
+    400320: polySurface196
+    400322: polySurface201
+    400324: polySurface207
+    400326: polySurface213
+    400328: polySurface216
+    400330: polySurface218
+    400332: polySurface226
+    400334: polySurface236
+    400336: polySurface240
+    400338: polySurface244
+    400340: polySurface246
+    400342: polySurface248
+    400344: polySurface250
+    400346: polySurface257
+    400348: polySurface258
+    400350: polySurface268
+    400352: polySurface269
+    400354: polySurface277
+    400356: polySurface280
+    400358: polySurface281
+    400360: polySurface285
+    400362: polySurface286
+    400364: polySurface292
+    400366: polySurface302
+    400368: polySurface308
+    400370: polySurface310
+    400372: polySurface311
+    400374: polySurface316
+    400376: RIFLE_03H
+    400378: Root
+    400380: Root 1
+    400382: yingbiao
+    2000000: Camera003
+    2300000: Cone001
+    2300002: polySurface161
+    2300004: polySurface168
+    2300006: polySurface172
+    2300008: polySurface174
+    2300010: polySurface192
+    2300012: polySurface195
+    2300014: polySurface196
+    2300016: polySurface201
+    2300018: polySurface207
+    2300020: polySurface213
+    2300022: polySurface216
+    2300024: polySurface218
+    2300026: polySurface226
+    2300028: polySurface236
+    2300030: polySurface240
+    2300032: polySurface244
+    2300034: polySurface246
+    2300036: polySurface248
+    2300038: polySurface250
+    2300040: polySurface257
+    2300042: polySurface258
+    2300044: polySurface268
+    2300046: polySurface269
+    2300048: polySurface277
+    2300050: polySurface280
+    2300052: polySurface281
+    2300054: polySurface285
+    2300056: polySurface286
+    2300058: polySurface292
+    2300060: polySurface302
+    2300062: polySurface308
+    2300064: polySurface310
+    2300066: polySurface311
+    2300068: polySurface316
+    2300070: RIFLE_03H
+    3300000: Cone001
+    3300002: polySurface161
+    3300004: polySurface168
+    3300006: polySurface172
+    3300008: polySurface174
+    3300010: polySurface192
+    3300012: polySurface195
+    3300014: polySurface196
+    3300016: polySurface201
+    3300018: polySurface207
+    3300020: polySurface213
+    3300022: polySurface216
+    3300024: polySurface218
+    3300026: polySurface226
+    3300028: polySurface236
+    3300030: polySurface240
+    3300032: polySurface244
+    3300034: polySurface246
+    3300036: polySurface248
+    3300038: polySurface250
+    3300040: polySurface257
+    3300042: polySurface258
+    3300044: polySurface268
+    3300046: polySurface269
+    3300048: polySurface277
+    3300050: polySurface280
+    3300052: polySurface281
+    3300054: polySurface285
+    3300056: polySurface286
+    3300058: polySurface292
+    3300060: polySurface302
+    3300062: polySurface308
+    3300064: polySurface310
+    3300066: polySurface311
+    3300068: polySurface316
+    3300070: RIFLE_03H
+    4300000: PM06_H_Body
+    4300002: PM06_H_Hair
+    4300004: PM06_H_Body1
+    4300006: yingbiao
+    4300008: piaodai
+    4300010: Cone001
+    4300012: polySurface161
+    4300014: polySurface168
+    4300016: polySurface172
+    4300018: polySurface174
+    4300020: polySurface192
+    4300022: polySurface195
+    4300024: polySurface196
+    4300026: polySurface201
+    4300028: polySurface207
+    4300030: polySurface213
+    4300032: polySurface216
+    4300034: polySurface218
+    4300036: polySurface226
+    4300038: polySurface236
+    4300040: polySurface240
+    4300042: polySurface244
+    4300044: polySurface246
+    4300046: polySurface248
+    4300048: polySurface250
+    4300050: polySurface257
+    4300052: polySurface258
+    4300054: polySurface268
+    4300056: polySurface269
+    4300058: polySurface277
+    4300060: polySurface280
+    4300062: polySurface281
+    4300064: polySurface285
+    4300066: polySurface286
+    4300068: polySurface292
+    4300070: polySurface302
+    4300072: polySurface308
+    4300074: polySurface310
+    4300076: polySurface311
+    4300078: polySurface316
+    4300080: RIFLE_03H
+    7400000: Take 001
+    9500000: //RootNode
+    13700000: piaodai
+    13700002: PM06_H_Body
+    13700004: PM06_H_Body1
+    13700006: PM06_H_Hair
+    13700008: yingbiao
+  materials:
+    importMaterials: 1
+    materialName: 0
+    materialSearch: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    optimizeMeshForGPU: 1
+    keepQuads: 0
+    weldVertices: 1
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+  importAnimation: 1
+  copyAvatar: 0
+  humanDescription:
+    serializedVersion: 2
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    rootMotionBoneName: 
+    rootMotionBoneRotation: {x: 0, y: 0, z: 0, w: 1}
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  animationType: 2
+  humanoidOversampling: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

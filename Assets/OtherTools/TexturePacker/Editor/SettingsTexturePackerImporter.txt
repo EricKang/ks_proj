@@ -1,0 +1,45 @@
+version: 2
+importPivots: 1
+tpsheetFileNames:
+- Assets/Data/AB_Datas/Atlas/CardHeadAtlas.tpsheet
+- Assets/Data/AB_Datas/Atlas/HeroAtlas.tpsheet
+- Assets/Data/AB_Datas/Atlas/HeroAtlas2.tpsheet
+- Assets/Data/NewUI/Tp/EventAtlas.tpsheet
+- Assets/Data/NewUI/Tp/Home.tpsheet
+- Assets/Data/NewUI/Tp/NewUIAtlas.tpsheet
+- Assets/Data/NewUI/Tp/NewUIAtlas2.tpsheet
+- Assets/Data/UI/Tp/Grid.tpsheet
+- Assets/Data/UI/Tp/pveStage.tpsheet
+- Assets/LuaFramework/Prefabs/NewUI/Tp/EventAtlas.tpsheet
+- Assets/LuaFramework/Prefabs/NewUI/Tp/Home.tpsheet
+- Assets/LuaFramework/Prefabs/NewUI/Tp/NewUIAtlas.tpsheet
+- Assets/LuaFramework/Prefabs/NewUI/Tp/NewUIAtlas2.tpsheet
+textureFileNames:
+- Assets\Data\AB_Datas\Atlas/CardHeadAtlas.png
+- Assets\Data\AB_Datas\Atlas/HeroAtlas.png
+- Assets\Data\AB_Datas\Atlas/HeroAtlas2.png
+- Assets\Data\NewUI\Tp/EventAtlas.png
+- Assets\Data\NewUI\Tp/Home.png
+- Assets\Data\NewUI\Tp/NewUIAtlas.png
+- Assets\Data\NewUI\Tp/NewUIAtlas2.png
+- Assets\Data\UI\Tp/Grid.png
+- Assets\Data\UI\Tp/pveStage.png
+- Assets\LuaFramework\Prefabs\NewUI\Tp/EventAtlas.png
+- Assets\LuaFramework\Prefabs\NewUI\Tp/Home.png
+- Assets\LuaFramework\Prefabs\NewUI\Tp/NewUIAtlas.png
+- Assets\LuaFramework\Prefabs\NewUI\Tp/NewUIAtlas2.png
+normalmapFileNames:
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+enableDebugOutput: 0

@@ -1,0 +1,433 @@
+
+K.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+BEIHOU-1
+  rotate: false
+  xy: 605, 1512
+  size: 443, 534
+  orig: 443, 534
+  offset: 0, 0
+  index: -1
+BEIHOU-2
+  rotate: false
+  xy: 453, 308
+  size: 391, 510
+  orig: 391, 510
+  offset: 0, 0
+  index: -1
+BEIHOU-3
+  rotate: false
+  xy: 1462, 862
+  size: 428, 397
+  orig: 428, 397
+  offset: 0, 0
+  index: -1
+BEIHOU-4
+  rotate: true
+  xy: 1583, 1261
+  size: 430, 455
+  orig: 430, 455
+  offset: 0, 0
+  index: -1
+BEIHOU-5
+  rotate: true
+  xy: 528, 56
+  size: 250, 353
+  orig: 250, 353
+  offset: 0, 0
+  index: -1
+BI HUAN-YOU 1
+  rotate: false
+  xy: 1884, 555
+  size: 104, 59
+  orig: 104, 59
+  offset: 0, 0
+  index: -1
+BI HUAN-YOU 2
+  rotate: true
+  xy: 1898, 287
+  size: 69, 81
+  orig: 69, 81
+  offset: 0, 0
+  index: -1
+BI HUAN-ZUO
+  rotate: false
+  xy: 1541, 386
+  size: 173, 172
+  orig: 173, 172
+  offset: 0, 0
+  index: -1
+BODY
+  rotate: false
+  xy: 605, 1395
+  size: 122, 115
+  orig: 122, 115
+  offset: 0, 0
+  index: -1
+COIN 1
+  rotate: true
+  xy: 1981, 298
+  size: 58, 65
+  orig: 58, 65
+  offset: 0, 0
+  index: -1
+COIN 2
+  rotate: true
+  xy: 1003, 1308
+  size: 72, 43
+  orig: 72, 43
+  offset: 0, 0
+  index: -1
+COIN 3
+  rotate: true
+  xy: 727, 17
+  size: 37, 63
+  orig: 37, 63
+  offset: 0, 0
+  index: -1
+DA TUI-YOU
+  rotate: false
+  xy: 1105, 144
+  size: 103, 207
+  orig: 103, 207
+  offset: 0, 0
+  index: -1
+DA TUI-ZUO
+  rotate: true
+  xy: 1381, 377
+  size: 187, 158
+  orig: 187, 158
+  offset: 0, 0
+  index: -1
+DA YAN-1
+  rotate: false
+  xy: 883, 28
+  size: 259, 111
+  orig: 259, 111
+  offset: 0, 0
+  index: -1
+DA YAN-101
+  rotate: true
+  xy: 1419, 949
+  size: 42, 41
+  orig: 42, 41
+  offset: 0, 0
+  index: -1
+DA YAN-2
+  rotate: false
+  xy: 1544, 560
+  size: 194, 168
+  orig: 194, 168
+  offset: 0, 0
+  index: -1
+DAI ZI-1
+  rotate: true
+  xy: 1740, 552
+  size: 176, 142
+  orig: 176, 142
+  offset: 0, 0
+  index: -1
+DAI ZI-2
+  rotate: false
+  xy: 748, 849
+  size: 251, 206
+  orig: 251, 206
+  offset: 0, 0
+  index: -1
+DAI ZI-3
+  rotate: true
+  xy: 1235, 493
+  size: 303, 144
+  orig: 303, 144
+  offset: 0, 0
+  index: -1
+FA HOU-1
+  rotate: false
+  xy: 1578, 730
+  size: 218, 130
+  orig: 218, 130
+  offset: 0, 0
+  index: -1
+FA HOU-2
+  rotate: false
+  xy: 2, 39
+  size: 524, 258
+  orig: 524, 258
+  offset: 0, 0
+  index: -1
+FA-1
+  rotate: false
+  xy: 1544, 732
+  size: 23, 64
+  orig: 23, 64
+  offset: 0, 0
+  index: -1
+FA-2
+  rotate: true
+  xy: 570, 822
+  size: 15, 77
+  orig: 15, 77
+  offset: 0, 0
+  index: -1
+FA-3
+  rotate: true
+  xy: 1902, 358
+  size: 83, 106
+  orig: 83, 106
+  offset: 0, 0
+  index: -1
+GUAN DAI-YOU
+  rotate: true
+  xy: 1419, 798
+  size: 62, 157
+  orig: 62, 157
+  offset: 0, 0
+  index: -1
+GUAN DAI-ZUO
+  rotate: false
+  xy: 2036, 1912
+  size: 10, 134
+  orig: 10, 134
+  offset: 0, 0
+  index: -1
+HUAN-HOU
+  rotate: true
+  xy: 570, 839
+  size: 540, 176
+  orig: 540, 176
+  offset: 0, 0
+  index: -1
+HUAN-you
+  rotate: false
+  xy: 1798, 741
+  size: 77, 119
+  orig: 77, 119
+  offset: 0, 0
+  index: -1
+HUAN-zhong
+  rotate: false
+  xy: 1716, 409
+  size: 184, 141
+  orig: 184, 141
+  offset: 0, 0
+  index: -1
+HUAN-zuo
+  rotate: false
+  xy: 1902, 443
+  size: 107, 110
+  orig: 107, 110
+  offset: 0, 0
+  index: -1
+JI GUAN HUAN
+  rotate: true
+  xy: 1716, 314
+  size: 93, 180
+  orig: 93, 180
+  offset: 0, 0
+  index: -1
+JI GUAN WEI BA
+  rotate: true
+  xy: 1716, 202
+  size: 110, 151
+  orig: 110, 151
+  offset: 0, 0
+  index: -1
+JI JIA-YOU 1
+  rotate: true
+  xy: 1001, 798
+  size: 193, 416
+  orig: 193, 416
+  offset: 0, 0
+  index: -1
+JI JIA-ZUO 1
+  rotate: false
+  xy: 2, 1381
+  size: 601, 665
+  orig: 601, 665
+  offset: 0, 0
+  index: -1
+JIAN JIA-YOU
+  rotate: false
+  xy: 1144, 26
+  size: 98, 116
+  orig: 98, 116
+  offset: 0, 0
+  index: -1
+JIAN JIA-ZUO
+  rotate: true
+  xy: 1884, 616
+  size: 126, 109
+  orig: 126, 109
+  offset: 0, 0
+  index: -1
+JING DAI
+  rotate: false
+  xy: 1869, 219
+  size: 75, 66
+  orig: 75, 66
+  offset: 0, 0
+  index: -1
+LIAN ZI
+  rotate: true
+  xy: 1877, 744
+  size: 67, 128
+  orig: 67, 128
+  offset: 0, 0
+  index: -1
+SHANG YI-1
+  rotate: false
+  xy: 1462, 1273
+  size: 92, 33
+  orig: 92, 33
+  offset: 0, 0
+  index: -1
+SHANG YI-2
+  rotate: false
+  xy: 1995, 670
+  size: 51, 72
+  orig: 51, 72
+  offset: 0, 0
+  index: -1
+SHOU-ZUO
+  rotate: false
+  xy: 1199, 415
+  size: 34, 26
+  orig: 34, 26
+  offset: 0, 0
+  index: -1
+TOU
+  rotate: true
+  xy: 1946, 218
+  size: 67, 54
+  orig: 67, 54
+  offset: 0, 0
+  index: -1
+TOU GUAN
+  rotate: false
+  xy: 1541, 261
+  size: 173, 123
+  orig: 173, 123
+  offset: 0, 0
+  index: -1
+TUI DAI
+  rotate: false
+  xy: 1003, 1382
+  size: 44, 128
+  orig: 44, 128
+  offset: 0, 0
+  index: -1
+XIAO BI-ZUO
+  rotate: true
+  xy: 2, 2
+  size: 35, 67
+  orig: 35, 67
+  offset: 0, 0
+  index: -1
+XIAO TUI-YOU
+  rotate: false
+  xy: 1892, 813
+  size: 107, 446
+  orig: 107, 446
+  offset: 0, 0
+  index: -1
+XIAO TUI-ZUO
+  rotate: true
+  xy: 846, 353
+  size: 88, 351
+  orig: 88, 351
+  offset: 0, 0
+  index: -1
+XIU ZI-YOU
+  rotate: true
+  xy: 1663, 1693
+  size: 353, 371
+  orig: 353, 371
+  offset: 0, 0
+  index: -1
+XIU ZI-ZUO
+  rotate: false
+  xy: 1050, 1308
+  size: 531, 393
+  orig: 531, 393
+  offset: 0, 0
+  index: -1
+YAO DAI
+  rotate: true
+  xy: 1210, 182
+  size: 77, 59
+  orig: 77, 59
+  offset: 0, 0
+  index: -1
+YI FU-YOU
+  rotate: false
+  xy: 2, 299
+  size: 449, 519
+  orig: 449, 519
+  offset: 0, 0
+  index: -1
+YI FU-ZUO
+  rotate: false
+  xy: 2, 820
+  size: 566, 559
+  orig: 566, 559
+  offset: 0, 0
+  index: -1
+ZHU JIAN
+  rotate: true
+  xy: 1050, 1703
+  size: 343, 611
+  orig: 343, 611
+  offset: 0, 0
+  index: -1
+ZHUA ZI-YOU
+  rotate: true
+  xy: 1003, 993
+  size: 313, 457
+  orig: 313, 457
+  offset: 0, 0
+  index: -1
+ZHUA ZI-YOUerduo
+  rotate: false
+  xy: 528, 3
+  size: 197, 51
+  orig: 197, 51
+  offset: 0, 0
+  index: -1
+ZHUA ZI-YOUyanjing
+  rotate: false
+  xy: 1235, 397
+  size: 131, 94
+  orig: 131, 94
+  offset: 0, 0
+  index: -1
+ZHUA ZI-ZUO
+  rotate: false
+  xy: 846, 443
+  size: 387, 353
+  orig: 387, 353
+  offset: 0, 0
+  index: -1
+ZHUA ZI-ZUOyanjing
+  rotate: false
+  xy: 883, 141
+  size: 220, 210
+  orig: 220, 210
+  offset: 0, 0
+  index: -1
+ZUO TAI-1
+  rotate: true
+  xy: 1381, 566
+  size: 230, 161
+  orig: 230, 161
+  offset: 0, 0
+  index: -1
+ZUO TAI-2
+  rotate: false
+  xy: 748, 1057
+  size: 253, 453
+  orig: 253, 453
+  offset: 0, 0
+  index: -1

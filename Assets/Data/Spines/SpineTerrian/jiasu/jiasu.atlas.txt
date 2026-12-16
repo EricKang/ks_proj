@@ -1,0 +1,27 @@
+
+jiasu.png
+size: 256,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+js_1
+  rotate: false
+  xy: 185, 0
+  size: 69, 103
+  orig: 69, 103
+  offset: 0, 0
+  index: -1
+js_2
+  rotate: true
+  xy: 185, 103
+  size: 126, 59
+  orig: 126, 59
+  offset: 0, 0
+  index: -1
+js_3
+  rotate: false
+  xy: 0, 0
+  size: 185, 198
+  orig: 185, 198
+  offset: 0, 0
+  index: -1

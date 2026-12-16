@@ -1,0 +1,244 @@
+
+xiaohe.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+xiaohe_ed1
+  rotate: false
+  xy: 1981, 1986
+  size: 31, 52
+  orig: 31, 52
+  offset: 0, 0
+  index: -1
+xiaohe_jm1
+  rotate: false
+  xy: 187, 323
+  size: 126, 61
+  orig: 126, 61
+  offset: 0, 0
+  index: -1
+xiaohe_jxs1
+  rotate: false
+  xy: 200, 1008
+  size: 468, 557
+  orig: 468, 557
+  offset: 0, 0
+  index: -1
+xiaohe_jxs2
+  rotate: false
+  xy: 200, 504
+  size: 523, 502
+  orig: 523, 502
+  offset: 0, 0
+  index: -1
+xiaohe_kp1
+  rotate: false
+  xy: 725, 923
+  size: 131, 127
+  orig: 131, 127
+  offset: 0, 0
+  index: -1
+xiaohe_kp2
+  rotate: true
+  xy: 725, 653
+  size: 137, 70
+  orig: 137, 70
+  offset: 0, 0
+  index: -1
+xiaohe_kp3
+  rotate: false
+  xy: 1353, 1141
+  size: 184, 67
+  orig: 184, 67
+  offset: 0, 0
+  index: -1
+xiaohe_sb1
+  rotate: false
+  xy: 725, 531
+  size: 78, 120
+  orig: 78, 120
+  offset: 0, 0
+  index: -1
+xiaohe_st1
+  rotate: true
+  xy: 791, 1458
+  size: 319, 566
+  orig: 319, 566
+  offset: 0, 0
+  index: -1
+xiaohe_st3
+  rotate: false
+  xy: 1752, 1505
+  size: 118, 146
+  orig: 118, 146
+  offset: 0, 0
+  index: -1
+xiaohe_t1
+  rotate: false
+  xy: 2, 323
+  size: 183, 227
+  orig: 183, 227
+  offset: 0, 0
+  index: -1
+xiaohe_tf1
+  rotate: false
+  xy: 725, 792
+  size: 84, 129
+  orig: 84, 129
+  offset: 0, 0
+  index: -1
+xiaohe_tf2
+  rotate: false
+  xy: 670, 1199
+  size: 392, 257
+  orig: 392, 257
+  offset: 0, 0
+  index: -1
+xiaohe_tf3
+  rotate: true
+  xy: 1052, 1079
+  size: 91, 221
+  orig: 91, 221
+  offset: 0, 0
+  index: -1
+xiaohe_tf4
+  rotate: false
+  xy: 1874, 1680
+  size: 53, 125
+  orig: 53, 125
+  offset: 0, 0
+  index: -1
+xiaohe_tf5
+  rotate: false
+  xy: 1353, 1210
+  size: 380, 230
+  orig: 380, 230
+  offset: 0, 0
+  index: -1
+xiaohe_wj1
+  rotate: false
+  xy: 1716, 1807
+  size: 215, 114
+  orig: 215, 114
+  offset: 0, 0
+  index: -1
+xiaohe_wj2
+  rotate: false
+  xy: 187, 386
+  size: 211, 116
+  orig: 211, 116
+  offset: 0, 0
+  index: -1
+xiaohe_yanjing
+  rotate: true
+  xy: 1275, 1069
+  size: 101, 76
+  orig: 101, 76
+  offset: 0, 0
+  index: -1
+xiaohe_yf1
+  rotate: true
+  xy: 1359, 1442
+  size: 335, 391
+  orig: 335, 391
+  offset: 0, 0
+  index: -1
+xiaohe_yf2
+  rotate: false
+  xy: 884, 1075
+  size: 166, 122
+  orig: 166, 122
+  offset: 0, 0
+  index: -1
+xiaohe_yf3
+  rotate: false
+  xy: 2, 2
+  size: 275, 319
+  orig: 275, 319
+  offset: 0, 0
+  index: -1
+xiaohe_yf4
+  rotate: false
+  xy: 2, 1567
+  size: 787, 471
+  orig: 787, 471
+  offset: 0, 0
+  index: -1
+xiaohe_yf5
+  rotate: false
+  xy: 1752, 1653
+  size: 120, 152
+  orig: 120, 152
+  offset: 0, 0
+  index: -1
+xiaohe_yf6
+  rotate: false
+  xy: 670, 1522
+  size: 101, 43
+  orig: 101, 43
+  offset: 0, 0
+  index: -1
+xiaohe_yf7
+  rotate: false
+  xy: 670, 1052
+  size: 212, 145
+  orig: 212, 145
+  offset: 0, 0
+  index: -1
+xiaohe_ygb1
+  rotate: true
+  xy: 1716, 1923
+  size: 115, 263
+  orig: 115, 263
+  offset: 0, 0
+  index: -1
+xiaohe_yj1
+  rotate: true
+  xy: 791, 1779
+  size: 259, 923
+  orig: 259, 923
+  offset: 0, 0
+  index: -1
+xiaohe_ymm1
+  rotate: false
+  xy: 400, 402
+  size: 25, 12
+  orig: 25, 12
+  offset: 0, 0
+  index: -1
+xiaohe_yxb1
+  rotate: true
+  xy: 400, 416
+  size: 86, 236
+  orig: 86, 236
+  offset: 0, 0
+  index: -1
+xiaohe_zj1
+  rotate: false
+  xy: 2, 552
+  size: 196, 1013
+  orig: 196, 1013
+  offset: 0, 0
+  index: -1
+xiaohe_zmm1
+  rotate: true
+  xy: 1735, 1403
+  size: 37, 13
+  orig: 37, 13
+  offset: 0, 0
+  index: -1
+xiaohe_zsb1
+  rotate: false
+  xy: 1064, 1172
+  size: 287, 284
+  orig: 287, 284
+  offset: 0, 0
+  index: -1
+xiaohe_zsz1
+  rotate: false
+  xy: 1933, 1863
+  size: 20, 58
+  orig: 20, 58
+  offset: 0, 0
+  index: -1

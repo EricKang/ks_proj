@@ -1,0 +1,272 @@
+
+xufu.png
+size: 547,1039
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+00
+  rotate: true
+  xy: 200, 388
+  size: 75, 42
+  orig: 75, 42
+  offset: 0, 0
+  index: -1
+01
+  rotate: true
+  xy: 246, 661
+  size: 81, 158
+  orig: 81, 158
+  offset: 0, 0
+  index: -1
+02
+  rotate: true
+  xy: 335, 150
+  size: 34, 30
+  orig: 34, 30
+  offset: 0, 0
+  index: -1
+03
+  rotate: false
+  xy: 245, 455
+  size: 140, 73
+  orig: 140, 73
+  offset: 0, 0
+  index: -1
+04
+  rotate: false
+  xy: 335, 92
+  size: 28, 56
+  orig: 28, 56
+  offset: 0, 0
+  index: -1
+attack
+  rotate: false
+  xy: 398, 523
+  size: 146, 91
+  orig: 146, 91
+  offset: 0, 0
+  index: -1
+fail
+  rotate: false
+  xy: 244, 366
+  size: 129, 87
+  orig: 129, 87
+  offset: 0, 0
+  index: -1
+fail2
+  rotate: false
+  xy: 189, 204
+  size: 51, 76
+  orig: 51, 76
+  offset: 0, 0
+  index: -1
+hit
+  rotate: false
+  xy: 244, 276
+  size: 124, 88
+  orig: 124, 88
+  offset: 0, 0
+  index: -1
+idle
+  rotate: false
+  xy: 387, 421
+  size: 132, 100
+  orig: 132, 100
+  offset: 0, 0
+  index: -1
+win
+  rotate: false
+  xy: 406, 813
+  size: 137, 90
+  orig: 137, 90
+  offset: 0, 0
+  index: -1
+xufu_ed1
+  rotate: true
+  xy: 200, 350
+  size: 36, 42
+  orig: 36, 42
+  offset: 0, 0
+  index: -1
+xufu_mz1
+  rotate: true
+  xy: 2, 744
+  size: 293, 402
+  orig: 293, 402
+  offset: 0, 0
+  index: -1
+xufu_qz1
+  rotate: true
+  xy: 370, 227
+  size: 89, 160
+  orig: 89, 160
+  offset: 0, 0
+  index: -1
+xufu_st1
+  rotate: false
+  xy: 94, 51
+  size: 87, 115
+  orig: 87, 115
+  offset: 0, 0
+  index: -1
+xufu_t1
+  rotate: false
+  xy: 2, 380
+  size: 196, 178
+  orig: 196, 178
+  offset: 0, 0
+  index: -1
+xufu_tf1
+  rotate: false
+  xy: 2, 560
+  size: 242, 182
+  orig: 242, 182
+  offset: 0, 0
+  index: -1
+xufu_tf2
+  rotate: true
+  xy: 375, 318
+  size: 101, 170
+  orig: 101, 170
+  offset: 0, 0
+  index: -1
+xufu_tf3
+  rotate: true
+  xy: 2, 270
+  size: 108, 185
+  orig: 108, 185
+  offset: 0, 0
+  index: -1
+xufu_tf4
+  rotate: false
+  xy: 406, 616
+  size: 132, 195
+  orig: 132, 195
+  offset: 0, 0
+  index: -1
+xufu_wq1
+  rotate: false
+  xy: 368, 117
+  size: 120, 108
+  orig: 120, 108
+  offset: 0, 0
+  index: -1
+xufu_ybz1
+  rotate: true
+  xy: 406, 905
+  size: 132, 139
+  orig: 132, 139
+  offset: 0, 0
+  index: -1
+xufu_ybz2
+  rotate: false
+  xy: 94, 168
+  size: 91, 100
+  orig: 91, 100
+  offset: 0, 0
+  index: -1
+xufu_ybz3
+  rotate: true
+  xy: 242, 186
+  size: 88, 124
+  orig: 88, 124
+  offset: 0, 0
+  index: -1
+xufu_ydt1
+  rotate: true
+  xy: 442, 44
+  size: 71, 97
+  orig: 71, 97
+  offset: 0, 0
+  index: -1
+xufu_ygb1
+  rotate: false
+  xy: 490, 166
+  size: 54, 59
+  orig: 54, 59
+  offset: 0, 0
+  index: -1
+xufu_yhdj1
+  rotate: false
+  xy: 242, 9
+  size: 101, 81
+  orig: 101, 81
+  offset: 0, 0
+  index: -1
+xufu_ys1
+  rotate: false
+  xy: 242, 92
+  size: 38, 32
+  orig: 38, 32
+  offset: 0, 0
+  index: -1
+xufu_yxb1
+  rotate: true
+  xy: 189, 282
+  size: 66, 52
+  orig: 66, 52
+  offset: 0, 0
+  index: -1
+xufu_yxt1
+  rotate: true
+  xy: 238, 126
+  size: 58, 95
+  orig: 58, 95
+  offset: 0, 0
+  index: -1
+xufu_zbz1
+  rotate: true
+  xy: 246, 530
+  size: 129, 150
+  orig: 129, 150
+  offset: 0, 0
+  index: -1
+xufu_zbz2
+  rotate: false
+  xy: 2, 2
+  size: 85, 113
+  orig: 85, 113
+  offset: 0, 0
+  index: -1
+xufu_zbz3
+  rotate: true
+  xy: 345, 9
+  size: 81, 95
+  orig: 81, 95
+  offset: 0, 0
+  index: -1
+xufu_zdt1
+  rotate: false
+  xy: 183, 11
+  size: 57, 104
+  orig: 57, 104
+  offset: 0, 0
+  index: -1
+xufu_zhdj1
+  rotate: false
+  xy: 2, 117
+  size: 90, 85
+  orig: 90, 85
+  offset: 0, 0
+  index: -1
+xufu_zs1
+  rotate: true
+  xy: 2, 206
+  size: 62, 70
+  orig: 62, 70
+  offset: 0, 0
+  index: -1
+xufu_zxb1
+  rotate: false
+  xy: 187, 136
+  size: 49, 66
+  orig: 49, 66
+  offset: 0, 0
+  index: -1
+xufu_zxt1
+  rotate: false
+  xy: 200, 465
+  size: 43, 93
+  orig: 43, 93
+  offset: 0, 0
+  index: -1

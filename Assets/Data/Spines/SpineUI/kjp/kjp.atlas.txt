@@ -1,0 +1,76 @@
+
+kjp.png
+size: 1024,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+m1
+  rotate: true
+  xy: 248, 795
+  size: 146, 265
+  orig: 146, 265
+  offset: 0, 0
+  index: -1
+mz1
+  rotate: false
+  xy: 623, 597
+  size: 329, 242
+  orig: 329, 242
+  offset: 0, 0
+  index: -1
+mz2
+  rotate: false
+  xy: 513, 795
+  size: 109, 228
+  orig: 109, 228
+  offset: 0, 0
+  index: -1
+mz3
+  rotate: true
+  xy: 0, 942
+  size: 80, 171
+  orig: 80, 171
+  offset: 0, 0
+  index: -1
+st1
+  rotate: false
+  xy: 0, 0
+  size: 964, 597
+  orig: 964, 597
+  offset: 0, 0
+  index: -1
+st1_1
+  rotate: false
+  xy: 248, 941
+  size: 169, 75
+  orig: 169, 75
+  offset: 0, 0
+  index: -1
+t1
+  rotate: true
+  xy: 622, 839
+  size: 182, 207
+  orig: 182, 207
+  offset: 0, 0
+  index: -1
+tf1
+  rotate: false
+  xy: 0, 597
+  size: 248, 345
+  orig: 248, 345
+  offset: 0, 0
+  index: -1
+tf2
+  rotate: true
+  xy: 248, 597
+  size: 198, 375
+  orig: 198, 375
+  offset: 0, 0
+  index: -1
+wb1
+  rotate: true
+  xy: 829, 839
+  size: 132, 113
+  orig: 132, 113
+  offset: 0, 0
+  index: -1

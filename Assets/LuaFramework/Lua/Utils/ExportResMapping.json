@@ -1,0 +1,102 @@
+{
+
+  "logo": [ "Assets/LuaFramework/Prefabs/Logo", "prefab" ],
+  "home": [ "Assets/LuaFramework/Prefabs/Home", "prefab" ],
+  "RetimeEngine": [ "Assets/LuaFramework/Prefabs/RetimeEngine", "prefab" ],
+  "RetimeEngineMovie": [ "Assets/LuaFramework/Prefabs/RetimeEngineMovie", "RetimeMovie.prefab" ],
+
+  "BindAccount":["Assets/LuaFramework/Prefabs/BindAccount", "BindControllerLayer.prefab" ],
+  "BindSelectAccount":["Assets/LuaFramework/Prefabs/BindAccount", "BindSelectControllerLayer.prefab" ],
+  "BindActionControllerLayer":["Assets/LuaFramework/Prefabs/BindAccount", "BindActionControllerLayer.prefab" ],
+  "LanSelectControllerLayer":["Assets/LuaFramework/Prefabs/LanSelectController", "LanSelectControllerLayer.prefab" ],
+  
+  "BossBattle": [ "Assets/LuaFramework/Prefabs/BossBattleController", "prefab" ],
+  "DropShop": [ "Assets/LuaFramework/Prefabs/DropShopController", "prefab" ],
+  "Bag": [ "Assets/LuaFramework/Prefabs/BagController", "prefab" ],
+  "Upgrade": [ "Assets/LuaFramework/Prefabs/UpgradeController", "prefab" ],
+  "Char": [ "Assets/LuaFramework/Prefabs/CharController", "prefab" ],
+  "Dress": [ "Assets/LuaFramework/Prefabs/DressController", "prefab" ],
+  "DressSelect": [ "Assets/LuaFramework/Prefabs/DressSelectController", "prefab" ],
+  "Quest": [ "Assets/LuaFramework/Prefabs/QuestController", "prefab" ],
+  "Email": [ "Assets/LuaFramework/Prefabs/EmailController", "prefab" ],
+  "Pve": [ "Assets/LuaFramework/Prefabs/PveController", "prefab" ],
+  "Team": [ "Assets/LuaFramework/Prefabs/TeamController", "prefab" ],
+  "Friend": [ "Assets/LuaFramework/Prefabs/FriendController", "prefab" ],
+  "Guide": [ "Assets/LuaFramework/Prefabs/GuideController", "prefab" ],
+  "Shop": [ "Assets/LuaFramework/Prefabs/ShopController", "prefab" ],
+  "Gacha": [ "Assets/LuaFramework/Prefabs/GachaController", "prefab" ],
+  "GachaMask": [ "Assets/LuaFramework/Prefabs/Gacha2", "GachaMask.prefab" ],
+  "GachaMaskSearchPos": [ "Assets/LuaFramework/Prefabs/Gacha2", "GachaMaskSearchPos.prefab" ],
+  "GachaCardList": [ "Assets/LuaFramework/Prefabs/Gacha2", "GachaCardList.prefab" ],
+  "GachaEffectController": [ "Assets/LuaFramework/Prefabs/Gacha2", "GachaEffectController.prefab" ],
+  "ParlorController": [ "Assets/LuaFramework/Prefabs/ParlorController", "ParlorControllerLayer.prefab" ],
+  "ResaurentController": [ "Assets/LuaFramework/Prefabs/ResaurentController", "ResaurentControllerLayer.prefab" ],
+  "Pvp": [ "Assets/LuaFramework/Prefabs/PvpController", "prefab" ],
+  "Cash": [ "Assets/LuaFramework/Prefabs/CashController", "prefab" ],
+  "Info": [ "Assets/LuaFramework/Prefabs/InfoController", "prefab" ],
+  "ChangeDress": [ "Assets/LuaFramework/Prefabs/ChangeDressController", "prefab" ],
+  "Dorm": [ "Assets/LuaFramework/Prefabs/DormController", "prefab" ],
+  "Fetter": [ "Assets/LuaFramework/Prefabs/FetterController", "prefab" ],
+  "Stone": [ "Assets/LuaFramework/Prefabs/StoneController", "prefab" ],
+  "Bathroom": [ "Assets/LuaFramework/Prefabs/BathroomController", "prefab" ],
+  "Story": ["Assets/LuaFramework/Prefabs/StoryController", "prefab"],
+  "Base": [ "Assets/LuaFramework/Prefabs/BaseController", "prefab" ],
+  "Entrust": [ "Assets/LuaFramework/Prefabs/EntrustController", "prefab" ],
+  "Inquiry": [ "Assets/LuaFramework/Prefabs/InquiryController", "prefab" ],
+  "TwoStage": [ "Assets/LuaFramework/Prefabs/TwoStageBox", "prefab" ],
+  "Event": [ "Assets/LuaFramework/Prefabs/EventController", "prefab" ],
+  "Tower": ["Assets/LuaFramework/Prefabs/TowerController", "prefab"],
+  "Sign": ["Assets/LuaFramework/Prefabs/SignController", "prefab"],
+  "Cur": ["Assets/LuaFramework/Prefabs/CurController", "prefab"],
+  "Cover":["Assets/LuaFramework/Prefabs/CommonBorder", "prefab"],
+  "TeamLvupAnim":["Assets/LuaFramework/Prefabs/TeamLvupAnim","TeamLvupAnim.prefab"],
+  "ServerListPanel":["Assets/LuaFramework/Prefabs/ServerListPanel","ServerListPanel.prefab"],
+  "LoadingAnim": [ "Assets/LuaFramework/Prefabs/LoadingAnim", "prefab" ],
+  "loadingview": [ "Assets/LuaFramework/Prefabs/LoadingView", "prefab" ],
+  "LoginVivo": [ "Assets/LuaFramework/Prefabs/LoginVivo", "prefab" ],
+  "newuiassets": [ "Assets/LuaFramework/Prefabs/NewUI/Tp", "png" ],
+  "infinity": ["Assets/LuaFramework/Prefabs/InfinityLevelController", "prefab"],
+  "guild": ["Assets/LuaFramework/Prefabs/Guild", "prefab"],
+
+
+  "tuto_c": [ "Assets/LuaFramework/Prefabs/TutoLayer", "Tuto.prefab" ],
+  "tuto_ai": [ "Assets/LuaFramework/Prefabs/TutoLayer", "AI_Tuto.prefab" ],
+  "tuto_handcamera": [ "Assets/LuaFramework/Prefabs/HandCamera", "tuto_handcamera.prefab" ],
+  
+
+  "battle_ui": [ "Assets/LuaFramework/Prefabs/Battle", "Battle.prefab" ],
+  "battle_tile_obs": [ "Assets/LuaFramework/Prefabs/Battle", "TestObstacle.prefab" ],
+  "battle_tile_jufeng": [ "Assets/LuaFramework/Prefabs/Battle", "TestJufeng.prefab" ],
+  
+
+  "battle_tile": [ "Assets/LuaFramework/Prefabs/Battle", "TilePrefab.prefab" ],
+
+
+  "battle_info": [ "Assets/LuaFramework/Prefabs/Battle", "BHInfo.prefab" ],
+  "battle_test_tile": [ "Assets/LuaFramework/Prefabs/Battle", "TileTestPrefab.prefab" ],
+
+  "battle_test_ui": [ "Assets/LuaFramework/Prefabs/Battle", "BattleTestPanel.prefab" ],
+  "battle_test_skill": [ "Assets/LuaFramework/Prefabs/Battle", "TestSkillPrefab.prefab" ],
+
+
+  "battle_loading": [ "Assets/LuaFramework/Prefabs/Battle", "Loading.prefab" ],
+
+  "font": [ "Assets/LuaFramework/Prefabs/Fonts", "ttf" ],
+
+  "hero_gongji": [ "Assets/Data/Resources/Common", "gongji.prefab" ],
+  "hero_scenego": [ "Assets/Data/Resources/Common", "Scene.prefab" ],
+  "hero_fanji": [ "Assets/Data/Resources/Common", "fanji.prefab" ],
+  "hero_commonrelease": [ "Assets/Data/Resources/Common", "tongyongshifang.prefab" ],
+  "hero_chonneng": [ "Assets/Data/Resources/Common", "chongneng.prefab"],
+  "hero_dead": [ "Assets/Data/Resources/Common", "siwang.prefab"],
+  "hero_show": [ "Assets/Data/Resources/Common", "heroShow.prefab"],
+  "hero_move": [ "Assets/Data/Resources/Common", "jiaoxia.prefab"],
+  "hero_target": ["Assets/Data/Resources/Common", "target.prefab"],
+  "hero_intoStage": ["Assets/Data/Resources/Common", "IntoStageEffect.prefab"],
+  "hero_youli": [ "Assets/Data/Resources/Common", "youli.prefab"],
+  "hero_buli": [ "Assets/Data/Resources/Common", "buli.prefab"],
+
+  "click": ["Assets/Data/Prefabs/UI", "dianji.prefab"],
+  "signbox": ["Assets/LuaFramework/Prefabs/SignBox", "SignBox.prefab"]
+
+}

@@ -1,0 +1,426 @@
+
+pangmei.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+glow2
+  rotate: false
+  xy: 895, 1597
+  size: 30, 29
+  orig: 30, 29
+  offset: 0, 0
+  index: -1
+pangmei_1
+  rotate: false
+  xy: 330, 589
+  size: 51, 70
+  orig: 51, 70
+  offset: 0, 0
+  index: -1
+pangmei_10
+  rotate: false
+  xy: 1433, 1096
+  size: 219, 123
+  orig: 219, 123
+  offset: 0, 0
+  index: -1
+pangmei_11
+  rotate: true
+  xy: 337, 786
+  size: 62, 116
+  orig: 62, 116
+  offset: 0, 0
+  index: -1
+pangmei_12
+  rotate: false
+  xy: 260, 523
+  size: 68, 125
+  orig: 68, 125
+  offset: 0, 0
+  index: -1
+pangmei_13
+  rotate: false
+  xy: 212, 2
+  size: 62, 103
+  orig: 62, 103
+  offset: 0, 0
+  index: -1
+pangmei_14
+  rotate: false
+  xy: 932, 1594
+  size: 479, 452
+  orig: 479, 452
+  offset: 0, 0
+  index: -1
+pangmei_15
+  rotate: true
+  xy: 167, 289
+  size: 138, 94
+  orig: 138, 94
+  offset: 0, 0
+  index: -1
+pangmei_2
+  rotate: false
+  xy: 1996, 1675
+  size: 40, 45
+  orig: 40, 45
+  offset: 0, 0
+  index: -1
+pangmei_21
+  rotate: false
+  xy: 323, 697
+  size: 94, 87
+  orig: 94, 87
+  offset: 0, 0
+  index: -1
+pangmei_22
+  rotate: true
+  xy: 1910, 1416
+  size: 173, 89
+  orig: 173, 89
+  offset: 0, 0
+  index: -1
+pangmei_23
+  rotate: false
+  xy: 1256, 1106
+  size: 21, 22
+  orig: 21, 22
+  offset: 0, 0
+  index: -1
+pangmei_24
+  rotate: true
+  xy: 455, 797
+  size: 51, 28
+  orig: 51, 28
+  offset: 0, 0
+  index: -1
+pangmei_25
+  rotate: true
+  xy: 2028, 1629
+  size: 44, 18
+  orig: 44, 18
+  offset: 0, 0
+  index: -1
+pangmei_26
+  rotate: true
+  xy: 856, 1071
+  size: 40, 22
+  orig: 40, 22
+  offset: 0, 0
+  index: -1
+pangmei_27
+  rotate: false
+  xy: 1051, 967
+  size: 73, 144
+  orig: 73, 144
+  offset: 0, 0
+  index: -1
+pangmei_28
+  rotate: true
+  xy: 885, 820
+  size: 137, 172
+  orig: 137, 172
+  offset: 0, 0
+  index: -1
+pangmei_29
+  rotate: true
+  xy: 707, 798
+  size: 88, 173
+  orig: 88, 173
+  offset: 0, 0
+  index: -1
+pangmei_3
+  rotate: false
+  xy: 1996, 1628
+  size: 30, 45
+  orig: 30, 45
+  offset: 0, 0
+  index: -1
+pangmei_30
+  rotate: false
+  xy: 783, 1342
+  size: 53, 43
+  orig: 53, 43
+  offset: 0, 0
+  index: -1
+pangmei_31
+  rotate: true
+  xy: 1996, 1722
+  size: 46, 40
+  orig: 46, 40
+  offset: 0, 0
+  index: -1
+pangmei_34
+  rotate: true
+  xy: 1159, 1385
+  size: 207, 240
+  orig: 207, 240
+  offset: 0, 0
+  index: -1
+pangmei_35
+  rotate: false
+  xy: 783, 1387
+  size: 110, 239
+  orig: 110, 239
+  offset: 0, 0
+  index: -1
+pangmei_36
+  rotate: false
+  xy: 885, 959
+  size: 164, 152
+  orig: 164, 152
+  offset: 0, 0
+  index: -1
+pangmei_37
+  rotate: true
+  xy: 490, 859
+  size: 168, 215
+  orig: 168, 215
+  offset: 0, 0
+  index: -1
+pangmei_38
+  rotate: true
+  xy: 1282, 1152
+  size: 231, 149
+  orig: 231, 149
+  offset: 0, 0
+  index: -1
+pangmei_39
+  rotate: false
+  xy: 1114, 1130
+  size: 166, 237
+  orig: 166, 237
+  offset: 0, 0
+  index: -1
+pangmei_4
+  rotate: true
+  xy: 707, 888
+  size: 180, 176
+  orig: 180, 176
+  offset: 0, 0
+  index: -1
+pangmei_40
+  rotate: true
+  xy: 895, 1369
+  size: 223, 262
+  orig: 223, 262
+  offset: 0, 0
+  index: -1
+pangmei_41
+  rotate: false
+  xy: 1949, 1843
+  size: 85, 203
+  orig: 85, 203
+  offset: 0, 0
+  index: -1
+pangmei_42
+  rotate: false
+  xy: 2, 12
+  size: 208, 274
+  orig: 208, 274
+  offset: 0, 0
+  index: -1
+pangmei_43
+  rotate: true
+  xy: 1413, 1768
+  size: 278, 534
+  orig: 278, 534
+  offset: 0, 0
+  index: -1
+pangmei_44
+  rotate: false
+  xy: 2, 288
+  size: 163, 495
+  orig: 163, 495
+  offset: 0, 0
+  index: -1
+pangmei_45
+  rotate: false
+  xy: 1401, 1393
+  size: 259, 185
+  orig: 259, 185
+  offset: 0, 0
+  index: -1
+pangmei_46
+  rotate: true
+  xy: 694, 1070
+  size: 270, 160
+  orig: 270, 160
+  offset: 0, 0
+  index: -1
+pangmei_47
+  rotate: false
+  xy: 1120, 831
+  size: 118, 129
+  orig: 118, 129
+  offset: 0, 0
+  index: -1
+pangmei_48
+  rotate: false
+  xy: 244, 871
+  size: 106, 489
+  orig: 106, 489
+  offset: 0, 0
+  index: -1
+pangmei_49
+  rotate: false
+  xy: 352, 952
+  size: 136, 388
+  orig: 136, 388
+  offset: 0, 0
+  index: -1
+pangmei_5
+  rotate: true
+  xy: 1887, 1591
+  size: 175, 107
+  orig: 175, 107
+  offset: 0, 0
+  index: -1
+pangmei_50
+  rotate: true
+  xy: 352, 850
+  size: 100, 134
+  orig: 100, 134
+  offset: 0, 0
+  index: -1
+pangmei_51
+  rotate: false
+  xy: 260, 650
+  size: 61, 135
+  orig: 61, 135
+  offset: 0, 0
+  index: -1
+pangmei_52
+  rotate: false
+  xy: 2, 785
+  size: 240, 575
+  orig: 240, 575
+  offset: 0, 0
+  index: -1
+pangmei_53
+  rotate: false
+  xy: 1126, 962
+  size: 128, 166
+  orig: 128, 166
+  offset: 0, 0
+  index: -1
+pangmei_54
+  rotate: false
+  xy: 167, 429
+  size: 91, 354
+  orig: 91, 354
+  offset: 0, 0
+  index: -1
+pangmei_55
+  rotate: false
+  xy: 2, 1362
+  size: 379, 684
+  orig: 379, 684
+  offset: 0, 0
+  index: -1
+pangmei_56
+  rotate: true
+  xy: 1662, 1402
+  size: 176, 246
+  orig: 176, 246
+  offset: 0, 0
+  index: -1
+pangmei_57
+  rotate: true
+  xy: 260, 443
+  size: 78, 95
+  orig: 78, 95
+  offset: 0, 0
+  index: -1
+pangmei_58
+  rotate: false
+  xy: 212, 107
+  size: 48, 180
+  orig: 48, 180
+  offset: 0, 0
+  index: -1
+pangmei_59
+  rotate: true
+  xy: 1413, 1580
+  size: 186, 472
+  orig: 186, 472
+  offset: 0, 0
+  index: -1
+pangmei_6
+  rotate: false
+  xy: 244, 787
+  size: 91, 82
+  orig: 91, 82
+  offset: 0, 0
+  index: -1
+pangmei_60
+  rotate: false
+  xy: 1433, 1221
+  size: 214, 170
+  orig: 214, 170
+  offset: 0, 0
+  index: -1
+pangmei_61
+  rotate: true
+  xy: 383, 1342
+  size: 284, 398
+  orig: 284, 398
+  offset: 0, 0
+  index: -1
+pangmei_62
+  rotate: false
+  xy: 856, 1113
+  size: 256, 254
+  orig: 256, 254
+  offset: 0, 0
+  index: -1
+pangmei_63
+  rotate: false
+  xy: 383, 1628
+  size: 547, 418
+  orig: 547, 418
+  offset: 0, 0
+  index: -1
+pangmei_64
+  rotate: true
+  xy: 323, 661
+  size: 34, 75
+  orig: 34, 75
+  offset: 0, 0
+  index: -1
+pangmei_65
+  rotate: true
+  xy: 490, 1029
+  size: 311, 202
+  orig: 311, 202
+  offset: 0, 0
+  index: -1
+pangmei_66
+  rotate: false
+  xy: 419, 712
+  size: 26, 72
+  orig: 26, 72
+  offset: 0, 0
+  index: -1
+pangmei_7
+  rotate: true
+  xy: 1949, 1770
+  size: 71, 88
+  orig: 71, 88
+  offset: 0, 0
+  index: -1
+pangmei_8
+  rotate: false
+  xy: 1059, 808
+  size: 59, 157
+  orig: 59, 157
+  offset: 0, 0
+  index: -1
+pangmei_9
+  rotate: false
+  xy: 330, 539
+  size: 38, 48
+  orig: 38, 48
+  offset: 0, 0
+  index: -1

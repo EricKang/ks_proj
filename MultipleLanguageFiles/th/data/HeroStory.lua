@@ -1,0 +1,4 @@
+local HeroStory = {
+}
+
+return HeroStory

@@ -1,0 +1,41 @@
+
+gongji.png
+size: 256,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+gj_1
+  rotate: false
+  xy: 95, 142
+  size: 160, 42
+  orig: 160, 42
+  offset: 0, 0
+  index: -1
+gj_2
+  rotate: false
+  xy: 95, 184
+  size: 153, 32
+  orig: 153, 32
+  offset: 0, 0
+  index: -1
+gj_3
+  rotate: false
+  xy: 0, 0
+  size: 172, 118
+  orig: 172, 118
+  offset: 0, 0
+  index: -1
+gj_4
+  rotate: false
+  xy: 0, 118
+  size: 95, 122
+  orig: 95, 122
+  offset: 0, 0
+  index: -1
+gj_5
+  rotate: true
+  xy: 172, 0
+  size: 142, 84
+  orig: 142, 84
+  offset: 0, 0
+  index: -1

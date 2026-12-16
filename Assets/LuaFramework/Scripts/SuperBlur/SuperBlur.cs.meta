@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 14bf1b5638b90c64c8a93cdc2378d1ab
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - blurMaterial: {fileID: 2100000, guid: f26cc47a248a44d42b13f2add580c21a, type: 2}
+  - UIMaterial: {fileID: 2100000, guid: b4cbc0d7c7f3b4042aea1cb5a355f71d, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

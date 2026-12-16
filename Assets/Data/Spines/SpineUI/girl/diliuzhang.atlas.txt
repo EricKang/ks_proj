@@ -1,0 +1,76 @@
+
+diliuzhang.png
+size: 2048,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+m1
+  rotate: false
+  xy: 1128, 397
+  size: 169, 310
+  orig: 169, 310
+  offset: 0, 0
+  index: -1
+mz1
+  rotate: false
+  xy: 1128, 709
+  size: 384, 283
+  orig: 384, 283
+  offset: 0, 0
+  index: -1
+mz2
+  rotate: true
+  xy: 841, 164
+  size: 127, 269
+  orig: 127, 269
+  offset: 0, 0
+  index: -1
+mz3
+  rotate: false
+  xy: 1299, 497
+  size: 95, 210
+  orig: 95, 210
+  offset: 0, 0
+  index: -1
+st1
+  rotate: false
+  xy: 2, 293
+  size: 1124, 699
+  orig: 1124, 699
+  offset: 0, 0
+  index: -1
+st1_1
+  rotate: false
+  xy: 1731, 905
+  size: 196, 87
+  orig: 196, 87
+  offset: 0, 0
+  index: -1
+t1
+  rotate: false
+  xy: 1514, 749
+  size: 215, 243
+  orig: 215, 243
+  offset: 0, 0
+  index: -1
+tf1
+  rotate: true
+  xy: 2, 2
+  size: 289, 402
+  orig: 289, 402
+  offset: 0, 0
+  index: -1
+tf2
+  rotate: true
+  xy: 406, 57
+  size: 234, 433
+  orig: 234, 433
+  offset: 0, 0
+  index: -1
+wb1
+  rotate: false
+  xy: 1731, 784
+  size: 140, 119
+  orig: 140, 119
+  offset: 0, 0
+  index: -1

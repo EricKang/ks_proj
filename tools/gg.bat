@@ -1,0 +1,1 @@
+mpc.exe -i "..\Client.csproj" -o "..\Assets\Scripts\Generated\MessagePackGenerated.cs"

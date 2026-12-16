@@ -1,0 +1,4355 @@
+fileFormatVersion: 2
+guid: 3438676abc17e694ea0c989979a10129
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: mw3501_1
+  - first:
+      213: 21300002
+    second: mw3501_2
+  - first:
+      213: 21300004
+    second: mw3501_3
+  - first:
+      213: 21300006
+    second: mw3501_4
+  - first:
+      213: 21300008
+    second: mw3501_5
+  - first:
+      213: 21300010
+    second: mw3501_6
+  - first:
+      213: 21300012
+    second: mw3502_1
+  - first:
+      213: 21300014
+    second: mw3502_2
+  - first:
+      213: 21300016
+    second: mw3502_3
+  - first:
+      213: 21300018
+    second: mw3502_4
+  - first:
+      213: 21300020
+    second: mw3502_5
+  - first:
+      213: 21300022
+    second: mw3502_6
+  - first:
+      213: 21300024
+    second: mw3503_1
+  - first:
+      213: 21300026
+    second: mw3503_2
+  - first:
+      213: 21300028
+    second: mw3503_3
+  - first:
+      213: 21300030
+    second: mw3503_4
+  - first:
+      213: 21300032
+    second: mw3503_5
+  - first:
+      213: 21300034
+    second: mw3503_6
+  - first:
+      213: 21300036
+    second: mw3504_1
+  - first:
+      213: 21300038
+    second: mw3504_2
+  - first:
+      213: 21300040
+    second: mw3504_3
+  - first:
+      213: 21300042
+    second: mw3504_4
+  - first:
+      213: 21300044
+    second: mw3504_5
+  - first:
+      213: 21300046
+    second: mw3504_6
+  - first:
+      213: 21300048
+    second: mw3505_1
+  - first:
+      213: 21300050
+    second: mw3505_2
+  - first:
+      213: 21300052
+    second: mw3505_3
+  - first:
+      213: 21300054
+    second: mw3505_4
+  - first:
+      213: 21300056
+    second: mw3505_5
+  - first:
+      213: 21300058
+    second: mw3505_6
+  - first:
+      213: 21300060
+    second: mw3506_1
+  - first:
+      213: 21300062
+    second: mw3506_2
+  - first:
+      213: 21300064
+    second: mw3506_3
+  - first:
+      213: 21300066
+    second: mw3506_4
+  - first:
+      213: 21300068
+    second: mw3506_5
+  - first:
+      213: 21300070
+    second: mw3506_6
+  - first:
+      213: 21300072
+    second: mw3507_1
+  - first:
+      213: 21300074
+    second: mw3507_2
+  - first:
+      213: 21300076
+    second: mw3507_3
+  - first:
+      213: 21300078
+    second: mw3507_4
+  - first:
+      213: 21300080
+    second: mw3507_5
+  - first:
+      213: 21300082
+    second: mw3507_6
+  - first:
+      213: 21300084
+    second: mw3508_1
+  - first:
+      213: 21300086
+    second: mw3508_2
+  - first:
+      213: 21300088
+    second: mw3508_3
+  - first:
+      213: 21300090
+    second: mw3508_4
+  - first:
+      213: 21300092
+    second: mw3508_5
+  - first:
+      213: 21300094
+    second: mw3508_6
+  - first:
+      213: 21300096
+    second: mw3509_1
+  - first:
+      213: 21300098
+    second: mw3509_2
+  - first:
+      213: 21300100
+    second: mw3509_3
+  - first:
+      213: 21300102
+    second: mw3509_4
+  - first:
+      213: 21300104
+    second: mw3509_5
+  - first:
+      213: 21300106
+    second: mw3509_6
+  - first:
+      213: 21300108
+    second: mw3510_1
+  - first:
+      213: 21300110
+    second: mw3510_2
+  - first:
+      213: 21300112
+    second: mw3510_3
+  - first:
+      213: 21300114
+    second: mw3510_4
+  - first:
+      213: 21300116
+    second: mw3510_5
+  - first:
+      213: 21300118
+    second: mw3510_6
+  - first:
+      213: 21300120
+    second: mw3511_1
+  - first:
+      213: 21300122
+    second: mw3511_2
+  - first:
+      213: 21300124
+    second: mw3511_3
+  - first:
+      213: 21300126
+    second: mw3511_4
+  - first:
+      213: 21300128
+    second: mw3511_5
+  - first:
+      213: 21300130
+    second: mw3511_6
+  - first:
+      213: 21300132
+    second: mw3512_1
+  - first:
+      213: 21300134
+    second: mw3512_2
+  - first:
+      213: 21300136
+    second: mw3512_3
+  - first:
+      213: 21300138
+    second: mw3512_4
+  - first:
+      213: 21300140
+    second: mw3512_5
+  - first:
+      213: 21300142
+    second: mw3512_6
+  - first:
+      213: 21300144
+    second: mw3513_1
+  - first:
+      213: 21300146
+    second: mw3513_2
+  - first:
+      213: 21300148
+    second: mw3513_3
+  - first:
+      213: 21300150
+    second: mw3513_4
+  - first:
+      213: 21300152
+    second: mw3513_5
+  - first:
+      213: 21300154
+    second: mw3513_6
+  - first:
+      213: 21300156
+    second: mw3514_1
+  - first:
+      213: 21300158
+    second: mw3514_2
+  - first:
+      213: 21300160
+    second: mw3514_3
+  - first:
+      213: 21300162
+    second: mw3514_4
+  - first:
+      213: 21300164
+    second: mw3514_5
+  - first:
+      213: 21300166
+    second: mw3514_6
+  - first:
+      213: 21300168
+    second: mw3515_1
+  - first:
+      213: 21300170
+    second: mw3515_2
+  - first:
+      213: 21300172
+    second: mw3515_3
+  - first:
+      213: 21300174
+    second: mw3515_4
+  - first:
+      213: 21300176
+    second: mw3515_5
+  - first:
+      213: 21300178
+    second: mw3515_6
+  - first:
+      213: 21300180
+    second: mw3516_1
+  - first:
+      213: 21300182
+    second: mw3516_2
+  - first:
+      213: 21300184
+    second: mw3516_3
+  - first:
+      213: 21300186
+    second: mw3516_4
+  - first:
+      213: 21300188
+    second: mw3516_5
+  - first:
+      213: 21300190
+    second: mw3516_6
+  - first:
+      213: 21300192
+    second: mw3517_1
+  - first:
+      213: 21300194
+    second: mw3517_2
+  - first:
+      213: 21300196
+    second: mw3517_3
+  - first:
+      213: 21300198
+    second: mw3517_4
+  - first:
+      213: 21300200
+    second: mw3517_5
+  - first:
+      213: 21300202
+    second: mw3517_6
+  - first:
+      213: 21300204
+    second: mw3518_1
+  - first:
+      213: 21300206
+    second: mw3518_2
+  - first:
+      213: 21300208
+    second: mw3518_3
+  - first:
+      213: 21300210
+    second: mw3518_4
+  - first:
+      213: 21300212
+    second: mw3518_5
+  - first:
+      213: 21300214
+    second: mw3518_6
+  - first:
+      213: 21300216
+    second: mw3519_1
+  - first:
+      213: 21300218
+    second: mw3519_2
+  - first:
+      213: 21300220
+    second: mw3519_3
+  - first:
+      213: 21300222
+    second: mw3519_4
+  - first:
+      213: 21300224
+    second: mw3519_5
+  - first:
+      213: 21300226
+    second: mw3519_6
+  - first:
+      213: 21300228
+    second: mw3520_1
+  - first:
+      213: 21300230
+    second: mw3520_2
+  - first:
+      213: 21300232
+    second: mw3520_3
+  - first:
+      213: 21300234
+    second: mw3520_4
+  - first:
+      213: 21300236
+    second: mw3520_5
+  - first:
+      213: 21300238
+    second: mw3520_6
+  - first:
+      213: 21300240
+    second: mw3521_1
+  - first:
+      213: 21300242
+    second: mw3521_2
+  - first:
+      213: 21300244
+    second: mw3521_3
+  - first:
+      213: 21300246
+    second: mw3521_4
+  - first:
+      213: 21300248
+    second: mw3521_5
+  - first:
+      213: 21300250
+    second: mw3521_6
+  - first:
+      213: 21300252
+    second: mw3522_1
+  - first:
+      213: 21300254
+    second: mw3522_2
+  - first:
+      213: 21300256
+    second: mw3522_3
+  - first:
+      213: 21300258
+    second: mw3522_4
+  - first:
+      213: 21300260
+    second: mw3522_5
+  - first:
+      213: 21300262
+    second: mw3522_6
+  - first:
+      213: 21300264
+    second: mw3523_1
+  - first:
+      213: 21300266
+    second: mw3523_2
+  - first:
+      213: 21300268
+    second: mw3523_3
+  - first:
+      213: 21300270
+    second: mw3523_4
+  - first:
+      213: 21300272
+    second: mw3523_5
+  - first:
+      213: 21300274
+    second: mw3523_6
+  - first:
+      213: 21300276
+    second: mw3524_1
+  - first:
+      213: 21300278
+    second: mw3524_2
+  - first:
+      213: 21300280
+    second: mw3524_3
+  - first:
+      213: 21300282
+    second: mw3524_4
+  - first:
+      213: 21300284
+    second: mw3524_5
+  - first:
+      213: 21300286
+    second: mw3524_6
+  - first:
+      213: 21300288
+    second: mw3525_1
+  - first:
+      213: 21300290
+    second: mw3525_2
+  - first:
+      213: 21300292
+    second: mw3525_3
+  - first:
+      213: 21300294
+    second: mw3525_4
+  - first:
+      213: 21300296
+    second: mw3525_5
+  - first:
+      213: 21300298
+    second: mw3525_6
+  - first:
+      213: 21300300
+    second: mw3526_1
+  - first:
+      213: 21300302
+    second: mw3526_2
+  - first:
+      213: 21300304
+    second: mw3526_3
+  - first:
+      213: 21300306
+    second: mw3526_4
+  - first:
+      213: 21300308
+    second: mw3526_5
+  - first:
+      213: 21300310
+    second: mw3526_6
+  - first:
+      213: 21300312
+    second: mw3527_1
+  - first:
+      213: 21300314
+    second: mw3527_2
+  - first:
+      213: 21300316
+    second: mw3527_3
+  - first:
+      213: 21300318
+    second: mw3527_4
+  - first:
+      213: 21300320
+    second: mw3527_5
+  - first:
+      213: 21300322
+    second: mw3527_6
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 47
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 48
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mw3501_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1897
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e870072bea237c44b4199f9cbfc7b4e
+      internalID: 21300000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3501_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1745
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1f0d28ffc6154b4099f0b8854175feb
+      internalID: 21300002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3501_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1593
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5f737de20b7f0d4eab62306f4c6352e
+      internalID: 21300004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3501_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1441
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b761480b7ff6e3c44b5d5ac4d8837cb1
+      internalID: 21300006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3501_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1289
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4d6f6bfc78773746b5fa1e07a826cf7
+      internalID: 21300008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3501_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1137
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2f909f125e28974b96baceb99a68697
+      internalID: 21300010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3502_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 985
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f29b59bce6648440ac2ac740177c04e
+      internalID: 21300012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3502_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 833
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0c6d3253c6763d47aadb2472fa79f80
+      internalID: 21300014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3502_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 681
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99105a49dc36c4048beea9791242e360
+      internalID: 21300016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3502_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 529
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7a4a1f45c1a5ef4a8c1954a55d0127d
+      internalID: 21300018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3502_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 377
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e45df39a47b2c4446b3c2c0a7ac23494
+      internalID: 21300020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3502_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 225
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc667a42a28e1714eba098b551506919
+      internalID: 21300022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3503_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 73
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef87a7de60f007e4a8e25d7113c57ddd
+      internalID: 21300024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3503_2
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 1897
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb6f36de339c49c4592d9674be267f41
+      internalID: 21300026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3503_3
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 1897
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21d78bc3e5bceb74f911ac92f38b42bb
+      internalID: 21300028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3503_4
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 1897
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96d8f591a6ebea142805f45d5a5aeb4a
+      internalID: 21300030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3503_5
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 1897
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aedc7262ba9c4d45ab3ad2de696032c
+      internalID: 21300032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3503_6
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 1897
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e027efbb8c8c6ae449b6afbc000bce48
+      internalID: 21300034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3504_1
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 1897
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 803ab0f50fd7c2249822c35753281be0
+      internalID: 21300036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3504_2
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 1897
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd73c3879a5d1e74da83710da096dfac
+      internalID: 21300038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3504_3
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 1897
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c35cde242e528304da0a968db14a92f3
+      internalID: 21300040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3504_4
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 1897
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 321ffb994cff1634684d5203e521e5b4
+      internalID: 21300042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3504_5
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 1897
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c21b7e6ba7d4ea643a75129b10a6d97c
+      internalID: 21300044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3504_6
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 1897
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65390d06bc229d345855846f9923cbe4
+      internalID: 21300046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3505_1
+      rect:
+        serializedVersion: 2
+        x: 1825
+        y: 1897
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33a7446de556ad341bdb49ee3ca5cf0a
+      internalID: 21300048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3505_2
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 1745
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e3af35c8ce5ace44aee75969af18910
+      internalID: 21300050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3505_3
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 1593
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1d1bdc699f23464590a0deb87793ec8
+      internalID: 21300052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3505_4
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 1441
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24ba7ef77c826da4da95268cb205fd3f
+      internalID: 21300054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3505_5
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 1289
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f55e0dd78e764f4793dd344a772ff7e
+      internalID: 21300056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3505_6
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 1137
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5200f6c41f625c428719284ebd9fbf6
+      internalID: 21300058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3506_1
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 985
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c5eeb8d27547124fb7a4790f665b9dc
+      internalID: 21300060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3506_2
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 833
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb3c2abc707bc954d955505f7f591dad
+      internalID: 21300062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3506_3
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 681
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94b17492a5b7548479dd85657a0c1350
+      internalID: 21300064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3506_4
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 529
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c96159a03df46bc49a9402f7f50cde77
+      internalID: 21300066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3506_5
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 377
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a41a50dd1eaecb14e8297ee8111ba9e7
+      internalID: 21300068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3506_6
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 225
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9985c4e672dcd24fb1be82ab9c00caf
+      internalID: 21300070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3507_1
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 73
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 323f80aa9741e034293eb2b3cc494ed3
+      internalID: 21300072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3507_2
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 1745
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba25800dad3175445834255931394a7c
+      internalID: 21300074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3507_3
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 1745
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d843fc0b4d9629a4f8ea58676910d8f3
+      internalID: 21300076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3507_4
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 1745
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a1502b087af47a438137d7a28441b33
+      internalID: 21300078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3507_5
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 1745
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c681fc3f0fc76654f9c44dc49105a381
+      internalID: 21300080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3507_6
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 1745
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d44b16079d8f90b4dac5721827db75e8
+      internalID: 21300082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3508_1
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 1745
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61d44c2ffe2e00c4caed1fdf93f8834e
+      internalID: 21300084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3508_2
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 1745
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3f6257ab9da764419f090863e454415
+      internalID: 21300086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3508_3
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 1745
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 375ec206fe59aa64391787baf8156367
+      internalID: 21300088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3508_4
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 1745
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d5e166f6833b5845b3184c0b82309a8
+      internalID: 21300090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3508_5
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 1745
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0d760050fbc09d41b8f296209ae7400
+      internalID: 21300092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3508_6
+      rect:
+        serializedVersion: 2
+        x: 1825
+        y: 1745
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f59350bc3aefbe44eabb5519ceb50527
+      internalID: 21300094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3509_1
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 1593
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2d40eba7ef09994f9521aae18013a31
+      internalID: 21300096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3509_2
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 1441
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77c94aa64df61fb4d92000aa5b4f45b0
+      internalID: 21300098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3509_3
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 1289
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adfbee50cd52b5745a645ff14ce5b959
+      internalID: 21300100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3509_4
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 1137
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c58eceea540dcbe4ea8f52f99e2250d0
+      internalID: 21300102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3509_5
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 985
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ba9599af72dec54283b192d32bf29c7
+      internalID: 21300104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3509_6
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 833
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a703511cea9bd1d418be459a36984cb1
+      internalID: 21300106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3510_1
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 681
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b87ac770879f79469186d2bd41866a7
+      internalID: 21300108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3510_2
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 529
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55727e71a37a64e40af9f1c8d6a0ba7d
+      internalID: 21300110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3510_3
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 377
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03e5e97e95017ae4991bf160a6fc5193
+      internalID: 21300112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3510_4
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 225
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e275bb388f43f454e8559d5f87dee22c
+      internalID: 21300114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3510_5
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 73
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6323ab9c54de6644b90393e1b7b633e7
+      internalID: 21300116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3510_6
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 1593
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f81449958999d345b80786c90175414
+      internalID: 21300118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3511_1
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 1593
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 938a70d9206a9a14699d068e4b7c66b0
+      internalID: 21300120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3511_2
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 1593
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f6e5696ec30917429760b359c61abcf
+      internalID: 21300122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3511_3
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 1593
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 669f3bc0aa0a15b438a398a0d1c76cd1
+      internalID: 21300124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3511_4
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 1593
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 391edd6e9d5262a49be0db7df2b7a37f
+      internalID: 21300126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3511_5
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 1593
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 180de2575b1dc7a48a5961d0f45524d7
+      internalID: 21300128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3511_6
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 1593
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebd2ccb749270264a8bcf5bdb2275272
+      internalID: 21300130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3512_1
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 1593
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39d27086111f6ae4b956c60db97a6111
+      internalID: 21300132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3512_2
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 1593
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d65bb47fdf02bd34a97ecdc13a735cea
+      internalID: 21300134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3512_3
+      rect:
+        serializedVersion: 2
+        x: 1825
+        y: 1593
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89a8c0f4073f21544bdda0624551121a
+      internalID: 21300136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3512_4
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 1441
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 964a82d2572822c4497d1e8df5f75e53
+      internalID: 21300138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3512_5
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 1289
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1798cd6f273bc84eb963c8ae674c22a
+      internalID: 21300140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3512_6
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 1137
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 750c37edc52ee9347bfaeca94122984a
+      internalID: 21300142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3513_1
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 985
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce85c2d4160167841a713bbff47eba82
+      internalID: 21300144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3513_2
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 833
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f3b523ed6ed2b14080cc31088a76fb3
+      internalID: 21300146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3513_3
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 681
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e65eac54ea5ff2742a0af1d140554a55
+      internalID: 21300148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3513_4
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 529
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cb109944606bd24caba0d178e6b7b03
+      internalID: 21300150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3513_5
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 377
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09fae599a562a6e49a9704f5fa8fc789
+      internalID: 21300152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3513_6
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 225
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24a6496b11a627648a21cfc874a2d246
+      internalID: 21300154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3514_1
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 73
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a2bf2c5d44e0dc48977b8d0131fa22b
+      internalID: 21300156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3514_2
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 1441
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15d9e8a12059b514eaab6cc1e2915071
+      internalID: 21300158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3514_3
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 1441
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13aa8c1c7cbe5a54b951e813a5d5bb96
+      internalID: 21300160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3514_4
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 1441
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b521bb4cba797384f9f134f229829dfc
+      internalID: 21300162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3514_5
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 1441
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2d7db92e7f0f2149bea8e308db8091f
+      internalID: 21300164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3514_6
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 1441
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbafa35e57289284d94486197b97fbb1
+      internalID: 21300166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3515_1
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 1441
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95dd6a47ec62b604d864d690b93c621f
+      internalID: 21300168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3515_2
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 1441
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8bcfd71bf341cb41ab0ce49c8b528cf
+      internalID: 21300170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3515_3
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 1441
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f43143eb2ba2ff4999b5e671586d2cd
+      internalID: 21300172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3515_4
+      rect:
+        serializedVersion: 2
+        x: 1825
+        y: 1441
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 157d5e585ad80e34f9bb21b0e7ee65b9
+      internalID: 21300174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3515_5
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 1289
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e143b15909e982f42b20d6d7003355bc
+      internalID: 21300176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3515_6
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 1137
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8058ff834967db48ba125df85ee57a0
+      internalID: 21300178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3516_1
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 985
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efd81ae365359544c8af01d4ebb29371
+      internalID: 21300180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3516_2
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 833
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0046aab048c335c4e906315e6023e06f
+      internalID: 21300182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3516_3
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 681
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5c529b0045528142995b801a4341c7a
+      internalID: 21300184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3516_4
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 529
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95b6828a91d34c7458362bb733b2cdfc
+      internalID: 21300186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3516_5
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 377
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e51a549e2fa60de40a1a4dcf61ec4248
+      internalID: 21300188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3516_6
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 225
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6047bbd5d37b94c4d8945d6a4d81de08
+      internalID: 21300190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3517_1
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 73
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2db4a66fe5121e4886d84d918c4053a
+      internalID: 21300192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3517_2
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 1289
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7720c7f895474042a662830eb8dc17d
+      internalID: 21300194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3517_3
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 1289
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f05f1c12ace837649a39d231a978d78a
+      internalID: 21300196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3517_4
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 1289
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b937efc15b918d24d83b45e130c59c47
+      internalID: 21300198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3517_5
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 1289
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b34edbb56a159f8488c838cbf16012c3
+      internalID: 21300200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3517_6
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 1289
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03d357eac53588f4696a1a5970f6828c
+      internalID: 21300202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3518_1
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 1289
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4434f7768247e794fb3627bda78e0cd4
+      internalID: 21300204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3518_2
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 1289
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f59c11297eccd504fa877ff3018624b7
+      internalID: 21300206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3518_3
+      rect:
+        serializedVersion: 2
+        x: 1825
+        y: 1289
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48dc01e0bc9614448b5436eaa5949a12
+      internalID: 21300208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3518_4
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 1137
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebc7d49ff7c6bb64ebc0dfc9a3d26733
+      internalID: 21300210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3518_5
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 985
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43b20715c11c2c7478aecc1ee06dbdb6
+      internalID: 21300212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3518_6
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 833
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04cbf6c9a22734540a05c41b728a7c28
+      internalID: 21300214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3519_1
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 681
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df3ef9857f6697f4aa6a6a1f5da761d1
+      internalID: 21300216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3519_2
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 529
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b92cafa7331dbad4fa0007075cc97e1b
+      internalID: 21300218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3519_3
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 377
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7adaeca8c7858fd4293614ca5dcaf6cb
+      internalID: 21300220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3519_4
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 225
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 445876cecd13c1d4c91cbd856d5d7bad
+      internalID: 21300222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3519_5
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 73
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9faaa92379c6fa048ae865d2558146a6
+      internalID: 21300224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3519_6
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 1137
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58f033c0d290d0441b600546e6d106b2
+      internalID: 21300226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3520_1
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 1137
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21ab89181c15b374eb574c6f44ba34d7
+      internalID: 21300228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3520_2
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 1137
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1b2f44a3ec3ee44ba3f834b688bea05
+      internalID: 21300230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3520_3
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 1137
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c4b64753f4e1b1438331e24dd81a457
+      internalID: 21300232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3520_4
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 1137
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25123e9b7d1d28f4daf7cd69423bc24c
+      internalID: 21300234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3520_5
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 1137
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c625318960dd18499ceb0e068907125
+      internalID: 21300236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3520_6
+      rect:
+        serializedVersion: 2
+        x: 1825
+        y: 1137
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 952c3df6a1ae3ea47aceb8b04586d7e6
+      internalID: 21300238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3521_1
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 985
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7857443b195d9e841a06a98ea9f47e77
+      internalID: 21300240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3521_2
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 833
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0adc28519cf8e6e46ac3bbe08cbfb45f
+      internalID: 21300242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3521_3
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 681
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a740db90e21895148898fa3670430199
+      internalID: 21300244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3521_4
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 529
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd3c68192011b94469d499c9cff35354
+      internalID: 21300246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3521_5
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 377
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f4eced7e5e27654385a723cb0ce44f1
+      internalID: 21300248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3521_6
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 225
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08fec840daabd714d872e2546b994171
+      internalID: 21300250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3522_1
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 73
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5571af9811bd8046a6d7464319a5f71
+      internalID: 21300252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3522_2
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 985
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3109ad6630a85764eb02550335adbd1c
+      internalID: 21300254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3522_3
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 985
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85e7c1d915c907e428b6e444494a2f4e
+      internalID: 21300256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3522_4
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 985
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69330d57b17af324d90b2219f02516a5
+      internalID: 21300258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3522_5
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 985
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a6f8fac578813843b2f26909ec791ff
+      internalID: 21300260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3522_6
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 985
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12812b9b780aea143a9ede3f009f9a25
+      internalID: 21300262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3523_1
+      rect:
+        serializedVersion: 2
+        x: 1825
+        y: 985
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9ccfd2f17ac0664ab318150503eb63d
+      internalID: 21300264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3523_2
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 833
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcd32952e0764de4d86e187b04aac47c
+      internalID: 21300266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3523_3
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 681
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 088ab4952f4ce1046ad6a4c04921c175
+      internalID: 21300268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3523_4
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 529
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae5cbd8cfb7247842bcce303d89b9136
+      internalID: 21300270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3523_5
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 377
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3017136efa1e704790edafe1b6a234f
+      internalID: 21300272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3523_6
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 225
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf283da5ef345b349a3fe9e6984f2f5f
+      internalID: 21300274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3524_1
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 73
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8517e1c02c176141a94507c35b2df6e
+      internalID: 21300276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3524_2
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 833
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e82d1b8ef4266ba41830bd5302f6f4ed
+      internalID: 21300278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3524_3
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 833
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0647cca4621732d47b322af5808a6b28
+      internalID: 21300280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3524_4
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 833
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f82863029943e3c408a9a387562be149
+      internalID: 21300282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3524_5
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 833
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5343117dcb3233c4b805bef4bed3533a
+      internalID: 21300284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3524_6
+      rect:
+        serializedVersion: 2
+        x: 1825
+        y: 833
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a393eb26069c5a34bb3e719e3d7ae0af
+      internalID: 21300286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3525_1
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 681
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fa0d2f8f53236b4fbca5ae09419183f
+      internalID: 21300288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3525_2
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 529
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b502b37a6c25d1841b6c13f6379d6ca1
+      internalID: 21300290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3525_3
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 377
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 564ecb5d857fdc5498ed81bf6f913ec6
+      internalID: 21300292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3525_4
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 225
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b8fbcc02c85ea84dba76cb601d22593
+      internalID: 21300294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3525_5
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 73
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6edbd569033b02c4abed0177b809bd06
+      internalID: 21300296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3525_6
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 681
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fd8617ff7d30f3479657d086d3bcb21
+      internalID: 21300298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3526_1
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 681
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeff8e3067c25024d845a6f7ccde49f3
+      internalID: 21300300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3526_2
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 681
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72a5c1a62a51c9f44b1423bd14ddb35a
+      internalID: 21300302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3526_3
+      rect:
+        serializedVersion: 2
+        x: 1825
+        y: 681
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60f2121390295654fb2e48456f76c28f
+      internalID: 21300304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3526_4
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 529
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79fe1e1ba20c1854289f140ac91d3eee
+      internalID: 21300306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3526_5
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 377
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23dd583e3667f4443804dc3e24699398
+      internalID: 21300308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3526_6
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 225
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cb5066858e0b964587963822540ec10
+      internalID: 21300310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3527_1
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 73
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e326beb2d23b1a4ca8e98ce9478b64d
+      internalID: 21300312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3527_2
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 529
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 218ec2ee8ce1c454aa0b5a75fd93c946
+      internalID: 21300314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3527_3
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 529
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73ecfe0ace7c51a4cab1eae43dab4f82
+      internalID: 21300316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3527_4
+      rect:
+        serializedVersion: 2
+        x: 1825
+        y: 529
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21dcc86ffb26cf5499ec039d76553462
+      internalID: 21300318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3527_5
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 377
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4113b4682b9640459fb858bffeadb46
+      internalID: 21300320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mw3527_6
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 225
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91d26386c0e9ccc49a54cff7eec66c65
+      internalID: 21300322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7a55472328679c14c89d1526aa55464e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      mw3501_1: 21300000
+      mw3501_2: 21300002
+      mw3501_3: 21300004
+      mw3501_4: 21300006
+      mw3501_5: 21300008
+      mw3501_6: 21300010
+      mw3502_1: 21300012
+      mw3502_2: 21300014
+      mw3502_3: 21300016
+      mw3502_4: 21300018
+      mw3502_5: 21300020
+      mw3502_6: 21300022
+      mw3503_1: 21300024
+      mw3503_2: 21300026
+      mw3503_3: 21300028
+      mw3503_4: 21300030
+      mw3503_5: 21300032
+      mw3503_6: 21300034
+      mw3504_1: 21300036
+      mw3504_2: 21300038
+      mw3504_3: 21300040
+      mw3504_4: 21300042
+      mw3504_5: 21300044
+      mw3504_6: 21300046
+      mw3505_1: 21300048
+      mw3505_2: 21300050
+      mw3505_3: 21300052
+      mw3505_4: 21300054
+      mw3505_5: 21300056
+      mw3505_6: 21300058
+      mw3506_1: 21300060
+      mw3506_2: 21300062
+      mw3506_3: 21300064
+      mw3506_4: 21300066
+      mw3506_5: 21300068
+      mw3506_6: 21300070
+      mw3507_1: 21300072
+      mw3507_2: 21300074
+      mw3507_3: 21300076
+      mw3507_4: 21300078
+      mw3507_5: 21300080
+      mw3507_6: 21300082
+      mw3508_1: 21300084
+      mw3508_2: 21300086
+      mw3508_3: 21300088
+      mw3508_4: 21300090
+      mw3508_5: 21300092
+      mw3508_6: 21300094
+      mw3509_1: 21300096
+      mw3509_2: 21300098
+      mw3509_3: 21300100
+      mw3509_4: 21300102
+      mw3509_5: 21300104
+      mw3509_6: 21300106
+      mw3510_1: 21300108
+      mw3510_2: 21300110
+      mw3510_3: 21300112
+      mw3510_4: 21300114
+      mw3510_5: 21300116
+      mw3510_6: 21300118
+      mw3511_1: 21300120
+      mw3511_2: 21300122
+      mw3511_3: 21300124
+      mw3511_4: 21300126
+      mw3511_5: 21300128
+      mw3511_6: 21300130
+      mw3512_1: 21300132
+      mw3512_2: 21300134
+      mw3512_3: 21300136
+      mw3512_4: 21300138
+      mw3512_5: 21300140
+      mw3512_6: 21300142
+      mw3513_1: 21300144
+      mw3513_2: 21300146
+      mw3513_3: 21300148
+      mw3513_4: 21300150
+      mw3513_5: 21300152
+      mw3513_6: 21300154
+      mw3514_1: 21300156
+      mw3514_2: 21300158
+      mw3514_3: 21300160
+      mw3514_4: 21300162
+      mw3514_5: 21300164
+      mw3514_6: 21300166
+      mw3515_1: 21300168
+      mw3515_2: 21300170
+      mw3515_3: 21300172
+      mw3515_4: 21300174
+      mw3515_5: 21300176
+      mw3515_6: 21300178
+      mw3516_1: 21300180
+      mw3516_2: 21300182
+      mw3516_3: 21300184
+      mw3516_4: 21300186
+      mw3516_5: 21300188
+      mw3516_6: 21300190
+      mw3517_1: 21300192
+      mw3517_2: 21300194
+      mw3517_3: 21300196
+      mw3517_4: 21300198
+      mw3517_5: 21300200
+      mw3517_6: 21300202
+      mw3518_1: 21300204
+      mw3518_2: 21300206
+      mw3518_3: 21300208
+      mw3518_4: 21300210
+      mw3518_5: 21300212
+      mw3518_6: 21300214
+      mw3519_1: 21300216
+      mw3519_2: 21300218
+      mw3519_3: 21300220
+      mw3519_4: 21300222
+      mw3519_5: 21300224
+      mw3519_6: 21300226
+      mw3520_1: 21300228
+      mw3520_2: 21300230
+      mw3520_3: 21300232
+      mw3520_4: 21300234
+      mw3520_5: 21300236
+      mw3520_6: 21300238
+      mw3521_1: 21300240
+      mw3521_2: 21300242
+      mw3521_3: 21300244
+      mw3521_4: 21300246
+      mw3521_5: 21300248
+      mw3521_6: 21300250
+      mw3522_1: 21300252
+      mw3522_2: 21300254
+      mw3522_3: 21300256
+      mw3522_4: 21300258
+      mw3522_5: 21300260
+      mw3522_6: 21300262
+      mw3523_1: 21300264
+      mw3523_2: 21300266
+      mw3523_3: 21300268
+      mw3523_4: 21300270
+      mw3523_5: 21300272
+      mw3523_6: 21300274
+      mw3524_1: 21300276
+      mw3524_2: 21300278
+      mw3524_3: 21300280
+      mw3524_4: 21300282
+      mw3524_5: 21300284
+      mw3524_6: 21300286
+      mw3525_1: 21300288
+      mw3525_2: 21300290
+      mw3525_3: 21300292
+      mw3525_4: 21300294
+      mw3525_5: 21300296
+      mw3525_6: 21300298
+      mw3526_1: 21300300
+      mw3526_2: 21300302
+      mw3526_3: 21300304
+      mw3526_4: 21300306
+      mw3526_5: 21300308
+      mw3526_6: 21300310
+      mw3527_1: 21300312
+      mw3527_2: 21300314
+      mw3527_3: 21300316
+      mw3527_4: 21300318
+      mw3527_5: 21300320
+      mw3527_6: 21300322
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

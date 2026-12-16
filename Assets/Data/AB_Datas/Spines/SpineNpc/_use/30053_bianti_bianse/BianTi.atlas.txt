@@ -1,0 +1,111 @@
+
+BianTi.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+QianBai
+  rotate: true
+  xy: 937, 168
+  size: 86, 80
+  orig: 86, 80
+  offset: 0, 0
+  index: -1
+ShenTi
+  rotate: false
+  xy: 218, 110
+  size: 158, 144
+  orig: 158, 144
+  offset: 0, 0
+  index: -1
+Tou
+  rotate: false
+  xy: 2, 40
+  size: 214, 214
+  orig: 214, 214
+  offset: 0, 0
+  index: -1
+YanGuang
+  rotate: false
+  xy: 316, 78
+  size: 42, 30
+  orig: 42, 30
+  offset: 0, 0
+  index: -1
+YaoBao
+  rotate: false
+  xy: 134, 2
+  size: 21, 36
+  orig: 21, 36
+  offset: 0, 0
+  index: -1
+YaoDai
+  rotate: false
+  xy: 2, 9
+  size: 130, 29
+  orig: 130, 29
+  offset: 0, 0
+  index: -1
+YouDaTui
+  rotate: true
+  xy: 839, 159
+  size: 95, 96
+  orig: 95, 96
+  offset: 0, 0
+  index: -1
+YouShangBi
+  rotate: true
+  xy: 478, 98
+  size: 75, 90
+  orig: 75, 90
+  offset: 0, 0
+  index: -1
+YouXiaoBi
+  rotate: false
+  xy: 378, 118
+  size: 98, 136
+  orig: 98, 136
+  offset: 0, 0
+  index: -1
+YouXiaoTui
+  rotate: true
+  xy: 570, 93
+  size: 80, 63
+  orig: 80, 63
+  offset: 0, 0
+  index: -1
+ZuoDaTui
+  rotate: true
+  xy: 737, 175
+  size: 79, 100
+  orig: 79, 100
+  offset: 0, 0
+  index: -1
+ZuoJianBang
+  rotate: true
+  xy: 624, 183
+  size: 71, 111
+  orig: 71, 111
+  offset: 0, 0
+  index: -1
+ZuoJiao
+  rotate: false
+  xy: 635, 114
+  size: 66, 67
+  orig: 66, 67
+  offset: 0, 0
+  index: -1
+ZuoShangBi
+  rotate: true
+  xy: 218, 44
+  size: 64, 96
+  orig: 64, 96
+  offset: 0, 0
+  index: -1
+ZuoXiaoBi
+  rotate: true
+  xy: 478, 175
+  size: 79, 144
+  orig: 79, 144
+  offset: 0, 0
+  index: -1

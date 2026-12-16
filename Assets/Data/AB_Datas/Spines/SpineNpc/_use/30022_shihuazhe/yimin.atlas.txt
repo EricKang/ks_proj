@@ -1,0 +1,139 @@
+
+yimin.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+ym_hw1
+  rotate: true
+  xy: 981, 178
+  size: 32, 39
+  orig: 32, 39
+  offset: 0, 0
+  index: -1
+ym_hx1
+  rotate: true
+  xy: 487, 4
+  size: 30, 42
+  orig: 30, 42
+  offset: 0, 0
+  index: -1
+ym_st1
+  rotate: true
+  xy: 641, 125
+  size: 127, 157
+  orig: 127, 157
+  offset: 0, 0
+  index: -1
+ym_t1
+  rotate: true
+  xy: 2, 28
+  size: 224, 259
+  orig: 224, 259
+  offset: 0, 0
+  index: -1
+ym_wq1
+  rotate: true
+  xy: 466, 136
+  size: 116, 173
+  orig: 116, 173
+  offset: 0, 0
+  index: -1
+ym_wq2
+  rotate: false
+  xy: 263, 92
+  size: 201, 160
+  orig: 201, 160
+  offset: 0, 0
+  index: -1
+ym_ydt1
+  rotate: true
+  xy: 263, 11
+  size: 79, 113
+  orig: 79, 113
+  offset: 0, 0
+  index: -1
+ym_yf1
+  rotate: true
+  xy: 800, 176
+  size: 76, 179
+  orig: 76, 179
+  offset: 0, 0
+  index: -1
+ym_yf2
+  rotate: true
+  xy: 800, 72
+  size: 102, 151
+  orig: 102, 151
+  offset: 0, 0
+  index: -1
+ym_ygb1
+  rotate: false
+  xy: 683, 53
+  size: 52, 70
+  orig: 52, 70
+  offset: 0, 0
+  index: -1
+ym_yhw1
+  rotate: false
+  xy: 737, 63
+  size: 57, 60
+  orig: 57, 60
+  offset: 0, 0
+  index: -1
+ym_ys1
+  rotate: false
+  xy: 981, 212
+  size: 37, 40
+  orig: 37, 40
+  offset: 0, 0
+  index: -1
+ym_yxb1
+  rotate: false
+  xy: 953, 102
+  size: 47, 72
+  orig: 47, 72
+  offset: 0, 0
+  index: -1
+ym_yxt1
+  rotate: false
+  xy: 565, 48
+  size: 66, 86
+  orig: 66, 86
+  offset: 0, 0
+  index: -1
+ym_zdt1
+  rotate: true
+  xy: 378, 11
+  size: 79, 107
+  orig: 79, 107
+  offset: 0, 0
+  index: -1
+ym_zgb1
+  rotate: false
+  xy: 633, 48
+  size: 48, 75
+  orig: 48, 75
+  offset: 0, 0
+  index: -1
+ym_zs1
+  rotate: false
+  xy: 531, 2
+  size: 36, 32
+  orig: 36, 32
+  offset: 0, 0
+  index: -1
+ym_zxb1
+  rotate: false
+  xy: 953, 33
+  size: 48, 67
+  orig: 48, 67
+  offset: 0, 0
+  index: -1
+ym_zxt1
+  rotate: false
+  xy: 487, 36
+  size: 76, 98
+  orig: 76, 98
+  offset: 0, 0
+  index: -1

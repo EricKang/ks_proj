@@ -1,0 +1,968 @@
+fileFormatVersion: 2
+guid: 5d2c85cdd22d7b14eb951f56014e4bfa
+timeCreated: 1491644856
+licenseType: Pro
+ModelImporter:
+  serializedVersion: 19
+  fileIDToRecycleName:
+    100000: 10005_head
+    100002: 70401
+    100004: 70501
+    100006: 70502
+    100008: A
+    100010: A 1
+    100012: A01
+    100014: A02
+    100016: A03
+    100018: A04
+    100020: A05
+    100022: A06
+    100024: A07
+    100026: A08
+    100028: A_Circle
+    100030: A_Rectangle
+    100032: Angry
+    100034: Angry 1
+    100036: Angry01
+    100038: Angry02
+    100040: Angry03
+    100042: Angry04
+    100044: Angry05
+    100046: Angry06
+    100048: Angry07
+    100050: Angry08
+    100052: Angry09
+    100054: Angry_Circle
+    100056: Angry_Rectangle
+    100058: biped
+    100060: biped Footsteps
+    100062: biped Head
+    100064: biped L Calf
+    100066: biped L Clavicle
+    100068: biped L Finger0
+    100070: biped L Finger01
+    100072: biped L Finger02
+    100074: biped L Finger1
+    100076: biped L Finger11
+    100078: biped L Finger12
+    100080: biped L Finger2
+    100082: biped L Finger21
+    100084: biped L Finger22
+    100086: biped L Finger3
+    100088: biped L Finger31
+    100090: biped L Finger32
+    100092: biped L Finger4
+    100094: biped L Finger41
+    100096: biped L Finger42
+    100098: biped L Foot
+    100100: biped L Forearm
+    100102: biped L ForeTwist
+    100104: biped L ForeTwist1
+    100106: biped L Hand
+    100108: biped L Thigh
+    100110: biped L Toe0
+    100112: biped L UpperArm
+    100114: biped Neck
+    100116: biped Pelvis
+    100118: biped R Calf
+    100120: biped R Clavicle
+    100122: biped R Finger0
+    100124: biped R Finger01
+    100126: biped R Finger02
+    100128: biped R Finger1
+    100130: biped R Finger11
+    100132: biped R Finger12
+    100134: biped R Finger2
+    100136: biped R Finger21
+    100138: biped R Finger22
+    100140: biped R Finger3
+    100142: biped R Finger31
+    100144: biped R Finger32
+    100146: biped R Finger4
+    100148: biped R Finger41
+    100150: biped R Finger42
+    100152: biped R Foot
+    100154: biped R Forearm
+    100156: biped R ForeTwist
+    100158: biped R ForeTwist1
+    100160: biped R Hand
+    100162: biped R Thigh
+    100164: biped R Toe0
+    100166: biped R UpperArm
+    100168: biped Spine
+    100170: biped Spine1
+    100172: biped Spine2
+    100174: biped weapon L
+    100176: biped weapon R
+    100178: blink_L
+    100180: blink_R
+    100182: "body\u88F8\u6A21"
+    100184: bon_01
+    100186: bon_01N
+    100188: bon_02
+    100190: bon_02N
+    100192: bon_03
+    100194: bon_03N
+    100196: bon_04
+    100198: bon_04N
+    100200: bon_05
+    100202: bon_05N
+    100204: bon_06
+    100206: bon_06N
+    100208: bon_07
+    100210: bon_07N
+    100212: bon_08
+    100214: bon_08N
+    100216: bon_09
+    100218: bon_09N
+    100220: bon_10
+    100222: bon_10N
+    100224: bon_11
+    100226: bon_11N
+    100228: bon_12
+    100230: bon_12N
+    100232: bon_13
+    100234: bon_13N
+    100236: bon_14
+    100238: bon_14N
+    100240: bon_15
+    100242: bon_15N
+    100244: bon_16
+    100246: bon_16N
+    100248: bon_17
+    100250: bon_17N
+    100252: bon_18
+    100254: bon_18N
+    100256: bon_19
+    100258: bon_19N
+    100260: bon_20
+    100262: bon_20N
+    100264: bon_21
+    100266: bon_21N
+    100268: bon_22
+    100270: bon_22N
+    100272: bon_23
+    100274: bon_23N
+    100276: bon_24
+    100278: bon_24N
+    100280: bon_25
+    100282: bon_25N
+    100284: bon_26
+    100286: bon_26N
+    100288: bon_27
+    100290: bon_27N
+    100292: bon_28
+    100294: bon_28N
+    100296: bon_29
+    100298: bon_29N
+    100300: bon_30
+    100302: bon_30N
+    100304: bon_31
+    100306: bon_31N
+    100308: bon_32
+    100310: bon_32N
+    100312: bon_33
+    100314: bon_33N
+    100316: bon_34
+    100318: bon_34N
+    100320: bon_35
+    100322: bon_35N
+    100324: bon_36
+    100326: bon_36N
+    100328: bon_37
+    100330: bon_37N
+    100332: bon_38
+    100334: bon_38N
+    100336: bon_39
+    100338: bon_39N
+    100340: bon_40
+    100342: bon_40N
+    100344: bon_41
+    100346: bon_41N
+    100348: bon_42
+    100350: bon_42N
+    100352: bon_43
+    100354: bon_43N
+    100356: bon_44
+    100358: bon_44N
+    100360: bon_45
+    100362: bon_45N
+    100364: bon_46
+    100366: bon_46N
+    100368: bon_47
+    100370: bon_47N
+    100372: bon_48
+    100374: bon_48N
+    100376: bon_49
+    100378: bon_49N
+    100380: bon_50
+    100382: bon_50N
+    100384: bon_51
+    100386: bon_51N
+    100388: bon_52
+    100390: bon_52N
+    100392: bon_53
+    100394: bon_53N
+    100396: bon_54
+    100398: bon_54N
+    100400: bon_55
+    100402: bon_55N
+    100404: bon_56
+    100406: bon_56N
+    100408: bon_57
+    100410: bon_57N
+    100412: bon_58
+    100414: bon_58N
+    100416: bon_59
+    100418: bon_59N
+    100420: bon_60
+    100422: bon_60N
+    100424: bon_61
+    100426: bon_61N
+    100428: bon_62
+    100430: bon_62N
+    100432: bon_63
+    100434: bon_63N
+    100436: bon_64
+    100438: bon_64N
+    100440: bon_65
+    100442: bon_65N
+    100444: bon_66
+    100446: bon_66N
+    100448: bon_67
+    100450: bon_67N
+    100452: bon_68
+    100454: bon_68N
+    100456: bon_69
+    100458: bon_69N
+    100460: bon_70
+    100462: bon_70N
+    100464: bon_71
+    100466: bon_71N
+    100468: bon_72
+    100470: bon_72N
+    100472: bon_73
+    100474: bon_73N
+    100476: bon_74
+    100478: bon_74N
+    100480: bone-nub01
+    100482: bone-nub02
+    100484: bone-nub03
+    100486: bone-nub04
+    100488: bone-nub05
+    100490: bone-nub06
+    100492: bone-nub07
+    100494: bone-nub08
+    100496: bone-nub09
+    100498: bone-nub10
+    100500: bone-nub11
+    100502: bone-nub12
+    100504: bone-nub13
+    100506: bone-nub14
+    100508: bone-nub15
+    100510: bone-nub16
+    100512: bone-nub17
+    100514: bone-nub18
+    100516: bone-nub19
+    100518: bone-nub20
+    100520: bone-nub21
+    100522: bone-nub22
+    100524: bone-nub23
+    100526: bone-nub24
+    100528: bone-nub25
+    100530: bone-nub26
+    100532: bone-nub27
+    100534: bone-nub28
+    100536: bone-nub29
+    100538: bone-nub30
+    100540: bone-nub31
+    100542: bone-nub32
+    100544: bone-nub33
+    100546: bone-nub34
+    100548: bone-nub35
+    100550: cheek_L_control
+    100552: cheek_L_control 1
+    100554: cheek_R_control
+    100556: cheek_R_control 1
+    100558: chin_control
+    100560: Circle
+    100562: E
+    100564: E 1
+    100566: E01
+    100568: E02
+    100570: E03
+    100572: E04
+    100574: E05
+    100576: E06
+    100578: E07
+    100580: E08
+    100582: E_Circle
+    100584: E_Rectangle
+    100586: eyeball_L_control
+    100588: eyeball_R_control
+    100590: eyebrow_control_L
+    100592: eyebrow_control_L 1
+    100594: eyebrow_control_R
+    100596: eyebrow_control_R 1
+    100598: eyebrows_end_L
+    100600: eyebrows_end_R
+    100602: eyebrows_start_L
+    100604: eyebrows_start_R
+    100606: eyes_control_L
+    100608: eyes_control_R
+    100610: GR_back_item1
+    100612: GR_Waist_left1
+    100614: GR_Waist_right1
+    100616: "hand\u88F8\u6A21"
+    100618: head_cheek_L
+    100620: head_cheek_R
+    100622: head_chin
+    100624: head_eveball_L
+    100626: head_eveball_R
+    100628: head_eyebrows_end_L
+    100630: head_eyebrows_end_R
+    100632: head_eyebrows_start_L
+    100634: head_eyebrows_start_R
+    100636: head_eyelid_lower_L
+    100638: head_eyelid_lower_R
+    100640: head_eyelid_upper_L
+    100642: head_eyelid_upper_R
+    100644: head_lip_corner_L
+    100646: head_lip_corner_R
+    100648: head_lip_lower_L
+    100650: head_lip_lower_M
+    100652: head_lip_lower_R
+    100654: head_lip_upper_L
+    100656: head_lip_upper_M
+    100658: head_lip_upper_R
+    100660: head_lowerlip_control
+    100662: head_nose
+    100664: head_upperlip_control
+    100666: HP_hand_right_item1
+    100668: HP_ride
+    100670: "leg\u88F8\u6A21"
+    100672: lip_corner_L_control
+    100674: lip_corner_L_control05
+    100676: lip_corner_L_control06
+    100678: lip_corner_R_control
+    100680: lip_lower_L_control
+    100682: lip_lower_M_control
+    100684: lip_lower_R_control
+    100686: lip_upper_L_control
+    100688: M
+    100690: M 1
+    100692: M01
+    100694: M02
+    100696: M03
+    100698: M04
+    100700: M05
+    100702: M06
+    100704: M07
+    100706: M08
+    100708: M_Circle
+    100710: M_Rectangle
+    100712: mouth_control
+    100714: O
+    100716: O 1
+    100718: O01
+    100720: O02
+    100722: O03
+    100724: O04
+    100726: O05
+    100728: O06
+    100730: O07
+    100732: O08
+    100734: O_Circle
+    100736: O_Rectangle
+    100738: openmouth
+    100740: openmouth 1
+    100742: openmouth 2
+    100744: openmouth 3
+    100746: openmouth 4
+    100748: openmouth 5
+    100750: openmouth 6
+    100752: openmouth 7
+    100754: openmouth 8
+    100756: pout_01
+    100758: pout_01 1
+    100760: pout_01 2
+    100762: pout_01 3
+    100764: pout_01 4
+    100766: pout_01 5
+    100768: pout_01 6
+    100770: pout_01 7
+    100772: pout_02
+    100774: pout_02 1
+    100776: pout_02 2
+    100778: pout_02 3
+    100780: pout_02 4
+    100782: pout_02 5
+    100784: pout_02 6
+    100786: pout_02 7
+    100788: pout_02 8
+    100790: Rectangle
+    100792: Rectangle01
+    100794: Sarrow
+    100796: Sarrow01
+    100798: Sarrow02
+    100800: Sarrow03
+    100802: Sarrow04
+    100804: Sarrow05
+    100806: Sarrow06
+    100808: Sarrow07
+    100810: Sarrow08
+    100812: Sarrow09
+    100814: "shoe\u88F8\u6A21"
+    100816: Smile
+    100818: smile
+    100820: smile01
+    100822: smile02
+    100824: smile03
+    100826: smile04
+    100828: smile05
+    100830: smile06
+    100832: smile07
+    100834: smile08
+    100836: smile09
+    100838: Smile_Circle
+    100840: Smile_Rectangle
+    100842: Sorrow
+    100844: Sorrow_Circle
+    100846: Sorrow_Rectangle
+    100848: V
+    100850: V 1
+    100852: V01
+    100854: V02
+    100856: V03
+    100858: V04
+    100860: V05
+    100862: V06
+    100864: V07
+    100866: V08
+    100868: V_Circle
+    100870: V_Rectangle
+    100872: //RootNode
+    100874: "\u53E3\u578B "
+    400000: 10005_head
+    400002: 70401
+    400004: 70501
+    400006: 70502
+    400008: A
+    400010: A 1
+    400012: A01
+    400014: A02
+    400016: A03
+    400018: A04
+    400020: A05
+    400022: A06
+    400024: A07
+    400026: A08
+    400028: A_Circle
+    400030: A_Rectangle
+    400032: Angry
+    400034: Angry 1
+    400036: Angry01
+    400038: Angry02
+    400040: Angry03
+    400042: Angry04
+    400044: Angry05
+    400046: Angry06
+    400048: Angry07
+    400050: Angry08
+    400052: Angry09
+    400054: Angry_Circle
+    400056: Angry_Rectangle
+    400058: biped
+    400060: biped Footsteps
+    400062: biped Head
+    400064: biped L Calf
+    400066: biped L Clavicle
+    400068: biped L Finger0
+    400070: biped L Finger01
+    400072: biped L Finger02
+    400074: biped L Finger1
+    400076: biped L Finger11
+    400078: biped L Finger12
+    400080: biped L Finger2
+    400082: biped L Finger21
+    400084: biped L Finger22
+    400086: biped L Finger3
+    400088: biped L Finger31
+    400090: biped L Finger32
+    400092: biped L Finger4
+    400094: biped L Finger41
+    400096: biped L Finger42
+    400098: biped L Foot
+    400100: biped L Forearm
+    400102: biped L ForeTwist
+    400104: biped L ForeTwist1
+    400106: biped L Hand
+    400108: biped L Thigh
+    400110: biped L Toe0
+    400112: biped L UpperArm
+    400114: biped Neck
+    400116: biped Pelvis
+    400118: biped R Calf
+    400120: biped R Clavicle
+    400122: biped R Finger0
+    400124: biped R Finger01
+    400126: biped R Finger02
+    400128: biped R Finger1
+    400130: biped R Finger11
+    400132: biped R Finger12
+    400134: biped R Finger2
+    400136: biped R Finger21
+    400138: biped R Finger22
+    400140: biped R Finger3
+    400142: biped R Finger31
+    400144: biped R Finger32
+    400146: biped R Finger4
+    400148: biped R Finger41
+    400150: biped R Finger42
+    400152: biped R Foot
+    400154: biped R Forearm
+    400156: biped R ForeTwist
+    400158: biped R ForeTwist1
+    400160: biped R Hand
+    400162: biped R Thigh
+    400164: biped R Toe0
+    400166: biped R UpperArm
+    400168: biped Spine
+    400170: biped Spine1
+    400172: biped Spine2
+    400174: biped weapon L
+    400176: biped weapon R
+    400178: blink_L
+    400180: blink_R
+    400182: "body\u88F8\u6A21"
+    400184: bon_01
+    400186: bon_01N
+    400188: bon_02
+    400190: bon_02N
+    400192: bon_03
+    400194: bon_03N
+    400196: bon_04
+    400198: bon_04N
+    400200: bon_05
+    400202: bon_05N
+    400204: bon_06
+    400206: bon_06N
+    400208: bon_07
+    400210: bon_07N
+    400212: bon_08
+    400214: bon_08N
+    400216: bon_09
+    400218: bon_09N
+    400220: bon_10
+    400222: bon_10N
+    400224: bon_11
+    400226: bon_11N
+    400228: bon_12
+    400230: bon_12N
+    400232: bon_13
+    400234: bon_13N
+    400236: bon_14
+    400238: bon_14N
+    400240: bon_15
+    400242: bon_15N
+    400244: bon_16
+    400246: bon_16N
+    400248: bon_17
+    400250: bon_17N
+    400252: bon_18
+    400254: bon_18N
+    400256: bon_19
+    400258: bon_19N
+    400260: bon_20
+    400262: bon_20N
+    400264: bon_21
+    400266: bon_21N
+    400268: bon_22
+    400270: bon_22N
+    400272: bon_23
+    400274: bon_23N
+    400276: bon_24
+    400278: bon_24N
+    400280: bon_25
+    400282: bon_25N
+    400284: bon_26
+    400286: bon_26N
+    400288: bon_27
+    400290: bon_27N
+    400292: bon_28
+    400294: bon_28N
+    400296: bon_29
+    400298: bon_29N
+    400300: bon_30
+    400302: bon_30N
+    400304: bon_31
+    400306: bon_31N
+    400308: bon_32
+    400310: bon_32N
+    400312: bon_33
+    400314: bon_33N
+    400316: bon_34
+    400318: bon_34N
+    400320: bon_35
+    400322: bon_35N
+    400324: bon_36
+    400326: bon_36N
+    400328: bon_37
+    400330: bon_37N
+    400332: bon_38
+    400334: bon_38N
+    400336: bon_39
+    400338: bon_39N
+    400340: bon_40
+    400342: bon_40N
+    400344: bon_41
+    400346: bon_41N
+    400348: bon_42
+    400350: bon_42N
+    400352: bon_43
+    400354: bon_43N
+    400356: bon_44
+    400358: bon_44N
+    400360: bon_45
+    400362: bon_45N
+    400364: bon_46
+    400366: bon_46N
+    400368: bon_47
+    400370: bon_47N
+    400372: bon_48
+    400374: bon_48N
+    400376: bon_49
+    400378: bon_49N
+    400380: bon_50
+    400382: bon_50N
+    400384: bon_51
+    400386: bon_51N
+    400388: bon_52
+    400390: bon_52N
+    400392: bon_53
+    400394: bon_53N
+    400396: bon_54
+    400398: bon_54N
+    400400: bon_55
+    400402: bon_55N
+    400404: bon_56
+    400406: bon_56N
+    400408: bon_57
+    400410: bon_57N
+    400412: bon_58
+    400414: bon_58N
+    400416: bon_59
+    400418: bon_59N
+    400420: bon_60
+    400422: bon_60N
+    400424: bon_61
+    400426: bon_61N
+    400428: bon_62
+    400430: bon_62N
+    400432: bon_63
+    400434: bon_63N
+    400436: bon_64
+    400438: bon_64N
+    400440: bon_65
+    400442: bon_65N
+    400444: bon_66
+    400446: bon_66N
+    400448: bon_67
+    400450: bon_67N
+    400452: bon_68
+    400454: bon_68N
+    400456: bon_69
+    400458: bon_69N
+    400460: bon_70
+    400462: bon_70N
+    400464: bon_71
+    400466: bon_71N
+    400468: bon_72
+    400470: bon_72N
+    400472: bon_73
+    400474: bon_73N
+    400476: bon_74
+    400478: bon_74N
+    400480: bone-nub01
+    400482: bone-nub02
+    400484: bone-nub03
+    400486: bone-nub04
+    400488: bone-nub05
+    400490: bone-nub06
+    400492: bone-nub07
+    400494: bone-nub08
+    400496: bone-nub09
+    400498: bone-nub10
+    400500: bone-nub11
+    400502: bone-nub12
+    400504: bone-nub13
+    400506: bone-nub14
+    400508: bone-nub15
+    400510: bone-nub16
+    400512: bone-nub17
+    400514: bone-nub18
+    400516: bone-nub19
+    400518: bone-nub20
+    400520: bone-nub21
+    400522: bone-nub22
+    400524: bone-nub23
+    400526: bone-nub24
+    400528: bone-nub25
+    400530: bone-nub26
+    400532: bone-nub27
+    400534: bone-nub28
+    400536: bone-nub29
+    400538: bone-nub30
+    400540: bone-nub31
+    400542: bone-nub32
+    400544: bone-nub33
+    400546: bone-nub34
+    400548: bone-nub35
+    400550: cheek_L_control
+    400552: cheek_L_control 1
+    400554: cheek_R_control
+    400556: cheek_R_control 1
+    400558: chin_control
+    400560: Circle
+    400562: E
+    400564: E 1
+    400566: E01
+    400568: E02
+    400570: E03
+    400572: E04
+    400574: E05
+    400576: E06
+    400578: E07
+    400580: E08
+    400582: E_Circle
+    400584: E_Rectangle
+    400586: eyeball_L_control
+    400588: eyeball_R_control
+    400590: eyebrow_control_L
+    400592: eyebrow_control_L 1
+    400594: eyebrow_control_R
+    400596: eyebrow_control_R 1
+    400598: eyebrows_end_L
+    400600: eyebrows_end_R
+    400602: eyebrows_start_L
+    400604: eyebrows_start_R
+    400606: eyes_control_L
+    400608: eyes_control_R
+    400610: GR_back_item1
+    400612: GR_Waist_left1
+    400614: GR_Waist_right1
+    400616: "hand\u88F8\u6A21"
+    400618: head_cheek_L
+    400620: head_cheek_R
+    400622: head_chin
+    400624: head_eveball_L
+    400626: head_eveball_R
+    400628: head_eyebrows_end_L
+    400630: head_eyebrows_end_R
+    400632: head_eyebrows_start_L
+    400634: head_eyebrows_start_R
+    400636: head_eyelid_lower_L
+    400638: head_eyelid_lower_R
+    400640: head_eyelid_upper_L
+    400642: head_eyelid_upper_R
+    400644: head_lip_corner_L
+    400646: head_lip_corner_R
+    400648: head_lip_lower_L
+    400650: head_lip_lower_M
+    400652: head_lip_lower_R
+    400654: head_lip_upper_L
+    400656: head_lip_upper_M
+    400658: head_lip_upper_R
+    400660: head_lowerlip_control
+    400662: head_nose
+    400664: head_upperlip_control
+    400666: HP_hand_right_item1
+    400668: HP_ride
+    400670: "leg\u88F8\u6A21"
+    400672: lip_corner_L_control
+    400674: lip_corner_L_control05
+    400676: lip_corner_L_control06
+    400678: lip_corner_R_control
+    400680: lip_lower_L_control
+    400682: lip_lower_M_control
+    400684: lip_lower_R_control
+    400686: lip_upper_L_control
+    400688: M
+    400690: M 1
+    400692: M01
+    400694: M02
+    400696: M03
+    400698: M04
+    400700: M05
+    400702: M06
+    400704: M07
+    400706: M08
+    400708: M_Circle
+    400710: M_Rectangle
+    400712: mouth_control
+    400714: O
+    400716: O 1
+    400718: O01
+    400720: O02
+    400722: O03
+    400724: O04
+    400726: O05
+    400728: O06
+    400730: O07
+    400732: O08
+    400734: O_Circle
+    400736: O_Rectangle
+    400738: openmouth
+    400740: openmouth 1
+    400742: openmouth 2
+    400744: openmouth 3
+    400746: openmouth 4
+    400748: openmouth 5
+    400750: openmouth 6
+    400752: openmouth 7
+    400754: openmouth 8
+    400756: pout_01
+    400758: pout_01 1
+    400760: pout_01 2
+    400762: pout_01 3
+    400764: pout_01 4
+    400766: pout_01 5
+    400768: pout_01 6
+    400770: pout_01 7
+    400772: pout_02
+    400774: pout_02 1
+    400776: pout_02 2
+    400778: pout_02 3
+    400780: pout_02 4
+    400782: pout_02 5
+    400784: pout_02 6
+    400786: pout_02 7
+    400788: pout_02 8
+    400790: Rectangle
+    400792: Rectangle01
+    400794: Sarrow
+    400796: Sarrow01
+    400798: Sarrow02
+    400800: Sarrow03
+    400802: Sarrow04
+    400804: Sarrow05
+    400806: Sarrow06
+    400808: Sarrow07
+    400810: Sarrow08
+    400812: Sarrow09
+    400814: "shoe\u88F8\u6A21"
+    400816: Smile
+    400818: smile
+    400820: smile01
+    400822: smile02
+    400824: smile03
+    400826: smile04
+    400828: smile05
+    400830: smile06
+    400832: smile07
+    400834: smile08
+    400836: smile09
+    400838: Smile_Circle
+    400840: Smile_Rectangle
+    400842: Sorrow
+    400844: Sorrow_Circle
+    400846: Sorrow_Rectangle
+    400848: V
+    400850: V 1
+    400852: V01
+    400854: V02
+    400856: V03
+    400858: V04
+    400860: V05
+    400862: V06
+    400864: V07
+    400866: V08
+    400868: V_Circle
+    400870: V_Rectangle
+    400872: //RootNode
+    400874: "\u53E3\u578B "
+    2300000: 70401
+    2300002: 70501
+    2300004: 70502
+    3300000: 70401
+    3300002: 70501
+    3300004: 70502
+    4300000: "leg\u88F8\u6A21"
+    4300002: "hand\u88F8\u6A21"
+    4300004: "shoe\u88F8\u6A21"
+    4300006: 10005_head
+    4300008: "body\u88F8\u6A21"
+    4300010: 70401
+    4300012: 70502
+    4300014: 70501
+    7400000: Take 001
+    9500000: //RootNode
+    13700000: 10005_head
+    13700002: "body\u88F8\u6A21"
+    13700004: "hand\u88F8\u6A21"
+    13700006: "leg\u88F8\u6A21"
+    13700008: "shoe\u88F8\u6A21"
+  materials:
+    importMaterials: 0
+    materialName: 0
+    materialSearch: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    importBlendShapes: 0
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    optimizeMeshForGPU: 1
+    keepQuads: 0
+    weldVertices: 1
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+  importAnimation: 1
+  copyAvatar: 0
+  humanDescription:
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  animationType: 2
+  humanoidOversampling: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

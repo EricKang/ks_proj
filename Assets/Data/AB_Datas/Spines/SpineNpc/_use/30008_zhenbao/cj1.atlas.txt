@@ -1,0 +1,132 @@
+
+cj1.png
+size: 512,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+d1
+  rotate: true
+  xy: 0, 223
+  size: 155, 254
+  orig: 155, 254
+  offset: 0, 0
+  index: -1
+d2
+  rotate: true
+  xy: 211, 0
+  size: 132, 245
+  orig: 132, 245
+  offset: 0, 0
+  index: -1
+st1
+  rotate: true
+  xy: 254, 372
+  size: 132, 179
+  orig: 132, 179
+  offset: 0, 0
+  index: -1
+t1
+  rotate: false
+  xy: 0, 0
+  size: 211, 223
+  orig: 211, 223
+  offset: 0, 0
+  index: -1
+wq1
+  rotate: false
+  xy: 254, 182
+  size: 164, 190
+  orig: 164, 190
+  offset: 0, 0
+  index: -1
+yd1
+  rotate: false
+  xy: 211, 132
+  size: 159, 50
+  orig: 159, 50
+  offset: 0, 0
+  index: -1
+ydt1
+  rotate: true
+  xy: 94, 378
+  size: 82, 86
+  orig: 82, 86
+  offset: 0, 0
+  index: -1
+ygb1
+  rotate: true
+  xy: 180, 450
+  size: 62, 70
+  orig: 62, 70
+  offset: 0, 0
+  index: -1
+yj1
+  rotate: true
+  xy: 418, 308
+  size: 63, 73
+  orig: 63, 73
+  offset: 0, 0
+  index: -1
+ys1
+  rotate: false
+  xy: 456, 0
+  size: 32, 37
+  orig: 32, 37
+  offset: 0, 0
+  index: -1
+yxb1
+  rotate: true
+  xy: 436, 132
+  size: 45, 62
+  orig: 45, 62
+  offset: 0, 0
+  index: -1
+zdt1
+  rotate: true
+  xy: 0, 378
+  size: 74, 94
+  orig: 74, 94
+  offset: 0, 0
+  index: -1
+zgb1
+  rotate: true
+  xy: 370, 132
+  size: 50, 66
+  orig: 50, 66
+  offset: 0, 0
+  index: -1
+zj1
+  rotate: false
+  xy: 180, 378
+  size: 64, 72
+  orig: 64, 72
+  offset: 0, 0
+  index: -1
+zs1
+  rotate: false
+  xy: 211, 182
+  size: 43, 34
+  orig: 43, 34
+  offset: 0, 0
+  index: -1
+zxb1
+  rotate: false
+  xy: 0, 452
+  size: 57, 57
+  orig: 57, 57
+  offset: 0, 0
+  index: -1
+图层 1 副本
+  rotate: true
+  xy: 418, 182
+  size: 126, 77
+  orig: 126, 77
+  offset: 0, 0
+  index: -1
+图层 1
+  rotate: true
+  xy: 433, 371
+  size: 126, 77
+  orig: 126, 77
+  offset: 0, 0
+  index: -1

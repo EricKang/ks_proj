@@ -1,0 +1,300 @@
+
+Wanhu_sushe.png
+size: 2048,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+atk
+  rotate: true
+  xy: 587, 196
+  size: 134, 93
+  orig: 134, 93
+  offset: 0, 0
+  index: -1
+bianzi
+  rotate: true
+  xy: 876, 369
+  size: 141, 229
+  orig: 141, 229
+  offset: 0, 0
+  index: -1
+bianzi2
+  rotate: true
+  xy: 234, 345
+  size: 165, 229
+  orig: 165, 229
+  offset: 0, 0
+  index: -1
+binjiao
+  rotate: true
+  xy: 682, 176
+  size: 62, 128
+  orig: 62, 128
+  offset: 0, 0
+  index: -1
+binjiao2
+  rotate: true
+  xy: 1129, 276
+  size: 30, 109
+  orig: 30, 109
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 1935, 358
+  size: 106, 152
+  orig: 106, 152
+  offset: 0, 0
+  index: -1
+er
+  rotate: false
+  xy: 378, 56
+  size: 36, 43
+  orig: 36, 43
+  offset: 0, 0
+  index: -1
+face
+  rotate: false
+  xy: 678, 333
+  size: 196, 177
+  orig: 196, 177
+  offset: 0, 0
+  index: -1
+fail
+  rotate: false
+  xy: 876, 275
+  size: 125, 92
+  orig: 125, 92
+  offset: 0, 0
+  index: -1
+faka
+  rotate: false
+  xy: 812, 193
+  size: 48, 44
+  orig: 48, 44
+  offset: 0, 0
+  index: -1
+guang
+  rotate: false
+  xy: 1643, 354
+  size: 144, 156
+  orig: 144, 156
+  offset: 0, 0
+  index: -1
+guang2
+  rotate: false
+  xy: 1789, 354
+  size: 144, 156
+  orig: 144, 156
+  offset: 0, 0
+  index: -1
+hair
+  rotate: false
+  xy: 2, 309
+  size: 230, 201
+  orig: 230, 201
+  offset: 0, 0
+  index: -1
+hit
+  rotate: false
+  xy: 1003, 277
+  size: 124, 90
+  orig: 124, 90
+  offset: 0, 0
+  index: -1
+idle
+  rotate: false
+  xy: 682, 240
+  size: 136, 91
+  orig: 136, 91
+  offset: 0, 0
+  index: -1
+jinjiao
+  rotate: true
+  xy: 1107, 398
+  size: 112, 197
+  orig: 112, 197
+  offset: 0, 0
+  index: -1
+ling
+  rotate: false
+  xy: 377, 2
+  size: 45, 49
+  orig: 45, 49
+  offset: 0, 0
+  index: -1
+lingtou
+  rotate: true
+  xy: 378, 101
+  size: 96, 29
+  orig: 96, 29
+  offset: 0, 0
+  index: -1
+liuhai
+  rotate: false
+  xy: 1306, 385
+  size: 171, 125
+  orig: 171, 125
+  offset: 0, 0
+  index: -1
+qunzi
+  rotate: false
+  xy: 269, 3
+  size: 106, 48
+  orig: 106, 48
+  offset: 0, 0
+  index: -1
+sahngyi
+  rotate: true
+  xy: 2, 12
+  size: 90, 192
+  orig: 90, 192
+  offset: 0, 0
+  index: -1
+tiaozi
+  rotate: true
+  xy: 456, 208
+  size: 21, 98
+  orig: 21, 98
+  offset: 0, 0
+  index: -1
+tiaozi2
+  rotate: false
+  xy: 1240, 264
+  size: 44, 42
+  orig: 44, 42
+  offset: 0, 0
+  index: -1
+toushi
+  rotate: false
+  xy: 1218, 308
+  size: 81, 88
+  orig: 81, 88
+  offset: 0, 0
+  index: -1
+toushi2
+  rotate: false
+  xy: 1129, 308
+  size: 87, 88
+  orig: 87, 88
+  offset: 0, 0
+  index: -1
+win
+  rotate: false
+  xy: 456, 231
+  size: 129, 99
+  orig: 129, 99
+  offset: 0, 0
+  index: -1
+wuguang
+  rotate: true
+  xy: 234, 199
+  size: 144, 156
+  orig: 144, 156
+  offset: 0, 0
+  index: -1
+wuguang2
+  rotate: true
+  xy: 220, 53
+  size: 144, 156
+  orig: 144, 156
+  offset: 0, 0
+  index: -1
+yifu2
+  rotate: false
+  xy: 1479, 350
+  size: 162, 160
+  orig: 162, 160
+  offset: 0, 0
+  index: -1
+yiling
+  rotate: true
+  xy: 392, 213
+  size: 130, 62
+  orig: 130, 62
+  offset: 0, 0
+  index: -1
+you2
+  rotate: false
+  xy: 1411, 297
+  size: 51, 86
+  orig: 51, 86
+  offset: 0, 0
+  index: -1
+youbi
+  rotate: false
+  xy: 1563, 296
+  size: 58, 52
+  orig: 58, 52
+  offset: 0, 0
+  index: -1
+yougebo
+  rotate: true
+  xy: 196, 2
+  size: 49, 71
+  orig: 49, 71
+  offset: 0, 0
+  index: -1
+youshou
+  rotate: false
+  xy: 1016, 240
+  size: 35, 35
+  orig: 35, 35
+  offset: 0, 0
+  index: -1
+youshou2
+  rotate: false
+  xy: 1053, 242
+  size: 33, 33
+  orig: 33, 33
+  offset: 0, 0
+  index: -1
+youshou3
+  rotate: true
+  xy: 979, 233
+  size: 40, 35
+  orig: 40, 35
+  offset: 0, 0
+  index: -1
+youtui
+  rotate: true
+  xy: 875, 214
+  size: 59, 102
+  orig: 59, 102
+  offset: 0, 0
+  index: -1
+zhi2
+  rotate: false
+  xy: 2, 104
+  size: 216, 203
+  orig: 216, 203
+  offset: 0, 0
+  index: -1
+zhuangzhi
+  rotate: true
+  xy: 465, 332
+  size: 178, 211
+  orig: 178, 211
+  offset: 0, 0
+  index: -1
+zuo2
+  rotate: false
+  xy: 820, 239
+  size: 53, 92
+  orig: 53, 92
+  offset: 0, 0
+  index: -1
+zuoshou
+  rotate: true
+  xy: 1301, 322
+  size: 61, 108
+  orig: 61, 108
+  offset: 0, 0
+  index: -1
+zuotui
+  rotate: true
+  xy: 1464, 276
+  size: 72, 97
+  orig: 72, 97
+  offset: 0, 0
+  index: -1

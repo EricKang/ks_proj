@@ -1,0 +1,146 @@
+
+jixielang.png
+size: 2048,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+002
+  rotate: false
+  xy: 2, 5
+  size: 114, 54
+  orig: 114, 54
+  offset: 0, 0
+  index: -1
+003
+  rotate: false
+  xy: 837, 53
+  size: 34, 42
+  orig: 34, 42
+  offset: 0, 0
+  index: -1
+004
+  rotate: true
+  xy: 118, 2
+  size: 57, 26
+  orig: 57, 26
+  offset: 0, 0
+  index: -1
+005
+  rotate: false
+  xy: 842, 97
+  size: 56, 30
+  orig: 56, 30
+  offset: 0, 0
+  index: -1
+009
+  rotate: false
+  xy: 842, 97
+  size: 56, 30
+  orig: 56, 30
+  offset: 0, 0
+  index: -1
+006
+  rotate: false
+  xy: 1978, 209
+  size: 53, 45
+  orig: 53, 45
+  offset: 0, 0
+  index: -1
+007
+  rotate: false
+  xy: 1910, 205
+  size: 66, 49
+  orig: 66, 49
+  offset: 0, 0
+  index: -1
+008
+  rotate: true
+  xy: 146, 2
+  size: 57, 26
+  orig: 57, 26
+  offset: 0, 0
+  index: -1
+10
+  rotate: true
+  xy: 581, 2
+  size: 93, 123
+  orig: 93, 123
+  offset: 0, 0
+  index: -1
+11
+  rotate: false
+  xy: 2, 61
+  size: 326, 193
+  orig: 326, 193
+  offset: 0, 0
+  index: -1
+12
+  rotate: true
+  xy: 706, 19
+  size: 76, 129
+  orig: 76, 129
+  offset: 0, 0
+  index: -1
+14
+  rotate: false
+  xy: 1679, 146
+  size: 109, 108
+  orig: 109, 108
+  offset: 0, 0
+  index: -1
+16
+  rotate: true
+  xy: 1790, 176
+  size: 78, 118
+  orig: 78, 118
+  offset: 0, 0
+  index: -1
+17
+  rotate: false
+  xy: 1387, 122
+  size: 149, 132
+  orig: 149, 132
+  offset: 0, 0
+  index: -1
+18
+  rotate: false
+  xy: 330, 81
+  size: 249, 173
+  orig: 249, 173
+  offset: 0, 0
+  index: -1
+19
+  rotate: false
+  xy: 1204, 158
+  size: 181, 96
+  orig: 181, 96
+  offset: 0, 0
+  index: -1
+2
+  rotate: true
+  xy: 581, 97
+  size: 157, 259
+  orig: 157, 259
+  offset: 0, 0
+  index: -1
+5
+  rotate: true
+  xy: 842, 129
+  size: 125, 188
+  orig: 125, 188
+  offset: 0, 0
+  index: -1
+7
+  rotate: true
+  xy: 1538, 145
+  size: 109, 139
+  orig: 109, 139
+  offset: 0, 0
+  index: -1
+8
+  rotate: true
+  xy: 1032, 134
+  size: 120, 170
+  orig: 120, 170
+  offset: 0, 0
+  index: -1

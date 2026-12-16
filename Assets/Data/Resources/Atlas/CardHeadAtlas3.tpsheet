@@ -1,0 +1,17 @@
+#
+# Sprite sheet data for Unity.
+#
+# To import these sprites into your Unity project, download "TexturePackerImporter":
+# https://www.codeandweb.com/texturepacker/unity
+#
+# $TexturePacker:SmartUpdate:417bbd9636531c80b27c506413b8eeec:110f99282baea9c34441eabcf5d48d64:383a8122512063bedd81d630c4890a5b$
+#
+:format=40300
+:texture=CardHeadAtlas3.png
+:size=1024x512
+:pivotpoints=enabled
+:borders=disabled
+
+ExMoon6011;1;17;320;494; 0.5;0.5; 0;0;0;0; 6;102;492;320;491;320;0;0;0;0;494;100;494; 4;0;4;5;0;2;3;0;1;2;0;3;4
+ExMoon6012;323;17;320;494; 0.5;0.5; 0;0;0;0; 6;102;492;320;491;320;0;0;0;0;494;100;494; 4;0;4;5;0;2;3;0;1;2;0;3;4
+ExMoon6013;645;17;320;494; 0.5;0.5; 0;0;0;0; 6;102;492;320;491;320;0;0;0;0;494;100;494; 4;0;4;5;0;2;3;0;1;2;0;3;4

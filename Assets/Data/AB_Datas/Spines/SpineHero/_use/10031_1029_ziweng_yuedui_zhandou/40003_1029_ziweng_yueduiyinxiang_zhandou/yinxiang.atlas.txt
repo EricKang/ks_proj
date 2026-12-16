@@ -1,0 +1,20 @@
+
+yinxiang.png
+size: 542,267
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+yinxiang1
+  rotate: true
+  xy: 2, 45
+  size: 220, 323
+  orig: 220, 323
+  offset: 0, 0
+  index: -1
+yinxiang2
+  rotate: false
+  xy: 327, 2
+  size: 213, 263
+  orig: 213, 263
+  offset: 0, 0
+  index: -1

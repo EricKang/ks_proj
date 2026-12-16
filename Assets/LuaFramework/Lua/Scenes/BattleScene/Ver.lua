@@ -1,0 +1,1 @@
+local Ver = {main = 1 , sub = 0 , fix = 11202116};Ver.version = function()return Ver.main..'.'..Ver.sub..'.'..Ver.fix;end;return Ver;

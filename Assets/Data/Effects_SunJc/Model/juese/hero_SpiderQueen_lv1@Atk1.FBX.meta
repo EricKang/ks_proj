@@ -1,0 +1,163 @@
+fileFormatVersion: 2
+guid: abde161eb35066447b535e949bb2c7c6
+timeCreated: 1496761136
+licenseType: Pro
+ModelImporter:
+  serializedVersion: 19
+  fileIDToRecycleName:
+    100000: ' L Calf-1'
+    100002: ' L Calf-2'
+    100004: ' L Calf-3'
+    100006: ' L Calf-4'
+    100008: ' L HorseLink-2'
+    100010: ' L HorseLink-3'
+    100012: ' L HorseLink-4'
+    100014: ' R Calf-1'
+    100016: ' R Calf-3'
+    100018: ' R Calf-4'
+    100020: ' R HorseLink-3'
+    100022: ' R HorseLink-4'
+    100024: Butt
+    100026: Hair
+    100028: Hair 1
+    100030: Head
+    100032: hero_Spider Queen_lv1
+    100034: //RootNode
+    100036: L Clavicle
+    100038: L Finger1
+    100040: L Forearm
+    100042: L Hand
+    100044: L Thigh-1
+    100046: L Thigh-2
+    100048: L Thigh-3
+    100050: L Thigh-4
+    100052: L UpperArm
+    100054: Neck
+    100056: Pelvis
+    100058: R Calf-2
+    100060: R Clavicle
+    100062: R Finger1
+    100064: R Forearm
+    100066: R Hand
+    100068: R HorseLink-2
+    100070: R Thigh-1
+    100072: R Thigh-2
+    100074: R Thigh-3
+    100076: R Thigh-4
+    100078: R UpperArm
+    100080: Root
+    100082: Spine
+    100084: Spine 1
+    100086: Spine 3
+    400000: ' L Calf-1'
+    400002: ' L Calf-2'
+    400004: ' L Calf-3'
+    400006: ' L Calf-4'
+    400008: ' L HorseLink-2'
+    400010: ' L HorseLink-3'
+    400012: ' L HorseLink-4'
+    400014: ' R Calf-1'
+    400016: ' R Calf-3'
+    400018: ' R Calf-4'
+    400020: ' R HorseLink-3'
+    400022: ' R HorseLink-4'
+    400024: Butt
+    400026: Hair
+    400028: Hair 1
+    400030: Head
+    400032: hero_Spider Queen_lv1
+    400034: //RootNode
+    400036: L Clavicle
+    400038: L Finger1
+    400040: L Forearm
+    400042: L Hand
+    400044: L Thigh-1
+    400046: L Thigh-2
+    400048: L Thigh-3
+    400050: L Thigh-4
+    400052: L UpperArm
+    400054: Neck
+    400056: Pelvis
+    400058: R Calf-2
+    400060: R Clavicle
+    400062: R Finger1
+    400064: R Forearm
+    400066: R Hand
+    400068: R HorseLink-2
+    400070: R Thigh-1
+    400072: R Thigh-2
+    400074: R Thigh-3
+    400076: R Thigh-4
+    400078: R UpperArm
+    400080: Root
+    400082: Spine
+    400084: Spine 1
+    400086: Spine 3
+    4300000: hero_Spider Queen_lv1
+    7400000: Take 001
+    9500000: //RootNode
+    13700000: hero_Spider Queen_lv1
+  materials:
+    importMaterials: 0
+    materialName: 0
+    materialSearch: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    importBlendShapes: 0
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    optimizeMeshForGPU: 1
+    keepQuads: 0
+    weldVertices: 1
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+  importAnimation: 1
+  copyAvatar: 0
+  humanDescription:
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  animationType: 2
+  humanoidOversampling: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

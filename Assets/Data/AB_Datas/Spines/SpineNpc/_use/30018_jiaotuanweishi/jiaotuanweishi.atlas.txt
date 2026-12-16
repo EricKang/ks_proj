@@ -1,0 +1,153 @@
+
+jiaotuanweishi.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+jtws_d1
+  rotate: true
+  xy: 2, 51
+  size: 234, 324
+  orig: 234, 324
+  offset: 0, 0
+  index: -1
+jtws_pd1
+  rotate: true
+  xy: 510, 69
+  size: 70, 48
+  orig: 70, 48
+  offset: 0, 0
+  index: -1
+jtws_pd2
+  rotate: true
+  xy: 2, 3
+  size: 46, 49
+  orig: 46, 49
+  offset: 0, 0
+  index: -1
+jtws_pd3
+  rotate: true
+  xy: 646, 264
+  size: 59, 198
+  orig: 59, 198
+  offset: 0, 0
+  index: -1
+jtws_pd4
+  rotate: false
+  xy: 328, 58
+  size: 61, 193
+  orig: 61, 193
+  offset: 0, 0
+  index: -1
+jtws_st1
+  rotate: false
+  xy: 646, 325
+  size: 278, 185
+  orig: 278, 185
+  offset: 0, 0
+  index: -1
+jtws_t1
+  rotate: true
+  xy: 378, 253
+  size: 257, 266
+  orig: 257, 266
+  offset: 0, 0
+  index: -1
+jtws_wq1
+  rotate: false
+  xy: 2, 287
+  size: 374, 223
+  orig: 374, 223
+  offset: 0, 0
+  index: -1
+jtws_ydt1
+  rotate: true
+  xy: 516, 145
+  size: 106, 125
+  orig: 106, 125
+  offset: 0, 0
+  index: -1
+jtws_ygb1
+  rotate: true
+  xy: 846, 262
+  size: 61, 93
+  orig: 61, 93
+  offset: 0, 0
+  index: -1
+jtws_yjj1
+  rotate: false
+  xy: 926, 326
+  size: 89, 100
+  orig: 89, 100
+  offset: 0, 0
+  index: -1
+jtws_yjj2
+  rotate: true
+  xy: 762, 160
+  size: 102, 61
+  orig: 102, 61
+  offset: 0, 0
+  index: -1
+jtws_ys1
+  rotate: false
+  xy: 328, 2
+  size: 51, 54
+  orig: 51, 54
+  offset: 0, 0
+  index: -1
+jtws_ytj1
+  rotate: false
+  xy: 391, 31
+  size: 117, 108
+  orig: 117, 108
+  offset: 0, 0
+  index: -1
+jtws_yxb1
+  rotate: false
+  xy: 560, 79
+  size: 50, 64
+  orig: 50, 64
+  offset: 0, 0
+  index: -1
+jtws_yxt1
+  rotate: true
+  xy: 914, 134
+  size: 86, 98
+  orig: 86, 98
+  offset: 0, 0
+  index: -1
+jtws_zdt1
+  rotate: true
+  xy: 646, 149
+  size: 113, 114
+  orig: 113, 114
+  offset: 0, 0
+  index: -1
+jtws_zgb1
+  rotate: false
+  xy: 926, 428
+  size: 96, 82
+  orig: 96, 82
+  offset: 0, 0
+  index: -1
+jtws_zjj1
+  rotate: false
+  xy: 941, 222
+  size: 74, 102
+  orig: 74, 102
+  offset: 0, 0
+  index: -1
+jtws_ztj1
+  rotate: false
+  xy: 391, 141
+  size: 123, 110
+  orig: 123, 110
+  offset: 0, 0
+  index: -1
+jtws_zxt1
+  rotate: false
+  xy: 825, 162
+  size: 87, 98
+  orig: 87, 98
+  offset: 0, 0
+  index: -1

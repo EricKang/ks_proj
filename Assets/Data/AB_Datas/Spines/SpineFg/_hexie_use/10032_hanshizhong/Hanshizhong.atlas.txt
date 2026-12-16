@@ -1,0 +1,230 @@
+
+Hanshizhong.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: true
+  xy: 1296, 723
+  size: 118, 252
+  orig: 118, 252
+  offset: 0, 0
+  index: -1
+10
+  rotate: true
+  xy: 1577, 861
+  size: 131, 214
+  orig: 131, 214
+  offset: 0, 0
+  index: -1
+11
+  rotate: true
+  xy: 541, 233
+  size: 62, 527
+  orig: 62, 527
+  offset: 0, 0
+  index: -1
+12
+  rotate: false
+  xy: 1835, 1277
+  size: 141, 154
+  orig: 141, 154
+  offset: 0, 0
+  index: -1
+13
+  rotate: true
+  xy: 1754, 999
+  size: 53, 75
+  orig: 53, 75
+  offset: 0, 0
+  index: -1
+14
+  rotate: true
+  xy: 601, 33
+  size: 57, 381
+  orig: 57, 381
+  offset: 0, 0
+  index: -1
+16
+  rotate: false
+  xy: 403, 529
+  size: 269, 327
+  orig: 269, 327
+  offset: 0, 0
+  index: -1
+18
+  rotate: false
+  xy: 1470, 1495
+  size: 353, 545
+  orig: 353, 545
+  offset: 0, 0
+  index: -1
+19
+  rotate: false
+  xy: 1158, 320
+  size: 71, 78
+  orig: 71, 78
+  offset: 0, 0
+  index: -1
+2
+  rotate: false
+  xy: 1000, 90
+  size: 104, 141
+  orig: 104, 141
+  offset: 0, 0
+  index: -1
+20
+  rotate: true
+  xy: 1470, 1390
+  size: 103, 317
+  orig: 103, 317
+  offset: 0, 0
+  index: -1
+21
+  rotate: true
+  xy: 541, 297
+  size: 208, 471
+  orig: 208, 471
+  offset: 0, 0
+  index: -1
+22
+  rotate: true
+  xy: 674, 717
+  size: 124, 620
+  orig: 124, 620
+  offset: 0, 0
+  index: -1
+23
+  rotate: true
+  xy: 2, 175
+  size: 321, 537
+  orig: 321, 537
+  offset: 0, 0
+  index: -1
+24
+  rotate: true
+  xy: 601, 92
+  size: 139, 397
+  orig: 139, 397
+  offset: 0, 0
+  index: -1
+25
+  rotate: false
+  xy: 1825, 1433
+  size: 197, 607
+  orig: 197, 607
+  offset: 0, 0
+  index: -1
+26
+  rotate: false
+  xy: 1754, 1054
+  size: 79, 334
+  orig: 79, 334
+  offset: 0, 0
+  index: -1
+27
+  rotate: true
+  xy: 747, 994
+  size: 333, 1005
+  orig: 333, 1005
+  offset: 0, 0
+  index: -1
+28
+  rotate: false
+  xy: 2, 498
+  size: 399, 1542
+  orig: 399, 1542
+  offset: 0, 0
+  index: -1
+29
+  rotate: true
+  xy: 403, 508
+  size: 19, 36
+  orig: 19, 36
+  offset: 0, 0
+  index: -1
+30
+  rotate: false
+  xy: 1158, 400
+  size: 102, 105
+  orig: 102, 105
+  offset: 0, 0
+  index: -1
+31
+  rotate: true
+  xy: 747, 843
+  size: 149, 828
+  orig: 149, 828
+  offset: 0, 0
+  index: -1
+32
+  rotate: false
+  xy: 747, 1329
+  size: 721, 711
+  orig: 721, 711
+  offset: 0, 0
+  index: -1
+33
+  rotate: false
+  xy: 403, 858
+  size: 342, 1182
+  orig: 342, 1182
+  offset: 0, 0
+  index: -1
+35
+  rotate: true
+  xy: 2, 2
+  size: 171, 597
+  orig: 171, 597
+  offset: 0, 0
+  index: -1
+36
+  rotate: true
+  xy: 1835, 1117
+  size: 158, 134
+  orig: 158, 134
+  offset: 0, 0
+  index: -1
+4
+  rotate: false
+  xy: 1203, 532
+  size: 83, 183
+  orig: 83, 183
+  offset: 0, 0
+  index: -1
+5
+  rotate: false
+  xy: 1835, 1028
+  size: 118, 87
+  orig: 118, 87
+  offset: 0, 0
+  index: -1
+6
+  rotate: false
+  xy: 1014, 300
+  size: 142, 205
+  orig: 142, 205
+  offset: 0, 0
+  index: -1
+7
+  rotate: false
+  xy: 1978, 1320
+  size: 61, 111
+  orig: 61, 111
+  offset: 0, 0
+  index: -1
+8
+  rotate: true
+  xy: 674, 507
+  size: 208, 527
+  orig: 208, 527
+  offset: 0, 0
+  index: -1
+9
+  rotate: true
+  xy: 1470, 1336
+  size: 52, 140
+  orig: 52, 140
+  offset: 0, 0
+  index: -1

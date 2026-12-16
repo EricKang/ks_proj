@@ -1,0 +1,300 @@
+
+Junhong_dazheng_sushe.png
+size: 2048,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+atk
+  rotate: false
+  xy: 1484, 275
+  size: 148, 92
+  orig: 148, 92
+  offset: 0, 0
+  index: -1
+fail
+  rotate: false
+  xy: 381, 141
+  size: 212, 95
+  orig: 212, 95
+  offset: 0, 0
+  index: -1
+hit
+  rotate: false
+  xy: 1837, 317
+  size: 141, 93
+  orig: 141, 93
+  offset: 0, 0
+  index: -1
+hudiejiehou
+  rotate: false
+  xy: 784, 47
+  size: 105, 72
+  orig: 105, 72
+  offset: 0, 0
+  index: -1
+idle
+  rotate: false
+  xy: 811, 186
+  size: 139, 92
+  orig: 139, 92
+  offset: 0, 0
+  index: -1
+maozi
+  rotate: false
+  xy: 1484, 369
+  size: 198, 141
+  orig: 198, 141
+  offset: 0, 0
+  index: -1
+maozibu
+  rotate: false
+  xy: 437, 50
+  size: 153, 89
+  orig: 153, 89
+  offset: 0, 0
+  index: -1
+maozidaizi
+  rotate: true
+  xy: 787, 121
+  size: 63, 138
+  orig: 63, 138
+  offset: 0, 0
+  index: -1
+p1
+  rotate: false
+  xy: 1985, 390
+  size: 61, 120
+  orig: 61, 120
+  offset: 0, 0
+  index: -1
+p2
+  rotate: false
+  xy: 1082, 183
+  size: 57, 120
+  orig: 57, 120
+  offset: 0, 0
+  index: -1
+pixiang
+  rotate: true
+  xy: 688, 13
+  size: 118, 94
+  orig: 118, 94
+  offset: 0, 0
+  index: -1
+qiu1
+  rotate: false
+  xy: 367, 16
+  size: 65, 64
+  orig: 65, 64
+  offset: 0, 0
+  index: -1
+qiu2
+  rotate: false
+  xy: 1980, 324
+  size: 65, 64
+  orig: 65, 64
+  offset: 0, 0
+  index: -1
+qunzi
+  rotate: false
+  xy: 1684, 376
+  size: 151, 134
+  orig: 151, 134
+  offset: 0, 0
+  index: -1
+sanbing
+  rotate: false
+  xy: 381, 238
+  size: 283, 272
+  orig: 283, 272
+  offset: 0, 0
+  index: -1
+sanmian
+  rotate: false
+  xy: 2, 141
+  size: 377, 369
+  orig: 377, 369
+  offset: 0, 0
+  index: -1
+shu
+  rotate: true
+  xy: 459, 2
+  size: 46, 61
+  orig: 46, 61
+  offset: 0, 0
+  index: -1
+toushi
+  rotate: false
+  xy: 592, 2
+  size: 94, 120
+  orig: 94, 120
+  offset: 0, 0
+  index: -1
+win
+  rotate: false
+  xy: 1837, 412
+  size: 146, 98
+  orig: 146, 98
+  offset: 0, 0
+  index: -1
+xiaohe_YANJ1
+  rotate: false
+  xy: 666, 216
+  size: 143, 62
+  orig: 143, 62
+  offset: 0, 0
+  index: -1
+xiaohe_ed1
+  rotate: false
+  xy: 891, 74
+  size: 40, 45
+  orig: 40, 45
+  offset: 0, 0
+  index: -1
+xiaohe_st1
+  rotate: true
+  xy: 952, 208
+  size: 95, 128
+  orig: 95, 128
+  offset: 0, 0
+  index: -1
+xiaohe_t1
+  rotate: false
+  xy: 925, 305
+  size: 207, 205
+  orig: 207, 205
+  offset: 0, 0
+  index: -1
+xiaohe_tf1
+  rotate: false
+  xy: 1312, 321
+  size: 170, 189
+  orig: 170, 189
+  offset: 0, 0
+  index: -1
+xiaohe_tf2
+  rotate: true
+  xy: 2, 55
+  size: 84, 229
+  orig: 84, 229
+  offset: 0, 0
+  index: -1
+xiaohe_tf3
+  rotate: false
+  xy: 1134, 312
+  size: 176, 198
+  orig: 176, 198
+  offset: 0, 0
+  index: -1
+xiaohe_tf4
+  rotate: true
+  xy: 233, 82
+  size: 57, 202
+  orig: 57, 202
+  offset: 0, 0
+  index: -1
+xiaohe_tf6
+  rotate: false
+  xy: 2, 2
+  size: 81, 51
+  orig: 81, 51
+  offset: 0, 0
+  index: -1
+xiaohe_tf7
+  rotate: false
+  xy: 666, 280
+  size: 257, 230
+  orig: 257, 230
+  offset: 0, 0
+  index: -1
+xiaohe_ydt1
+  rotate: false
+  xy: 595, 124
+  size: 64, 112
+  orig: 64, 112
+  offset: 0, 0
+  index: -1
+xiaohe_ygb1
+  rotate: true
+  xy: 141, 11
+  size: 42, 87
+  orig: 42, 87
+  offset: 0, 0
+  index: -1
+xiaohe_ys1
+  rotate: true
+  xy: 784, 8
+  size: 37, 38
+  orig: 37, 38
+  offset: 0, 0
+  index: -1
+xiaohe_yxb1
+  rotate: false
+  xy: 85, 2
+  size: 54, 51
+  orig: 54, 51
+  offset: 0, 0
+  index: -1
+xiaohe_yxt1
+  rotate: false
+  xy: 1634, 284
+  size: 55, 83
+  orig: 55, 83
+  offset: 0, 0
+  index: -1
+xiaohe_zdt1
+  rotate: false
+  xy: 1141, 204
+  size: 71, 106
+  orig: 71, 106
+  offset: 0, 0
+  index: -1
+xiaohe_zgb1
+  rotate: false
+  xy: 1271, 241
+  size: 44, 69
+  orig: 44, 69
+  offset: 0, 0
+  index: -1
+xiaohe_zs1
+  rotate: true
+  xy: 824, 10
+  size: 35, 38
+  orig: 35, 38
+  offset: 0, 0
+  index: -1
+xiaohe_zxb1
+  rotate: false
+  xy: 522, 13
+  size: 54, 35
+  orig: 54, 35
+  offset: 0, 0
+  index: -1
+xiaohe_zxt1
+  rotate: false
+  xy: 1214, 212
+  size: 55, 98
+  orig: 55, 98
+  offset: 0, 0
+  index: -1
+youyibai
+  rotate: true
+  xy: 233, 2
+  size: 78, 132
+  orig: 78, 132
+  offset: 0, 0
+  index: -1
+youyibumian
+  rotate: true
+  xy: 367, 2
+  size: 12, 90
+  orig: 12, 90
+  offset: 0, 0
+  index: -1
+zuoyiciu
+  rotate: true
+  xy: 661, 133
+  size: 81, 124
+  orig: 81, 124
+  offset: 0, 0
+  index: -1
