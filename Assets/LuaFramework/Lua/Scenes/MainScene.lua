@@ -1418,6 +1418,17 @@ function MainScene:startRoleLvupTuto()
 end
 
 function MainScene:onTutoTongganClick()
+    local layer = self.upgradeLayer
+    if layer and layer.isPreloading then
+        local onloadcomplete = layer.onloadcomplete
+        layer.onloadcomplete = function(loadedLayer)
+            if onloadcomplete then
+                onloadcomplete(loadedLayer)
+            end
+            self:onTutoTongganClick()
+        end
+        return
+    end
     self:enableAllJButton()
     self:delayRunNextTuto(
         0.5,
@@ -3581,7 +3592,10 @@ function MainScene:onSignEnd()
             function()
                 self:Show(true)
             end,
-            true
+            true,
+            function()
+                self:Show(false)
+            end
         )
         return
     end
@@ -3602,7 +3616,9 @@ function MainScene:onSignEnd()
             end,
             function()
                 self:Show(true)
-            end
+            end,
+            nil,
+            loadEnd
         )
         return
     end
@@ -4586,15 +4602,17 @@ function MainScene:onEventBtnClick(idx)
 end
 
 function MainScene:onUpgradeBtnClick()
-    self:Show(false)
-    local upl =
-        UpgradeControllerLayer:New(
+    self.upgradeLayer = UpgradeControllerLayer:New(
         getRootPos(),
         function()
             self:Show(true)
         end,
         function()
             self:Show(true)
+        end,
+        nil,
+        function()
+            self:Show(false)
         end
     )
 end

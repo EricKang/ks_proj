@@ -51,6 +51,12 @@ namespace LuaFramework {
         /// <param name="fileName"></param>
         /// <returns></returns>
         public override byte[] ReadFile(string fileName) {
+#if UNITY_EDITOR
+            if (!AppConst.LuaBundleMode && !AppConst.UpdateMode) {
+                var sourcePath = FindFile(fileName);
+                return string.IsNullOrEmpty(sourcePath) ? null : File.ReadAllBytes(sourcePath);
+            }
+#endif
             return base.ReadFile(fileName);     
         }
     }

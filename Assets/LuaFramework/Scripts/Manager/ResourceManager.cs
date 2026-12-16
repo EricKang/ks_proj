@@ -36,6 +36,13 @@ namespace LuaFramework {
 
         // Load AssetBundleManifest.
         public void Initialize(string manifestName, Action initOK) {
+#if UNITY_EDITOR
+            if (!AppConst.LuaBundleMode && !AppConst.UpdateMode)
+            {
+                if (initOK != null) initOK();
+                return;
+            }
+#endif
             m_BaseDownloadingURL = Util.GetRelativePath();
             LoadAsset<AssetBundleManifest>(manifestName, new string[] { "AssetBundleManifest" }, delegate(UObject[] objs) {
                 if (objs.Length > 0) {
@@ -264,6 +271,10 @@ namespace LuaFramework {
         /// 初始化
         /// </summary>
         public void Initialize() {
+#if UNITY_EDITOR
+            if (!AppConst.LuaBundleMode && !AppConst.UpdateMode)
+                return;
+#endif
 
 
 			byte[] stream = null;
@@ -591,6 +602,10 @@ namespace LuaFramework {
 
         public void UnLoadAllAB(LuaTable LuaT)
         {
+#if UNITY_EDITOR
+            if (!AppConst.LuaBundleMode && !AppConst.UpdateMode)
+                return;
+#endif
             List<string> Removes = new List<string>();
             List<string> DontClearABs = new List<string>();
             var luat = LuaT.ToArray();

@@ -424,9 +424,10 @@ function ItemGet.onJumpClick(data, beforeJump, onBack, onHomeBack)
         local pcl = GachaControllerLayer:New(getRootPos(), onBack, onHomeBack)
     elseif sType == 6 then
         --通感者者页签
-        beforeJump()
-        local pcl = UpgradeControllerLayer:New(getRootPos(), onBack, onHomeBack)
-        pcl:MakeSelect(sPar)
+        UpgradeControllerLayer:New(getRootPos(), onBack, onHomeBack, nil, function(layer)
+            beforeJump()
+            layer:MakeSelect(sPar)
+        end)
     elseif sType == 7 then
         --商城
         beforeJump()

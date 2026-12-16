@@ -703,9 +703,7 @@ function LvUpTaskControllerLayer:JumpTo(_qi)
         )
     elseif JumpInfo[1] == 6 then
         --商城
-        self:Show(false)
-        local pcl =
-            UpgradeControllerLayer:New(
+        UpgradeControllerLayer:New(
             getRootPos(),
             function()
                 self:MakeShow()
@@ -713,9 +711,13 @@ function LvUpTaskControllerLayer:JumpTo(_qi)
             end,
             function()
                 self:onBackHomeBtnClick()
+            end,
+            nil,
+            function(layer)
+                self:Show(false)
+                layer:MakeSelect(JumpInfo[2])
             end
         )
-        pcl:MakeSelect(JumpInfo[2])
     elseif JumpInfo[1] == 7 then
         --好友
         self:Show(false)

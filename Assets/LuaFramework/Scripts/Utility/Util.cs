@@ -500,15 +500,18 @@ namespace LuaFramework {
         /// <returns></returns>
         public static int CheckRuntimeFile() {
             if (!Application.isEditor) return 0;
-            string streamDir = Application.dataPath + "/StreamingAssets/";
-            if (!Directory.Exists(streamDir)) {
-                return -1;
-            } else {
-                string[] files = Directory.GetFiles(streamDir);
-                if (files.Length == 0) return -1;
-
-                if (!File.Exists(streamDir + "files.txt")) {
+            if (AppConst.LuaBundleMode || AppConst.UpdateMode)
+            {
+                string streamDir = Application.dataPath + "/StreamingAssets/";
+                if (!Directory.Exists(streamDir)) {
                     return -1;
+                } else {
+                    string[] files = Directory.GetFiles(streamDir);
+                    if (files.Length == 0) return -1;
+
+                    if (!File.Exists(streamDir + "files.txt")) {
+                        return -1;
+                    }
                 }
             }
             string sourceDir = AppConst.FrameworkRoot + "/ToLua/Source/Generate/";

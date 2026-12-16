@@ -9,7 +9,8 @@ UpgradeControllerLayer.__index = UpgradeControllerLayer
 local UnitJoConfig = require "Config.UnitConfig"
 local DressJoConfig = require "Config.DressConfig"
 
-local LuaResManager = require("Utils.LuaResManager")
+local AddressableResManager = require("Utils.AddressableResManager")
+local NetMgr = require("Utils.NetMgr")
 local CharControllerLayerNew = require "ControllerLayer.CharControllerLayerNew"
 local DressControllerLayer = require "ControllerLayer.DressControllerLayer"
 local CurControllerLayer = require "ControllerLayer.CurControllerLayer"
@@ -22,34 +23,74 @@ local FenJieItem = import(".Upgrade.FenJieItem")
 local SortScreen = import(".TwoStageBox.SortScreen")
 local GBLua = import("Entity.GBLua")
 
-function UpgradeControllerLayer:New(parentTransform, onfinished, onAllfinish, isToDress)
+function UpgradeControllerLayer:New(parentTransform, onfinished, onAllfinish, isToDress, onloadcomplete)
     local self = {}
     setmetatable(self, UpgradeControllerLayer)
     self.onfinished = onfinished
     self.onAllfinish = onAllfinish
     self.parentTransform = parentTransform
     self.isToDress = isToDress
+    self.onloadcomplete = onloadcomplete
 
+    self:preload(function()
+        self:afterpreload()
+        local onloadcomplete = self.onloadcomplete
+        self.onloadcomplete = nil
+        if onloadcomplete then
+            onloadcomplete(self)
+        end
+        if self.gameObject.activeSelf then
+            self:registerBackButton()
+        end
+    end)
+    return self
+end
+
+function UpgradeControllerLayer:preload(oncomplete)
+    self.isPreloading = true
+    NetMgr:LockUI()
+    self.resources = AddressableResManager:New()
+    self.resources:preload(
+        self.parentTransform.gameObject,
+        {
+            "UI/Upgrade/UpgradeController",
+            "UI/Upgrade/UpgradeHeroItem",
+            "UI/Upgrade/UpgradeDressItem"
+        },
+        function(success, message)
+            self.isPreloading = false
+            NetMgr:UnLockUI()
+            if not success then
+                if message ~= "cancelled" then
+                    UnityEngine.Debug.LogError("UpgradeControllerLayer preload failed: " .. message)
+                    if type(self.onfinished) == "function" then
+                        self:onfinished()
+                    end
+                end
+                return
+            end
+            oncomplete()
+        end
+    )
+end
+
+function UpgradeControllerLayer:afterpreload()
+    local parentTransform = self.parentTransform
     self.UnitJoDic = UnitJoConfig.instance()
     self.DressJoDic = DressJoConfig.instance()
 
-    LuaResManager:loadRes(
-        "Upgrade",
-        "UpgradeController",
-        function(_prefab)
-            local _go = newObject(_prefab)
-            self.gameObject = _go
-            self.transform = _go.transform
-            -- copyBlackBorder(self.transform)
-            _go.transform:SetParent(parentTransform)
-            _go.transform.localPosition = Vector3.zero
-            _go.transform.localScale = Vector3.one
-            _go.transform.localPosition = Vector3.one
+    local _go = newObject(self.resources:getPrefab("UI/Upgrade/UpgradeController"))
+    self.gameObject = _go
+    self.transform = _go.transform
+    self.resources:bind(_go)
+    -- copyBlackBorder(self.transform)
+    _go.transform:SetParent(parentTransform)
+    _go.transform.localPosition = Vector3.zero
+    _go.transform.localScale = Vector3.one
+    _go.transform.localPosition = Vector3.one
 
-            local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
-            ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
-        end
-    )
+    local ld = _go:AddComponent(typeof(LuaFramework.LuaDelegateBehavior))
+    ld:SetOnDestroyDelegate(handler(self, self.onDestroy))
 
     --标题栏货币
     -- local Items ={4,1,2}
@@ -142,13 +183,7 @@ function UpgradeControllerLayer:New(parentTransform, onfinished, onAllfinish, is
     self.ShowListHero = {}
     self.tr_heroRoot = Util.FindChild(self.gameObject.transform, "Hero")
     self.SCViewHero = self.tr_heroRoot:GetComponent("SuperScrollViewController")
-    LuaResManager:loadRes(
-        "Upgrade",
-        "UpgradeHeroItem",
-        function(_prefab)
-            self.hero_item = newObject(_prefab)
-        end
-    )
+    self.hero_item = newObject(self.resources:getPrefab("UI/Upgrade/UpgradeHeroItem"))
     self.SCViewHero:NewScroll(
         self.hero_item,
         0,
@@ -165,13 +200,7 @@ function UpgradeControllerLayer:New(parentTransform, onfinished, onAllfinish, is
     self.ShowListDress = {}
     self.tr_dressRoot = Util.FindChild(self.gameObject.transform, "Dress")
     self.SCViewDress = self.tr_dressRoot:GetComponent("SuperScrollViewController")
-    LuaResManager:loadRes(
-        "Upgrade",
-        "UpgradeDressItem",
-        function(_prefab)
-            self.dress_item = newObject(_prefab)
-        end
-    )
+    self.dress_item = newObject(self.resources:getPrefab("UI/Upgrade/UpgradeDressItem"))
     self.SCViewDress:NewScroll(
         self.dress_item,
         0,
@@ -199,18 +228,22 @@ function UpgradeControllerLayer:New(parentTransform, onfinished, onAllfinish, is
         end
     )
 
-    self:Show(true)
+    self:Show(true, true)
 
     if self.isToDress then
         self:MakeSelect(2)
     end
+    if self.pendingTag ~= nil then
+        local pendingTag = self.pendingTag
+        self.pendingTag = nil
+        self:MakeSelect(pendingTag)
+    end
+
     GBIns:getIsGetShiliReward(
         function(obj)
         end,
         NOP
     )
-
-    return self
 end
 
 --显示系统规则
@@ -219,21 +252,28 @@ function UpgradeControllerLayer:onRuleBtnClick()
 end
 
 function UpgradeControllerLayer:onDestroy()
+    if self.resources then
+        self.resources:release()
+    end
 end
 
-function UpgradeControllerLayer:Show(bool)
+function UpgradeControllerLayer:registerBackButton()
+    DD:AddBackBtn(function()
+        self:onBackBtnClick()
+    end)
+end
+
+function UpgradeControllerLayer:Show(bool, deferBackButton)
     self.gameObject:SetActive(bool)
     if bool then
         self:MakeSelect(1)
     end
 
+    if deferBackButton then
+        return
+    end
     if bool then
-        --返回键注册
-        DD:AddBackBtn(
-            function()
-                self:onBackBtnClick()
-            end
-        )
+        self:registerBackButton()
     else
         --删除一个返回键
         DD:DelOneBackBtn()
@@ -242,6 +282,10 @@ end
 
 --Tag页切换
 function UpgradeControllerLayer:MakeSelect(index)
+    if self.isPreloading then
+        self.pendingTag = index
+        return
+    end
     self.ScreenType = (index - 1) % 2
     self.tag = index
 
@@ -266,12 +310,23 @@ function UpgradeControllerLayer:MakeSelect(index)
 end
 
 function UpgradeControllerLayer:onBackBtnClick()
+    if self.isPreloading then
+        self.resources:release()
+        self:onfinished()
+        return
+    end
     self:Show(false)
     destroy(self.gameObject)
     self:onfinished()
 end
 
 function UpgradeControllerLayer:onBackHomeBtnClick()
+    if self.isPreloading then
+        DD:EmptyBackBtn()
+        self.resources:release()
+        self.onAllfinish()
+        return
+    end
     --删除所有返回键
     DD:EmptyBackBtn()
     self:Show(false)

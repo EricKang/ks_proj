@@ -27,6 +27,7 @@ namespace LuaFramework {
             lua.LuaSetTop(0);
 
             LuaBinder.Bind(lua);
+            AddressableResourcesLuaBinding.Register(lua);
             DelegateFactory.Init();
             LuaCoroutine.Register(lua, this);
 
@@ -102,6 +103,13 @@ namespace LuaFramework {
         /// 初始化Lua代码加载路径
         /// </summary>
         void InitLuaPath() {
+#if UNITY_EDITOR
+            if (!AppConst.LuaBundleMode && !AppConst.UpdateMode) {
+                lua.AddSearchPath(AppConst.FrameworkRoot + "/Lua");
+                lua.AddSearchPath(AppConst.FrameworkRoot + "/ToLua/Lua");
+                return;
+            }
+#endif
             //if (AppConst.DebugMode) {
             //    string rootPath = AppConst.FrameworkRoot;
             //    lua.AddSearchPath(rootPath + "/Lua");
@@ -207,10 +215,11 @@ namespace LuaFramework {
         }
 
         public void Close() {
-            loop.Destroy();
+            AddressableResources.Shutdown();
+            if (loop != null) loop.Destroy();
             loop = null;
 
-            lua.Dispose();
+            if (lua != null) lua.Dispose();
             lua = null;
             loader = null;
         }

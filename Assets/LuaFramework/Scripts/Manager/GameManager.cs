@@ -410,6 +410,16 @@ namespace LuaFramework
 		{
 
 
+#if UNITY_EDITOR
+            if (!AppConst.LuaBundleMode && !AppConst.UpdateMode)
+            {
+                org_file_dic = new Dictionary<string, string>();
+                ProviderService.Instance.setOrgFileDic(org_file_dic);
+                OnResourceInited();
+                yield break;
+            }
+#endif
+
 			//读取files.txt
 			byte[] file_bytes = new byte[1];
 			//读取包内的
