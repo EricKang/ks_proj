@@ -92,6 +92,22 @@ namespace LuaFramework {
         /// 载入素材
         /// </summary>
         void LoadAsset<T>(string abName, string[] assetNames, Action<UObject[]> action = null, LuaFunction func = null) where T : UObject {
+            if (typeof(T) == typeof(GameObject) || typeof(T) == typeof(UObject)) {
+                var placeholders = new List<UObject>();
+                foreach (var assetName in assetNames) {
+                    GameObject emptySpine;
+                    if (!AsyncSpineCatalog.TryGetBundleTemplate(abName, assetName, out emptySpine)) break;
+                    placeholders.Add(emptySpine);
+                }
+                if (placeholders.Count == assetNames.Length) {
+                    if (action != null) action(placeholders.ToArray());
+                    if (func != null) {
+                        try { func.Call((object)placeholders.ToArray()); }
+                        finally { func.Dispose(); }
+                    }
+                    return;
+                }
+            }
             abName = GetRealAssetPath(abName);
 
             LoadAssetRequest request = new LoadAssetRequest();
@@ -310,6 +326,10 @@ namespace LuaFramework {
         /// 载入素材
         /// </summary>
         public T LoadAsset<T>(string abname, string assetname) where T : UnityEngine.Object {
+            GameObject emptySpine;
+            if ((typeof(T) == typeof(GameObject) || typeof(T) == typeof(UnityEngine.Object)) &&
+                AsyncSpineCatalog.TryGetBundleTemplate(abname, assetname, out emptySpine))
+                return (T)(UnityEngine.Object)emptySpine;
             abname = abname.ToLower();
             AssetBundle bundle = LoadAssetBundle(abname);
             if (bundle == null) {

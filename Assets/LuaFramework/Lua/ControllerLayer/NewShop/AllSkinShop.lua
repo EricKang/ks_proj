@@ -310,8 +310,8 @@ function AllSkinShop:LoadHeroFg(sid,skinid)
         fgName = fgName .. "_" .. skinid
     end
 
-    local go=LG.AssetMgr.LoadHomeFg(fgName) 
-    self.Spine =newObject(go) 
+    local go = newSpine("home", fgName)
+    self.Spine = go
     self.Spine:SetActive(true)
     self.Spine.transform:SetParent(self.go_pop.transform);
     self.Spine.transform.localPosition = Vector3(98, 37, 0);
@@ -337,8 +337,8 @@ function AllSkinShop:LoadHeroFg(sid,skinid)
         self.Spine.transform.localScale = Vector3(0.74, 0.74, 1);
     end
 
-    local go=LG.AssetMgr.LoadBattleHero(fgName) 
-    self.SpineQ =newObject(go) 
+    local go = newSpine("battle", fgName)
+    self.SpineQ = go
     self.SpineQ:SetActive(true)
     self.SpineQ.transform:SetParent(self.go_pop.transform);
     self.SpineQ.transform.localPosition = Vector3(-466, -284, 0);

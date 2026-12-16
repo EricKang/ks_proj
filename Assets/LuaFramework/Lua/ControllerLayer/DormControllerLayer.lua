@@ -865,9 +865,9 @@ function DormControllerLayer:RefeshHeroFg(sid)
         fgName = self.NowFg .. "_" .. GBIns:getHeroWithHeroId(self.NowFg).skin
     end
 
-    local _prefab = LG.AssetMgr.LoadHomeFg(fgName)
+    local _prefab = newSpine("home", fgName)
     if _prefab then
-        self.Spine = newObject(_prefab)
+        self.Spine = _prefab
         self.Spine.transform:SetParent(self.transform)
         self.Spine.transform.localPosition = Vector3.zero
         self.Spine.transform.localScale = Vector3(1, 1, 1)

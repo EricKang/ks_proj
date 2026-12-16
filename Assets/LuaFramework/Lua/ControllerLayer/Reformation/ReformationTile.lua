@@ -54,7 +54,7 @@ function ReformationTile:loadHero(heroId)
         destroy(self.goHero)
         self.goHero = nil
     end
-    self.goHero = GameObject.Instantiate(LG.AssetMgr.LoadBattleHero(heroId));
+    self.goHero = newSpine("battle", heroId);
     self.goHero.transform:SetParent(self.transform, false)
     self.goHero.transform:SetAsFirstSibling();
     self.goHero.transform.localPosition = Vector3(0, -39 , 0);

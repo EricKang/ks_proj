@@ -107,7 +107,7 @@ end
 
 function ReformationControlleLayer:loadHero(heroId)
     local view = {}
-    local goHero = GameObject.Instantiate(LG.AssetMgr.LoadBattleHero(heroId))
+    local goHero = newSpine("battle", heroId)
     view.gameObject = goHero
     view.transform = goHero.transform
     view.spineRender = goHero.transform:Find("Spine"):GetComponent("SkeletonAnimation"):GetComponent("Renderer")

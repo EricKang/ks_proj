@@ -249,10 +249,9 @@ function GachaCharInfo:refreshInfo(heroId)
             end
         )
 
-        LuaResManager:loadHeroRes(
-            fgName,
-            function(_prefab)
-                self.QHero = newObject(_prefab)
+        newSpine("battle", fgName,
+            function(spineObject)
+                self.QHero = spineObject
                 self.QHero.transform:SetParent(self.qRoot)
                 self.QHero.transform.localScale = Vector3(70, 70, 1)
                 self.QHero.transform.localPosition = Vector3(0, -57, 0)

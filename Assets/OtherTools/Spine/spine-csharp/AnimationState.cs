@@ -1,4 +1,4 @@
-/******************************************************************************
+﻿/******************************************************************************
  * Spine Runtimes Software License v2.5
  *
  * Copyright (c) 2013-2016, Esoteric Software
@@ -32,7 +32,7 @@ using System;
 using System.Collections.Generic;
 
 namespace Spine {
-	public class AnimationState {
+	public partial class AnimationState {
 		static readonly Animation EmptyAnimation = new Animation("<empty>", new ExposedList<Timeline>(), 0);
 		internal const int SUBSEQUENT = 0, FIRST = 1, DIP = 2, DIP_MIX = 3;
 
@@ -74,6 +74,7 @@ namespace Spine {
 		/// Increments the track entry times, setting queued animations as current if needed</summary>
 		/// <param name="delta">delta time</param>
 		public void Update (float delta) {
+            if (IsDeferredLoading) return;
 			delta *= timeScale;
 			var tracksItems = tracks.Items;
 			for (int i = 0, n = tracks.Count; i < n; i++) {
@@ -384,6 +385,7 @@ namespace Spine {
 		/// It may be desired to use <see cref="AnimationState.SetEmptyAnimations(float)"/> to mix the skeletons back to the setup pose, 
 		/// rather than leaving them in their previous pose.</summary>
 		public void ClearTracks () {
+            if (IsDeferredLoading) { HasDeferredAnimationCommands = true; tracks.Clear(); return; }
 			bool oldDrainDisabled = queue.drainDisabled;
 			queue.drainDisabled = true;
 			for (int i = 0, n = tracks.Count; i < n; i++) {
@@ -399,6 +401,7 @@ namespace Spine {
 		/// It may be desired to use <see cref="AnimationState.SetEmptyAnimations(float)"/> to mix the skeletons back to the setup pose, 
 		/// rather than leaving them in their previous pose.</summary>
 		public void ClearTrack (int trackIndex) {
+            if (IsDeferredLoading) { HasDeferredAnimationCommands = true; if (trackIndex < tracks.Count) tracks.Items[trackIndex] = null; return; }
 			if (trackIndex >= tracks.Count) return;
 			TrackEntry current = tracks.Items[trackIndex];
 			if (current == null) return;
@@ -443,6 +446,7 @@ namespace Spine {
 
 		/// <summary>Sets an animation by name. <seealso cref="SetAnimation(int, Animation, bool)" /></summary>
 		public TrackEntry SetAnimation (int trackIndex, String animationName, bool loop) {
+            if (IsDeferredLoading) return SetDeferredAnimation(trackIndex, animationName, loop, false, 0);
 			Animation animation = data.skeletonData.FindAnimation(animationName);
 			if (animation == null) throw new ArgumentException("Animation not found: " + animationName, "animationName");
 			return SetAnimation(trackIndex, animation, loop);
@@ -456,6 +460,7 @@ namespace Spine {
 		/// A track entry to allow further customization of animation playback. References to the track entry must not be kept 
 		/// after <see cref="AnimationState.Dispose"/>.</returns>
 		public TrackEntry SetAnimation (int trackIndex, Animation animation, bool loop) {
+            if (IsDeferredLoading) return SetDeferredAnimation(trackIndex, animation.Name, loop, false, 0);
 			if (animation == null) throw new ArgumentNullException("animation", "animation cannot be null.");
 			bool interrupt = true;
 			TrackEntry current = ExpandToIndex(trackIndex);
@@ -481,6 +486,7 @@ namespace Spine {
 		/// <summary>Queues an animation by name.</summary>
 		/// <seealso cref="AddAnimation(int, Animation, bool, float)" />
 		public TrackEntry AddAnimation (int trackIndex, String animationName, bool loop, float delay) {
+            if (IsDeferredLoading) return SetDeferredAnimation(trackIndex, animationName, loop, true, delay);
 			Animation animation = data.skeletonData.FindAnimation(animationName);
 			if (animation == null) throw new ArgumentException("Animation not found: " + animationName, "animationName");
 			return AddAnimation(trackIndex, animation, loop, delay);
@@ -495,6 +501,7 @@ namespace Spine {
 		/// <returns>A track entry to allow further customization of animation playback. References to the track entry must not be kept 
 		/// after <see cref="AnimationState.Dispose"/></returns>
 		public TrackEntry AddAnimation (int trackIndex, Animation animation, bool loop, float delay) {
+            if (IsDeferredLoading) return SetDeferredAnimation(trackIndex, animation.Name, loop, true, delay);
 			if (animation == null) throw new ArgumentNullException("animation", "animation cannot be null.");
 
 			TrackEntry last = ExpandToIndex(trackIndex);

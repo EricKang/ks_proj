@@ -773,6 +773,8 @@ namespace LuaFramework {
         }
 
         public static UnityEngine.Object CreatePrefabWithEditorEnv(string filepath ) {
+            GameObject emptySpine;
+            if (AsyncSpineCatalog.TryGetTemplate(filepath, out emptySpine)) return emptySpine;
 #if UNITY_EDITOR
             UnityEngine.Object prefab = AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(filepath);
 

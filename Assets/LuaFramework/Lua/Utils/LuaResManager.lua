@@ -1,4 +1,12 @@
 local LuaResManager = {}
+
+function LuaResManager:deliverPrefab(prefab, oncallback)
+    if prefab == nil then
+        oncallback(nil)
+        return
+    end
+    LuaFramework.AsyncSpine.WhenPrefabReady(prefab, oncallback)
+end
 local util = require "3rd/cjson/util"
 --local json = require "cjson"
 local print_r = require "3rd/sproto/print_r"
@@ -24,12 +32,12 @@ function LuaResManager:loadRes( filename , prefabname , oncallback )
 
 		local prefab = Util.CreatePrefabWithEditorEnv(_mp[1].."/"..prefabname..".prefab");
 		
-		oncallback( prefab );
+		self:deliverPrefab(prefab, oncallback);
 		
 	else
 
 		resMgr:LoadPrefab( filename ,{ prefabname } ,function ( _prefabs )
-			oncallback( _prefabs[0] );
+                        self:deliverPrefab(_prefabs[0], oncallback);
 		end);
 
 	end
@@ -46,12 +54,12 @@ function LuaResManager:loadBuffRes( buffname , oncallback )
 
 		local prefab = Util.CreatePrefabWithEditorEnv("Assets/LuaFramework/AB_Datas/SkillFx/Buff/buff_"..buffname..".prefab");
 		
-		oncallback( prefab );
+		self:deliverPrefab(prefab, oncallback);
 
 	else
 		resMgr:LoadPrefab( "skillfx_buff_buff_"..buffname ,{ "buff_"..buffname } ,function ( _prefabs )
 			if _prefabs then
-				oncallback( _prefabs[0] );
+                        self:deliverPrefab(_prefabs[0], oncallback);
 			else
 				luaIdePrintErr("no prefab for buff:" .. buffname)
 			end
@@ -70,11 +78,11 @@ function LuaResManager:loadBuffWeather( weather_prefab , oncallback )
  
 		local prefab = Util.CreatePrefabWithEditorEnv("Assets/LuaFramework/AB_Datas/SkillFx/Weather/"..weather_prefab..".prefab".."" );
 		
-		oncallback( prefab );
+		self:deliverPrefab(prefab, oncallback);
 
 	else
 		resMgr:LoadPrefab( "skillfx_weather_"..weather_prefab,{ ""..weather_prefab } ,function ( _prefabs )
-			oncallback( _prefabs[0] );
+                        self:deliverPrefab(_prefabs[0], oncallback);
 		end);
 
 		--skillfx_buff_buff_chongdong.unity3d
@@ -92,15 +100,15 @@ function LuaResManager:loadAtlas( ats , oncallback )
 
 		if AppConst.IsHexie then
 			local prefab = Util.CreatePrefabWithEditorEnv("Assets/LuaFramework/AB_Datas/Atlas_hexie/"..ats..".prefab");
-			oncallback( prefab );
+			self:deliverPrefab(prefab, oncallback);
 		else
 			local prefab = Util.CreatePrefabWithEditorEnv("Assets/LuaFramework/AB_Datas/Atlas/"..ats..".prefab");
-			oncallback( prefab );
+			self:deliverPrefab(prefab, oncallback);
 		end
 
 	else
 		resMgr:LoadPrefab( "atlas_"..ats ,{ ats } ,function ( _prefabs )
-			oncallback( _prefabs[0] );
+                        self:deliverPrefab(_prefabs[0], oncallback);
 		end);
 
 		--spines_spinehero_hero10013
@@ -116,16 +124,16 @@ function LuaResManager:loadBg( bgid , oncallback )
 
 		local prefab = Util.CreatePrefabWithEditorEnv("Assets/LuaFramework/AB_Datas/Bg/Bg"..bgid..".prefab");
 		
-		oncallback( prefab );
+		self:deliverPrefab(prefab, oncallback);
 
 	else
 
 		local prefab =LG.AssetMgr.LoadBgAb(bgid);
-		oncallback( prefab );
+		self:deliverPrefab(prefab, oncallback);
 
 		--[[
 		resMgr:LoadPrefab( "bg_bg"..bgid ,{ "Bg"..bgid } ,function ( _prefabs )
-			oncallback( _prefabs[0] );
+                        self:deliverPrefab(_prefabs[0], oncallback);
 		end);
 		]]
 
@@ -202,11 +210,11 @@ function LuaResManager:loadHeroRoomRes( heroid , oncallback )
 	if UnityEngine.Application.isEditor and IS_EDITING == true then
 
 		local prefab = Util.CreatePrefabWithEditorEnv("Assets/LuaFramework/AB_Datas/SpineRoom/RoomHero"..heroid..".prefab");
-		oncallback( prefab );
+		self:deliverPrefab(prefab, oncallback);
 
 	else
 		resMgr:LoadPrefab( "spineroom_roomhero"..heroid ,{ "RoomHero"..heroid } ,function ( _prefabs )
-			oncallback( _prefabs[0] );
+                        self:deliverPrefab(_prefabs[0], oncallback);
 		end);
 	end
 end
@@ -243,15 +251,15 @@ function LuaResManager:loadHeroRes( heroid , oncallback )
 
 		local prefab = Util.CreatePrefabWithEditorEnv("Assets/LuaFramework/AB_Datas/SpineHero/Hero"..heroid..".prefab");
 		
-		oncallback( prefab );
+		self:deliverPrefab(prefab, oncallback);
 
 	else
 		local prefab =LG.AssetMgr.LoadBattleHero(heroid);
-		oncallback(prefab);
+		self:deliverPrefab(prefab, oncallback);
 
 		--[[
 		resMgr:LoadPrefab( "spinehero_hero"..heroid ,{ "Hero"..heroid } ,function ( _prefabs )
-			oncallback( _prefabs[0] );
+                        self:deliverPrefab(_prefabs[0], oncallback);
 		end);
 		]]
 
@@ -269,10 +277,10 @@ function LuaResManager:loadHeroFgRes( heroid , oncallback )
 
 		if AppConst.IsHexie then
 			local prefab = Util.CreatePrefabWithEditorEnv("Assets/LuaFramework/AB_Datas/FgSpine_hexie/SelectSpine"..heroid..".prefab");
-			oncallback( prefab );
+			self:deliverPrefab(prefab, oncallback);
 		else
 			local prefab = Util.CreatePrefabWithEditorEnv("Assets/LuaFramework/AB_Datas/FgSpine/SelectSpine"..heroid..".prefab");
-			oncallback( prefab );
+			self:deliverPrefab(prefab, oncallback);
 		end
 
 
@@ -280,11 +288,11 @@ function LuaResManager:loadHeroFgRes( heroid , oncallback )
 	else
 
 		local prefab =LG.AssetMgr.LoadHomeFg(heroid);
-		oncallback(prefab);
+		self:deliverPrefab(prefab, oncallback);
 
 		--[[
 		resMgr:LoadPrefab( "fgspine_selectspine"..heroid ,{ "SelectSpine"..heroid } ,function ( _prefabs )
-		 	oncallback( _prefabs[0] );
+                        self:deliverPrefab(_prefabs[0], oncallback);
 		end);
 		]]
 
@@ -300,7 +308,7 @@ function LuaResManager:loadSkillPrefab( path ,oncallback )
 	-- body
 	if UnityEngine.Application.isEditor and IS_EDITING == true then
 		local prefab = Util.CreatePrefabWithEditorEnv("Assets/LuaFramework/AB_Datas/SkillFx/"..path..".prefab");
-		oncallback(prefab)
+		self:deliverPrefab(prefab, oncallback)
 	else
 		local arr = self:split( path,"/" )
 		local fn = arr[#arr];
@@ -318,7 +326,7 @@ function LuaResManager:loadSkillPrefab( path ,oncallback )
 		
 		if isHave then
 			resMgr:LoadPrefab( path,{ fn } ,function ( _prefabs )
-				oncallback( _prefabs[0] );
+                        self:deliverPrefab(_prefabs[0], oncallback);
 			end);
 		else
 			oncallback(nil)
@@ -338,7 +346,7 @@ end
 function LuaResManager:loadCommonRes(path,oncallback)
 	if UnityEngine.Application.isEditor and IS_EDITING == true then
 		local prefab = Util.CreatePrefabWithEditorEnv("Assets/LuaFramework/AB_Datas/"..path..".prefab");
-		oncallback(prefab)
+		self:deliverPrefab(prefab, oncallback)
 	else
 		local arr = self:split( path,"/" )
 		local fn = arr[#arr];
@@ -347,7 +355,7 @@ function LuaResManager:loadCommonRes(path,oncallback)
 		--path = "skillfx_"..path
 		
 		resMgr:LoadPrefab( path,{ fn } ,function ( _prefabs )
-			oncallback( _prefabs[0] );
+                        self:deliverPrefab(_prefabs[0], oncallback);
 		end);
 	end
 end

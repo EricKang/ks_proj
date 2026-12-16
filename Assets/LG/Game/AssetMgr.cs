@@ -190,6 +190,8 @@ namespace LG
 		/// <returns></returns>
 		public static GameObject LoadWindowsPrefab(string path)
 		{
+            GameObject emptySpine;
+            if (AsyncSpineCatalog.TryGetTemplate(path, out emptySpine)) return emptySpine;
 			GameObject prefab = null;
 #if UNITY_EDITOR
 			prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
@@ -204,6 +206,8 @@ namespace LG
 		/// <returns></returns>
 		public static GameObject LoadMobilePrefab(string bname, string abname,bool needAddToCache=true)
         {
+            GameObject emptySpine;
+            if (AsyncSpineCatalog.TryGetBundleTemplate(bname, abname, out emptySpine)) return emptySpine;
 
             
             AssetBundle ret = null;
@@ -293,6 +297,11 @@ namespace LG
 		/// <returns></returns>
 		public static IEnumerator LoadMobilePrefabAsny(string bname, string abname, UnityAction<GameObject> afterLoad)
 		{
+            GameObject emptySpine;
+            if (AsyncSpineCatalog.TryGetBundleTemplate(bname, abname, out emptySpine)) {
+                afterLoad(emptySpine);
+                yield break;
+            }
            
             AssetBundle ret = null;
 			if (_binCache.ContainsKey(bname))
@@ -631,7 +640,7 @@ namespace LG
 				{
 					hexie = "_hexie";
 				}
-				GameObject gotemp2 = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/LuaFramework/AB_Datas/FgSpine"+ hexie + "/SelectSpine" + spineId + ".prefab");
+				GameObject gotemp2 = LoadWindowsPrefab("Assets/LuaFramework/AB_Datas/FgSpine"+ hexie + "/SelectSpine" + spineId + ".prefab");
 				if (gotemp2 != null)
 				{
 					GameObject go2 = GameObject.Instantiate(gotemp2);
@@ -686,7 +695,7 @@ namespace LG
 				        hexie = "_hexie";
 			        }
 				}
-		        GameObject gotemp2 = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/LuaFramework/AB_Datas/"+ _flodername + hexie + "/" + _prefabname + ".prefab");
+		        GameObject gotemp2 = LoadWindowsPrefab("Assets/LuaFramework/AB_Datas/"+ _flodername + hexie + "/" + _prefabname + ".prefab");
 		        if (gotemp2 != null)
 		        {
 			        GameObject go2 = GameObject.Instantiate(gotemp2);
@@ -786,7 +795,7 @@ namespace LG
 				{
 					hexie = "_hexie";
 				}
-				GameObject gotemp2 = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/LuaFramework/AB_Datas/HeroSelect"+ hexie + "/HeroSelect" + spineId + ".prefab");
+				GameObject gotemp2 = LoadWindowsPrefab("Assets/LuaFramework/AB_Datas/HeroSelect"+ hexie + "/HeroSelect" + spineId + ".prefab");
 				if (gotemp2 != null)
 				{
 					GameObject go2 = GameObject.Instantiate(gotemp2);
@@ -882,6 +891,7 @@ namespace LG
 
 		public static void UnloadAllAb()
         {
+            AsyncSpineCatalog.ReleasePreparedTemplates();
 
 
 			foreach (var ab in _binCache)

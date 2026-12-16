@@ -207,14 +207,13 @@ function SkinPreviewLayer:onSkinItemClick(si)
 
 
 
-    local gotemp = LG.AssetMgr.LoadHomeFg(fgName)
-    self:AfterLoadSelectFg(newObject(gotemp))
+    local gotemp = newSpine("home", fgName)
+    self:AfterLoadSelectFg(gotemp)
 
 
-    LuaResManager:loadHeroRes(
-        fgName,
-        function(_prefab)
-            self.QHero = newObject(_prefab)
+    newSpine("battle", fgName,
+        function(spineObject)
+            self.QHero = spineObject
             self.QHero.transform:SetParent(self.qRoot)
             self.QHero.transform.localScale = Vector3(70, 70, 1)
             self.QHero.transform.localPosition = Vector3(0, -57, 0)

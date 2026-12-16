@@ -509,9 +509,9 @@ end
 function SpecialCommandLayer:loadSkin(id)
     --加载角色spine
     if id then
-        local gotemp = LG.AssetMgr.LoadSkillFgHero(id)
+        local gotemp = newSpine("skill", id)
         if gotemp ~= nil then
-            self.go_spine = newObject(gotemp)
+            self.go_spine = gotemp
             self.go_spine.transform:SetParent(self.roleRoot)
             --self.go_spine.transform:GetComponent("RectTransform").anchoredPosition = Vector3(655,65,0)
             self.go_spine.transform.localPosition = Vector3(206,286,0)

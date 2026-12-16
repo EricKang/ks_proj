@@ -698,10 +698,9 @@ function EntrustControllerLayer:RefeshHeroFg(sid)
     end
     fgName = HJO.spineid
 
-    LuaResManager:loadHeroRes(
-        fgName,
-        function(_prefab)
-            self.Spine = newObject(_prefab)
+    newSpine("battle", fgName,
+        function(spineObject)
+            self.Spine = spineObject
             self.Spine.transform:SetParent(self.go_YBInfo.transform)
             self.Spine.transform.localPosition = Vector3.zero
             self.Spine.transform.localScale = Vector3(150, 150, 1)

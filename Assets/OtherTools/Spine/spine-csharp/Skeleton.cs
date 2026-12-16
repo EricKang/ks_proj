@@ -1,4 +1,4 @@
-/******************************************************************************
+﻿/******************************************************************************
  * Spine Runtimes Software License v2.5
  *
  * Copyright (c) 2013-2016, Esoteric Software
@@ -71,6 +71,11 @@ namespace Spine {
 		}
 
 		public Skeleton (SkeletonData data) {
+            InitializeData(data);
+        }
+
+        // Rebuild bones in the same Skeleton instance after async asset loading.
+        public void InitializeData(SkeletonData data) {
 			if (data == null) throw new ArgumentNullException("data", "data cannot be null.");
 			this.data = data;
 

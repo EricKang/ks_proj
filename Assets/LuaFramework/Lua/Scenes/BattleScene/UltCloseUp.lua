@@ -33,9 +33,9 @@ function UltCloseUp:Show(onend, rolepms, skillpms)
     end
 
     --加载角色spine
-    local gotemp = LG.AssetMgr.LoadSkillFgHero(heroid)
+    local gotemp = newSpine("skill", heroid)
     if gotemp ~= nil then
-        self.go_spine = newObject(gotemp)
+        self.go_spine = gotemp
         self.go_spine.transform:SetParent(self.tr_spineRoot)
         self.go_spine.transform:GetComponent("RectTransform").anchoredPosition = Vector3(655,65,0)
         self.go_spine.transform.localScale = Vector3(1, 1, 1)

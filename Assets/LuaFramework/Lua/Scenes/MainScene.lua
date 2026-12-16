@@ -3919,8 +3919,8 @@ function MainScene:LoadHeroFg(sid)
     end
 
     --同步加载
-    local go = LG.AssetMgr.LoadHomeFg(fgName)
-    self.SpineGo = newObject(go)
+    local go = newSpine("home", fgName)
+    self.SpineGo = go
     self.SpineGo:SetActive(true)
     self.SpineGo.transform:SetParent(self.gameObject.transform)
     self.SpineGo.transform.localScale = Vector3(0.85, 0.85, 1)

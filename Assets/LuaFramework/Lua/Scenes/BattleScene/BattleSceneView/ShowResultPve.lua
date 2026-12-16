@@ -783,10 +783,9 @@ function ShowResultPve:Show(rs, isWin, dps)
                         end
                         local spID = heroJo.sid .. skin
 
-                        LuaResManager:loadHeroRes(
-                            spID,
-                            function(_prefab)
-                                local Spine = newObject(_prefab)
+                        newSpine("battle", spID,
+                            function(spineObject)
+                                local Spine = spineObject
                                 Spine.name = "heroSp"
                                 Spine.transform:SetParent(self.HeroDmgItem[i].transform)
                                 Spine.transform.localPosition = Vector3.zero

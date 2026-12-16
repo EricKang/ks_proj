@@ -1050,7 +1050,7 @@ function GuideControllerLayer:LoadHeroFg(sid)
         end
     )
 
-    local go = GameObject.Instantiate(LG.AssetMgr.LoadBattleHero(self.NowFg))
+    local go = newSpine("battle", self.NowFg)
     go.transform:SetParent(self.go_HeroType.transform, false)
     go.transform:SetAsFirstSibling()
     go.transform.localPosition = Vector3(208, -7, 0)
@@ -1311,7 +1311,7 @@ function GuideControllerLayer:RefeshMonsterInfo(_hi)
         destroy(self.go_monster)
         self.go_monster = nil
     end
-    local go = GameObject.Instantiate(LG.AssetMgr.LoadBattleHero(_hi.HJO.sid))
+    local go = newSpine("battle", _hi.HJO.sid)
     go.transform:SetParent(self.go_MonsterType.transform, false)
     go.transform:SetAsFirstSibling()
     go.transform.localPosition = Vector3(-302, -139, 0)

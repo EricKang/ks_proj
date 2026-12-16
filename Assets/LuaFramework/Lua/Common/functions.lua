@@ -301,6 +301,23 @@ function destroy(obj)
     GameObject.Destroy(obj,0.3)
 end
 
+-- Create one Spine instance. Callers never receive a prefab to instantiate again.
+-- oncreated runs with the stable empty instance; onloadcomplete runs when ready.
+function newSpine(kind, resourceId, oncreated, onloadcomplete)
+    local spine = LuaFramework.AsyncSpine.Create(kind, tostring(resourceId))
+    if spine == nil then
+        return nil
+    end
+    if oncreated then
+        oncreated(spine)
+    end
+    if onloadcomplete then
+        LuaFramework.AsyncSpine.WhenReady(spine, function()
+            onloadcomplete(spine)
+        end)
+    end
+    return spine
+end
 function newObject(prefab)
     return GameObject.Instantiate(prefab)
 end

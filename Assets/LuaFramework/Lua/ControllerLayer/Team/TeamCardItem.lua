@@ -461,10 +461,9 @@ function TeamCardItem:ShowCard(_ID, teamIndex, forceRefesh)
             spine.state:SetAnimation(0, "idle", true)
         end) 
         ]]
-        LuaResManager:loadHeroRes(
-            fgName,
-            function(_prefab)
-                self.QHero = newObject(_prefab)
+        newSpine("battle", fgName,
+            function(spineObject)
+                self.QHero = spineObject
                 self.QHero.transform:SetParent(self.transform)
                 self.QHero.transform.localScale = Vector3(75, 75, 1)
                 self.QHero.transform.localPosition = Vector3(-50, -266, -1)

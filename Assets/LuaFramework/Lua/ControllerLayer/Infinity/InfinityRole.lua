@@ -23,10 +23,9 @@ function InfinityRole:New(data, parentTransform, index, total)
     self.MIN_X = -550 + 1100 / total * (index - 1) + offsetX
     self.MAX_Y = 30
     self.MIN_Y = -20
-    LuaResManager:loadHeroRes(
-        hid,
-        function(_prefab)
-            local _go = newObject(_prefab)
+    newSpine("battle", hid,
+        function(spineObject)
+            local _go = spineObject
             self.gameObject = _go
             self.transform = _go.transform
             _go.transform:SetParent(parentTransform)

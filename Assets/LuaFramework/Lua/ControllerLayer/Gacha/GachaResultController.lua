@@ -566,8 +566,8 @@ function GachaResultController:LoadHeroFg(sid)
     self.NowFg = sid
 
     local fgName = "" .. self.NowFg
-    local go = LG.AssetMgr.LoadHomeFg(fgName)
-    self.Spine = newObject(go)
+    local go = newSpine("home", fgName)
+    self.Spine = go
     self.Spine:SetActive(true)
     self.Spine.transform:SetParent(self.transform)
     self.Spine.transform.localPosition = Vector3(322, 0, 0)

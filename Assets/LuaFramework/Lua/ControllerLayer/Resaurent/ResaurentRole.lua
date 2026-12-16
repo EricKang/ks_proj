@@ -24,8 +24,8 @@ function ResaurentRole:New(data , parentTransform ,emoj,uiCam,bgCam)
     self.isCooker=data.isCooker--是否是厨师
     self.idx=data.idx--角色idx
 
-    LuaResManager:loadHeroRoomRes(hid , function ( _prefab )
-        local _go = newObject(_prefab)
+    newSpine("room", hid , function ( spineObject )
+        local _go = spineObject
         self.gameObject = _go
         self.transform = _go.transform
         self.parentTransform = parentTransform

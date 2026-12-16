@@ -140,10 +140,9 @@ function TeamAIRoleItem:loadHero(heroId)
         end
     end
 
-    LuaResManager:loadHeroRes(
-        fgName,
-        function(_prefab)
-            self.goHero = newObject(_prefab)
+    newSpine("battle", fgName,
+        function(spineObject)
+            self.goHero = spineObject
             self.goHero.transform:SetParent(self.roleRootTr, false)
             self.goHero.transform:SetAsFirstSibling()
             self.goHero.transform.localPosition = self.roleOrgPos

@@ -16,10 +16,9 @@ function ParlorRole:New(data, parentTransform, emoj, getitem, ownItem, uiCam, bg
         hid = data.hid .. "_" .. data.skin
     end
 
-    LuaResManager:loadHeroRoomRes(
-        hid,
-        function(_prefab)
-            local _go = newObject(_prefab)
+    newSpine("room", hid,
+        function(spineObject)
+            local _go = spineObject
             self.gameObject = _go
             self.transform = _go.transform
             self.parentTransform = parentTransform

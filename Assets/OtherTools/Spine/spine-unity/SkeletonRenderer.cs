@@ -1,4 +1,4 @@
-/******************************************************************************
+﻿/******************************************************************************
  * Spine Runtimes Software License v2.5
  *
  * Copyright (c) 2013-2016, Esoteric Software
@@ -46,7 +46,8 @@ namespace Spine.Unity {
 		/// <summary> Occurs after the vertex data is populated every frame, before the vertices are pushed into the mesh.</summary>
 		public event Spine.Unity.MeshGeneratorDelegate OnPostProcessVertices;
 
-		public SkeletonDataAsset skeletonDataAsset;
+		[System.NonSerialized] public bool preserveRuntimeObjects;
+        public SkeletonDataAsset skeletonDataAsset;
 		public SkeletonDataAsset SkeletonDataAsset { get { return skeletonDataAsset; } } // ISkeletonComponent
 		public string initialSkinName;
 		public bool initialFlipX, initialFlipY;
@@ -150,19 +151,19 @@ namespace Spine.Unity {
 		}
 
 		public virtual void ClearState () {
-			meshFilter.sharedMesh = null;
+			if (meshFilter != null) meshFilter.sharedMesh = null;
 			currentInstructions.Clear();
 			if (skeleton != null) skeleton.SetToSetupPose();
 		}
 
 		public virtual void Initialize (bool overwrite) {
+            var existingSkeleton = preserveRuntimeObjects ? skeleton : null;
 			if (valid && !overwrite)
 				return;
 
 			// Clear
 			{
-				if (meshFilter != null)
-					meshFilter.sharedMesh = null;
+				if (meshFilter != null) meshFilter.sharedMesh = null;
 
 				meshRenderer = GetComponent<MeshRenderer>();
 				if (meshRenderer != null) meshRenderer.sharedMaterial = null;
@@ -170,7 +171,7 @@ namespace Spine.Unity {
 				currentInstructions.Clear();
 				rendererBuffers.Clear();
 				meshGenerator.Begin();
-				skeleton = null;
+				skeleton = existingSkeleton;
 				valid = false;
 			}
 
@@ -187,10 +188,15 @@ namespace Spine.Unity {
 			meshRenderer = GetComponent<MeshRenderer>();
 			rendererBuffers.Initialize();
 
-			skeleton = new Skeleton(skeletonData) {
-				flipX = initialFlipX,
-				flipY = initialFlipY
-			};
+			if (existingSkeleton != null) {
+                existingSkeleton.InitializeData(skeletonData);
+                skeleton = existingSkeleton;
+            } else {
+                skeleton = new Skeleton(skeletonData) {
+                    flipX = initialFlipX,
+                    flipY = initialFlipY
+                };
+            }
 
 			if (!string.IsNullOrEmpty(initialSkinName) && !string.Equals(initialSkinName, "default", System.StringComparison.Ordinal))
 				skeleton.SetSkin(initialSkinName);

@@ -1,4 +1,4 @@
-/******************************************************************************
+﻿/******************************************************************************
  * Spine Runtimes Software License v2.5
  *
  * Copyright (c) 2013-2016, Esoteric Software
@@ -41,7 +41,7 @@ namespace Spine.Unity {
 		/// <summary>
 		/// This is the Spine.AnimationState object of this SkeletonAnimation. You can control animations through it. 
 		/// Note that this object, like .skeleton, is not guaranteed to exist in Awake. Do all accesses and caching to it in Start</summary>
-		public Spine.AnimationState state;
+		[System.NonSerialized] public Spine.AnimationState state;
 		/// <summary>
 		/// This is the Spine.AnimationState object of this SkeletonAnimation. You can control animations through it. 
 		/// Note that this object, like .skeleton, is not guaranteed to exist in Awake. Do all accesses and caching to it in Start</summary>
@@ -78,7 +78,11 @@ namespace Spine.Unity {
 		private string _animationName;
 		public string AnimationName {
 			get {
-				if (!valid) {
+                if (state != null && state.IsDeferredLoading) {
+                    var pending = state.GetCurrent(0);
+                    return pending == null ? null : pending.Animation.Name;
+                }
+                if (!valid) {
 					Debug.LogWarning("You tried access AnimationName but the SkeletonAnimation was not valid. Try checking your Skeleton Data for errors.");
 					return null;
 				}
@@ -90,6 +94,11 @@ namespace Spine.Unity {
 				if (_animationName == value)
 					return;
 				_animationName = value;
+                if (state != null && state.IsDeferredLoading) {
+                    if (string.IsNullOrEmpty(value)) state.ClearTrack(0);
+                    else state.SetAnimation(0, value, loop);
+                    return;
+                }
 
 				if (!valid) {
 					Debug.LogWarning("You tried to change AnimationName but the SkeletonAnimation was not valid. Try checking your Skeleton Data for errors.");
@@ -132,6 +141,7 @@ namespace Spine.Unity {
 		}
 
 		public override void Initialize (bool overwrite) {
+            var existingState = preserveRuntimeObjects ? state : null;
 			if (valid && !overwrite)
 				return;
 
@@ -140,7 +150,19 @@ namespace Spine.Unity {
 			if (!valid)
 				return;
 
-			state = new Spine.AnimationState(skeletonDataAsset.GetAnimationStateData());
+			            if (existingState != null && existingState.IsDeferredLoading) {
+                state = existingState;
+                state.CompleteDeferredLoading(skeletonDataAsset.GetAnimationStateData());
+                if (state.HasDeferredAnimationCommands) {
+                    var latest = state.GetCurrent(0);
+                    _animationName = latest == null ? null : latest.Animation.Name;
+                    if (latest != null) loop = latest.Loop;
+                    Update(0);
+                    return;
+                }
+            } else {
+                state = new Spine.AnimationState(skeletonDataAsset.GetAnimationStateData());
+            }
 
 			#if UNITY_EDITOR
 			if (!string.IsNullOrEmpty(_animationName)) {

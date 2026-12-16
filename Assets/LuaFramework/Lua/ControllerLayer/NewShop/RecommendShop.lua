@@ -90,8 +90,8 @@ function RecommendShop:LoadHeroFg(sid,skinid)
         fgName = fgName .. "_" .. skinid
     end
 
-    local go=LG.AssetMgr.LoadHomeFg(fgName) 
-    self.Spine =newObject(go) 
+    local go = newSpine("home", fgName)
+    self.Spine = go
     self.Spine:SetActive(true)
     self.Spine.transform:SetParent(self.transform);
     self.Spine.transform.localPosition = Vector3(-51, -93, 0);

@@ -238,9 +238,8 @@ function BattleHeroView:New(bhlogic, hero_root, hpItem, indicator)
         show_buff = npccfg.show_buff
     end
     
-    LuaResManager:loadHeroRes(
-        final_spineId,
-        function(_prefab)
+    newSpine("battle", final_spineId,
+        function(spineObject)
             local bhinfo = newObject(self.BHInfo)
 
             bhinfo.transform:SetParent(hero_root)
@@ -249,7 +248,7 @@ function BattleHeroView:New(bhlogic, hero_root, hpItem, indicator)
             self.gameObject = bhinfo
             self.transform = bhinfo.transform
             self.list_spinego = {}
-            local _go = newObject(_prefab) --spine 文件
+            local _go = spineObject --spine 文件
             self.go_hero = _go
             if (scenePrefab ~= nil) then
                 self.SceneGo = newObject(scenePrefab)
@@ -894,12 +893,12 @@ function BattleHeroView:onSwitchNPC()
         end
     end
 
-    LuaResManager:loadHeroRes(spineId,
-    function(_prefab)
+    newSpine("battle", spineId,
+    function(spineObject)
         
 
 
-        local _go = newObject(_prefab) --spine 文件
+        local _go = spineObject --spine 文件
         _go.transform:SetParent(self.transform)
         _go.transform.localPosition = Vector3.zero
 

@@ -162,8 +162,8 @@ function CharFgUI:LoadHeroFg(sid)
     end
 
     --加载spine
-    local gotemp = LG.AssetMgr.LoadHomeFg(fgName)
-    local go = newObject(gotemp)
+    local gotemp = newSpine("home", fgName)
+    local go = gotemp
 
     go.transform:SetParent(self.transform)
     go.transform.localPosition = Vector3(1000, 710, 0)
