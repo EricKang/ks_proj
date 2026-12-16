@@ -69,7 +69,7 @@ function HeroCardItem:SetItem(Transform, _Hero, onClick, onLongPress)
 
     local spID = heroJo.sid
 
-    self.HeroImg.sprite = LG.AssetMgr.LoadAbSprite("herolist_mid_" .. spID, "mid_" .. spID, "HeroList")
+    loadSprite(self.HeroImg, "herolist_mid_" .. spID, "mid_" .. spID, "HeroList")
 
 
 

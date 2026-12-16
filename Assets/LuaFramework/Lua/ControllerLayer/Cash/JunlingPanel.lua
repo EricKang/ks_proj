@@ -60,10 +60,7 @@ function JunlingPanel:makeSelect(tag)
 
     local banner = data.banner
     if not string.IsNullOrEmpty(banner) then
-        local sp = LG.AssetMgr.LoadAbSprite("eventbanner_"..banner, banner, "EventBanner")
-        if sp then
-            self.imgBanner.sprite = sp
-        end
+        loadSprite(self.imgBanner, "eventbanner_"..banner, banner, "EventBanner")
     end
 
     local list = data.list or {}

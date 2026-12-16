@@ -153,13 +153,12 @@ function SignBox:InitSignItem()
     
     self.img_banner2.gameObject:SetActive(false);
     if act.panel_img~= nil then
-        self.banner.sprite=LG.AssetMgr.LoadAbSprite("eventbanner_"..act.panel_img, act.panel_img, "EventBanner")
+        loadSprite(self.banner, "eventbanner_"..act.panel_img, act.panel_img, "EventBanner")
 
-        local sp2 = LuaResManager:LoadAbSprite(act.panel_img.."_2")
-        if sp2~=nil then
+        loadEventSprite(self.img_banner2, act.panel_img.."_2", function(image, sprite)
+
             self.img_banner2.gameObject:SetActive(true);
-            self.img_banner2.sprite= sp2
-        end
+    end)
     end
 
 

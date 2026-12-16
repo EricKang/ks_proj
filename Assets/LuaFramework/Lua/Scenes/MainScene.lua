@@ -3332,14 +3332,9 @@ function MainScene:refreshEventBanner()
                     local go = newObject(self.bannerGo)
                     self.eventPage:addPage(go)
                     local img = go:GetComponent("Image")
-                    local sp = nil
                     if not string.IsNullOrEmpty(bannerE.small_img) then
-                        sp = LG.AssetMgr.LoadAbSprite("eventbanner_" .. bannerE.small_img, bannerE.small_img, "EventBanner")
+                        loadSprite(img, "eventbanner_" .. bannerE.small_img, bannerE.small_img, "EventBanner")
                     end
-                    if sp then
-                        img.sprite = sp
-                    end
-                    sp = nil
                     local evb = go:GetComponent("JButton")
                     evb:SetOnClickLuaCallback(
                         function()

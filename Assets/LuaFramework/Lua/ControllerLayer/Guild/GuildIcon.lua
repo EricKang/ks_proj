@@ -39,8 +39,9 @@ end
 function GuildIcon:refreshMe(data)
     if data ~= nil then
         local img_name = "flag_" .. (25000 + data)
-        self.iconImg.sprite = LG.AssetMgr.LoadAbSprite("eventbanner_"..img_name, img_name, "EventBanner")
-        self.iconImg:SetNativeSize()
+        loadSprite(self.iconImg, "eventbanner_"..img_name, img_name, "EventBanner", function(image, sprite)
+            image:SetNativeSize()
+        end)
     else
         self.gameObject:SetActive(false)
     end

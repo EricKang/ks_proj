@@ -50,10 +50,7 @@ function InfoBox:SetContent(data)
         self.go_img:SetActive(true)
         -- local url="https://wx2.sinaimg.cn/mw690/0067Lrddgy1g1xqrkfzjhj30go0m8b2a.jpg";
         -- url = "challenge01"
-        local sp = LG.AssetMgr.LoadAbSprite("inquiry_"..url, url, "Inquiry")
-        if sp then
-            self.Img.sprite = sp
-        end
+        loadSprite(self.Img, "inquiry_"..url, url, "Inquiry")
     else
         self.go_img:SetActive(false)
     end

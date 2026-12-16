@@ -468,11 +468,8 @@ function  BathroomControllerLayer:ChangeBg(skin)
         skinId=skin;
     end
     local img_name="bathBig"..skinId;
-    local sp = LG.AssetMgr.LoadAbSprite("eventbanner_"..img_name, img_name, "EventBanner")
-    if sp then
-        self.buildBg.sprite= sp
-        self.buildRoom.sprite= sp
-    end
+    loadSprite(self.buildBg, "eventbanner_"..img_name, img_name, "EventBanner")
+    loadSprite(self.buildRoom, "eventbanner_"..img_name, img_name, "EventBanner")
     self.SkinNow=skinId;
 end
 

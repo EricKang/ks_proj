@@ -208,7 +208,7 @@ function CharSkillUp:ShowSkillHero(hid,skinid)
       end
       local fgName = self.hid..skin
 
-      self.img_hero.sprite =LG.AssetMgr.LoadAbSprite("herolist_mid_" .. self.hid.. skin, "mid_" .. self.hid .. skin,"HeroList");
+      loadSprite(self.img_hero, "herolist_mid_" .. self.hid.. skin, "mid_" .. self.hid .. skin,"HeroList");
 end
 
 function CharSkillUp:ShowPopBox()

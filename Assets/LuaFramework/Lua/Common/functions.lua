@@ -301,8 +301,45 @@ function destroy(obj)
     GameObject.Destroy(obj,0.3)
 end
 
--- Create one Spine instance. Callers never receive a prefab to instantiate again.
--- oncreated runs with the stable empty instance; onloadcomplete runs when ready.
+-- Assign a transparent placeholder immediately; callback receives target and real Sprite.
+function loadSprite(target, bundleName, spriteName, folder, oncomplete, onerror)
+    LuaFramework.AsyncSprite.Load(target, tostring(bundleName), tostring(spriteName), folder or "", oncomplete, onerror)
+end
+
+-- Optional event overlays may legitimately have no second banner.
+function loadEventSprite(target, name, oncomplete, onerror)
+    name = tostring(name):gsub("^eventbanner_", "")
+    loadSprite(target, "eventbanner_" .. name, name, "EventBanner", oncomplete, onerror or function() end)
+end
+-- Story transitions retain their sequential business code across asynchronous images.
+function copySprite(target, source)
+    LuaFramework.AsyncSprite.Copy(target, source)
+end
+
+function runSpriteSequence(action)
+    local thread = coroutine.create(action)
+    local ok, message = coroutine.resume(thread)
+    if not ok then error(debug.traceback(thread, message)) end
+end
+
+function awaitSprite(target, bundleName, spriteName, folder, oncomplete, onerror)
+    local thread = coroutine.running()
+    assert(thread, "awaitSprite requires runSpriteSequence")
+    local function resume(success, message)
+        local ok, err = coroutine.resume(thread, success, message)
+        if not ok then error(debug.traceback(thread, err)) end
+    end
+    loadSprite(target, bundleName, spriteName, folder, function(image, sprite)
+        if oncomplete then oncomplete(image, sprite) end
+        resume(true)
+    end, function(image, message)
+        if onerror then onerror(image, message) end
+        resume(false, message)
+    end)
+    local success, message = coroutine.yield()
+    if not success then error(message) end
+end
+-- Create one stable Spine instance; complete callback runs after resources are ready.
 function newSpine(kind, resourceId, oncreated, onloadcomplete)
     local spine = LuaFramework.AsyncSpine.Create(kind, tostring(resourceId))
     if spine == nil then

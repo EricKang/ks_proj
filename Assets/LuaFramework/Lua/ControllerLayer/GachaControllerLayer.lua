@@ -729,7 +729,7 @@ function GachaControllerLayer:MakeSelect(index)
             v:MakeSelected(true)
             self.poolIndex = v.id
             self:SetRate(v.id)
-            self.Banners.sprite = LG.AssetMgr.LoadAbSprite("eventbanner_" .. v.cover, v.cover, "EventBanner")
+            loadSprite(self.Banners, "eventbanner_" .. v.cover, v.cover, "EventBanner")
         else
             v:MakeSelected(false)
         end

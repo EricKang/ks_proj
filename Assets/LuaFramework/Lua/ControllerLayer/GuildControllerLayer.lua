@@ -358,7 +358,7 @@ function GuildControllerLayer:refreshMe()
             iconId = 1
         end
         local img_name = "flag_" .. (25000 + iconId)
-        self.flagImg.sprite = LG.AssetMgr.LoadAbSprite("eventbanner_" .. img_name, img_name, "EventBanner")
+        loadSprite(self.flagImg, "eventbanner_" .. img_name, img_name, "EventBanner")
 
         self.introBtn:SetActive(job >= 3)
     else

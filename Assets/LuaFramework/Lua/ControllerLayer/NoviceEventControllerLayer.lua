@@ -132,18 +132,12 @@ function NoviceEventControllerLayer:New(parentTransform, onfinished, onAllfinish
     for i = 1, 9 do
         local go = self.transform:Find("jigsaw"):GetChild(i - 1).gameObject
 
-        local sp = LG.AssetMgr.LoadAbSprite("eventbanner_" .. img_name .. "_" .. (i + 1), img_name .. "_" .. (i + 1), "EventBanner")
-        if sp then
-            go:GetComponent("Image").sprite = sp
-        end
+        loadSprite(go:GetComponent("Image"), "eventbanner_" .. img_name .. "_" .. (i + 1), img_name .. "_" .. (i + 1), "EventBanner")
         go:SetActive(false)
         table.insert(self.JigsawsList, go)
     end
 
-    local sp = LG.AssetMgr.LoadAbSprite("eventbanner_" .. img_name .. "_1", img_name .. "_1", "EventBanner")
-    if sp then
-        self.transform:Find("pbg"):GetComponent("Image").sprite = sp
-    end
+    loadSprite(self.transform:Find("pbg"):GetComponent("Image"), "eventbanner_" .. img_name .. "_1", img_name .. "_1", "EventBanner")
 
     --返回
     local backBtn =

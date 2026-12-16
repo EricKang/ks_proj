@@ -37,16 +37,12 @@ function SignEvent:Show(b,bannerE)
         self.img_banner2.gameObject:SetActive(false);
         --加载图片，限时信息
         if bannerE.big_img~= nil then
-            local sp = LG.AssetMgr.LoadAbSprite("eventbanner_"..bannerE.big_img, bannerE.big_img, "EventBanner")
-            if sp then
-                self.img_banner.sprite= sp
-            end
+            loadSprite(self.img_banner, "eventbanner_"..bannerE.big_img, bannerE.big_img, "EventBanner")
 
-            local sp2 = LuaResManager:LoadAbSprite("eventbanner_"..bannerE.big_img.."_2")
-            if sp2~=nil then
+            loadEventSprite(self.img_banner2, "eventbanner_"..bannerE.big_img.."_2", function(image, sprite)
+
                 self.img_banner2.gameObject:SetActive(true);
-                self.img_banner2.sprite= sp2
-            end
+    end)
         end
 
         local d1 = timeStampToDay(act_cfg.startTime, ".")

@@ -2,9 +2,9 @@ local CutInManager = {}
 local LuaResManager = require("Utils.LuaResManager");
 CutInManager.__index = CutInManager
 
-function CutInManager:New(tr) 
-    local self = {};    
-    setmetatable(self, CutInManager); 
+function CutInManager:New(tr)
+    local self = {};
+    setmetatable(self, CutInManager);
 
     self.gameObject=tr.gameObject;
     self.transform=tr;
@@ -27,64 +27,65 @@ end
 
 
 function CutInManager:CutIn( name , time,  mode,onfinish)
-    if self.tw ~= nil then
-        self.tw:Kill();
-    end
-
-
-
-    self.img.gameObject:SetActive(true);
-    self.img.sprite = LG.AssetMgr.LoadAbSprite ("storycutin_"..name,name,"StoryCutIn"); 
-
-    local tt = time / 1000.0;
-        
-    --AVGManager.Instance.CanNext = false;
-
-    if (mode == 0) then
-    
-        self.img.color =  Color(1, 1, 1, 1);
-        self.rect_img.anchoredPosition = Vector2(0, 0);
-        --AVGManager.Instance.CanNext = true;
-        if onfinish~= nil then
-            onfinish();
+    return runSpriteSequence(function()
+        if self.tw ~= nil then
+            self.tw:Kill();
         end
-    end
-    if (mode==1) then
-    
-        self.img.color =  Color(1, 1, 1, 1);
-        self.rect_img.anchoredPosition =  Vector2(1920,0);
-        self.tw=self.rect_img:DOAnchorPosX(0, tt):OnComplete(funcToTweenAction(function ( )
-            --AVGManager.Instance.CanNext = true;
-            if onfinish~= nil then
-                onfinish();
-            end
-        end));
 
-    end
-    if (mode == 2) then
-    
-        self.img.color =  Color(1, 1, 1, 1);
-        self.rect_img.anchoredPosition =  Vector2(-1920, 0);
-        self.tw = self.rect_img:DOAnchorPosX(0, tt):OnComplete(funcToTweenAction(function ( )
+
+
+        self.img.gameObject:SetActive(true);
+        awaitSprite(self.img, "storycutin_"..name,name,"StoryCutIn");
+
+        local tt = time / 1000.0;
+
+        --AVGManager.Instance.CanNext = false;
+
+        if (mode == 0) then
+
+            self.img.color =  Color(1, 1, 1, 1);
+            self.rect_img.anchoredPosition = Vector2(0, 0);
             --AVGManager.Instance.CanNext = true;
             if onfinish~= nil then
                 onfinish();
             end
-        end));
-    end
-    if (mode == 3) then
-    
-        self.rect_img.anchoredPosition =  Vector2(0, 0);
-        self.img.color= Color(1,1,1,0);
-        self.tw = self.img:DOFade(1, tt):OnComplete(funcToTweenAction(function ( )
-            --AVGManager.Instance.CanNext = true;
-            if onfinish~= nil then
-                onfinish();
-            end
-        end));
-    end
+        end
+        if (mode==1) then
+
+            self.img.color =  Color(1, 1, 1, 1);
+            self.rect_img.anchoredPosition =  Vector2(1920,0);
+            self.tw=self.rect_img:DOAnchorPosX(0, tt):OnComplete(funcToTweenAction(function ( )
+                --AVGManager.Instance.CanNext = true;
+                if onfinish~= nil then
+                    onfinish();
+                end
+            end));
+
+        end
+        if (mode == 2) then
+
+            self.img.color =  Color(1, 1, 1, 1);
+            self.rect_img.anchoredPosition =  Vector2(-1920, 0);
+            self.tw = self.rect_img:DOAnchorPosX(0, tt):OnComplete(funcToTweenAction(function ( )
+                --AVGManager.Instance.CanNext = true;
+                if onfinish~= nil then
+                    onfinish();
+                end
+            end));
+        end
+        if (mode == 3) then
+
+            self.rect_img.anchoredPosition =  Vector2(0, 0);
+            self.img.color= Color(1,1,1,0);
+            self.tw = self.img:DOFade(1, tt):OnComplete(funcToTweenAction(function ( )
+                --AVGManager.Instance.CanNext = true;
+                if onfinish~= nil then
+                    onfinish();
+                end
+            end));
+        end
+    end)
 end
-
 
 function CutInManager:CutOut( time,mode,  onfinish)
     if self.tw ~= nil then
@@ -92,11 +93,11 @@ function CutInManager:CutOut( time,mode,  onfinish)
     end
 
     local tt = time / 1000.0;
-        
+
     --AVGManager.Instance.CanNext = false;
 
     if (mode == 0) then
-    
+
         self:Hide();
         --AVGManager.Instance.CanNext = true;
         if onfinish~= nil then

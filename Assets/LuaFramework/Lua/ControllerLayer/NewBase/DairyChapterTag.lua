@@ -89,16 +89,24 @@ function DairyChapterTag:refreshMe(_ChapterJO)
     else
         self.btn.enabled = true
     end
-    local sp = LG.AssetMgr.LoadAbSprite("eventbanner_" .. img_name, img_name, "EventBanner")
-    if sp then
+    loadSprite(self.img1, "eventbanner_" .. img_name, img_name, "EventBanner", function(image, sprite)
+
         self.img1.gameObject:SetActive(true)
         self.img2.gameObject:SetActive(true)
-        self.img1.sprite = sp
-        self.img2.sprite = sp
-    else
+    end, function(image, message)
+
         self.img1.gameObject:SetActive(false)
         self.img2.gameObject:SetActive(false)
-    end
+    end)
+    loadSprite(self.img2, "eventbanner_" .. img_name, img_name, "EventBanner", function(image, sprite)
+
+        self.img1.gameObject:SetActive(true)
+        self.img2.gameObject:SetActive(true)
+    end, function(image, message)
+
+        self.img1.gameObject:SetActive(false)
+        self.img2.gameObject:SetActive(false)
+    end)
 end
 
 function DairyChapterTag:makeSelect(b)

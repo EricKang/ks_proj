@@ -143,7 +143,7 @@ function Game.OnSceneStart( _scenename)
             end
             local imgName="loading"..tmp_arr[math.random(1, #tmp_arr)];
             local loading_img = _go.transform:GetComponent("Image");
-            loading_img.sprite=LG.AssetMgr.LoadAbSprite("eventbanner_"..imgName, imgName, "EventBanner");
+            loadSprite(loading_img, "eventbanner_"..imgName, imgName, "EventBanner");
 
             loading_img.color = Color(1, 1, 1, 0)
             loading_img:DOFade(1, 0.3);

@@ -261,14 +261,8 @@ function BuildItem:RefeshSkin()
     end
     local img_name="bathSmall"..skinId;
     local img_name2="bathSmall"..skinId.."_2";
-    local sp = LG.AssetMgr.LoadAbSprite("eventbanner_"..img_name, img_name, "EventBanner")
-    if sp then
-        self.img1.sprite= sp
-    end
-    local sp2 = LG.AssetMgr.LoadAbSprite("eventbanner_"..img_name2, img_name2, "EventBanner")
-    if sp2 then
-        self.img2.sprite= sp2
-    end
+    loadSprite(self.img1, "eventbanner_"..img_name, img_name, "EventBanner")
+    loadSprite(self.img2, "eventbanner_"..img_name2, img_name2, "EventBanner")
 end
 
 

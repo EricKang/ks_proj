@@ -98,8 +98,9 @@ function SkinItem:SetItem(sjo)
         if self.SkinId > 1 then
             skin = "_" .. self.SkinId;
         end
-        self.img_char.sprite = LG.AssetMgr.LoadAbSprite("herolist_mid_" .. sjo.hero_id .. skin, "mid_" .. sjo.hero_id .. skin,"HeroList");
-        self.img_char:SetNativeSize();
+        loadSprite(self.img_char, "herolist_mid_" .. sjo.hero_id .. skin, "mid_" .. sjo.hero_id .. skin,"HeroList", function(image, sprite)
+            image:SetNativeSize()
+        end)
     end
 end
 
@@ -115,8 +116,9 @@ function SkinItem:SetDefault(jid)
 
     --图片
     local skin = "";
-    self.img_char.sprite = LG.AssetMgr.LoadAbSprite("herolist_mid_" .. jid .. skin, "mid_" .. jid .. skin,"HeroList");
-    self.img_char:SetNativeSize();
+    loadSprite(self.img_char, "herolist_mid_" .. jid .. skin, "mid_" .. jid .. skin,"HeroList", function(image, sprite)
+        image:SetNativeSize()
+    end)
 
 end
 

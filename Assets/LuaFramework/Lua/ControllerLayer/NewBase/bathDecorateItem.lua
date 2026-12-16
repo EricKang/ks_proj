@@ -59,7 +59,7 @@ function bathDecorateItem:refreshMe(cfg, rid, dtype)
     self.jbt.enabled = false
 
     local img_name = self.cfg.icon
-    self.icon.sprite = LG.AssetMgr.LoadAbSprite("eventbanner_"..img_name, img_name, "EventBanner")
+    loadSprite(self.icon, "eventbanner_"..img_name, img_name, "EventBanner")
 
     local roomUseDecorate = room:getUsingDecorate(cfg.type)
     if roomUseDecorate == nil then

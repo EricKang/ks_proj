@@ -87,8 +87,7 @@ function AllSkinShopItem:refreshMe(data)
         if self.skinId > 1 then
             skin = "_" .. self.skinId
         end
-        local sprite = LG.AssetMgr.LoadAbSprite("herolist_mid_" .. self.heroId .. skin, "mid_" .. self.heroId .. skin,"HeroList");
-        self.skinImage.sprite = sprite
+        loadSprite(self.skinImage, "herolist_mid_" .. self.heroId .. skin, "mid_" .. self.heroId .. skin,"HeroList")
 
         self.SkinName=skinCfg.name;
         self.SkinInfo=skinCfg.skin_desc;

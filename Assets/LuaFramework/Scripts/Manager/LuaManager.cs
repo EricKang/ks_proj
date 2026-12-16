@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections;
 using LuaInterface;
 using System;
@@ -29,6 +29,7 @@ namespace LuaFramework {
             LuaBinder.Bind(lua);
             AddressableResourcesLuaBinding.Register(lua);
             AsyncSpineLuaBinding.Register(lua);
+            AsyncSpriteLuaBinding.Register(lua);
             DelegateFactory.Init();
             LuaCoroutine.Register(lua, this);
 

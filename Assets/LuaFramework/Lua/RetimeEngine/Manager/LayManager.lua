@@ -3,9 +3,9 @@ local LayManager = {}
 LayManager.__index = LayManager
 local LuaResManager = require("Utils.LuaResManager");
 
-function LayManager:New(tr) 
-    local self = {};    
-    setmetatable(self, LayManager); 
+function LayManager:New(tr)
+    local self = {};
+    setmetatable(self, LayManager);
     self.afterChange=nil;
 
     self.gameObject=tr.gameObject;
@@ -41,142 +41,144 @@ function LayManager:New(tr)
 end
 
 function LayManager:ChangeLayNow(name, time,index,action,size,layer)
-    self.m_lay[index].gameObject:SetActive(true);
-    self.m_lay[index]:GetComponent("Canvas").sortingOrder = layer;
-    if self.m_lay[index].gameObject.name ~= name then
-    
-        if self.m_lay[index].sprite ~= nil then
-            self.m_lay[index].sprite = nil;
-            --Resources.UnloadUnusedAssets();
+    return runSpriteSequence(function()
+        self.m_lay[index].gameObject:SetActive(true);
+        self.m_lay[index]:GetComponent("Canvas").sortingOrder = layer;
+        if self.m_lay[index].gameObject.name ~= name then
+
+            if self.m_lay[index].sprite ~= nil then
+                self.m_lay[index].sprite = nil;
+                --Resources.UnloadUnusedAssets();
+            end
+
+            awaitSprite(self.m_lay[index], "storylay_"..name,name,"StoryLay");
+
+
+            local fg_sp=string.split(name, '/');
+            self.m_lay[index].gameObject.name = fg_sp[#fg_sp];
         end
-
-        self.m_lay[index].sprite =LG.AssetMgr.LoadAbSprite ("storylay_"..name,name,"StoryLay");
-
-
-        local fg_sp=string.split(name, '/');
-        self.m_lay[index].gameObject.name = fg_sp[#fg_sp];
-    end
-    self.m_lay[index]:SetNativeSize();
+        self.m_lay[index]:SetNativeSize();
 
 
-    local fname = string.split(self.m_lay[index].gameObject.name, '_')[1];
-    local s = size / 100.0;
+        local fname = string.split(self.m_lay[index].gameObject.name, '_')[1];
+        local s = size / 100.0;
 
-    self.m_lay[index].transform.localScale = Vector3(s, s, 1);
+        self.m_lay[index].transform.localScale = Vector3(s, s, 1);
 
-    local acts = GetActions(action);
-    local act = acts[#acts];
-    self.m_lay[index].transform.localPosition =  Vector3(act.x, act.y, 0);
-    self.m_lay[index]:GetComponent("CanvasGroup").alpha = act.z / 255.0;
+        local acts = GetActions(action);
+        local act = acts[#acts];
+        self.m_lay[index].transform.localPosition =  Vector3(act.x, act.y, 0);
+        self.m_lay[index]:GetComponent("CanvasGroup").alpha = act.z / 255.0;
+    end)
 end
-
 
 function LayManager:ChangeLay(name,time,index,action,size,layer,afterChange)
-    self.afterChange=afterChange;
+    return runSpriteSequence(function()
+        self.afterChange=afterChange;
 
-    self:RaoteLayNow(index, "(0.5,0.5,0)");
+        self:RaoteLayNow(index, "(0.5,0.5,0)");
 
-    local fg_sp=string.split(name, '/');
-    local newName= fg_sp[#fg_sp];
+        local fg_sp=string.split(name, '/');
+        local newName= fg_sp[#fg_sp];
 
-    local acts = GetActions(action);
-    local act = acts[#acts];
-    local fname =string.split(newName,'_')[1];
+        local acts = GetActions(action);
+        local act = acts[#acts];
+        local fname =string.split(newName,'_')[1];
 
-    local newPos =  Vector3(act.x, act.y , 0);
+        local newPos =  Vector3(act.x, act.y , 0);
 
-    --新老立绘的切换，老立绘淡出新立绘淡入
-    if self.m_lay[index ].gameObject.activeSelf then
+        --新老立绘的切换，老立绘淡出新立绘淡入
+        if self.m_lay[index ].gameObject.activeSelf then
 
-        self.m_lay[index]:GetComponent("Canvas").sortingOrder = layer;
+            self.m_lay[index]:GetComponent("Canvas").sortingOrder = layer;
 
 
-        if self.m_lay[index ].gameObject.name ~= newName then
+            if self.m_lay[index ].gameObject.name ~= newName then
 
-            self.m_lay_old[index]:GetComponent("Canvas").sortingOrder = layer;
-            self.m_lay_old[index].transform.localPosition = self.m_lay[index].transform.localPosition;
-            self.m_lay_old[index].transform.localScale = self.m_lay[index].transform.localScale;
-            self.m_lay_old[index].gameObject:SetActive(true);
-    
+                self.m_lay_old[index]:GetComponent("Canvas").sortingOrder = layer;
+                self.m_lay_old[index].transform.localPosition = self.m_lay[index].transform.localPosition;
+                self.m_lay_old[index].transform.localScale = self.m_lay[index].transform.localScale;
+                self.m_lay_old[index].gameObject:SetActive(true);
 
-            if self.m_lay_old[index].sprite ~= nil then
-                self.m_lay_old[index ].sprite = nil;
-                --Resources.UnloadUnusedAssets();
+
+                if self.m_lay_old[index].sprite ~= nil then
+                    self.m_lay_old[index ].sprite = nil;
+                    --Resources.UnloadUnusedAssets();
+                end
+
+                awaitSprite(self.m_lay[index], "storylay_"..name,name,"StoryLay");
+                self.m_lay[index].gameObject.name = newName;
+                self.m_lay[index]:SetNativeSize();
+
+                self.m_lay[index]:GetComponent("CanvasGroup").alpha = 0;
+                local tt =time / 1000.0;
+                self.m_lay[index]:GetComponent("CanvasGroup"):DOFade(act.z / 255.0, tt);
+
+
+
+                copySprite(self.m_lay_old[index], self.m_lay[index])
+                self.m_lay_old[index]:SetNativeSize();
+                self.m_lay_old[index]:GetComponent("CanvasGroup").alpha = self.m_lay[index]:GetComponent("CanvasGroup").alpha;
+                self.m_lay_old[index]:GetComponent("CanvasGroup"):DOFade(0, tt):OnComplete(
+                    funcToTweenAction(
+                        function (  )
+                            self.m_lay_old[index].gameObject:SetActive(false);
+                end));
+            else
+                self.m_lay[index]:GetComponent("CanvasGroup").alpha = act.z / 255.0;
+            end
+        else
+        --新立绘淡入
+
+            self.m_lay[index]:GetComponent("Canvas").sortingOrder = layer;
+
+            --Debug.LogError("show2");
+            self.m_lay[index].gameObject:SetActive(true);
+
+            if self.m_lay[index].gameObject.name ~= name then
+
+                if self.m_lay[index ].sprite ~=nil then
+
+                    self.m_lay[index ].sprite = nil;
+                    --Resources.UnloadUnusedAssets();
+                end
+
+                awaitSprite(self.m_lay[index ], "storylay_"..name,name,"StoryLay");
+                self.m_lay[index ].gameObject.name = newName;
             end
 
-            self.m_lay[index].sprite =LG.AssetMgr.LoadAbSprite ("storylay_"..name,name,"StoryLay"); 
-            self.m_lay[index].gameObject.name = newName;
-            self.m_lay[index]:SetNativeSize();
 
+            self.m_lay[index]:SetNativeSize();
             self.m_lay[index]:GetComponent("CanvasGroup").alpha = 0;
+
             local tt =time / 1000.0;
             self.m_lay[index]:GetComponent("CanvasGroup"):DOFade(act.z / 255.0, tt);
-
-
-            
-            self.m_lay_old[index].sprite = self.m_lay[index].sprite;
-            self.m_lay_old[index]:SetNativeSize();
-            self.m_lay_old[index]:GetComponent("CanvasGroup").alpha = self.m_lay[index]:GetComponent("CanvasGroup").alpha;
-            self.m_lay_old[index]:GetComponent("CanvasGroup"):DOFade(0, tt):OnComplete(
-                funcToTweenAction(
-                    function (  )
-                        self.m_lay_old[index].gameObject:SetActive(false);
-            end));
-        else
-            self.m_lay[index]:GetComponent("CanvasGroup").alpha = act.z / 255.0;
-        end    
-    else
-    --新立绘淡入
-
-        self.m_lay[index]:GetComponent("Canvas").sortingOrder = layer;
-
-        --Debug.LogError("show2");
-        self.m_lay[index].gameObject:SetActive(true);
-
-        if self.m_lay[index].gameObject.name ~= name then
-        
-            if self.m_lay[index ].sprite ~=nil then
-            
-                self.m_lay[index ].sprite = nil;
-                --Resources.UnloadUnusedAssets();
-            end
-
-            self.m_lay[index ].sprite = LG.AssetMgr.LoadAbSprite ("storylay_"..name,name,"StoryLay"); 
-            self.m_lay[index ].gameObject.name = newName;
         end
 
 
-        self.m_lay[index]:SetNativeSize();
-        self.m_lay[index]:GetComponent("CanvasGroup").alpha = 0;
-
-        local tt =time / 1000.0;
-        self.m_lay[index]:GetComponent("CanvasGroup"):DOFade(act.z / 255.0, tt);
-    end
+        local s = size / 100.0;
+        self.m_lay[index ].transform.localScale =  Vector3(s, s, 1);
+        self.m_lay[index ].transform.localPosition = newPos;
 
 
-    local s = size / 100.0;
-    self.m_lay[index ].transform.localScale =  Vector3(s, s, 1);
-    self.m_lay[index ].transform.localPosition = newPos;
-
-
-    local ttt =time / 1000.0;
-    local ttt =time / 1000.0;
-    self.transform:DOScaleZ(1,0):SetDelay(ttt):OnComplete(
-        funcToTweenAction(
-            function()
-                --回调
-                if self.afterChange~= nil then
-                    self.afterChange();
+        local ttt =time / 1000.0;
+        local ttt =time / 1000.0;
+        self.transform:DOScaleZ(1,0):SetDelay(ttt):OnComplete(
+            funcToTweenAction(
+                function()
+                    --回调
+                    if self.afterChange~= nil then
+                        self.afterChange();
+                    end
                 end
-            end
+            )
         )
-    )
+    end)
 end
-
 
 function LayManager:RaoteLayNow( index,  action)
     if action~=nil and action~="" then
-    
+
         local act = GetActions(action)[1];
 
         self:SetPivot(self.m_lay[index].transform:GetComponent("RectTransform"), Vector2(act.x, act.y));
@@ -203,16 +205,16 @@ function LayManager:RoateLay( index,  time,  action,  iswait)
     end
 
     if action~=nil and action~="" then
-    
+
         local act = GetActions(action)[1];
 
         local rt = self.m_lay[index].transform:GetComponent("RectTransform");
         self:SetPivot(rt,  Vector2(act.x, act.y));
 
-        
+
         --旋转
         self.m_lay[index].transform:DOLocalRotate( Vector3(0,0, act.z), time / 1000.0):OnComplete(
-        funcToTweenAction(  
+        funcToTweenAction(
             function (  )
                 if iswait == 1 then
                     --回调
@@ -260,13 +262,13 @@ function LayManager:MoveLay(index,time,action,to_size,easing,iswait,layer,afterC
 
     local es = Ease.Linear;
     if easing == "ease-in-out" then
-    
+
         es = Ease.InOutSine;
-    
+
     elseif easing == "ease-out" then
-    
+
         es = Ease.OutSine;
-    
+
     elseif easing == "ease-liner" then
         es = Ease.Linear;
     end
@@ -277,7 +279,7 @@ function LayManager:MoveLay(index,time,action,to_size,easing,iswait,layer,afterC
 
         --位移
         for i =1,#acts do
-        
+
             local act = acts[i];
             --绝对位置
             local aim_pos = Vector3(act.x, act.y, 0);
@@ -302,7 +304,7 @@ function LayManager:MoveLay(index,time,action,to_size,easing,iswait,layer,afterC
         funcToTweenAction(
         function (  )
             self.m_lay[index]:GetComponent("Canvas").sortingOrder = layer;
-            if iswait == 1 then      
+            if iswait == 1 then
                 --回调
                 if self.afterMoveChange~= nil then
                     self.afterChange();
@@ -315,7 +317,7 @@ end
 function LayManager:HideLay(index)
     if self.m_lay[index].gameObject.activeSelf then
         self.m_lay[index]:GetComponent("CanvasGroup"):DOFade(0,0.3):OnComplete(
-            funcToTweenAction(  
+            funcToTweenAction(
                 function (  )
                     self.m_lay[index ].gameObject:SetActive(false);
             end));
@@ -351,12 +353,12 @@ function LayManager:ChangeEnv(env)
     end
 
     if env == "pm" then
-    
+
         c =  Color(1, 249/255, 1);
     end
 
     if env == "n" then
-    
+
         c =  Color(184/255, 208/255, 240/255);
     end
 

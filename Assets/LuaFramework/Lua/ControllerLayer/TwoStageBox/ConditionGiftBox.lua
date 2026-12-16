@@ -54,7 +54,7 @@ function ConditionGiftBox:New(cfg, onBuy)
 
     self.img = self.transform:Find("bg/content/img"):GetComponent("Image")
     local imgName = self.cfg.icon or ""
-    self.img.sprite = LG.AssetMgr.LoadAbSprite("eventbanner_"..imgName, imgName, "EventBanner")
+    loadSprite(self.img, "eventbanner_"..imgName, imgName, "EventBanner")
     -- self.img:SetNativeSize()
 
     self:Show(true)

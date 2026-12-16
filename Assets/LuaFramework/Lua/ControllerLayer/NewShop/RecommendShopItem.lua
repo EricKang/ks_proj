@@ -52,10 +52,7 @@ function RecommendShopItem:SetItem(cfg)
         self.img.gameObject:SetActive(true);
         self.icon.gameObject:SetActive(false);
 
-        local sp = LG.AssetMgr.LoadAbSprite("eventbanner_"..cfg.img_src, cfg.img_src, "EventBanner")
-        if sp then
-            self.img.sprite= sp
-        end
+        loadSprite(self.img, "eventbanner_"..cfg.img_src, cfg.img_src, "EventBanner")
     else
         --道具
         self.img.gameObject:SetActive(false);

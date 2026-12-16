@@ -1189,7 +1189,7 @@ function GuideControllerLayer:RefeshDressInfo(_hi)
 
     self.dressBDItem:SetBd(1, _hi.DJO.p1)
 
-    self.lizhuang.sprite = LG.AssetMgr.LoadAbSprite("dress_" .. _hi.DJO.id, _hi.DJO.id, "Dress")
+    loadSprite(self.lizhuang, "dress_" .. _hi.DJO.id, _hi.DJO.id, "Dress")
     self.tr_lizhuang.transform.localPosition = Vector3(-293, -15)
 
     self.NowSpine = self.tr_lizhuang.transform

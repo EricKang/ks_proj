@@ -56,10 +56,7 @@ function RecommendShop:InitShop(  )
 
     local shopRecom=ActiveConfig.Cfgs.shop_cfg.shopRecom;
 
-    local sp = LG.AssetMgr.LoadAbSprite("eventbanner_"..shopRecom.big_img, shopRecom.big_img, "EventBanner")
-    if sp then
-        self.img_banner.sprite= sp
-    end
+    loadSprite(self.img_banner, "eventbanner_"..shopRecom.big_img, shopRecom.big_img, "EventBanner")
 
     for i=1,4 do
         self.recomItems[i]:SetItem(shopRecom.recom_list[i])

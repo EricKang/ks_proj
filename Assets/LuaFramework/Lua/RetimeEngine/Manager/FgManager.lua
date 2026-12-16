@@ -4,9 +4,9 @@ FgManager.__index = FgManager
 local LuaResManager = require("Utils.LuaResManager");
 local RetimeFgConfig=require("Config.RetimeFgConfig");
 
-function FgManager:New(tr) 
-    local self = {};    
-    setmetatable(self, FgManager); 
+function FgManager:New(tr)
+    local self = {};
+    setmetatable(self, FgManager);
     self.afterChange=nil;
 
     self.gameObject=tr.gameObject;
@@ -45,301 +45,304 @@ function FgManager:New(tr)
 end
 
 function FgManager:ChangeFgNow(name, face,time,index,action,size)
-    self.m_fg[index].gameObject:SetActive(true);
+    return runSpriteSequence(function()
+        self.m_fg[index].gameObject:SetActive(true);
 
-    local fname = string.split(self.m_fg[index].gameObject.name, '_')[1];
-    local s = size / 100.0;
+        local fname = string.split(self.m_fg[index].gameObject.name, '_')[1];
+        local s = size / 100.0;
 
-    local cfg=RetimeFgConfig.instance():getCfgWithId(fname);
-    --local ypos =cfg["scale_" .. size];
-    local ypos =-380;
+        local cfg=RetimeFgConfig.instance():getCfgWithId(fname);
+        --local ypos =cfg["scale_" .. size];
+        local ypos =-380;
 
-    if self.m_fg[index].gameObject.name ~= name then
-    
-        if self.m_fg[index].sprite ~= nil then
-            self.m_fg[index].sprite = nil;
-            --Resources.UnloadUnusedAssets();
-        end
+        if self.m_fg[index].gameObject.name ~= name then
 
-        if self.m_fg_face[index].sprite ~= nil then
-            self.m_fg_face[index].sprite = nil;
-            --Resources.UnloadUnusedAssets();
-        end
-
-        if face~= "" then
-            self.m_fg_face[index]:GetComponent("RectTransform").anchoredPosition =  Vector2(cfg.facex, cfg.facey);
-            self.m_fg_face[index].sprite =LG.AssetMgr.LoadAbSprite ("storyhero_"..face,face,"StoryHero");
-            self.m_fg_face[index].gameObject:SetActive(true);
-        else
-            self.m_fg_face[index].gameObject:SetActive(false);
-            self.m_fg_face[index].gameObject.name = "null";
-        end
-
-        self.m_fg[index].sprite =LG.AssetMgr.LoadAbSprite ("storyhero_"..name,name,"StoryHero");
-
-        local face_sp=string.split(face, '/');
-        self.m_fg_face[index].gameObject.name = face_sp[#face_sp];
-        local fg_sp=string.split(name, '/');
-        self.m_fg[index].gameObject.name = fg_sp[#fg_sp];
-    end
-    self.m_fg[index]:SetNativeSize();
-    self.m_fg_face[index]:SetNativeSize();
-
-
-
-
-    self.m_fg[index].transform.localScale = Vector3(s, s, 1);
-
-    local acts = GetActions(action);
-    local act = acts[#acts];
-    self.m_fg[index].transform.localPosition =  Vector3(act.x, act.y+ypos, 0);
-    self.m_fg[index]:GetComponent("CanvasGroup").alpha = act.z / 255.0;
-end
-
-
-function FgManager:ChangeFg(name, face,time,index,action,size,afterChange)
-    self.afterChange=afterChange;
-
-
-    local fg_sp=string.split(name, '/');
-    local newName= fg_sp[#fg_sp];
-    local fname =string.split(newName,'_')[1];
-
-    local cfg=RetimeFgConfig.instance():getCfgWithId(fname);
-    --local ypos =cfg["scale_" .. size];
-    local ypos =-380;
-
-
-    if face== "" then
-        self.m_fg_face[index].gameObject:SetActive(false);
-        self.m_fg_face[index].gameObject.name = "null";
-    else
-        self.m_fg_face[index]:GetComponent("RectTransform").anchoredPosition =  Vector2(cfg.facex, cfg.facey);
-        self.m_fg_face[index].gameObject:SetActive(true);
-    end
-    local face_sp=string.split(face, '/');
-    local newface = face_sp[#face_sp];
-
-    local acts = GetActions(action);
-    local act = acts[#acts];
-
-
-    local newPos =  Vector3(act.x, act.y + ypos, 0);
-
-    --新老立绘的切换，老立绘淡出新立绘淡入
-    if self.m_fg[index ].gameObject.activeSelf then
-
-        self.m_fg_old[index].transform.localPosition = self.m_fg[index].transform.localPosition;
-        self.m_fg_old[index].transform.localScale = self.m_fg[index].transform.localScale;
-        self.m_fg_old[index].gameObject:SetActive(true);
-
-        if self.m_fg[index ].gameObject.name ~= newName then
-            if self.m_fg_old[index].sprite ~= nil then
-                self.m_fg_old[index ].sprite = nil;
-                --Resources.UnloadUnusedAssets();
-            end
-            if self.m_fg_face_old[index].sprite ~= nil then
-                self.m_fg_face_old[index].sprite = nil;
-                --Resources.UnloadUnusedAssets();
-            end
-        end
-
-
-        self.m_fg_old[index].sprite = self.m_fg[index].sprite;
-        self.m_fg_face_old[index].sprite = self.m_fg_face[index].sprite;
-        self.m_fg_face_old[index].transform.localPosition = self.m_fg_face[index].transform.localPosition;
-        self.m_fg_old[index]:SetNativeSize();
-        self.m_fg_face_old[index]:SetNativeSize();
-        self.m_fg_old[index]:GetComponent("CanvasGroup").alpha = self.m_fg[index]:GetComponent("CanvasGroup").alpha;
-
-        --立绘变化
-        if self.m_fg[index].gameObject.name ~= newName then
-        
             if self.m_fg[index].sprite ~= nil then
-            
                 self.m_fg[index].sprite = nil;
                 --Resources.UnloadUnusedAssets();
             end
 
-            self.m_fg[index].sprite =LG.AssetMgr.LoadAbSprite ("storyhero_"..name,name,"StoryHero"); 
-            self.m_fg[index].gameObject.name = newName;
-            self.m_fg[index]:SetNativeSize();
-
-            --改变了表情
-            if newface ~= self.m_fg_face[index].gameObject.name then
-            
-                if self.m_fg_face[index].sprite ~= nil then
-                    self.m_fg_face[index].sprite = nil;
-                    --Resources.UnloadUnusedAssets();
-                end
-
-                if face~="" then
-                    self.m_fg_face[index].sprite = LG.AssetMgr.LoadAbSprite ("storyhero_"..face,face,"StoryHero"); 
-                    self.m_fg_face[index].gameObject.name = newface;
-                    self.m_fg_face[index]:SetNativeSize();
-                    self.m_fg_face[index].gameObject:SetActive(true);
-                else
-                    self.m_fg_face[index].gameObject:SetActive(false);
-                end
-
-            end
-
-            --改变坐标直接淡入
-            if self.m_fg[index].transform.localPosition ~= newPos then
-            
-                self.m_fg_old[index].gameObject:SetActive(false);
-
-                self.m_fg[index]:GetComponent("CanvasGroup").alpha = 0;
-                local tt = time / 1000.0;
-                self.m_fg[index]:GetComponent("CanvasGroup"):DOFade(act.z / 255.0, tt);
-            
-            else
-            
-                self.m_fg[index]:GetComponent("CanvasGroup").alpha = 0;
-                local tt =time / 1000.0;
-                self.m_fg[index]:GetComponent("CanvasGroup"):DOFade(act.z / 255.0, tt):OnComplete(funcToTweenAction(function (  )
-                    self.m_fg_old[index].gameObject:SetActive(false);
-                end));
-
-                self.m_fg_old[index]:GetComponent("CanvasGroup"):DOFade(0, tt / 4):SetDelay(tt / 4 * 3);
-            end
-
-        
-        --立绘不变
-        else
-        
-
-            --改变坐标直接淡入
-            if self.m_fg[index].transform.localPosition ~= newPos then
-            
-                --老立绘消失
-                self.m_fg_old[index].gameObject:SetActive(false);
-                --新立绘出现
-                --改变了表情
-                if newface ~= self.m_fg_face[index].gameObject.name then
-                
-                    if self.m_fg_face[index].sprite ~= nil then
-                    
-                        self.m_fg_face[index].sprite = nil;
-                        --Resources.UnloadUnusedAssets();
-                    end
-
-                    if face~= "" then
-                        self.m_fg_face[index].sprite = LG.AssetMgr.LoadAbSprite ("storyhero_"..face,face,"StoryHero"); 
-                        self.m_fg_face[index].gameObject.name = newface;
-                        self.m_fg_face[index]:SetNativeSize();
-                        self.m_fg_face[index].gameObject:SetActive(true);
-                    else
-                        self.m_fg_face[index].gameObject:SetActive(false);
-                    end
-
-
-                end
-
-                self.m_fg[index]:GetComponent("CanvasGroup").alpha = 0;
-                local tt = time / 1000.0;
-                self.m_fg[index]:GetComponent("CanvasGroup"):DOFade(act.z / 255.0, tt);
-
-            
-            else
-            
-                --改变了表情
-                if newface ~= self.m_fg_face[index].gameObject.name then
-                
-                    if self.m_fg_face[index ].sprite ~= nil then
-                    
-                        self.m_fg_face[index ].sprite = nil;
-                        --Resources.UnloadUnusedAssets();
-                    end
-                    if face~= "" then
-                        self.m_fg_face[index].sprite = LG.AssetMgr.LoadAbSprite ("storyhero_"..face,face,"StoryHero"); 
-                        self.m_fg_face[index].gameObject.name = newface;
-                        self.m_fg_face[index]:SetNativeSize();
-                        self.m_fg_face[index].gameObject:SetActive(true);
-                    else
-                        self.m_fg_face[index].gameObject:SetActive(false);
-                    end  
-
-
-                    self.m_fg[index]:GetComponent("CanvasGroup").alpha = 0;
-                    local tt = time / 1000.0;
-                    self.m_fg[index ]:GetComponent("CanvasGroup"):DOFade(act.z / 255.0, tt):OnComplete(
-                        funcToTweenAction(
-                            function()
-                            self.m_fg_old[index].gameObject:SetActive(false);
-                    end));
-                
-                --没改变表情
-                else
-                    self.m_fg_old[index].gameObject:SetActive(false);
-                end
-            end
-
-            
-        end
-
-
-
-    
-    else
-    --新立绘淡入
-    
-        --Debug.LogError("show2");
-        self.m_fg[index].gameObject:SetActive(true);
-
-        if self.m_fg[index].gameObject.name ~= name then
-        
-            if self.m_fg[index ].sprite ~=nil then
-            
-                self.m_fg[index ].sprite = nil;
-                --Resources.UnloadUnusedAssets();
-            end
-
-            if self.m_fg_face[index ].sprite ~=nil then
-            
-                self.m_fg_face[index ].sprite = nil;
+            if self.m_fg_face[index].sprite ~= nil then
+                self.m_fg_face[index].sprite = nil;
                 --Resources.UnloadUnusedAssets();
             end
 
             if face~= "" then
-                self.m_fg_face[index ].sprite = LG.AssetMgr.LoadAbSprite ("storyhero_"..face,face,"StoryHero"); 
-                self.m_fg_face[index ].gameObject.name = newface;
+                self.m_fg_face[index]:GetComponent("RectTransform").anchoredPosition =  Vector2(cfg.facex, cfg.facey);
+                awaitSprite(self.m_fg_face[index], "storyhero_"..face,face,"StoryHero");
                 self.m_fg_face[index].gameObject:SetActive(true);
             else
                 self.m_fg_face[index].gameObject:SetActive(false);
+                self.m_fg_face[index].gameObject.name = "null";
             end
-            self.m_fg[index ].sprite = LG.AssetMgr.LoadAbSprite ("storyhero_"..name,name,"StoryHero"); 
-            self.m_fg[index ].gameObject.name = newName;
+
+            awaitSprite(self.m_fg[index], "storyhero_"..name,name,"StoryHero");
+
+            local face_sp=string.split(face, '/');
+            self.m_fg_face[index].gameObject.name = face_sp[#face_sp];
+            local fg_sp=string.split(name, '/');
+            self.m_fg[index].gameObject.name = fg_sp[#fg_sp];
+        end
+        self.m_fg[index]:SetNativeSize();
+        self.m_fg_face[index]:SetNativeSize();
+
+
+
+
+        self.m_fg[index].transform.localScale = Vector3(s, s, 1);
+
+        local acts = GetActions(action);
+        local act = acts[#acts];
+        self.m_fg[index].transform.localPosition =  Vector3(act.x, act.y+ypos, 0);
+        self.m_fg[index]:GetComponent("CanvasGroup").alpha = act.z / 255.0;
+    end)
+end
+
+function FgManager:ChangeFg(name, face,time,index,action,size,afterChange)
+    return runSpriteSequence(function()
+        self.afterChange=afterChange;
+
+
+        local fg_sp=string.split(name, '/');
+        local newName= fg_sp[#fg_sp];
+        local fname =string.split(newName,'_')[1];
+
+        local cfg=RetimeFgConfig.instance():getCfgWithId(fname);
+        --local ypos =cfg["scale_" .. size];
+        local ypos =-380;
+
+
+        if face== "" then
+            self.m_fg_face[index].gameObject:SetActive(false);
+            self.m_fg_face[index].gameObject.name = "null";
+        else
+            self.m_fg_face[index]:GetComponent("RectTransform").anchoredPosition =  Vector2(cfg.facex, cfg.facey);
+            self.m_fg_face[index].gameObject:SetActive(true);
+        end
+        local face_sp=string.split(face, '/');
+        local newface = face_sp[#face_sp];
+
+        local acts = GetActions(action);
+        local act = acts[#acts];
+
+
+        local newPos =  Vector3(act.x, act.y + ypos, 0);
+
+        --新老立绘的切换，老立绘淡出新立绘淡入
+        if self.m_fg[index ].gameObject.activeSelf then
+
+            self.m_fg_old[index].transform.localPosition = self.m_fg[index].transform.localPosition;
+            self.m_fg_old[index].transform.localScale = self.m_fg[index].transform.localScale;
+            self.m_fg_old[index].gameObject:SetActive(true);
+
+            if self.m_fg[index ].gameObject.name ~= newName then
+                if self.m_fg_old[index].sprite ~= nil then
+                    self.m_fg_old[index ].sprite = nil;
+                    --Resources.UnloadUnusedAssets();
+                end
+                if self.m_fg_face_old[index].sprite ~= nil then
+                    self.m_fg_face_old[index].sprite = nil;
+                    --Resources.UnloadUnusedAssets();
+                end
+            end
+
+
+            copySprite(self.m_fg_old[index], self.m_fg[index])
+            copySprite(self.m_fg_face_old[index], self.m_fg_face[index])
+            self.m_fg_face_old[index].transform.localPosition = self.m_fg_face[index].transform.localPosition;
+            self.m_fg_old[index]:SetNativeSize();
+            self.m_fg_face_old[index]:SetNativeSize();
+            self.m_fg_old[index]:GetComponent("CanvasGroup").alpha = self.m_fg[index]:GetComponent("CanvasGroup").alpha;
+
+            --立绘变化
+            if self.m_fg[index].gameObject.name ~= newName then
+
+                if self.m_fg[index].sprite ~= nil then
+
+                    self.m_fg[index].sprite = nil;
+                    --Resources.UnloadUnusedAssets();
+                end
+
+                awaitSprite(self.m_fg[index], "storyhero_"..name,name,"StoryHero");
+                self.m_fg[index].gameObject.name = newName;
+                self.m_fg[index]:SetNativeSize();
+
+                --改变了表情
+                if newface ~= self.m_fg_face[index].gameObject.name then
+
+                    if self.m_fg_face[index].sprite ~= nil then
+                        self.m_fg_face[index].sprite = nil;
+                        --Resources.UnloadUnusedAssets();
+                    end
+
+                    if face~="" then
+                        awaitSprite(self.m_fg_face[index], "storyhero_"..face,face,"StoryHero");
+                        self.m_fg_face[index].gameObject.name = newface;
+                        self.m_fg_face[index]:SetNativeSize();
+                        self.m_fg_face[index].gameObject:SetActive(true);
+                    else
+                        self.m_fg_face[index].gameObject:SetActive(false);
+                    end
+
+                end
+
+                --改变坐标直接淡入
+                if self.m_fg[index].transform.localPosition ~= newPos then
+
+                    self.m_fg_old[index].gameObject:SetActive(false);
+
+                    self.m_fg[index]:GetComponent("CanvasGroup").alpha = 0;
+                    local tt = time / 1000.0;
+                    self.m_fg[index]:GetComponent("CanvasGroup"):DOFade(act.z / 255.0, tt);
+
+                else
+
+                    self.m_fg[index]:GetComponent("CanvasGroup").alpha = 0;
+                    local tt =time / 1000.0;
+                    self.m_fg[index]:GetComponent("CanvasGroup"):DOFade(act.z / 255.0, tt):OnComplete(funcToTweenAction(function (  )
+                        self.m_fg_old[index].gameObject:SetActive(false);
+                    end));
+
+                    self.m_fg_old[index]:GetComponent("CanvasGroup"):DOFade(0, tt / 4):SetDelay(tt / 4 * 3);
+                end
+
+
+            --立绘不变
+            else
+
+
+                --改变坐标直接淡入
+                if self.m_fg[index].transform.localPosition ~= newPos then
+
+                    --老立绘消失
+                    self.m_fg_old[index].gameObject:SetActive(false);
+                    --新立绘出现
+                    --改变了表情
+                    if newface ~= self.m_fg_face[index].gameObject.name then
+
+                        if self.m_fg_face[index].sprite ~= nil then
+
+                            self.m_fg_face[index].sprite = nil;
+                            --Resources.UnloadUnusedAssets();
+                        end
+
+                        if face~= "" then
+                            awaitSprite(self.m_fg_face[index], "storyhero_"..face,face,"StoryHero");
+                            self.m_fg_face[index].gameObject.name = newface;
+                            self.m_fg_face[index]:SetNativeSize();
+                            self.m_fg_face[index].gameObject:SetActive(true);
+                        else
+                            self.m_fg_face[index].gameObject:SetActive(false);
+                        end
+
+
+                    end
+
+                    self.m_fg[index]:GetComponent("CanvasGroup").alpha = 0;
+                    local tt = time / 1000.0;
+                    self.m_fg[index]:GetComponent("CanvasGroup"):DOFade(act.z / 255.0, tt);
+
+
+                else
+
+                    --改变了表情
+                    if newface ~= self.m_fg_face[index].gameObject.name then
+
+                        if self.m_fg_face[index ].sprite ~= nil then
+
+                            self.m_fg_face[index ].sprite = nil;
+                            --Resources.UnloadUnusedAssets();
+                        end
+                        if face~= "" then
+                            awaitSprite(self.m_fg_face[index], "storyhero_"..face,face,"StoryHero");
+                            self.m_fg_face[index].gameObject.name = newface;
+                            self.m_fg_face[index]:SetNativeSize();
+                            self.m_fg_face[index].gameObject:SetActive(true);
+                        else
+                            self.m_fg_face[index].gameObject:SetActive(false);
+                        end
+
+
+                        self.m_fg[index]:GetComponent("CanvasGroup").alpha = 0;
+                        local tt = time / 1000.0;
+                        self.m_fg[index ]:GetComponent("CanvasGroup"):DOFade(act.z / 255.0, tt):OnComplete(
+                            funcToTweenAction(
+                                function()
+                                self.m_fg_old[index].gameObject:SetActive(false);
+                        end));
+
+                    --没改变表情
+                    else
+                        self.m_fg_old[index].gameObject:SetActive(false);
+                    end
+                end
+
+
+            end
+
+
+
+
+        else
+        --新立绘淡入
+
+            --Debug.LogError("show2");
+            self.m_fg[index].gameObject:SetActive(true);
+
+            if self.m_fg[index].gameObject.name ~= name then
+
+                if self.m_fg[index ].sprite ~=nil then
+
+                    self.m_fg[index ].sprite = nil;
+                    --Resources.UnloadUnusedAssets();
+                end
+
+                if self.m_fg_face[index ].sprite ~=nil then
+
+                    self.m_fg_face[index ].sprite = nil;
+                    --Resources.UnloadUnusedAssets();
+                end
+
+                if face~= "" then
+                    awaitSprite(self.m_fg_face[index ], "storyhero_"..face,face,"StoryHero");
+                    self.m_fg_face[index ].gameObject.name = newface;
+                    self.m_fg_face[index].gameObject:SetActive(true);
+                else
+                    self.m_fg_face[index].gameObject:SetActive(false);
+                end
+                awaitSprite(self.m_fg[index ], "storyhero_"..name,name,"StoryHero");
+                self.m_fg[index ].gameObject.name = newName;
+            end
+
+
+            self.m_fg[index]:SetNativeSize();
+            self.m_fg_face[index]:SetNativeSize();
+            self.m_fg[index]:GetComponent("CanvasGroup").alpha = 0;
+
+            local tt =time / 1000.0;
+            self.m_fg[index]:GetComponent("CanvasGroup"):DOFade(act.z / 255.0, tt);
         end
 
 
-        self.m_fg[index]:SetNativeSize();
-        self.m_fg_face[index]:SetNativeSize();
-        self.m_fg[index]:GetComponent("CanvasGroup").alpha = 0;
-
-        local tt =time / 1000.0;
-        self.m_fg[index]:GetComponent("CanvasGroup"):DOFade(act.z / 255.0, tt);
-    end
+        local s = size / 100.0;
+        self.m_fg[index ].transform.localScale =  Vector3(s, s, 1);
+        self.m_fg[index ].transform.localPosition = newPos;
 
 
-    local s = size / 100.0;
-    self.m_fg[index ].transform.localScale =  Vector3(s, s, 1);
-    self.m_fg[index ].transform.localPosition = newPos;
-
-
-    local ttt =time / 1000.0;
-    self.transform:DOScaleZ(1,0):SetDelay(ttt):OnComplete(
-        funcToTweenAction(
-            function()
-                --回调
-                if self.afterChange~= nil then
-                    self.afterChange();
+        local ttt =time / 1000.0;
+        self.transform:DOScaleZ(1,0):SetDelay(ttt):OnComplete(
+            funcToTweenAction(
+                function()
+                    --回调
+                    if self.afterChange~= nil then
+                        self.afterChange();
+                    end
                 end
-            end
+            )
         )
-    )
 
 
+    end)
 end
 
 function FgManager:MoveFg(index,time,action,to_size,easing,iswait,afterChange)
@@ -366,13 +369,13 @@ function FgManager:MoveFg(index,time,action,to_size,easing,iswait,afterChange)
 
     local es = Ease.Linear;
     if easing == "ease-in-out" then
-    
+
         es = Ease.InOutSine;
-    
+
     elseif easing == "ease-out" then
-    
+
         es = Ease.OutSine;
-    
+
     elseif easing == "ease-liner" then
         es = Ease.Linear;
     end
@@ -383,7 +386,7 @@ function FgManager:MoveFg(index,time,action,to_size,easing,iswait,afterChange)
 
         --位移
         for i =1,#acts do
-        
+
             local act = acts[i];
             --绝对位置
             local aim_pos = Vector3(act.x, act.y+ ypos, 0);
@@ -407,8 +410,8 @@ function FgManager:MoveFg(index,time,action,to_size,easing,iswait,afterChange)
     self.m_fg[index].transform:DOScale(aim_scale, time / 1000):SetEase(es):OnComplete(
     funcToTweenAction(
         function (  )
-        
-        if iswait == 1 then      
+
+        if iswait == 1 then
             --回调
             if self.afterMoveChange~= nil then
                 self.afterChange();
@@ -485,12 +488,12 @@ function FgManager:ChangeEnv(env)
     end
 
     if env == "pm" then
-    
+
         c =  Color(1, 249/255, 1);
     end
 
     if env == "n" then
-    
+
         c =  Color(184/255, 208/255, 240/255);
     end
 

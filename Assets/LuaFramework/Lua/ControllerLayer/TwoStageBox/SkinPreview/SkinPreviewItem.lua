@@ -33,7 +33,7 @@ function SkinPreviewItem:New(go, data, onClick)
         skin = "_" .. self.skinId
     end
 
-    self.skinImg.sprite = LG.AssetMgr.LoadAbSprite("herolist_mid_" .. self.heroId .. skin, "mid_" .. self.heroId .. skin,"HeroList");
+    loadSprite(self.skinImg, "herolist_mid_" .. self.heroId .. skin, "mid_" .. self.heroId .. skin,"HeroList");
 
     self:refreshState()
 

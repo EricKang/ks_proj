@@ -2,9 +2,9 @@ local BgManager = {}
 local LuaResManager = require("Utils.LuaResManager");
 BgManager.__index = BgManager
 
-function BgManager:New(tr) 
-    local self = {};    
-    setmetatable(self, BgManager); 
+function BgManager:New(tr)
+    local self = {};
+    setmetatable(self, BgManager);
     self.afterChange=nil;
 
     self.gameObject=tr.gameObject;
@@ -61,28 +61,28 @@ function BgManager:MoveBg(action, time ,to_size,easing,isWait,onfinish)
 
     local es = Ease.Linear;
     if easing == "ease-in-out" then
-    
+
         es = Ease.InOutSine;
     end
     if easing == "ease-out" then
-    
+
         es = Ease.OutSine;
     end
     if easing == "ease-liner" then
-    
+
         es = Ease.Linear;
     end
 
     local tw = nil;
 
     if action~="" then
-    
+
         local path = {};
         local acts = GetActions(action);
 
         --位移
         for i =1,#acts do
-        
+
             local act = acts[i];
             --绝对位置
             local aim_pos = Vector3(act.x, act.y, 0);
@@ -109,7 +109,7 @@ function BgManager:MoveBg(action, time ,to_size,easing,isWait,onfinish)
         funcToTweenAction(
             function(  )
                 if isWait == 1 then
-            
+
                     if onfinish~= nil then
                         onfinish();
                     end
@@ -121,112 +121,113 @@ end
 
 
 function BgManager:ChangeBg(name,time,mode,rule,action,zoom,onfinish)
-    
-    self.OnFinish=onfinish;
+    return runSpriteSequence(function()
 
-    self:ClearTween();
+        self.OnFinish=onfinish;
 
-    self.bg.gameObject:SetActive (true);
-    self.m_mode = mode;
+        self:ClearTween();
 
-    local acts = GetActions(action);
-    local act = acts[#acts];
-    local p = Vector3(act.x, act.y, 0);
+        self.bg.gameObject:SetActive (true);
+        self.m_mode = mode;
 
-
-    local scale = zoom / 100.0;
-    local oldScale = self.bg.transform.localScale.x;
-    local oldP = self.bg.transform.localPosition;
-    self.bg.transform.localPosition = p;
-    self.bg.transform.localScale = Vector3(scale, scale,1); 
+        local acts = GetActions(action);
+        local act = acts[#acts];
+        local p = Vector3(act.x, act.y, 0);
 
 
+        local scale = zoom / 100.0;
+        local oldScale = self.bg.transform.localScale.x;
+        local oldP = self.bg.transform.localPosition;
+        self.bg.transform.localPosition = p;
+        self.bg.transform.localScale = Vector3(scale, scale,1);
 
-    if self.m_mode == 1  then
-        self.temp_bg.transform.localScale = Vector3(oldScale, oldScale, 1);
-        self.temp_bg.transform.localPosition = oldP;
-        self.temp_bg.gameObject:SetActive(true);
-        self.val_rule = 0;
-        self.val_alpha = 0;			
-        self.kg = 1;
-        self:ChangeRuleImg (self.bg.material, rule);
-        if self.temp_bg.sprite ~=nil then
-            self.temp_bg.sprite = nil;
-            --Resources.UnloadUnusedAssets();
-        end
-        self.temp_bg.sprite=LG.AssetMgr.LoadAbSprite ("storybg_"..name,name,"StoryBg");
-        --self.temp_bg:SetNativeSize();
-        
-    else 
-        if self.m_mode == 0 then
-            self:ResetRule(self.bg.material);
-            self.temp_bg.gameObject:SetActive(false);
-            if self.bg.sprite ~= nil then
-                self.bg.sprite = null;
-                --Resources.UnloadUnusedAssets();
-            end
-            self.bg.sprite =LG.AssetMgr.LoadAbSprite ("storybg_"..name,name,"StoryBg");
-            --self.bg:SetNativeSize();
-            if onfinish~= nil then
-                if onfinish~= nil then
-                    onfinish();
-                end
-            end
-        --淡入
-        elseif self.m_mode == 2 then
-        
-            self.temp_bg.transform.localScale =  Vector3(oldScale, oldScale, 1);
+
+
+        if self.m_mode == 1  then
+            self.temp_bg.transform.localScale = Vector3(oldScale, oldScale, 1);
             self.temp_bg.transform.localPosition = oldP;
             self.temp_bg.gameObject:SetActive(true);
-            if self.temp_bg.sprite ~= nil then
+            self.val_rule = 0;
+            self.val_alpha = 0;
+            self.kg = 1;
+            self:ChangeRuleImg (self.bg.material, rule);
+            if self.temp_bg.sprite ~=nil then
                 self.temp_bg.sprite = nil;
                 --Resources.UnloadUnusedAssets();
             end
-            self.temp_bg.sprite = self.bg.sprite;
+            awaitSprite(self.temp_bg, "storybg_"..name,name,"StoryBg");
             --self.temp_bg:SetNativeSize();
-            self.bg.color =  Color(1,1,1,0);
-            if self.bg.sprite ~= nil then
-                self.bg.sprite = nil;
-            end
-            self.bg.sprite =LG.AssetMgr.LoadAbSprite ("storybg_"..name,name,"StoryBg");
-            --self.bg:SetNativeSize();
-            self.bg:DOFade(act.z/255,time / 1000.0):OnComplete(funcToTweenAction(function ( )
-                if onfinish~= nil then
-                    onfinish();
-                end
+
+        else
+            if self.m_mode == 0 then
+                self:ResetRule(self.bg.material);
                 self.temp_bg.gameObject:SetActive(false);
-            end));
-        --淡出
-        elseif self.m_mode == 3 then
-        
-            self.temp_bg.transform.localScale =  Vector3(oldScale, oldScale, 1);
-            self.temp_bg.transform.localPosition = oldP;
-            self.temp_bg.gameObject:SetActive(true);
-            if self.temp_bg.sprite ~= nil then
-                self.temp_bg.sprite = null;
-                --Resources.UnloadUnusedAssets();
-            end
-            self.temp_bg.sprite =LG.AssetMgr.LoadAbSprite ("storybg_"..name,name,"StoryBg");
-            --self.temp_bg:SetNativeSize();
-            self.bg.color =  Color(1, 1, 1, act.z/255);
-            self.bg:DOFade(0, time / 1000.0):OnComplete(
-                funcToTweenAction(
-                    function(  )
-                        if onfinish~= nil then
-                            onfinish();
-                        end
-                        self.bg.color =  Color(1, 1, 1, 1);
-                        self.bg.sprite = self.temp_bg.sprite;
-                        --self.bg:SetNativeSize();
-                        self.temp_bg.gameObject:SetActive(false);
+                if self.bg.sprite ~= nil then
+                    self.bg.sprite = null;
+                    --Resources.UnloadUnusedAssets();
+                end
+                awaitSprite(self.bg, "storybg_"..name,name,"StoryBg");
+                --self.bg:SetNativeSize();
+                if onfinish~= nil then
+                    if onfinish~= nil then
+                        onfinish();
                     end
-                ));
+                end
+            --淡入
+            elseif self.m_mode == 2 then
+
+                self.temp_bg.transform.localScale =  Vector3(oldScale, oldScale, 1);
+                self.temp_bg.transform.localPosition = oldP;
+                self.temp_bg.gameObject:SetActive(true);
+                if self.temp_bg.sprite ~= nil then
+                    self.temp_bg.sprite = nil;
+                    --Resources.UnloadUnusedAssets();
+                end
+                copySprite(self.temp_bg, self.bg)
+                --self.temp_bg:SetNativeSize();
+                self.bg.color =  Color(1,1,1,0);
+                if self.bg.sprite ~= nil then
+                    self.bg.sprite = nil;
+                end
+                awaitSprite(self.bg, "storybg_"..name,name,"StoryBg");
+                --self.bg:SetNativeSize();
+                self.bg:DOFade(act.z/255,time / 1000.0):OnComplete(funcToTweenAction(function ( )
+                    if onfinish~= nil then
+                        onfinish();
+                    end
+                    self.temp_bg.gameObject:SetActive(false);
+                end));
+            --淡出
+            elseif self.m_mode == 3 then
+
+                self.temp_bg.transform.localScale =  Vector3(oldScale, oldScale, 1);
+                self.temp_bg.transform.localPosition = oldP;
+                self.temp_bg.gameObject:SetActive(true);
+                if self.temp_bg.sprite ~= nil then
+                    self.temp_bg.sprite = null;
+                    --Resources.UnloadUnusedAssets();
+                end
+                awaitSprite(self.temp_bg, "storybg_"..name,name,"StoryBg");
+                --self.temp_bg:SetNativeSize();
+                self.bg.color =  Color(1, 1, 1, act.z/255);
+                self.bg:DOFade(0, time / 1000.0):OnComplete(
+                    funcToTweenAction(
+                        function(  )
+                            if onfinish~= nil then
+                                onfinish();
+                            end
+                            self.bg.color =  Color(1, 1, 1, 1);
+                            copySprite(self.bg, self.temp_bg)
+                            --self.bg:SetNativeSize();
+                            self.temp_bg.gameObject:SetActive(false);
+                        end
+                    ));
+            end
         end
-    end
 
 
+    end)
 end
-
 
 function BgManager:GreyBg()
     --MaterialManager.MakeGrey(bg);
@@ -271,10 +272,10 @@ function BgManager:onDestroy()
 end
 
 function BgManager:OnUpdate()
-    
+
     --转场特效调用
     if self.m_mode == 1 then
-    
+
         if self.kg == 1 then
             if self.val_rule < 1.0 then
                 self.val_rule =self.val_rule+ 0.02;
@@ -286,7 +287,7 @@ function BgManager:OnUpdate()
             if self.val_alpha < 1.0 then
                 if self.val_rule < 1.0 then
                     self.val_alpha =self.val_alpha+ 0.01;--rule还在的时候速度变慢
-                else 
+                else
                     self.val_alpha = self.val_alpha+0.03;--rule完成后速度加快
                 end
                 if self.val_alpha > 1.0 then
@@ -294,22 +295,22 @@ function BgManager:OnUpdate()
                 end
                 self:ChangeRuleAlphaValue (self.bg.material, self.val_alpha);
             end
-        
+
             if self.val_alpha >= 1.0 then
                 --交换
                 local temp = self.bg.sprite;
-                self.bg.sprite = self.temp_bg.sprite;
+                copySprite(self.bg, self.temp_bg)
                 self.temp_bg.sprite = temp;
                 --self.bg:SetNativeSize();
 
                 --重置shader
                 self:ResetRule (self.bg.material);
-            
+
                 self.kg = 0;
                 self.OnFinish();
 
             end
-        end 
+        end
     end
 
 end

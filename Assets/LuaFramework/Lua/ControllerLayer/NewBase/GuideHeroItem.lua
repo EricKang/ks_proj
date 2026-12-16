@@ -59,7 +59,7 @@ function GuideHeroItem:refreshMe(data)
     self.progress:SetActive(count < 4)
     self.full:SetActive(count == 4)
 
-    self.img.sprite = LG.AssetMgr.LoadAbSprite("herolist_mid_" .. self.hid, "mid_" .. self.hid, "HeroList")
+    loadSprite(self.img, "herolist_mid_" .. self.hid, "mid_" .. self.hid, "HeroList")
 end
 
 return GuideHeroItem

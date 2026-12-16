@@ -109,10 +109,7 @@ function TutoInfoBoxLayerNew:toPage(index)
             self.go_movie = nil
         end
         self.img.gameObject:SetActive(true)
-        local sp = LG.AssetMgr.LoadAbSprite("common_tutoimg_" .. id, "" .. id, "Common/TutoImg")
-        if sp ~= nil then
-            self.img.sprite = sp
-        end
+        loadSprite(self.img, "common_tutoimg_" .. id, "" .. id, "Common/TutoImg")
     end
 
     for k, v in pairs(self.contentLabel) do

@@ -59,8 +59,7 @@ function SkinShopItem:refreshMe(data)
         if self.skinId > 1 then
             skin = "_" .. self.skinId
         end
-        local sprite = LG.AssetMgr.LoadAbSprite("herolist_mid_" .. self.heroId .. skin, "mid_" .. self.heroId .. skin,"HeroList");
-        self.skinImg.sprite = sprite
+        loadSprite(self.skinImg, "herolist_mid_" .. self.heroId .. skin, "mid_" .. self.heroId .. skin,"HeroList")
         self.rarityImg.sprite = DD.Atlas["rrare" .. (unitCfg.rarity - 2)];
         self.rarityImg:SetNativeSize()
     end

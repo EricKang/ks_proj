@@ -1342,7 +1342,7 @@ function DressControllerLayer:RefeshInfo()
 
     if self.dressIdNow ~= dressJo.id then
         self.dressIdNow = dressJo.id
-        self.img_card.sprite = LG.AssetMgr.LoadAbSprite(string.format("dress_%d", dressJo.id), "" .. dressJo.id, "Dress")
+        loadSprite(self.img_card, string.format("dress_%d", dressJo.id), "" .. dressJo.id, "Dress")
     end
 end
 

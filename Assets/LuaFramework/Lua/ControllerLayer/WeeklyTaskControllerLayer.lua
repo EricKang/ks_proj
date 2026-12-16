@@ -270,10 +270,10 @@ function WeeklyTaskControllerLayer:makeSelect(index)
     local str = self.words[index]
     local filename1 = "weeklyLeft_" .. str
     local filename2 = "weeklyWord_" .. str
-    self.taskImg.sprite = LG.AssetMgr.LoadAbSprite("eventbanner_"..filename1, filename1, "EventBanner")
-    self.wordImg.sprite = LG.AssetMgr.LoadAbSprite("eventbanner_"..filename2, filename2, "EventBanner")
-    self.wordImg:SetNativeSize()
-
+    loadSprite(self.taskImg, "eventbanner_"..filename1, filename1, "EventBanner")
+    loadSprite(self.wordImg, "eventbanner_"..filename2, filename2, "EventBanner", function(image, sprite)
+        image:SetNativeSize()
+    end)
     self.cfg = nil
     if index == 1 then
         self.cfg = ActiveConfig.expWeekQuestCfg

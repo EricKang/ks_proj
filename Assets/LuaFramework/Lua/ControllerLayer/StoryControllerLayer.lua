@@ -439,14 +439,11 @@ function StoryControllerLayer:LoadBg()
         self.nextBtnColor.color = Color(0, 0, 0, 1)
     end
 
-    local sp = LG.AssetMgr.LoadAbSprite(string.format("storybg_%s", self.WallPaper), "" .. self.WallPaper, "StoryBg")
-    if sp ~= nil then
-        self.img_bg.sprite = sp
-    else
+    loadSprite(self.img_bg, string.format("storybg_%s", self.WallPaper), "" .. self.WallPaper, "StoryBg", nil, function(image, message)
+
         self.WallPaper = "bg_001"
-        self.img_bg.sprite =
-            LG.AssetMgr.LoadAbSprite(string.format("storybg_%s", self.WallPaper), "" .. self.WallPaper, "StoryBg")
-    end
+        loadSprite(self.img_bg, string.format("storybg_%s", self.WallPaper), "" .. self.WallPaper, "StoryBg")
+    end)
 end
 
 
@@ -455,6 +452,8 @@ function StoryControllerLayer:forceBlack( )
 end
 
 function StoryControllerLayer:ChangeRoleImg(siJo)
+    self.spriteRevision = (self.spriteRevision or 0) + 1
+    local spriteRevision = self.spriteRevision
     self.img_char1.transform.localPosition = Vector3(0, 0, 0)
     self.img_char2.transform.localPosition = Vector3(0, 0, 0)
 
@@ -519,15 +518,16 @@ function StoryControllerLayer:ChangeRoleImg(siJo)
     if isNeedLoadLeft then
         self.img_char1.gameObject:SetActive(true)
         self.Role_id1 = r1
-        local sp =
-            LG.AssetMgr.LoadAbSprite(string.format("storyhero_%s", self.Role_id1), "" .. self.Role_id1, "StoryHero")
-        if sp == nil then
-            self.img_char1.gameObject:SetActive(false)
-        else
+        loadSprite(self.img_char1, string.format("storyhero_%s", self.Role_id1), "" .. self.Role_id1, "StoryHero", function(image, sprite)
+            if self.spriteRevision ~= spriteRevision then return end
+
             self.img_char1.gameObject:SetActive(true)
-            self.img_char1.sprite = sp
             self.img_char1:SetNativeSize()
-        end
+    end, function(image, message)
+            if self.spriteRevision ~= spriteRevision then return end
+
+            self.img_char1.gameObject:SetActive(false)
+    end)
     end
 
     if not string.IsNullOrEmpty(siJo.face) then
@@ -538,20 +538,19 @@ function StoryControllerLayer:ChangeRoleImg(siJo)
         self.img_face1.gameObject:SetActive(true)
 
 
-        local sp2 =
-            LG.AssetMgr.LoadAbSprite(
-            string.format("storyhero_%s", self.Role_id1 .. "_" .. strs[1]),
+        loadSprite(self.img_face1, string.format("storyhero_%s", self.Role_id1 .. "_" .. strs[1]),
             "" .. self.Role_id1 .. "_" .. strs[1],
-            "StoryHero"
-        )
-        if sp2 then
-            self.img_face1.sprite = sp2
+            "StoryHero", function(image, sprite)
+            if self.spriteRevision ~= spriteRevision then return end
+
             self.img_face1:SetNativeSize()
 
             self.img_face1.gameObject:SetActive(true)
-        else
+    end, function(image, message)
+            if self.spriteRevision ~= spriteRevision then return end
+
             self.img_face1.gameObject:SetActive(false)
-        end
+    end)
     else
         self.img_face1.gameObject:SetActive(false)
     end
@@ -560,15 +559,16 @@ function StoryControllerLayer:ChangeRoleImg(siJo)
     if isNeedLoadRight then
         self.img_char2.gameObject:SetActive(true)
         self.Role_id2 = r2
-        local sp =
-            LG.AssetMgr.LoadAbSprite(string.format("storyhero_%s", self.Role_id2), "" .. self.Role_id2, "StoryHero")
-        if sp == nil then
-            self.img_char2.gameObject:SetActive(false)
-        else
+        loadSprite(self.img_char2, string.format("storyhero_%s", self.Role_id2), "" .. self.Role_id2, "StoryHero", function(image, sprite)
+            if self.spriteRevision ~= spriteRevision then return end
+
             self.img_char2.gameObject:SetActive(true)
-            self.img_char2.sprite = sp
             self.img_char2:SetNativeSize()
-        end
+    end, function(image, message)
+            if self.spriteRevision ~= spriteRevision then return end
+
+            self.img_char2.gameObject:SetActive(false)
+    end)
     end
 
     if not string.IsNullOrEmpty(siJo.face2) then
@@ -578,16 +578,13 @@ function StoryControllerLayer:ChangeRoleImg(siJo)
 
         self.img_face2.gameObject:SetActive(true)
 
-        local sp2 =
-            LG.AssetMgr.LoadAbSprite(
-            string.format("storyhero_%s", self.Role_id2 .. "_" .. strs[1]),
+        loadSprite(self.img_face2, string.format("storyhero_%s", self.Role_id2 .. "_" .. strs[1]),
             "" .. self.Role_id2 .. "_" .. strs[1],
-            "StoryHero"
-        )
-        self.img_face2.sprite = sp2
-        self.img_face2:SetNativeSize()
-
-        self.img_face2.gameObject:SetActive(true)
+            "StoryHero", function(image, sprite)
+            if self.spriteRevision ~= spriteRevision then return end
+            image:SetNativeSize()
+            image.gameObject:SetActive(true)
+        end)
     else
         self.img_face2.gameObject:SetActive(false)
     end

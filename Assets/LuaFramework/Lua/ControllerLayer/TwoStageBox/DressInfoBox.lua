@@ -63,7 +63,7 @@ function DressInfoBox:refreshMe(dInfo)
         self.starImgs[i].sprite = DD.Atlas["star1"]
     end
 
-    self.dressImg.sprite = LG.AssetMgr.LoadAbSprite(string.format("dress_%d", dressJo.id), "" .. dressJo.id, "Dress")
+    loadSprite(self.dressImg, string.format("dress_%d", dressJo.id), "" .. dressJo.id, "Dress")
 
     self.tex_attrs[1]:SetAttr("hp", dInfo:GetProp("hp"))
     self.tex_attrs[2]:SetAttr("atk", dInfo:GetProp("atk"))
@@ -93,7 +93,7 @@ function DressInfoBox:refreshMe2(dInfo)
     self.name.text = dressJo.name
     self.rarity.sprite = DD.Atlas["rare" .. dressJo.rarity - 2]
 
-    self.dressImg.sprite = LG.AssetMgr.LoadAbSprite(string.format("dress_%d", dressJo.id), "" .. dressJo.id, "Dress")
+    loadSprite(self.dressImg, string.format("dress_%d", dressJo.id), "" .. dressJo.id, "Dress")
 
     if dressJo.p1 and dressJo.p1 > 0 then
         self.bd1:SetBd(dressJo.p1_type, dressJo.p1, dressJo.p1_cons)

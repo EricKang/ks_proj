@@ -442,7 +442,7 @@ function BattleHeroInfo:ShowInfo(u)
                 local cDress = DressConfig.instance():getDressById(dressId)
                 local dressJo = DressConfig.instance():getDressById(dressId)
 
-                self.lizhuangImg.sprite = LG.AssetMgr.LoadAbSprite(string.format("dress_%d", dressId), ""..dressId, "Dress");
+                loadSprite(self.lizhuangImg, string.format("dress_%d", dressId), ""..dressId, "Dress");
 
                 self.lizhuang_name.text=dressJo.name;
                 self.lizhuangText.text="";
@@ -478,7 +478,7 @@ function BattleHeroInfo:ShowInfo(u)
             local cDress = DressConfig.instance():getDressById(dressId)
             local dressJo = DressConfig.instance():getDressById(dressId)
 
-            self.lizhuangImg_my.sprite = LG.AssetMgr.LoadAbSprite(string.format("dress_%d", dressId), ""..dressId, "Dress");
+            loadSprite(self.lizhuangImg_my, string.format("dress_%d", dressId), ""..dressId, "Dress");
 
             self.lizhuang_name_my.text=dressJo.name;
             self.lizhuangText_my.text="";

@@ -62,11 +62,10 @@ function DormDressItem:SetItem(_UnitID, _LoveLv, _LoveSLv, dressJo, onClick)
         v.sprite = DD.Atlas:get_Item("star1");
     end
 
-    local dressSprite = LG.AssetMgr.LoadAbSprite("dress_" .. self.DressID, "" .. self.DressID,"Dress");
-    if dressSprite then
-        self.Icon.sprite = dressSprite
+    loadSprite(self.Icon, "dress_" .. self.DressID, "" .. self.DressID,"Dress", function(image, sprite)
+
         self.Icon:SetNativeSize()
-    end
+    end)
 
     self:SetLock(false)
 

@@ -405,11 +405,13 @@ function TeamCardItem:ShowCard(_ID, teamIndex, forceRefesh)
     if self.Hero.skin > 0 then
         skin = "_" .. self.Hero.skin
     end
-    self.img_hero.sprite = LG.AssetMgr.LoadAbSprite("herolist_mid_" .. self.HJO.sid .. skin, "mid_" .. self.HJO.sid .. skin, "HeroList")
+    loadSprite(self.img_hero, "herolist_mid_" .. self.HJO.sid .. skin, "mid_" .. self.HJO.sid .. skin, "HeroList", function(image, sprite)
+        image:SetNativeSize()
+    end)
     self.img_job.sprite = DD.Atlas["b" .. self.HJO.job]
 
     self.img_job:SetNativeSize()
-    self.img_hero:SetNativeSize()
+
 
     self.newStar:SetActive(false)
     self.oldStar:SetActive(true)

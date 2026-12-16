@@ -51,7 +51,7 @@ function GuideStageItem:SetItem(_gameObject, _SJO, onClick)
         self.tex_id.text = "EP.0" .. string.sub(self.stageId,-1)
     end
     
-    self.bg.sprite = LG.AssetMgr.LoadAbSprite("storybg_".. self.SJO.cover_bg, self.SJO.cover_bg, "StoryBg");
+    loadSprite(self.bg, "storybg_".. self.SJO.cover_bg, self.SJO.cover_bg, "StoryBg");
 
     local sp = nil
     if string.IsNullOrEmpty(self.SJO.cover_bg) then

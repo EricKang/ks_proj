@@ -40,10 +40,7 @@ function InnerJumpEvent:Show(b,bannerE,onClick)
 
         --加载图片，限时信息
         if bannerE.big_img~= nil then
-            local sp = LG.AssetMgr.LoadAbSprite("eventbanner_"..bannerE.big_img, bannerE.big_img, "EventBanner")
-            if sp then
-                self.img_banner.sprite= sp
-            end
+            loadSprite(self.img_banner, "eventbanner_"..bannerE.big_img, bannerE.big_img, "EventBanner")
         end
 
 

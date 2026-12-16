@@ -643,10 +643,7 @@ function BathroomControllerLayer:ChangeBg(skin)
         skinId = skin
     end
     local img_name = "bathBig" .. skinId
-    local sp = LG.AssetMgr.LoadAbSprite("eventbanner_" .. img_name, img_name, "EventBanner")
-    if sp then
-        self.buildBg.sprite = sp
-    end
+    loadSprite(self.buildBg, "eventbanner_" .. img_name, img_name, "EventBanner")
     self.SkinNow = skinId
 end
 
@@ -671,13 +668,14 @@ function BathroomControllerLayer:resetDecorationByDtype(room, dtype)
 
     if cfg ~= nil then
         local img_name = cfg.file_name
-        local sp = LG.AssetMgr.LoadAbSprite("eventbanner_" .. img_name, img_name, "EventBanner")
+
         if dtype == 1 then
-            self.buildBg.sprite = sp
+            loadSprite(self.buildBg, "eventbanner_" .. img_name, img_name, "EventBanner")
         elseif dtype == 3 then
             self.isu.gameObject:SetActive(true)
-            self.isu.sprite = sp
-            self.isu:SetNativeSize()
+            loadSprite(self.isu, "eventbanner_" .. img_name, img_name, "EventBanner", function(image, sprite)
+                image:SetNativeSize()
+            end)
             local posArr = string.split(cfg.pos, "|")
             self.isu.transform.localPosition = Vector3(tonumber(posArr[1]), tonumber(posArr[2]), 0)
             self.isu.transform.localScale = Vector3(tonumber(posArr[3]), tonumber(posArr[3]), 1)

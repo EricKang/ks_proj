@@ -359,7 +359,7 @@ function GachaResultController:PlayPs(Gr)
         starNum = dJo.star
         self.tx_d_name.text = dJo.name
 
-        self.img_d_img.sprite = LG.AssetMgr.LoadAbSprite("dress_" .. dress.did, dress.did, "Dress")
+        loadSprite(self.img_d_img, "dress_" .. dress.did, dress.did, "Dress")
 
         if dJo.rarity == 3 then
             self.img_rarity2.sprite = DD.Atlas["rare1"]

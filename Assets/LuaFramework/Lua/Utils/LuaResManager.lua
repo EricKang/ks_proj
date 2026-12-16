@@ -220,31 +220,9 @@ function LuaResManager:loadHeroRoomRes( heroid , oncallback )
 end
 
 --加载图片
-function LuaResManager:LoadAbSprite(name)
-
-	local ishave=false;
-	if UnityEngine.Application.isEditor then
-		ishave=true;
-	else
-		local tempname=string.format( "eventbanner_%s.unity3d",name );
-		for i=1,#LuaResManager.updatefiles do
-			if LuaResManager.updatefiles[i]==tempname then
-				ishave=true;
-				break;
-			end
-		end
-	end
-
-	if ishave then
-		return LG.AssetMgr.LoadAbSprite("eventbanner_"..name, name, "EventBanner");
-	else
-		return nil;
-	end
-
+function LuaResManager:LoadAbSprite(target, name, oncomplete, onerror)
+    loadEventSprite(target, name, oncomplete, onerror)
 end
-
-
---小Spine
 function LuaResManager:loadHeroRes( heroid , oncallback )
 
 	if UnityEngine.Application.isEditor and IS_EDITING == true then

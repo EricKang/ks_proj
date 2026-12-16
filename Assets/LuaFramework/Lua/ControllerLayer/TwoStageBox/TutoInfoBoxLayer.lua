@@ -124,10 +124,7 @@ function TutoInfoBoxLayer:ShowTutoImg(id, isauto)
     self.rBtn.gameObject:SetActive(false)
 
     UnityEngine.PlayerPrefs.SetInt("TutoImg" .. id, 1)
-    local sp = LG.AssetMgr.LoadAbSprite("common_tutoimg_img" .. id, "img" .. id, "Common/TutoImg")
-    if sp ~= nil then
-        self.img.sprite = sp
-    end
+    loadSprite(self.img, "common_tutoimg_img" .. id, "img" .. id, "Common/TutoImg")
     self:Show(true)
 end
 
@@ -138,9 +135,9 @@ function TutoInfoBoxLayer:ShowMultiTutoImg2(idArr, onend)
     self.onend = onend
     self.idArr = {}
     for i, id in pairs(idArr) do
-        local sp = LG.AssetMgr.LoadAbSprite("common_tutoimg_" .. id, id, "Common/TutoImg")
-        if sp ~= nil then
-            table.insert(self.sprites, sp)
+        local spriteName = tostring(id)
+        if LuaFramework.AsyncSprite.Exists("common_tutoimg_" .. id, spriteName, "Common/TutoImg") then
+            table.insert(self.sprites, spriteName)
             table.insert(self.idArr, id)
         end
     end
@@ -148,7 +145,7 @@ function TutoInfoBoxLayer:ShowMultiTutoImg2(idArr, onend)
     for k, v in pairs(self.sprites) do
         local page = newObject(self.pageItem)
         page:SetActive(true)
-        page.transform:Find("img"):GetComponent("Image").sprite = v
+        loadSprite(page.transform:Find("img"):GetComponent("Image"), "common_tutoimg_" .. v, v, "Common/TutoImg")
         -- local preBtn = page.transform:Find("pre")
         -- if k == 1 then
         --     preBtn.gameObject:SetActive(false)
@@ -203,9 +200,9 @@ function TutoInfoBoxLayer:ShowMultiTutoImg(idArr, onend)
     self.onend = onend
     self.idArr = {}
     for i, id in pairs(idArr) do
-        local sp = LG.AssetMgr.LoadAbSprite("common_tutoimg_img" .. id, "img" .. id, "Common/TutoImg")
-        if sp ~= nil then
-            table.insert(self.sprites, sp)
+        local spriteName = "img" .. id
+        if LuaFramework.AsyncSprite.Exists("common_tutoimg_img" .. id, spriteName, "Common/TutoImg") then
+            table.insert(self.sprites, spriteName)
             table.insert(self.idArr, id)
         end
     end
@@ -213,7 +210,7 @@ function TutoInfoBoxLayer:ShowMultiTutoImg(idArr, onend)
     for k, v in pairs(self.sprites) do
         local page = newObject(self.pageItem)
         page:SetActive(true)
-        page.transform:Find("img"):GetComponent("Image").sprite = v
+        loadSprite(page.transform:Find("img"):GetComponent("Image"), "common_tutoimg_" .. v, v, "Common/TutoImg")
         -- local preBtn = page.transform:Find("pre")
         -- if k == 1 then
         --     preBtn.gameObject:SetActive(false)
