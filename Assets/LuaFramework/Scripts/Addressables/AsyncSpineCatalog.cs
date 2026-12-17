@@ -108,6 +108,7 @@ namespace LuaFramework {
                     if (type == null || typeof(Transform).IsAssignableFrom(type)) continue;
                     // Instantiate only empty components whose references callers retain.
                     if (type == typeof(SkeletonAnimation) || type == typeof(SkeletonRenderer) ||
+                        type == typeof(SkeletonGraphic) ||
                         type == typeof(MeshFilter) || type == typeof(MeshRenderer) ||
                         type == typeof(SpriteRenderer) || type == typeof(CanvasRenderer) ||
                         typeof(Collider2D).IsAssignableFrom(type)) {
@@ -153,6 +154,8 @@ namespace LuaFramework {
         }
 
         public static void InitializeEmptySpines(GameObject root) {
+            foreach (var graphic in root.GetComponentsInChildren<SkeletonGraphic>(true))
+                graphic.InitializeDeferred();
             foreach (var animation in root.GetComponentsInChildren<SkeletonAnimation>(true)) {
                 animation.preserveRuntimeObjects = true;
                 if (animation.skeleton == null) animation.skeleton = new Skeleton(new SkeletonData());

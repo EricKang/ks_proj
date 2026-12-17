@@ -184,10 +184,19 @@ namespace Spine.Unity {
 		#endregion
 
 		#region API
-		protected Skeleton skeleton;
+		[System.NonSerialized] public bool preserveRuntimeObjects;
+        public void InitializeDeferred () {
+            preserveRuntimeObjects = true;
+            if (skeleton == null) skeleton = new Skeleton(new SkeletonData());
+            if (state == null) {
+                state = new Spine.AnimationState(new AnimationStateData(skeleton.Data));
+                state.BeginDeferredLoading();
+            }
+        }
+        protected Skeleton skeleton;
 		public Skeleton Skeleton { get { return skeleton; } }
 		public SkeletonData SkeletonData { get { return skeleton == null ? null : skeleton.data; } }
-		public bool IsValid { get { return skeleton != null; } }
+		public bool IsValid { get { return skeleton != null && (state == null || !state.IsDeferredLoading); } }
 
 		protected Spine.AnimationState state;
 		public Spine.AnimationState AnimationState { get { return state; } }
@@ -223,16 +232,18 @@ namespace Spine.Unity {
 
 			if (skeletonDataAsset.atlasAssets.Length <= 0 || skeletonDataAsset.atlasAssets[0].materials.Length <= 0) return;
 
-			this.state = new Spine.AnimationState(skeletonDataAsset.GetAnimationStateData());
+			bool deferred = preserveRuntimeObjects && state != null && state.IsDeferredLoading;
+            bool hasCommands = deferred && state.HasDeferredAnimationCommands;
+            if (!deferred) this.state = new Spine.AnimationState(skeletonDataAsset.GetAnimationStateData());
 			if (state == null) {
 				Clear();
 				return;
 			}
 
-			this.skeleton = new Skeleton(skeletonData) {
-				flipX = this.initialFlipX,
-				flipY = this.initialFlipY
-			};
+			if (preserveRuntimeObjects && skeleton != null) skeleton.InitializeData(skeletonData);
+            else this.skeleton = new Skeleton(skeletonData) {
+                flipX = this.initialFlipX, flipY = this.initialFlipY
+            };
 
 			meshBuffers = new DoubleBuffered<MeshRendererBuffers.SmartMesh>();
 
@@ -240,8 +251,16 @@ namespace Spine.Unity {
 			if (!string.IsNullOrEmpty(initialSkinName))
 				skeleton.SetSkin(initialSkinName);
 
-			#if UNITY_EDITOR
-			if (!string.IsNullOrEmpty(startingAnimation)) {
+			if (deferred) state.CompleteDeferredLoading(skeletonDataAsset.GetAnimationStateData());
+            if (hasCommands) {
+                var latest = state.GetCurrent(0);
+                startingAnimation = latest == null ? null : latest.Animation.Name;
+                if (latest != null) startingLoop = latest.Loop;
+                Update(0);
+                return;
+            }
+            #if UNITY_EDITOR
+            if (!string.IsNullOrEmpty(startingAnimation)) {
 				if (Application.isPlaying) {
 					state.SetAnimation(0, startingAnimation, startingLoop);
 				} else {

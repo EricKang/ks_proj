@@ -151,11 +151,16 @@ namespace LuaFramework {
                     var target = pair.Value as Component;
                     if (source == null || target == null || source is Transform || source == target) continue;
                     var animation = target as SkeletonAnimation;
-                    var speed = animation == null ? 1 : animation.timeScale;
+                    var graphic = target as SkeletonGraphic;
+                    var speed = animation != null ? animation.timeScale : graphic != null ? graphic.timeScale : 1;
                     CopySerializedFields(source, target, objects);
                     if (animation != null) {
                         animation.preserveRuntimeObjects = true;
                         animation.timeScale = speed;
+                    }
+                    if (graphic != null) {
+                        graphic.preserveRuntimeObjects = true;
+                        graphic.timeScale = speed;
                     }
                     var sprite = source as SpriteRenderer;
                     var targetSprite = target as SpriteRenderer;
@@ -179,6 +184,12 @@ namespace LuaFramework {
                 }
                 foreach (var animation in GetComponentsInChildren<SkeletonAnimation>(true))
                     animation.Initialize(true);
+                foreach (var graphic in GetComponentsInChildren<SkeletonGraphic>(true)) {
+                    graphic.Initialize(true);
+                    graphic.Update(0);
+                    graphic.UpdateMesh();
+                    graphic.SetAllDirty();
+                }
                 // Keep only native particle state in the inactive loaded objects.
                 // All SkeletonAnimation, Skeleton and AnimationState references remain
                 // on the original placeholder objects returned to the caller.

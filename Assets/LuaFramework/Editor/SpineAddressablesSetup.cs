@@ -29,7 +29,8 @@ public static class SpineAddressablesSetup {
         foreach (var guid in AssetDatabase.FindAssets("t:Prefab", new[] { Root.TrimEnd('/') })) {
             var path = AssetDatabase.GUIDToAssetPath(guid);
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-            if (prefab == null || prefab.GetComponentInChildren<SkeletonAnimation>(true) == null) continue;
+            if (prefab == null || (prefab.GetComponentInChildren<SkeletonAnimation>(true) == null &&
+                prefab.GetComponentInChildren<SkeletonGraphic>(true) == null)) continue;
             var transforms = prefab.GetComponentsInChildren<Transform>(true);
             var nodes = new List<AsyncSpineNode>();
             foreach (var transform in transforms) {
