@@ -37,7 +37,9 @@ return SCMaterial;
 #endregion
 void Start ()
 {
-Texture2 = Resources.Load ("CameraFilterPack_Fly_VisionFX") as Texture2D;
+        if(LuaFramework.RuntimeResourceCache.Defer(this,"Start",()=>Start()))return;
+
+Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_Fly_VisionFX");
 SCShader = Shader.Find("CameraFilterPack/Fly_Vision");
 if(!SystemInfo.supportsImageEffects)
 {
@@ -67,11 +69,13 @@ Graphics.Blit(sourceTexture, destTexture);
 }
 void Update ()
 {
+        if(Application.isPlaying&&!LuaFramework.RuntimeAssets.IsReady)return;
+
 #if UNITY_EDITOR
 if (Application.isPlaying!=true)
 {
 SCShader = Shader.Find("CameraFilterPack/Fly_Vision");
-Texture2 = Resources.Load ("CameraFilterPack_Fly_VisionFX") as Texture2D;
+Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_Fly_VisionFX");
 }
 #endif
 }

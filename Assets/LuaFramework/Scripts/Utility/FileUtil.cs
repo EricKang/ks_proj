@@ -87,43 +87,20 @@ namespace LuaFramework {
 
         public string LoadFileInPackage(string filename)
         {
-	        byte[] file_bytes = new byte[1];
-			//读取包内的
-			file_bytes = ProviderService.Instance.ReadBytes(filename);
-	        string str_files = System.Text.Encoding.UTF8.GetString(file_bytes);
-	        return str_files;
+            if(filename=="files.txt")return RuntimeAssets.ResourceFiles();
+            string address;if(!RuntimeAssets.TryResolve(filename,out address))return "";
+            return RuntimeAssets.GetCached<TextAsset>(address).text;
         }
 
         public void LoadFile(string name , LuaFunction _luafunc)
         {
-	        if (File.Exists(FilePathURL + "/" + name))
-	        {
-		        string tex = File.ReadAllText(FilePathURL + "/" + name);
-		        _luafunc.Call(tex);
-			}
-	        else
-	        {
-				_luafunc.Call("");
-			}
-	        
-
-			//StartCoroutine(this.LoadModelFromLocal(name,_luafunc));//开始迭代
+            RuntimeTextFiles.Load(System.IO.Path.Combine(FilePathURL,name),_luafunc);
         }
 
         //读取模型文件
         IEnumerator LoadModelFromLocal(  string name , LuaFunction _luafunc)
         {
-
-            WWW w = new WWW(FilePathURL + "/" + name);
-            yield return w;
-            if (w.isDone)
-            {
-                _luafunc.Call(w.text);
-
-            }
-            else {
-                _luafunc.Call();
-            }
+            RuntimeTextFiles.Load(System.IO.Path.Combine(FilePathURL,name),_luafunc);yield break;
         }
 
     }

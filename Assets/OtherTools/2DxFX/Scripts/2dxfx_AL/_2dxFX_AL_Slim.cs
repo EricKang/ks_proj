@@ -46,8 +46,10 @@ CanvasImage = this.gameObject.GetComponent<Image> ();
 }
 }
 void Start ()
-{  
-__MainTex2 = Resources.Load ("_2dxFX_WaterTXT") as Texture2D;
+{
+        if(LuaFramework.RuntimeResourceCache.Defer(this,"Start",()=>Start()))return;
+
+__MainTex2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("_2dxFX_WaterTXT");
 ShaderChange = 0;
 if(this.gameObject.GetComponent<SpriteRenderer>() != null)
 {
@@ -65,6 +67,8 @@ Update ();
 }
 void Update()
 {
+        if(Application.isPlaying&&!LuaFramework.RuntimeAssets.IsReady)return;
+
 if (this.gameObject.GetComponent<Image> () != null) 
 {
 if (CanvasImage==null) CanvasImage = this.gameObject.GetComponent<Image> ();
@@ -123,7 +127,7 @@ else if(this.gameObject.GetComponent<Image>() != null)
 Image img = this.gameObject.GetComponent<Image>();
 if (img.material==null) CanvasImage.material = ForceMaterial;
 }
-__MainTex2 = Resources.Load ("_2dxFX_WaterTXT") as Texture2D;
+__MainTex2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("_2dxFX_WaterTXT");
 if(this.gameObject.GetComponent<SpriteRenderer>() != null)
 {
 this.GetComponent<Renderer>().sharedMaterial.SetTexture ("_MainTex2", __MainTex2);
@@ -285,6 +289,8 @@ CanvasImage.material.hideFlags = HideFlags.None;
 
 void OnEnable()
 {
+        if(LuaFramework.RuntimeResourceCache.Defer(this,"OnEnable",()=>OnEnable()))return;
+
 if (this.gameObject.GetComponent<Image> () != null) 
 {
 if (CanvasImage==null) CanvasImage = this.gameObject.GetComponent<Image> ();
@@ -308,7 +314,7 @@ else if(this.gameObject.GetComponent<Image>() != null)
 {
 CanvasImage.material = tempMaterial;
 }
-__MainTex2 = Resources.Load ("_2dxFX_WaterTXT") as Texture2D;
+__MainTex2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("_2dxFX_WaterTXT");
 }
 else
 {
@@ -322,7 +328,7 @@ else if(this.gameObject.GetComponent<Image>() != null)
 {
 CanvasImage.material = ForceMaterial;
 }
-__MainTex2 = Resources.Load ("_2dxFX_WaterTXT") as Texture2D;
+__MainTex2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("_2dxFX_WaterTXT");
 }
 
 if (__MainTex2)	

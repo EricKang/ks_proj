@@ -1,663 +1,83 @@
-﻿#if ASYNC_MODE
-using UnityEngine;
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using System;
-using System.IO;
+using System.Linq;
 using LuaInterface;
-using UObject = UnityEngine.Object;
-
-public class AssetBundleInfo {
-    public AssetBundle m_AssetBundle;
-    public int m_ReferencedCount;
-
-    public AssetBundleInfo(AssetBundle assetBundle) {
-        m_AssetBundle = assetBundle;
-        m_ReferencedCount = 0;
-    }
-}
-
-namespace LuaFramework {
-
-    public class ResourceManager : Manager {
-        string m_BaseDownloadingURL = "";
-        string[] m_AllManifest = null;
-        AssetBundleManifest m_AssetBundleManifest = null;
-        Dictionary<string, string[]> m_Dependencies = new Dictionary<string, string[]>();
-        Dictionary<string, AssetBundleInfo> m_LoadedAssetBundles = new Dictionary<string, AssetBundleInfo>();
-        Dictionary<string, List<LoadAssetRequest>> m_LoadRequests = new Dictionary<string, List<LoadAssetRequest>>();
-
-        class LoadAssetRequest {
-            public Type assetType;
-            public string[] assetNames;
-            public LuaFunction luaFunc;
-            public Action<UObject[]> sharpFunc;
-        }
-
-        // Load AssetBundleManifest.
-        public void Initialize(string manifestName, Action initOK) {
-#if UNITY_EDITOR
-            if (!AppConst.LuaBundleMode && !AppConst.UpdateMode)
-            {
-                if (initOK != null) initOK();
-                return;
-            }
-#endif
-            m_BaseDownloadingURL = Util.GetRelativePath();
-            LoadAsset<AssetBundleManifest>(manifestName, new string[] { "AssetBundleManifest" }, delegate(UObject[] objs) {
-                if (objs.Length > 0) {
-                    m_AssetBundleManifest = objs[0] as AssetBundleManifest;
-                    m_AllManifest = m_AssetBundleManifest.GetAllAssetBundles();
-                }
-                if (initOK != null) initOK();
-            });
-        }
-
-        public void LoadPrefab(string abName, string assetName, Action<UObject[]> func) {
-            LoadAsset<GameObject>(abName, new string[] { assetName }, func);
-        }
-
-        public void LoadPrefab(string abName, string[] assetNames, Action<UObject[]> func) {
-            LoadAsset<GameObject>(abName, assetNames, func);
-        }
-
-        public void LoadPrefab(string abName, string[] assetNames, LuaFunction func) {
-            LoadAsset<GameObject>(abName, assetNames, null, func);
-        }
-
-        string GetRealAssetPath(string abName) {
-            if (abName.Equals(AppConst.AssetDir)) {
-                return abName;
-            }
-            abName = abName.ToLower();
-            if (!abName.EndsWith(AppConst.ExtName)) {
-                abName += AppConst.ExtName;
-            }
-            if (abName.Contains("/")) {
-                return abName;
-            }
-            //string[] paths = m_AssetBundleManifest.GetAllAssetBundles();  产生GC，需要缓存结果
-            for (int i = 0; i < m_AllManifest.Length; i++) {
-                int index = m_AllManifest[i].LastIndexOf('/');  
-                string path = m_AllManifest[i].Remove(0, index + 1);    //字符串操作函数都会产生GC
-                if (path.Equals(abName)) {
-                    return m_AllManifest[i];
-                }
-            }
-            Debug.LogError("GetRealAssetPath Error:>>" + abName);
-            return null;
-        }
-
-        /// <summary>
-        /// 载入素材
-        /// </summary>
-        void LoadAsset<T>(string abName, string[] assetNames, Action<UObject[]> action = null, LuaFunction func = null) where T : UObject {
-            if (typeof(T) == typeof(GameObject) || typeof(T) == typeof(UObject)) {
-                var placeholders = new List<UObject>();
-                foreach (var assetName in assetNames) {
-                    GameObject emptySpine;
-                    if (!AsyncSpineCatalog.TryGetBundleTemplate(abName, assetName, out emptySpine)) break;
-                    placeholders.Add(emptySpine);
-                }
-                if (placeholders.Count == assetNames.Length) {
-                    if (action != null) action(placeholders.ToArray());
-                    if (func != null) {
-                        try { func.Call((object)placeholders.ToArray()); }
-                        finally { func.Dispose(); }
-                    }
-                    return;
-                }
-            }
-            abName = GetRealAssetPath(abName);
-
-            LoadAssetRequest request = new LoadAssetRequest();
-            request.assetType = typeof(T);
-            request.assetNames = assetNames;
-            request.luaFunc = func;
-            request.sharpFunc = action;
-
-            List<LoadAssetRequest> requests = null;
-            if (!m_LoadRequests.TryGetValue(abName, out requests)) {
-                requests = new List<LoadAssetRequest>();
-                requests.Add(request);
-                m_LoadRequests.Add(abName, requests);
-                StartCoroutine(OnLoadAsset<T>(abName));
-            } else {
-                requests.Add(request);
-            }
-        }
-
-        IEnumerator OnLoadAsset<T>(string abName) where T : UObject {
-            AssetBundleInfo bundleInfo = GetLoadedAssetBundle(abName);
-            if (bundleInfo == null) {
-                yield return StartCoroutine(OnLoadAssetBundle(abName, typeof(T)));
-
-                bundleInfo = GetLoadedAssetBundle(abName);
-                if (bundleInfo == null) {
-                    m_LoadRequests.Remove(abName);
-                    Debug.LogError("OnLoadAsset--->>>" + abName);
-                    yield break;
-                }
-            }
-            List<LoadAssetRequest> list = null;
-            if (!m_LoadRequests.TryGetValue(abName, out list)) {
-                m_LoadRequests.Remove(abName);
-                yield break;
-            }
-            for (int i = 0; i < list.Count; i++) {
-                string[] assetNames = list[i].assetNames;
-                List<UObject> result = new List<UObject>();
-
-                AssetBundle ab = bundleInfo.m_AssetBundle;
-                for (int j = 0; j < assetNames.Length; j++) {
-                    string assetPath = assetNames[j];
-                    AssetBundleRequest request = ab.LoadAssetAsync(assetPath, list[i].assetType);
-                    yield return request;
-                    result.Add(request.asset);
-
-                    //T assetObj = ab.LoadAsset<T>(assetPath);
-                    //result.Add(assetObj);
-                }
-                if (list[i].sharpFunc != null) {
-                    list[i].sharpFunc(result.ToArray());
-                    list[i].sharpFunc = null;
-                }
-                if (list[i].luaFunc != null) {
-                    list[i].luaFunc.Call((object)result.ToArray());
-                    list[i].luaFunc.Dispose();
-                    list[i].luaFunc = null;
-                }
-                bundleInfo.m_ReferencedCount++;
-            }
-            m_LoadRequests.Remove(abName);
-        }
-
-        IEnumerator OnLoadAssetBundle(string abName, Type type) {
-            string url = m_BaseDownloadingURL + abName;
-
-            WWW download = null;
-            if (type == typeof(AssetBundleManifest))
-                download = new WWW(url);
-            else {
-                string[] dependencies = m_AssetBundleManifest.GetAllDependencies(abName);
-                if (dependencies.Length > 0) {
-                    m_Dependencies.Add(abName, dependencies);
-                    for (int i = 0; i < dependencies.Length; i++) {
-                        string depName = dependencies[i];
-                        AssetBundleInfo bundleInfo = null;
-                        if (m_LoadedAssetBundles.TryGetValue(depName, out bundleInfo)) {
-                            bundleInfo.m_ReferencedCount++;
-                        } else if (!m_LoadRequests.ContainsKey(depName)) {
-                            yield return StartCoroutine(OnLoadAssetBundle(depName, type));
-                        }
-                    }
-                }
-                download = WWW.LoadFromCacheOrDownload(url, m_AssetBundleManifest.GetAssetBundleHash(abName), 0);
-            }
-            yield return download;
-
-            AssetBundle assetObj = download.assetBundle;
-            if (assetObj != null) {
-                m_LoadedAssetBundles.Add(abName, new AssetBundleInfo(assetObj));
-            }
-        }
-
-        AssetBundleInfo GetLoadedAssetBundle(string abName) {
-            AssetBundleInfo bundle = null;
-            m_LoadedAssetBundles.TryGetValue(abName, out bundle);
-            if (bundle == null) return null;
-
-            // No dependencies are recorded, only the bundle itself is required.
-            string[] dependencies = null;
-            if (!m_Dependencies.TryGetValue(abName, out dependencies))
-                return bundle;
-
-            // Make sure all dependencies are loaded
-            foreach (var dependency in dependencies) {
-                AssetBundleInfo dependentBundle;
-                m_LoadedAssetBundles.TryGetValue(dependency, out dependentBundle);
-                if (dependentBundle == null) return null;
-            }
-            return bundle;
-        }
-
-        /// <summary>
-        /// 此函数交给外部卸载专用，自己调整是否需要彻底清除AB
-        /// </summary>
-        /// <param name="abName"></param>
-        /// <param name="isThorough"></param>
-        public void UnloadAssetBundle(string abName, bool isThorough = false) {
-            abName = GetRealAssetPath(abName);
-            Debug.Log(m_LoadedAssetBundles.Count + " assetbundle(s) in memory before unloading " + abName);
-            UnloadAssetBundleInternal(abName, isThorough);
-            UnloadDependencies(abName, isThorough);
-            Debug.Log(m_LoadedAssetBundles.Count + " assetbundle(s) in memory after unloading " + abName);
-        }
-
-        void UnloadDependencies(string abName, bool isThorough) {
-            string[] dependencies = null;
-            if (!m_Dependencies.TryGetValue(abName, out dependencies))
-                return;
-
-            // Loop dependencies.
-            foreach (var dependency in dependencies) {
-                UnloadAssetBundleInternal(dependency, isThorough);
-            }
-            m_Dependencies.Remove(abName);
-        }
-
-        void UnloadAssetBundleInternal(string abName, bool isThorough) {
-            AssetBundleInfo bundle = GetLoadedAssetBundle(abName);
-            if (bundle == null) return;
-
-            if (--bundle.m_ReferencedCount <= 0) {
-                if (m_LoadRequests.ContainsKey(abName)) {
-                    return;     //如果当前AB处于Async Loading过程中，卸载会崩溃，只减去引用计数即可
-                }
-                bundle.m_AssetBundle.Unload(isThorough);
-                m_LoadedAssetBundles.Remove(abName);
-                Debug.Log(abName + " has been unloaded successfully");
-            }
-        }
-    }
-}
-#else
-
 using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
-using System.IO;
-using LuaFramework;
-using LuaInterface;
-using UObject = UnityEngine.Object;
-using System;
-using LG;
-
+using UObject=UnityEngine.Object;
 namespace LuaFramework {
-    public class ResourceManager : Manager {
-        private string[] m_Variants = { };
-        private AssetBundleManifest manifest;
-        private AssetBundle shared, assetbundle;
-        private Dictionary<string, AssetBundle> bundles;
-
-        void Awake() {
+    // Compatibility facade: old callbacks now use Addressables; direct access is cache-only.
+    public class ResourceManager:Manager {
+        int requestId;
+        readonly HashSet<LuaFunction> callbacks=new HashSet<LuaFunction>();
+        public void Initialize(){if(!RuntimeAssets.IsReady)throw new InvalidOperationException("Await RuntimeAssets.Initialize first.");}
+        public void Initialize(string manifestName,Action initialized){StartCoroutine(InitializeRoutine(initialized));}
+        IEnumerator InitializeRoutine(Action initialized){yield return RuntimeAssets.Initialize();if(RuntimeAssets.IsReady&&initialized!=null)initialized();}
+        static string Key(string bundle,string asset){string address;if(RuntimeAssets.TryResolve(bundle,out address))return address;return bundle.Replace(".unity3d","")+"|"+asset;}
+        public T LoadAsset<T>(string bundle,string asset) where T:UObject {
+            GameObject template;
+            if((typeof(T)==typeof(GameObject)||typeof(T)==typeof(UObject))&&AsyncSpineCatalog.TryGetBundleTemplate(bundle,asset,out template))
+                return (T)(UObject)template;
+            return RuntimeAssets.GetCached<T>(Key(bundle,asset));
         }
-
-        /// <summary>
-        /// 初始化
-        /// </summary>
-        public void Initialize() {
-#if UNITY_EDITOR
-            if (!AppConst.LuaBundleMode && !AppConst.UpdateMode)
-                return;
-#endif
-
-
-			byte[] stream = null;
-            string uri = string.Empty;
-            bundles = new Dictionary<string, AssetBundle>();
-
-
-            uri = Util.DataPath + AppConst.AssetDir;
-            if (!File.Exists(uri))
-            {
-                stream = ProviderService.Instance.ReadBytes(AppConst.AssetDir); //File.ReadAllBytes(uri);
-                if (stream == null) return;
-                assetbundle = AssetBundle.LoadFromMemory(stream);
-            }
-            else
-            {
-                //stream = File.ReadAllBytes(uri);
-                assetbundle = AssetBundle.LoadFromFile(uri);
-            }
-            
-			if(assetbundle!=null)
-				manifest = assetbundle.LoadAsset<AssetBundleManifest>("AssetBundleManifest");
-
-
-            /*uri = Util.DataPath + AppConst.AssetDir;
-            if (!File.Exists(uri)) return;
-            stream = File.ReadAllBytes(uri);
-            assetbundle = AssetBundle.LoadFromMemory(stream);
-            manifest = assetbundle.LoadAsset<AssetBundleManifest>("AssetBundleManifest");*/
+        public void LoadPrefab(string bundle,string asset,Action<UObject[]> complete){LoadPrefab(bundle,new[]{asset},complete);}
+        public void LoadPrefab(string bundle,string[] names,Action<UObject[]> complete) {
+            StartCoroutine(LoadGroup<GameObject>(bundle,names,values=>{if(complete!=null)complete(values.Cast<UObject>().ToArray());}));
         }
-
-        /// <summary>
-        /// 载入素材
-        /// </summary>
-        public T LoadAsset<T>(string abname, string assetname) where T : UnityEngine.Object {
-            GameObject emptySpine;
-            if ((typeof(T) == typeof(GameObject) || typeof(T) == typeof(UnityEngine.Object)) &&
-                AsyncSpineCatalog.TryGetBundleTemplate(abname, assetname, out emptySpine))
-                return (T)(UnityEngine.Object)emptySpine;
-            abname = abname.ToLower();
-            AssetBundle bundle = LoadAssetBundle(abname);
-            if (bundle == null) {
-                Debug.Log("Unity LoadAsset Null");
-                return null;
-            }
-            return bundle.LoadAsset<T>(assetname);
+        public void LoadPrefab(string bundle,string[] names,LuaFunction complete) {
+            callbacks.Add(complete);StartCoroutine(LuaGroup<GameObject>(bundle,names,complete));
         }
-
-
-        public void LoadSprite(string abName, string[] assetNames, LuaFunction func)
-        {
-            abName = abName.ToLower();
-            List<Sprite> result = new List<Sprite>();
-            for (int i = 0; i < assetNames.Length; i++)
-            {
-                Sprite go = LoadAsset<Sprite>(abName, assetNames[i]);
-                if (go != null)
-                {
-                    result.Add(go);
+        public void LoadSprite(string bundle,string[] names,LuaFunction complete) {
+            callbacks.Add(complete);StartCoroutine(LuaGroup<Sprite>(bundle,names,complete));
+        }
+        IEnumerator LuaGroup<T>(string bundle,string[] names,LuaFunction complete) where T:UObject {
+            try{yield return LoadGroup<T>(bundle,names,values=>{if(complete!=null&&complete.IsAlive)complete.Call((object)values);});}
+            finally{callbacks.Remove(complete);if(complete!=null)complete.Dispose();}
+        }
+        IEnumerator LoadGroup<T>(string bundle,string[] names,Action<T[]> complete) where T:UObject {
+            var result=new T[names.Length];int request=++requestId;
+            for(int i=0;i<names.Length;i++) {
+                GameObject template;
+                if(typeof(T)==typeof(GameObject)&&(AsyncSpineCatalog.TryGetTemplate(bundle,out template)||AsyncSpineCatalog.TryGetBundleTemplate(bundle,names[i],out template))) {
+                    result[i]=(T)(UObject)template;continue;
                 }
-                else
-                {
-                    Debug.Log("Unity LoadPrefab go == null");
-                    if (func != null) { func.Call(); };
-                    return;
-                }
+                bool done=false;int index=i;string slot="legacy/"+request+"/"+i;
+                RuntimeAssets.Load<T>(this,slot,Key(bundle,names[i]),value=>{
+                    result[index]=value;RuntimeAssets.Retain(this,value);done=true;
+                },error=>{Debug.LogError(error);done=true;});
+                while(!done&&this)yield return null;
+                if(!this)yield break;
+                RuntimeAssets.Cancel(this,slot);
             }
-            if (func != null) func.Call((object)result.ToArray());
+            complete(result);
         }
-
-        public void LoadPrefab(string abName, string[] assetNames, LuaFunction func) {
-            abName = abName.ToLower();
-            List<UObject> result = new List<UObject>();
-            for (int i = 0; i < assetNames.Length; i++) {
-                UObject go = LoadAsset<UObject>(abName, assetNames[i]);
-                if (go != null)
-                {
-                    result.Add(go);
-                }
-                else {
-                    Debug.Log("Unity LoadPrefab go == null");
-                    if (func != null) { func.Call(); };
-                    return;
-                }
-            }
-            if (func != null) func.Call((object)result.ToArray());
+        public AssetBundle LoadAssetBundle(string bundle) {
+            throw new NotSupportedException("Direct AssetBundle access was retired. Load an asset asynchronously through Addressables.");
         }
-
-        /// <summary>
-        /// 载入AssetBundle
-        /// </summary>
-        /// <param name="abname"></param>
-        /// <returns></returns>
-        public AssetBundle LoadAssetBundle(string abname) {
-	        
-			if (!abname.EndsWith(AppConst.ExtName)) {
-                abname += AppConst.ExtName;
-            }
-            AssetBundle bundle = null;
-
-            if (bundles.ContainsKey(abname))
-            {
-                bundles.TryGetValue(abname, out bundle);
-            }
-
-
-
-            if (bundle == null) {
-                byte[] stream = null;
-                LoadDependencies(abname);
-                string uri = Util.DataPath + abname;
-                //安卓并且没有下载资源的情况
-                if (!File.Exists(uri) )
-                {
-
-                    if (ProviderService.Instance.isFileInPkg(abname))
-                    {
-						
-						//Editor
-						#if UNITY_EDITOR
-		                    string path2 = Application.streamingAssetsPath + "/" + abname;
-		                    bundle = AssetBundle.LoadFromFile(path2);
-		                    bundles.Add(abname, bundle);
-							return bundle;
-#endif
-                        //安卓
-                        if (Application.platform == RuntimePlatform.Android)
-						{
-							try
-							{
-								string path = Application.dataPath + "!assets/" + abname;
-                                
-
-                                if (ProviderService.IsCacheFileExit(abname))
-                                {
-                                    bundle = AssetBundle.LoadFromMemory(ProviderService.GetCacheFile(abname));
-                                }
-                                else
-                                {
-                                    bundle = AssetBundle.LoadFromFile(path);
-                                }
-
-                                bundles.Add(abname, bundle);
-							}
-							catch (Exception ex)
-							{
-								Debug.Log("No Unity File Exception");
-								bundle = null;
-							}
-						}
-	                    //ios
-	                    else
-	                    {
-		                   
-		                    try
-		                    {
-			                    string path = Application.dataPath + "/Raw/" + abname;
-                                
-                                
-                                if (ProviderService.IsCacheFileExit(abname))
-                                {
-                                    bundle = AssetBundle.LoadFromMemory(ProviderService.GetCacheFile(abname));
-                                }
-                                else {
-                                    bundle = AssetBundle.LoadFromFile(path);
-                                }
-
-                                bundles.Add(abname, bundle);
-							}
-		                    catch (Exception e)
-		                    {
-			                    Debug.Log("No Unity File Exception");
-			                    bundle = null;
-							}
-	                    }
-
-					}
-                    else {
-                        Debug.Log("Unity !ProviderService.Instance.isFileInPkg(abname)");
-                        bundle = null;
-                    }
-                }
-                else
-                {
-
-                    Debug.LogWarning("LoadFileLoadFromUpdate::>> " + uri+ "    " + abname);
-                    if (ProviderService.IsCacheFileExit(abname))
-                    {
-                        bundle = AssetBundle.LoadFromMemory(ProviderService.GetCacheFile(abname)); //AssetBundle.LoadFromMemory(stream); //关联数据的素材绑定
-                    }
-                    else {
-                        bundle = AssetBundle.LoadFromFile(uri);
-                    }
-                    //stream = File.ReadAllBytes(uri);
-                    //bundle = AssetBundle.LoadFromFile(uri); //AssetBundle.LoadFromMemory(stream); //关联数据的素材绑定
-                                                            //AssetBundle.LoadFromMemory(stream);
-
-                    bundles.Add(abname, bundle);
-                }
-            }
-            else {
-                //bundles.TryGetValue(abname, out bundle);
-
-            }
-            return bundle;
+        public AudioClip LoadAudioClip(string bundle,string asset){return LoadAsset<AudioClip>(bundle,asset);}
+        public void LoadFgHeroSelectAysn(string id,LuaFunction complete){StartCoroutine(InstancePath(RuntimeLegacyResources.PrefabPath("HeroSelect","HeroSelect"+id,true),complete));}
+        public void LoadHomeFgAnsy(string id,LuaFunction complete){StartCoroutine(InstancePath(RuntimeLegacyResources.PrefabPath("FgSpine","SelectSpine"+id,true),complete));}
+        public void LoadMobilePrefabAsny(string bundle,string asset,LuaFunction complete){StartCoroutine(Instance(bundle,asset,complete));}
+        public void LoadGameResAnsy(string bundle,string asset,string folder,LuaFunction complete,bool needHexie=false){StartCoroutine(InstancePath(RuntimeLegacyResources.PrefabPath(folder,asset,needHexie),complete));}
+        IEnumerator Instance(string bundle,string asset,LuaFunction complete) {
+            callbacks.Add(complete);
+            try {
+                yield return LoadGroup<GameObject>(bundle,new[]{asset},values=>{
+                    var prefab=values[0];GameObject go=null;
+                    if(prefab){go=Instantiate(prefab);go.SetActive(false);if(go.GetComponent<AsyncSpineInstance>())AsyncSpineCatalog.InitializeEmptySpines(go);RuntimeAssets.Retain(go.transform,prefab);}
+                    if(complete!=null&&complete.IsAlive)complete.Call(go);
+                });
+            } finally {callbacks.Remove(complete);if(complete!=null)complete.Dispose();}
         }
-
-        /// <summary>
-        /// 载入依赖
-        /// </summary>
-        /// <param name="name"></param>
-        void LoadDependencies(string name) {
-            if (manifest == null) {
-                Debug.LogError("Please initialize AssetBundleManifest by calling AssetBundleManager.Initialize()");
-                return;
-            }
-            // Get dependecies from the AssetBundleManifest object..
-            string[] dependencies = manifest.GetAllDependencies(name);
-            if (dependencies.Length == 0) return;
-
-            for (int i = 0; i < dependencies.Length; i++)
-                dependencies[i] = RemapVariantName(dependencies[i]);
-
-            // Record and load all dependencies.
-            for (int i = 0; i < dependencies.Length; i++) {
-                LoadAssetBundle(dependencies[i]);
-            }
+        IEnumerator InstancePath(string path,LuaFunction complete) {
+            yield return Instance(path,path,complete);
         }
-
-        // Remaps the asset bundle name to the best fitting asset bundle variant.
-        string RemapVariantName(string assetBundleName) {
-            string[] bundlesWithVariant = manifest.GetAllAssetBundlesWithVariant();
-
-            // If the asset bundle doesn't have variant, simply return.
-            if (System.Array.IndexOf(bundlesWithVariant, assetBundleName) < 0)
-                return assetBundleName;
-
-            string[] split = assetBundleName.Split('.');
-
-            int bestFit = int.MaxValue;
-            int bestFitIndex = -1;
-            // Loop all the assetBundles with variant to find the best fit variant assetBundle.
-            for (int i = 0; i < bundlesWithVariant.Length; i++) {
-                string[] curSplit = bundlesWithVariant[i].Split('.');
-                if (curSplit[0] != split[0])
-                    continue;
-
-                int found = System.Array.IndexOf(m_Variants, curSplit[1]);
-                if (found != -1 && found < bestFit) {
-                    bestFit = found;
-                    bestFitIndex = i;
-                }
-            }
-            if (bestFitIndex != -1)
-                return bundlesWithVariant[bestFitIndex];
-            else
-                return assetBundleName;
+        public void UnloadAssetBundle(string bundle,bool thorough=false){UnLoadAllAB(null);}
+        public void UnLoadAllAB(LuaTable ignored) {
+            StopAllCoroutines();
+            foreach(var fn in callbacks.ToArray())if(fn!=null)fn.Dispose();
+            callbacks.Clear();RuntimeAssets.ReleaseOwner(this);
         }
-
-
-
-        //载入音效资源
-        public AudioClip LoadAudioClip(string abName,
-                                          string assetName )
-        {
-            return LoadAsset<AudioClip>(abName, assetName );
-        }
-
-
-        public void LoadFgHeroSelectAysn(string sp,LuaFunction func)
-        {
-			/*
-	        StartCoroutine(LG.AssetMgr.LoadFgHeroSelectAysn(sp, (go) =>
-	        {
-		        //Debug.LogError("加载成功");
-		        func.Call(go);
-	        }));
-			*/
-
-	        func.Call(LG.AssetMgr.LoadFgHeroSelect(sp));
-
-        }
-
-        public void LoadHomeFgAnsy(string sp, LuaFunction func)
-		{
-			/*
-            StartCoroutine(LG.AssetMgr.LoadHomeFgAnsy(sp, (go) =>
-            {
-                //Debug.LogError("加载成功");
-                func.Call(go);
-            }));*/
-
-			func.Call(LG.AssetMgr.LoadHomeFg(sp));
-
-		}
-
-        public void LoadMobilePrefabAsny(string bname, string abname, LuaFunction func)
-        {
-
-            StartCoroutine(LG.AssetMgr.LoadMobilePrefabAsny( bname,  abname, (go) =>
-            {
-                //Debug.LogError("加载成功");
-                func.Call(go);
-            }));
-			
-        }
-
-        public void LoadGameResAnsy(string _abname, string _prefabname, string _flodername, LuaFunction func, bool needHexie = false)
-        {
-
-	        StartCoroutine(LG.AssetMgr.LoadGameResAnsy(_abname, _prefabname, _flodername, (go) =>
-	        {
-		        //Debug.LogError("加载成功");
-		        func.Call(go);
-	        }, needHexie));
-
-        }
-
-		/// <summary>
-		/// 销毁资源
-		/// </summary>
-		void OnDestroy() {
-            if (shared != null) shared.Unload(true);
-            if (manifest != null) manifest = null;
-            Debug.Log("~ResourceManager was destroy!");
-        }
-        
-        
-
-        public void UnLoadAllAB(LuaTable LuaT)
-        {
-#if UNITY_EDITOR
-            if (!AppConst.LuaBundleMode && !AppConst.UpdateMode)
-                return;
-#endif
-            List<string> Removes = new List<string>();
-            List<string> DontClearABs = new List<string>();
-            var luat = LuaT.ToArray();
-            for (int i = 0; i < luat.Length; i++)
-            {
-                string tt = Convert.ToString(luat[i]);
-                DontClearABs.Add(tt);
-            }
-
-            foreach (var AB in bundles)
-            {
-                bool isin = false;
-                foreach (var VARIABLE in DontClearABs)
-                {
-                    if (AB.Key == VARIABLE)
-                    {
-                        isin = true;
-                    }
-                }
-
-                if (!isin)
-                {
-                    AB.Value.Unload(true);
-                    Removes.Add(AB.Key);
-                }
-            }
-
-            foreach (var VARIABLE in Removes)
-            {
-                bundles.Remove(VARIABLE);
-            }
-        }
+        void OnDestroy(){UnLoadAllAB(null);}
     }
 }
-#endif

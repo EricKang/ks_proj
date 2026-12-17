@@ -42,7 +42,9 @@ return SCMaterial;
 #endregion
 void Start () 
 {
-Texture2 = Resources.Load ("CameraFilterPack_AAA_BloodOnScreen1") as Texture2D;
+        if(LuaFramework.RuntimeResourceCache.Defer(this,"Start",()=>Start()))return;
+
+Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_AAA_BloodOnScreen1");
 SCShader = Shader.Find("CameraFilterPack/AAA_BloodOnScreen");
 if(!SystemInfo.supportsImageEffects)
 {
@@ -78,12 +80,14 @@ Graphics.Blit(sourceTexture, destTexture);
 
 void Update () 
 {
+        if(Application.isPlaying&&!LuaFramework.RuntimeAssets.IsReady)return;
+
 
 #if UNITY_EDITOR
 if (Application.isPlaying!=true)
 {
 SCShader = Shader.Find("CameraFilterPack/AAA_BloodOnScreen");
-Texture2 = Resources.Load ("CameraFilterPack_AAA_BloodOnScreen1") as Texture2D;
+Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_AAA_BloodOnScreen1");
 
 }
 #endif

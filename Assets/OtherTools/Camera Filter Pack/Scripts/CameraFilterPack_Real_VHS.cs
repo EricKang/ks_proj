@@ -42,9 +42,11 @@ return SCMaterial;
 #endregion
 void Start () 
 {
+        if(LuaFramework.RuntimeResourceCache.Defer(this,"Start",()=>Start()))return;
+
 SCShader = Shader.Find("CameraFilterPack/Real_VHS");
-VHS = Resources.Load ("CameraFilterPack_VHS1") as Texture2D;
-VHS2 = Resources.Load ("CameraFilterPack_VHS2") as Texture2D;
+VHS = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_VHS1");
+VHS2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_VHS2");
 if(!SystemInfo.supportsImageEffects)
 {
 enabled = false;
@@ -86,12 +88,14 @@ Graphics.Blit(sourceTexture, destTexture);
 }
 void Update () 
 {
+        if(Application.isPlaying&&!LuaFramework.RuntimeAssets.IsReady)return;
+
 #if UNITY_EDITOR
 if (Application.isPlaying!=true)
 {
 SCShader = Shader.Find("CameraFilterPack/Real_VHS");
-VHS = Resources.Load ("CameraFilterPack_VHS1") as Texture2D;
-VHS2 = Resources.Load ("CameraFilterPack_VHS2") as Texture2D;
+VHS = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_VHS1");
+VHS2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_VHS2");
 }
 #endif
 }

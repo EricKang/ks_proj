@@ -309,7 +309,10 @@ function GachaResultController:ShowHero()
         local cvStr = hJo.id .. "_get"
         local cvGetCfg = self.RoleCvJoDic:getCfgWithId(cvStr)
         if cvGetCfg then
-            self.close_time = LuaResManager:PlayVoice(cvStr) + 1.0
+            self.close_time = 0
+            LuaResManager:PlayVoice(cvStr, AsyncUI.action(function(duration)
+                self.close_time = (duration or 0) + 1.0
+            end, true, false))
             self.tx_h_talk.text = cvGetCfg.desc
         else
             self.tx_h_talk.text = hJo.role_lines
@@ -336,7 +339,10 @@ function GachaResultController:ShowHero()
                     local cvStr = hJo.id .. "_get"
                     local cvGetCfg = self.RoleCvJoDic:getCfgWithId(cvStr)
                     if cvGetCfg then
-                        self.close_time = LuaResManager:PlayVoice(cvStr) + 1.0
+                        self.close_time = 0
+            LuaResManager:PlayVoice(cvStr, AsyncUI.action(function(duration)
+                self.close_time = (duration or 0) + 1.0
+            end, true, false))
                         self.tx_h_talk.text = cvGetCfg.desc
                     else
                         self.tx_h_talk.text = hJo.role_lines

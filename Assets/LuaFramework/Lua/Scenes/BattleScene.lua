@@ -440,7 +440,7 @@ function BattleScene:afterpreload()
                         TutoBox:CloseAllTuto()
                         LG.GB.LockUINum = 0;
                         EMPTYLOADING = true
-                        SceneManager.LoadScene("LoadingScene")
+                        LuaFramework.RuntimeScenes.Load("LoadingScene")
                         emptyLoadingFunc = AsyncUI.action(function()
                             if self.tuto_stage == 1 then
                                 --强制教程第二关
@@ -7398,7 +7398,7 @@ function BattleScene:onNewBuffAdd(pms)
                     function()
                         -- body
                         coroutine.wait(1)
-                        --SceneManager.LoadScene(NEXT_SCENE);
+                        --LuaFramework.RuntimeScenes.Load(NEXT_SCENE);
 
                         destroy(_go)
                     end
@@ -9774,7 +9774,7 @@ function BattleScene:playStatingAnim(onend) --开场动画结束回调
         AsyncUI.action(function()
             -- body
             if not AsyncUI.wait(1) then return end
-            --SceneManager.LoadScene(NEXT_SCENE);
+            --LuaFramework.RuntimeScenes.Load(NEXT_SCENE);
 
             --print("playStatingAnim coroutine.wait(1) end")
 
@@ -9824,7 +9824,7 @@ function BattleScene:onNewRoundAnimDelegate(_onanimend, ismyround)
             else
                 if not AsyncUI.wait(1.5) then return end
             end
-            --SceneManager.LoadScene(NEXT_SCENE);
+            --LuaFramework.RuntimeScenes.Load(NEXT_SCENE);
 
             local round = self.battleLogic.round
 

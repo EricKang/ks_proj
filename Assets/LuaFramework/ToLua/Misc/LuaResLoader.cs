@@ -36,6 +36,8 @@ public class LuaResLoader : LuaFileUtils
 
     public override byte[] ReadFile(string fileName)
     {
+        if(UnityEngine.Application.isPlaying)return LuaFramework.RuntimeAssets.ReadLua(fileName);
+
 #if !UNITY_EDITOR
         byte[] buffer = ReadDownLoadFile(fileName);
 

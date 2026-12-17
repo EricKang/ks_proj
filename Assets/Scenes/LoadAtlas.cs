@@ -1,114 +1,35 @@
-﻿using UnityEditor;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Events;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UI;
 
-
-public class LoadAtlas : MonoBehaviour
-{
-    private class  TTDD
-    {
-        public int Id;
-        public bool OK;
-
-        public UnityAction A1 { get; set; }
-
-    }
-
+public class LoadAtlas:MonoBehaviour {
     public string Path;
-    private TTDD td;
-
-
-    private void TTT(TTDD ttdd)
-    {
-        td = ttdd;
-    }
-
-
-
-
-    private void HHH()
-    {
-        var ttt = new TTDD {Id = 1};
-
-        var a1 = ttt.A1;
-
-
-        a1 = () =>
-        {
-            Debug.Log("haha");
-        };
-
-        ttt.A1();
-
-
-
-    }
-
-    
-
-    //public Sprite Atlas;
-
-    protected void Start()
-    {
-
-		// HHH();
-
-
-
-
-		
-		//var ss = AssetDatabase.LoadAllAssetsAtPath("Assets/LuaFramework/AB_Datas/TpAtlas/" + Path  + ".png");
-		var ss = Resources.LoadAll<Sprite>(Path);
-
-       // Texture.
-        
-        //SpriteUtility.GetSpriteTexture()
-        for (var i = 0; i < ss.Length; i++)
-		{
-			//Debug.LogError(ss[i].name);
-			var s = ss[i];
-            var g = new GameObject(s.name);
-            var img = g.AddComponent<Image>();
-            img.sprite = (Sprite)s;
-            img.SetNativeSize();
-            g.transform.SetParent(transform, false);
-            //var rt= g.GetComponent<RectTransform>()
+    AsyncOperationHandle<IList<Sprite>> request;
+    bool ownsRequest;
+    IEnumerator Start() {
+        yield return LuaFramework.RuntimeAssets.Initialize();
+        if(!LuaFramework.RuntimeAssets.IsReady)yield break;
+        var key=LuaFramework.RuntimeAssets.Resolve("Resources/"+Path);
+        request=Addressables.LoadAssetAsync<IList<Sprite>>(key);ownsRequest=true;
+        yield return request;
+        if(request.Status!=AsyncOperationStatus.Succeeded){Debug.LogError("Atlas load failed: "+Path+" "+request.OperationException);yield break;}
+        foreach(var sprite in request.Result) {
+            var go=new GameObject(sprite.name);
+            var image=go.AddComponent<Image>();image.sprite=sprite;image.SetNativeSize();
+            go.transform.SetParent(transform,false);
+            go.AddComponent<RuntimeSpriteAtlasLease>().Retain(request);
         }
-
-
-        //var imgs = GetComponents<Image>();
-        //Debug.LogError(imgs.Length);
-
+        Release();
         Destroy(this);
-
-//
-//        var list = new List<TTDD>
-//        {
-//            new TTDD {Id = 1, OK =  false},
-//            new TTDD {Id = 2, OK =  true},
-//            new TTDD {Id = 3, OK =  false},
-//            new TTDD {Id = 4, OK =  true},
-//            new TTDD {Id = 5, OK =  true},
-//            new TTDD {Id = 6, OK =  false},
-//        };
-
-        
-//        var l2 = list.OrderByDescending(u => u.OK).ToList();
-//        //Debug.Log(l2.Count);
-//        //Debug.Log("hmmm");
-//        for (var i = 0; i < l2.Count; i++)
-//        {
-//            Debug.Log(l2[i].Id);
-//        }
-
-
-
     }
-
-
-
-
-
+    void Release(){if(ownsRequest){ownsRequest=false;if(request.IsValid())Addressables.Release(request);}}
+    void OnDestroy(){Release();}
 }
-
+public sealed class RuntimeSpriteAtlasLease:MonoBehaviour {
+    AsyncOperationHandle<IList<Sprite>> handle;bool owned;
+    public void Retain(AsyncOperationHandle<IList<Sprite>> value){handle=Addressables.ResourceManager.Acquire(value);owned=true;}
+    void OnDestroy(){if(owned&&handle.IsValid())Addressables.Release(handle);owned=false;}
+}

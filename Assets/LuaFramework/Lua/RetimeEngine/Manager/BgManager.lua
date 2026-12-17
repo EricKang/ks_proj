@@ -149,13 +149,14 @@ function BgManager:ChangeBg(name,time,mode,rule,action,zoom,onfinish)
             self.temp_bg.gameObject:SetActive(true);
             self.val_rule = 0;
             self.val_alpha = 0;
-            self.kg = 1;
+            self.kg = 0;
             self:ChangeRuleImg (self.bg.material, rule);
             if self.temp_bg.sprite ~=nil then
                 self.temp_bg.sprite = nil;
                 --Resources.UnloadUnusedAssets();
             end
             awaitSprite(self.temp_bg, "storybg_"..name,name,"StoryBg");
+            if self.m_mode == 1 then self.kg = 1 end
             --self.temp_bg:SetNativeSize();
 
         else
@@ -244,11 +245,19 @@ function BgManager:ResetRule( mat)
     mat:SetFloat("_AlphaValue",0);
 end
 
-function BgManager:ChangeRuleImg( mat, rule)
-    --Debug.Log ("GameRes/rule/"+rule);
-    local tex =LG.AssetMgr.LoadRetimeTexture ("storyrule_"..rule,rule,"StoryRule");
-    mat:SetTexture ("_Mask",tex);
-    self:ResetRule(mat);
+function BgManager:ChangeRuleImg(mat, rule)
+    local thread = coroutine.running()
+    assert(thread, "Story texture loading requires runSpriteSequence")
+    LuaFramework.RuntimeAssets.LoadMaterialTexture(mat, "_Mask",
+        "Assets/LuaFramework/AB_Datas/StoryRule/"..rule, function(success, message)
+            if not success and (message == "cancelled" or message == "superseded" or message == "material destroyed") then return end
+            if coroutine.status(thread) ~= "suspended" then return end
+            local ok, err = coroutine.resume(thread, success, message)
+            if not ok then error(debug.traceback(thread, err)) end
+        end)
+    local success, message = coroutine.yield()
+    if not success then error(message or "Story texture load failed") end
+    self:ResetRule(mat)
 end
 
 function BgManager:ClearRuleImg( mat)

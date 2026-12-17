@@ -76,24 +76,4 @@ public class AudioFile
     public static string BGM_ENTER_PVE="bgm_enter_pve";
 
 
-    public static WWW GetWWW(string url)
-    {
-#if UNITY_IOS 
-        url = "file://"+url;
-		return new WWW(url.Replace(" ","%20"));
-#else
-        url = "file:///" + url;
-        return new WWW(url);
-#endif
-    }
-
-    public static AudioClip GetAduioClip(WWW www)
-    {
-#if UNITY_IOS 
-        return www.GetAudioClip(true, false);
-#else
-        return www.GetAudioClip();
-#endif
-    }
-
 }

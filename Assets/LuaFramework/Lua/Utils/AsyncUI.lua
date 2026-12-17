@@ -475,6 +475,10 @@ local function loadAddress(address,oncomplete)
     return unpack(result,1,result.n)
 end
 
+function A.loadContent(path,oncomplete)
+    return loadAddress(Native.ResolveContent(path),oncomplete)
+end
+
 function A.loadRes(group,name,oncomplete)
     return loadAddress(A.resolve(group,name),oncomplete)
 end

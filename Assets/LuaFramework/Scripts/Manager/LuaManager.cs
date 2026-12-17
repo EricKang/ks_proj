@@ -28,6 +28,7 @@ namespace LuaFramework {
 
             LuaBinder.Bind(lua);
             AddressableResourcesLuaBinding.Register(lua);
+            RuntimeAssetsLuaBinding.Register(lua);
             AsyncSpineLuaBinding.Register(lua);
             AsyncSpriteLuaBinding.Register(lua);
             AsyncEffectLuaBinding.Register(lua);
@@ -107,92 +108,16 @@ namespace LuaFramework {
         /// </summary>
         void InitLuaPath() {
 #if UNITY_EDITOR
-            if (!AppConst.LuaBundleMode && !AppConst.UpdateMode) {
-                lua.AddSearchPath(AppConst.FrameworkRoot + "/Lua");
-                lua.AddSearchPath(AppConst.FrameworkRoot + "/ToLua/Lua");
-                return;
-            }
+            lua.AddSearchPath(Application.dataPath+"/LuaFramework/Lua");
+            lua.AddSearchPath(Application.dataPath+"/LuaFramework/ToLua/Lua");
 #endif
-            //if (AppConst.DebugMode) {
-            //    string rootPath = AppConst.FrameworkRoot;
-            //    lua.AddSearchPath(rootPath + "/Lua");
-            //    lua.AddSearchPath(rootPath + "/ToLua/Lua");
-            //} else {
-
-                string dataPath = Util.DataPath;  //数据目录
-
-				//Debug.LogError(dataPath);
-                if (!Directory.Exists(dataPath))
-                {
-                    Directory.CreateDirectory(dataPath);
-                }
-                lua.AddSearchPath(dataPath + "lua");
-                //lua.AddSearchPath(Util.DataPath + "lua");
-            //}
         }
 
         /// <summary>
         /// 初始化LuaBundle
         /// </summary>
         void InitLuaBundle() {
-            if (loader.beZip)
-            {
-                Debug.Log("loader.beZip  load unity files");
-                loader.AddBundle("lua/lua.unity3d");
-                loader.AddBundle("lua/lua_math.unity3d");
-                loader.AddBundle("lua/lua_system.unity3d");
-                loader.AddBundle("lua/lua_system_reflection.unity3d");
-                loader.AddBundle("lua/lua_unityengine.unity3d");
-                loader.AddBundle("lua/lua_common.unity3d");
-                loader.AddBundle("lua/lua_logic.unity3d");
-                loader.AddBundle("lua/lua_view.unity3d");
-                loader.AddBundle("lua/lua_controller.unity3d");
-                loader.AddBundle("lua/lua_misc.unity3d");
-
-
-                loader.AddBundle("lua/lua_controllerlayer.unity3d");
-                loader.AddBundle("lua/lua_controllerlayer_fetter.unity3d");
-                loader.AddBundle("lua/lua_controllerlayer_bag.unity3d");
-                loader.AddBundle("lua/lua_controllerlayer_cash.unity3d");
-                loader.AddBundle("lua/lua_controllerlayer_dorm.unity3d");
-                loader.AddBundle("lua/lua_controllerlayer_dressitem.unity3d");
-                loader.AddBundle("lua/lua_controllerlayer_email.unity3d");
-                loader.AddBundle("lua/lua_controllerlayer_friend.unity3d");
-                loader.AddBundle("lua/lua_controllerlayer_gacha.unity3d");
-                loader.AddBundle("lua/lua_controllerlayer_guide.unity3d");
-                loader.AddBundle("lua/lua_controllerlayer_heroitem.unity3d");
-                loader.AddBundle("lua/lua_controllerlayer_menutag.unity3d");
-                loader.AddBundle("lua/lua_controllerlayer_quest.unity3d");
-                loader.AddBundle("lua/lua_controllerlayer_team.unity3d");
-                loader.AddBundle("lua/lua_controllerlayer_twostagebox.unity3d");
-				loader.AddBundle("lua/lua_controllerlayer_twostagebox_sortscreen.unity3d");
-                loader.AddBundle("lua/lua_controllerlayer_upgrade.unity3d");
-                loader.AddBundle("lua/lua_controllerlayer_userinfo.unity3d");
-
-				loader.AddBundle("lua/lua_entity.unity3d");
-
-                loader.AddBundle("lua/lua_scenes.unity3d");
-				loader.AddBundle("lua/lua_scenes_battlescene.unity3d");
-				loader.AddBundle("lua/lua_scenes_battlescene_battlesceneview.unity3d");
-				loader.AddBundle("lua/lua_scenes_battlescene_battlesceneview_skills.unity3d");
-
-				loader.AddBundle("lua/lua_others.unity3d");
-                loader.AddBundle("lua/lua_utils.unity3d");
-                loader.AddBundle("lua/lua_config_data.unity3d");
-                loader.AddBundle("lua/lua_config.unity3d");
-
-
-
-                loader.AddBundle("lua/lua_protobuf.unity3d");
-                loader.AddBundle("lua/lua_3rd_cjson.unity3d");
-                loader.AddBundle("lua/lua_3rd_luabitop.unity3d");
-                loader.AddBundle("lua/lua_3rd_pbc.unity3d");
-                loader.AddBundle("lua/lua_3rd_pblua.unity3d");
-                loader.AddBundle("lua/lua_3rd_sproto.unity3d");
-            }
-            else {
-                Debug.Log("loader.beZip not  load unity files");
-            }
+            // Runtime/Lua is loaded before creating the VM.
         }
 
         public void DoFile(string filename) {

@@ -255,7 +255,7 @@ function Game.OnSceneStart( _scenename)
 
                 if not AsyncUI.wait(0.5) then return end;
 
-                SceneManager.LoadScene(NEXT_SCENE);
+                LuaFramework.RuntimeScenes.Load(NEXT_SCENE);
             end);
 
         end);

@@ -39,8 +39,10 @@ return SCMaterial;
 #endregion
 void Start () 
 {
+        if(LuaFramework.RuntimeResourceCache.Defer(this,"Start",()=>Start()))return;
 
-Texture2 = Resources.Load ("CameraFilterPack_WaterDrop") as Texture2D;
+
+Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_WaterDrop");
 
 SCShader = Shader.Find("CameraFilterPack/AAA_WaterDropPro");
 
@@ -76,12 +78,14 @@ Graphics.Blit(sourceTexture, destTexture);
 
 void Update () 
 {
+        if(Application.isPlaying&&!LuaFramework.RuntimeAssets.IsReady)return;
+
 
 #if UNITY_EDITOR
 if (Application.isPlaying!=true)
 {
 SCShader = Shader.Find("CameraFilterPack/AAA_WaterDropPro");
-Texture2 = Resources.Load ("CameraFilterPack_WaterDrop") as Texture2D;
+Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_WaterDrop");
 
 }
 #endif

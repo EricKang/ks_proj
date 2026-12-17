@@ -5,9 +5,14 @@ using System.Collections.Generic;
 using System.IO;
 using DG.Tweening;
 using LG;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 
 public class AudioManager : MonoBehaviour {
+    bool addressableBgmLoading;
+    int addressableBgmVersion;
+
 	private static AudioManager instance = null;
 	
 	public AudioSource audioMgr;
@@ -29,7 +34,7 @@ public class AudioManager : MonoBehaviour {
 		{
 			if(instance==null)
 			{
-				GameObject go = GameObject.Instantiate(Resources.Load("Game/AudioManager")) as GameObject;
+				GameObject go = GameObject.Instantiate(LuaFramework.RuntimeAssets.GetCached<GameObject>("Game/AudioManager")) as GameObject;
 				instance=go.GetComponent<AudioManager>();
 
 			}
@@ -72,74 +77,8 @@ public class AudioManager : MonoBehaviour {
 	/// <returns></returns>
 	public AudioClip LoadMobileBgm(string bname, string abname)
 	{
-		AssetBundle ret = null;
-
-		bname = bname.ToLower();
-		var path_ = string.Format("{0}{1}",
-			LuaFramework.Util.DataPath,
-			bname);
-
-		if (_binCache.ContainsKey(bname))
-		{
-			ret = _binCache[bname];
-		}
-		else
-		{
-			if (File.Exists(path_))
-			{
-                /*
-				byte[] data = File.ReadAllBytes(path_);
-				ret = AssetBundle.LoadFromMemory(data);
-                */
-
-                ret = AssetBundle.LoadFromFile(path_);
-            }
-			else
-			{
-				//安卓
-				if (Application.platform == RuntimePlatform.Android)
-				{
-					string path = Application.dataPath + "!assets/" + bname;
-					try
-					{
-						ret = AssetBundle.LoadFromFile(path);
-					}
-					catch (Exception e)
-					{
-						Debug.LogError(e);
-					}
-				}
-				//ios
-				else
-				{
-					string path = Application.dataPath + "/Raw/" + bname;
-					try
-					{
-						ret = AssetBundle.LoadFromFile(path);
-					}
-					catch (Exception e)
-					{
-						Debug.LogError(e);
-					}
-				}
-			}
-			if (ret != null)
-			{
-				_binCache[bname] = ret;
-			}
-		}
-
-
-		if (ret == null)
-		{
-			Debug.LogError(string.Format("AB加载了错误的Bgm:{0}", abname));
-			return null;
-		}
-		AudioClip acc = ret.LoadAsset<AudioClip>(abname);
-		//ret.Unload(false);
-
-		return acc;
-	}
+            return LuaFramework.RuntimeAssets.GetCached<AudioClip>(LuaFramework.RuntimeLegacyResources.Key(bname,abname));
+        }
 	/// <summary>
 	/// 加载windows的Bgm
 	/// </summary>
@@ -147,12 +86,8 @@ public class AudioManager : MonoBehaviour {
 	/// <returns></returns>
 	public AudioClip LoadWindowsBgm(string path)
 	{
-		AudioClip prefab = null;
-#if UNITY_EDITOR
-		prefab = AssetDatabase.LoadAssetAtPath<AudioClip>(path);
-#endif
-		return prefab;
-	}
+            return LuaFramework.RuntimeResourceCache.Load<AudioClip>(path);
+        }
 
 	public void PlayBGM(string fileName)
 	{
@@ -169,6 +104,7 @@ public class AudioManager : MonoBehaviour {
                 {
                     StopCoroutine(bgm);
                 }
+                audioMgr.DOKill();
                 //加载BGM的AC
                 LoadBgmAc(fileName);
 
@@ -180,16 +116,13 @@ public class AudioManager : MonoBehaviour {
 
 	public void LoadBgmAc(string fileName)
 	{
-
-#if UNITY_EDITOR
-		string path = "Assets/LuaFramework/AB_Datas/Sound/bgm/" + fileName + ".mp3";
-		ac = LoadWindowsBgm(path);
-		return;
-#endif
-		string bname = "sound_bgm_" + fileName + ".unity3d";
-		string abname = fileName;
-		ac = LoadMobileBgm(bname, abname);
-	}
+            int request=++addressableBgmVersion;
+            LuaFramework.RuntimeAssets.RetainAudio(audioMgr,audioMgr.clip);
+            addressableBgmLoading=true;
+            LuaFramework.RuntimeAssets.Load<AudioClip>(this,"bgm",LuaFramework.RuntimeAudio.Path("bgm",fileName),clip=>{
+                if(request!=addressableBgmVersion)return;ac=clip;addressableBgmLoading=false;
+            },error=>{if(request!=addressableBgmVersion)return;ac=null;addressableBgmLoading=false;Debug.LogError(error);});
+        }
 
 	IEnumerator DoPlayBGM(string fileName ){
 
@@ -197,13 +130,15 @@ public class AudioManager : MonoBehaviour {
 
 		yield return new WaitForSeconds(CrossDuration);
 
-		curMusicName = fileName;
+		while(addressableBgmLoading)yield return null;
+            curMusicName = fileName;
 		if (ac!=null)
 	    {
 			audioMgr.volume = 0;
 			audioMgr.DOFade(bgmVolumeTarget, CrossDuration);
 
 			audioMgr.clip = ac;
+                    LuaFramework.RuntimeAssets.Cancel(audioMgr,"retained-audio");
 	        audioMgr.Play();
 	    }
 	    else
@@ -226,12 +161,18 @@ public class AudioManager : MonoBehaviour {
 
 	public void Stop(float time=0)
 	{
-		audioMgr.DOFade(0, time).OnComplete(() =>
-		{
-			audioMgr.Stop();
-			curMusicName = "";
-		});
-	}
+            int request=++addressableBgmVersion;
+            addressableBgmLoading=false;
+            if(bgm!=null)StopCoroutine(bgm);bgm=null;curMusicName="";
+            audioMgr.DOKill();
+            LuaFramework.RuntimeAssets.RetainAudio(audioMgr,audioMgr.clip);
+            LuaFramework.RuntimeAssets.Cancel(this,"bgm");
+            audioMgr.DOFade(0,time).OnComplete(()=>{
+                if(request!=addressableBgmVersion)return;
+                audioMgr.Stop();audioMgr.clip=null;ac=null;curMusicName="";
+                LuaFramework.RuntimeAssets.Cancel(audioMgr,"retained-audio");
+            });
+        }
 
 
 	

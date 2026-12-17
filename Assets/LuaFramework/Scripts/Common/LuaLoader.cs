@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections;
 using System.IO;
+using System;
 using LuaInterface;
 
 namespace LuaFramework {
@@ -29,19 +30,7 @@ namespace LuaFramework {
         /// </summary>
         /// <param name="bundle"></param>
         public void AddBundle(string bundleName) {
-            string url = Util.DataPath + bundleName.ToLower();
-            if (File.Exists(url)) {
-                /*
-                var bytes = File.ReadAllBytes(url);
-                AssetBundle bundle = AssetBundle.LoadFromMemory(bytes);*/
-
-                AssetBundle bundle = AssetBundle.LoadFromFile(url);
-                if (bundle != null)
-                {
-                    bundleName = bundleName.Replace("lua/", "").Replace(".unity3d", "");
-                    base.AddSearchBundle(bundleName.ToLower(), bundle);
-                }
-            }
+            // Lua source is asynchronously preloaded as the Runtime/Lua Addressable.
         }
 
         /// <summary>
@@ -51,13 +40,8 @@ namespace LuaFramework {
         /// <param name="fileName"></param>
         /// <returns></returns>
         public override byte[] ReadFile(string fileName) {
-#if UNITY_EDITOR
-            if (!AppConst.LuaBundleMode && !AppConst.UpdateMode) {
-                var sourcePath = FindFile(fileName);
-                return string.IsNullOrEmpty(sourcePath) ? null : File.ReadAllBytes(sourcePath);
-            }
-#endif
-            return base.ReadFile(fileName);     
+            if(!RuntimeAssets.IsReady)throw new InvalidOperationException("Await RuntimeAssets.Initialize before starting Lua.");
+            return RuntimeAssets.ReadLua(fileName);
         }
     }
 }

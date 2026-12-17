@@ -157,6 +157,8 @@ namespace LuaInterface
 
         public virtual byte[] ReadFile(string fileName)
         {
+        if(UnityEngine.Application.isPlaying)return LuaFramework.RuntimeAssets.ReadLua(fileName);
+
             if (FileCache.ContainsKey(fileName)) {
                 return FileCache[fileName];
             }
@@ -303,6 +305,8 @@ namespace LuaInterface
 
         byte[] ReadZipFile(string fileName)
         {
+        if(UnityEngine.Application.isPlaying)return LuaFramework.RuntimeAssets.ReadLua(fileName);
+
             AssetBundle zipFile = null;
             byte[] buffer = null;
             string zipName = null;

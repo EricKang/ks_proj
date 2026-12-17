@@ -15,12 +15,14 @@ namespace LuaFramework
             state.RegFunction("Preload", Preload);
             state.RegFunction("GetPrefab", GetPrefab);
             state.RegFunction("Bind", Bind);
+            state.RegFunction("RetainContent", RetainContent);
             state.RegFunction("Release", Release);
             state.RegFunction("IsAlive", IsAlive);
             state.RegFunction("FindPrefab", FindPrefab);
             state.RegFunction("FindCached", FindCached);
             state.RegFunction("TryPreloadCached", TryPreloadCached);
             state.RegFunction("NextFrame", NextFrame);
+            state.RegFunction("ResolveContent", ResolveContent);
             state.RegFunction("ResolveUI", ResolveUI);
             state.RegFunction("ResolveAtlas", ResolveAtlas);
             state.RegFunction("ResolveChange", ResolveChange);
@@ -69,6 +71,12 @@ namespace LuaFramework
             }
         }
 
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
+        private static int RetainContent(IntPtr state)
+        {
+            try{var view=(GameObject)ToLua.CheckObject<GameObject>(state,1);var prefab=(GameObject)ToLua.CheckObject<GameObject>(state,2);RuntimeAssets.Retain(view.transform,prefab);return 0;}
+            catch(Exception error){return LuaDLL.toluaL_exception(state,error);}
+        }
         [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int Bind(IntPtr state)
         {
@@ -138,6 +146,12 @@ namespace LuaFramework
             catch (Exception error) { if (callback != null) callback.Dispose(); return LuaDLL.toluaL_exception(state, error); }
         }
 
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
+        private static int ResolveContent(IntPtr state)
+        {
+            try { LuaDLL.lua_pushstring(state, RuntimeAssets.Resolve(ToLua.CheckString(state,1))); return 1; }
+            catch(Exception error){ return LuaDLL.toluaL_exception(state,error); }
+        }
         [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int ResolveUI(IntPtr state)
         {

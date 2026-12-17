@@ -46,7 +46,9 @@ public class CameraFilterPack_3D_Fog_Smoke : MonoBehaviour {
     #endregion
     void Start()
     {
-        Texture2 = Resources.Load("CameraFilterPack_3D_Myst1") as Texture2D;
+        if(LuaFramework.RuntimeResourceCache.Defer(this,"Start",()=>Start()))return;
+
+        Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_3D_Myst1");
         SCShader = Shader.Find("CameraFilterPack/3D_Myst");
 
         if (!SystemInfo.supportsImageEffects)
@@ -102,11 +104,13 @@ public class CameraFilterPack_3D_Fog_Smoke : MonoBehaviour {
 
     void Update()
     {
+        if(Application.isPlaying&&!LuaFramework.RuntimeAssets.IsReady)return;
+
 #if UNITY_EDITOR
         if (Application.isPlaying != true)
         {
             SCShader = Shader.Find("CameraFilterPack/3D_Myst");
-            Texture2 = Resources.Load("CameraFilterPack_3D_Myst1") as Texture2D;
+            Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_3D_Myst1");
 
         }
 #endif

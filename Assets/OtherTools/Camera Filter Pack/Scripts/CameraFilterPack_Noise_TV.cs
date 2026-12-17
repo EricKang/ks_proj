@@ -41,8 +41,10 @@ return SCMaterial;
 #endregion
 void Start ()
 {
+        if(LuaFramework.RuntimeResourceCache.Defer(this,"Start",()=>Start()))return;
 
-Texture2 = Resources.Load ("CameraFilterPack_TV_Noise") as Texture2D;
+
+Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_TV_Noise");
 
 SCShader = Shader.Find("CameraFilterPack/Noise_TV");
 if(!SystemInfo.supportsImageEffects)
@@ -75,12 +77,14 @@ Graphics.Blit(sourceTexture, destTexture);
 }
 void Update ()
 {
+        if(Application.isPlaying&&!LuaFramework.RuntimeAssets.IsReady)return;
+
 
 #if UNITY_EDITOR
 if (Application.isPlaying!=true)
 {
 SCShader = Shader.Find("CameraFilterPack/Noise_TV");
-Texture2 = Resources.Load ("CameraFilterPack_TV_Noise") as Texture2D;
+Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_TV_Noise");
 
 }
 #endif

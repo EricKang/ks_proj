@@ -30,7 +30,7 @@ namespace LuaFramework {
             if(paths != null) return;
             paths = new Dictionary<string,AsyncSpriteEntry>(StringComparer.OrdinalIgnoreCase);
             aliases = new Dictionary<string,AsyncSpriteEntry>(StringComparer.OrdinalIgnoreCase);
-            var json = Resources.Load<TextAsset>("AsyncSpriteCatalog");
+            var json = RuntimeAssets.GetCached<TextAsset>("AsyncSpriteCatalog");
             if(json == null) throw new InvalidOperationException("Generate Async Sprite catalog before playing.");
             foreach(var entry in JsonUtility.FromJson<AsyncSpriteCatalog>(json.text).entries) {
                 paths[entry.path+"|"+entry.name] = entry;

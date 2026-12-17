@@ -6,7 +6,9 @@ using System.IO;
 using LG;
 using LuaFramework;
 using LuaInterface;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine.Events;
 
 public class VoiceManager : MonoBehaviour {
@@ -25,7 +27,7 @@ public class VoiceManager : MonoBehaviour {
 		{
 			if(instance==null)
 			{
-				GameObject go = GameObject.Instantiate(Resources.Load("Game/VoiceManager")) as GameObject;
+				GameObject go = GameObject.Instantiate(LuaFramework.RuntimeAssets.GetCached<GameObject>("Game/VoiceManager")) as GameObject;
 				instance=go.GetComponent<VoiceManager>();
 
 			}
@@ -48,30 +50,20 @@ public class VoiceManager : MonoBehaviour {
 		
 	}
 	
-	public float PlayVoice(string fileName, LuaFunction lf)
+	LuaFunction addressableStarted;
+    int voiceVersion;
+    public void PlayVoiceAsync(string fileName,LuaFunction started,LuaFunction finished) {
+        Stop();addressableStarted=started;luaFunction=finished;
+        if(GameConfig.VOICE_KG==1)MakeVoice(fileName);else StartCoroutine(MissingVoice(voiceVersion));
+    }
+    IEnumerator MissingVoice(int request){yield return null;if(request==voiceVersion)PlayFile(null);}
+    void Started(float duration){var fn=addressableStarted;addressableStarted=null;if(fn==null)return;try{if(fn.IsAlive)fn.Call(duration);}finally{fn.Dispose();}}
+    void Finished(){var fn=luaFunction;luaFunction=null;if(fn==null)return;try{if(fn.IsAlive)fn.Call();}finally{fn.Dispose();}}
+    void OnDestroy(){Stop();}
+    public float PlayVoice(string fileName, LuaFunction lf)
 	{
-
-		luaFunction = lf;
-		if (GameConfig.VOICE_KG == 1)
-        {
-	        try
-	        {
-		        // Debug.Log("Voice Switch is OPEN");
-		        //StartCoroutine(MakeVoice2(fileName));
-		        MakeVoice(fileName);
-			}
-	        catch (Exception e)
-	        {
-		        Debug.Log(e.Message);
-	        }
-
-
+            PlayVoiceAsync(fileName,null,lf);return 0;
         }
-		// Debug.Log("Voice Switch is Close");
-
-		return 0;
-
-	}
 
 	public void SetVol()
 	{
@@ -97,16 +89,11 @@ public class VoiceManager : MonoBehaviour {
 
 	public void PlayFile(AudioClip ac)
 	{
-		if (ac != null)
-		{
-			StopCoroutine("AudioPlayFinished");
-			audioMgr.loop = false;
-			audioMgr.clip = ac;
-			audioMgr.Play();
-			StartCoroutine("AudioPlayFinished");
-		}
-
-	}
+            int request=voiceVersion;
+            if(ac==null||GameConfig.VOICE_KG!=1){Started(0);if(request==voiceVersion)Finished();return;}
+            StopCoroutine("AudioPlayFinished");audioMgr.loop=false;audioMgr.clip=ac;audioMgr.Play();
+            Started(ac.length);if(request==voiceVersion)StartCoroutine("AudioPlayFinished");
+        }
 
 	private AudioClip LoadVoiceAc(string fileName) {
 #if UNITY_EDITOR
@@ -121,191 +108,52 @@ public class VoiceManager : MonoBehaviour {
 
 	private AudioClip TryLocalAcFromLocal(string fileName)
 	{
-		return Resources.Load<AudioClip>("Voice/" + fileName);
+		return LuaFramework.RuntimeAssets.GetCached<AudioClip>("Voice/" + fileName);
 		
 	}
 
 	private void LoadVoiceFile(string fileName, UnityAction<AudioClip> finish)
 	{
-
-#if UNITY_EDITOR
-
-		if (AppConst.DebugMode)
-		{
-			string bname = "gameres_sound_voice_" + fileName + ".unity3d";
-			string abname = fileName;
-			finish(LoadMobileSe(bname, abname));
-			return;
-		}
-		else
-		{
-			string path = "Assets/LuaFramework/AB_Datas/Sound/Voice/" + fileName + ".mp3";
-			if (!File.Exists(path))
-			{
-				path = "Assets/LuaFramework/AB_Datas/Sound/Voice/" + fileName + ".wav";
-			}
-			finish(LoadWindowsSe(path));
-			return;
-		}
-#endif
-
-		string bname2 = "sound_voice_" + fileName + ".unity3d";
-		string abname2 = fileName;
-		finish(LoadMobileSe(bname2, abname2));
-	}
+            string key=LuaFramework.RuntimeAudio.Path("Voice",fileName);
+            string address;
+            if(!LuaFramework.RuntimeAssets.TryResolve(key,out address)){StartCoroutine(MissingVoice(voiceVersion));return;}
+            LuaFramework.RuntimeAssets.Load<AudioClip>(this,"voice",address,clip=>finish(clip),error=>{Debug.LogError(error);PlayFile(null);});
+        }
 
 
 	public AudioClip LoadWindowsSe(string path)
 	{
-		AudioClip prefab = null;
-#if UNITY_EDITOR
-		prefab = AssetDatabase.LoadAssetAtPath<AudioClip>(path);
-#endif
-		return prefab;
-	}
+            return LuaFramework.RuntimeResourceCache.Load<AudioClip>(path);
+        }
 
 
 	public AudioClip LoadMobileSe(string bname, string abname)
 	{
-		AssetBundle ret = null;
-
-		bname = bname.ToLower();
-		var path_ = string.Format("{0}{1}",
-			LuaFramework.Util.DataPath,
-			bname);
-		if (_binCache.ContainsKey(bname))
-		{
-			ret = _binCache[bname];
-		}
-		else
-		{
-			if (File.Exists(path_))
-			{
-                /*byte[] data = File.ReadAllBytes(path_);
-				ret = AssetBundle.LoadFromMemory(data);*/
-                ret = AssetBundle.LoadFromFile(path_);
-            }
-			else
-			{
-				//安卓
-				if (Application.platform == RuntimePlatform.Android)
-				{
-
-					string path = Application.dataPath + "!assets/" + bname;
-					try
-					{
-						ret = AssetBundle.LoadFromFile(path);
-					}
-					catch (Exception e)
-					{
-						Debug.Log(e);
-					}
-				}
-				//ios
-				else
-				{
-					string path = Application.dataPath + "/Raw/" + bname;
-					try
-					{
-						ret = AssetBundle.LoadFromFile(path);
-					}
-					catch (Exception e)
-					{
-						Debug.Log(e);
-					}
-				}
-			}
-			if (ret != null)
-			{
-				_binCache[bname] = ret;
-			}
-		}
-
-
-		if (ret == null)
-		{
-			Debug.Log(string.Format("AB加载了错误的Se:{0}", abname));
-			return null;
-		}
-		AudioClip ac = ret.LoadAsset<AudioClip>(abname);
-		//ret.Unload(false);
-
-		return ac;
-	}
+            return LuaFramework.RuntimeAssets.GetCached<AudioClip>(LuaFramework.RuntimeLegacyResources.Key(bname,abname));
+        }
 
 	IEnumerator MakeVoice2(string fileName)
     {
-		string path="";
-		//中文
-	    if (LocalInfoMgr.Info.VoiceLanguage == 1)
-	    {
-			path = GameConfig.FilePath + "/ab/" + fileName + ".wav";
-		}
-	    //日文
-	    if (LocalInfoMgr.Info.VoiceLanguage == 2)
-	    {
-		    path = GameConfig.FilePath + "/ab/jp_" + fileName + ".wav";
-		}
-
-		string url = path;
-
-
-    #if UNITY_IOS
-		url="file://"+url;
-		WWW www = new WWW(url.Replace(" ","%20"));
-        yield return www;
-        if (www.error != null)
-        {
-            Debug.Log("Couldn't Load file");
+            MakeVoice(fileName);yield break;
         }
-        else
-        {
-            audioMgr.clip = www.GetAudioClip(true, false);
-            audioMgr.loop = false;
-            audioMgr.Play();
-        }
-    #else
-        url = "file:///" + url;
-        WWW www = new WWW(url);
-        yield return www;
-
-        if (www.error == null)
-        {
-            ac = www.GetAudioClip();
-            audioMgr.loop = false;
-            audioMgr.clip = ac;
-            audioMgr.Play();
-        }
-        else
-        {
-	        Debug.LogError(www.error);
-        }
-    #endif
-    }
 
 
     IEnumerator LoadIosAudio(string pathname)
     {
-        WWW www = new WWW(Path.Combine("file://", pathname));
-        yield return www;
-        if (www.error != null)
-        {
-	        GB.Log("Couldn't Load file");
+            MakeVoice(System.IO.Path.GetFileNameWithoutExtension(pathname));yield break;
         }
-        else
-        {
-            audioMgr.clip = www.GetAudioClip(true, false);
-        }
-    }
 
 
     //Se_player_levelup
 
     public void Stop()
 	{
-		audioMgr.Stop();
-		StopCoroutine("AudioPlayFinished");
-	}
+            voiceVersion++;
+            if(audioMgr){audioMgr.Stop();audioMgr.clip=null;}
+            StopCoroutine("AudioPlayFinished");LuaFramework.RuntimeAssets.Cancel(this,"voice");
+            if(addressableStarted!=null){addressableStarted.Dispose();addressableStarted=null;}
+            if(luaFunction!=null){luaFunction.Dispose();luaFunction=null;}
+        }
 
     public bool IsPlayingVoice()
     {
@@ -315,23 +163,9 @@ public class VoiceManager : MonoBehaviour {
 
     private IEnumerator AudioPlayFinished()
     {
-	    if (audioMgr.clip == null)
-	    {
-		    if (luaFunction != null)
-		    {
-			    luaFunction.Call();
-		    }
-		}
-	    else
-	    {
-		    yield return new WaitForSeconds(audioMgr.clip.length + 0.05f);
-		    if (luaFunction != null)
-		    {
-			    luaFunction.Call();
-		    }
-		}
-
-
-    }
+            int request=voiceVersion;
+            if(audioMgr.clip!=null)yield return new WaitForSeconds(audioMgr.clip.length+0.05f);
+            if(request==voiceVersion)Finished();
+        }
 
 }

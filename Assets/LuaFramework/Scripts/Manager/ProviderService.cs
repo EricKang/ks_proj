@@ -42,45 +42,10 @@ public class ProviderService : MonoBehaviour {
 
     public void CacheFiles(UnityAction oncleanend)
     {
-
-        //string[] files = new string["",""];
-
-        this.oncacheend = oncleanend;
-
-        string file_txt = Resources.Load<TextAsset>("cache_files").text;
-
-        cache_files_arr = file_txt.Split('\n');
-
-        //start_num
-        List<List<string>> arr = new List<List<string>>();
-
-        for (int i = 1; i <= 5; i++) {
-            arr.Add(new List<string>());
-        }
-        int num = 0;
-        while (true) {
-            
-            int idx = num % arr.Count;
-            arr[idx].Add(cache_files_arr[num]);
-
-            num = num + 1;
-
-            if (num >= cache_files_arr.Length) {
-                break;
-            }
-
+            LuaFramework.RuntimeAssets.Run(AwaitRuntimeCatalog(oncleanend));
         }
 
-        //CacheFilesStep
-
-        for (int i = 1; i <= 5; i++)
-        {
-            StartCoroutine(CacheFilesStep(arr[i - 1] ,()=> { this.FinishUnm(); } ) );
-        }
-
-
-    }
-
+    private IEnumerator AwaitRuntimeCatalog(UnityAction completed){yield return LuaFramework.RuntimeAssets.Initialize();if(this&&LuaFramework.RuntimeAssets.IsReady&&completed!=null)completed();}
     private void FinishUnm() {
         this.finish_num = this.finish_num + 1;
 
@@ -137,70 +102,9 @@ public class ProviderService : MonoBehaviour {
 
     public IEnumerator CacheFilesStep(List<string> fileName_list  , UnityAction oncleanend)
     {
-
-        for (int i = 0; i < fileName_list.Count; i++) {
-
-            string fileName = fileName_list[i];
-            fileName = fileName.Replace("\r", "");
-            fileName = fileName.Replace("\n", "");
-
-            string uri = Util.DataPath + fileName;
-            //Debug.Log("cachefile:"+ uri);
-            //Util.DataPath + abname
-            if (File.Exists(uri))
-            {
-
-                WWW t_WWW = new WWW("file:///"+uri);
-            
-                yield return t_WWW;
-
-                //cached_files[fileName] = t_WWW.bytes;
-
-                
-                //Debug.Log("save :"+ fileName +" url: " + t_WWW.url );
-                if (t_WWW.error == null)
-                {
-                    //Debug.Log("save :" + fileName + " url: " + t_WWW.url);
-                    SaveToCacheFile(fileName, t_WWW.bytes);
-                }
-                else {
-                    //Debug.Log("aaaa:"+t_WWW.error);
-                }
-            }
-            else {
-
-                string localPath = "";
-                if (Application.platform == RuntimePlatform.Android)
-                {
-                    localPath = Application.streamingAssetsPath + "/" + fileName;
-                }
-                else
-                {
-                    localPath = "file://" + Application.streamingAssetsPath + "/" + fileName;
-                }
-
-
-                WWW t_WWW = new WWW(localPath);
-
-                yield return t_WWW;
-
-                //Debug.Log("save :" + fileName + " localPath: " + localPath);
-                if (t_WWW.error == null)
-                {
-                    SaveToCacheFile(fileName, t_WWW.bytes);
-                    //cached_files[fileName] = t_WWW.bytes;
-                }
-                else {
-                    //Debug.Log(t_WWW.error);
-                }
-
-            }
-
+            yield return LuaFramework.RuntimeAssets.Initialize();
+            if(this&&LuaFramework.RuntimeAssets.IsReady&&oncleanend!=null)oncleanend();
         }
-        oncleanend.Invoke();
-
-
-    }
 
 
 
@@ -208,70 +112,11 @@ public class ProviderService : MonoBehaviour {
     //读取StreamingAssets中的文件   参数 StreamingAssets下的路径
     public byte[] ReadBytes(string fileName)
     {
-        if (IsCacheFileExit(fileName))
-        {
-            //Debug.Log("contains key :" + fileName);
-            return GetCacheFile(fileName);
+            if(fileName=="files.txt")return System.Text.Encoding.UTF8.GetBytes(LuaFramework.RuntimeAssets.ResourceFiles());
+            var script=LuaFramework.RuntimeAssets.ReadLua(fileName);if(script!=null)return script;
+            string address;if(!LuaFramework.RuntimeAssets.TryResolve(fileName,out address))return new byte[0];
+            return LuaFramework.RuntimeAssets.GetCached<TextAsset>(address).bytes;
         }
-        else {
-            //Debug.Log("ps not contains key :" + fileName);
-        }
-
-
-	    string localPath = "";
-	    if (Application.platform == RuntimePlatform.Android)
-	    {
-		    localPath = Application.streamingAssetsPath+"/" + fileName;
-	    }
-	    else
-	    {
-		    localPath = "file://" + Application.streamingAssetsPath + "/" + fileName;
-	    }
-
-	    /*WWW t_WWW = new WWW(localPath);     //格式必须是"ANSI"，不能是"UTF-8"
-
-	    if (t_WWW.error != null)
-	    {
-		    Debug.LogError("error : " + localPath);
-		    return null;          //读取文件出错
-	    }
-
-	    while (!t_WWW.isDone)
-	    {
-
-	    }*/
-
-        int try_times = 0;
-
-        while (try_times < 10) {
-
-            try_times = try_times + 1;
-
-            bool need_retry = false;
-            WWW t_WWW = new WWW(localPath);
-
-            while (true) {
-                if (t_WWW.error != null) {
-                    need_retry = true;
-                    break;
-                }
-
-                if (t_WWW.isDone) {
-                    return t_WWW.bytes;
-                }
-
-            }
-
-            if (need_retry) {
-                continue;
-            }
-
-            //return t_WWW.bytes;
-        }
-
-        return null;
-	    //return t_WWW.bytes;
-    }
 
 
 

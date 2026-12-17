@@ -379,7 +379,9 @@ function newSpine(kind, resourceId, oncreated, onloadcomplete)
     return spine
 end
 function newObject(prefab)
-    return AsyncUI.created(GameObject.Instantiate(prefab))
+    local instance = GameObject.Instantiate(prefab)
+    LuaFramework.AddressableResources.RetainContent(instance, prefab)
+    return AsyncUI.created(instance)
 end
 
 --创建面板--
@@ -660,14 +662,14 @@ function SwitchToScene(sceneName,delay_time)
 
     -- snapshotLuaMemory()
     if delay_time == nil then        
-        SceneManager.LoadScene("LoadingScene")
+        LuaFramework.RuntimeScenes.Load("LoadingScene")
         return
     end
     LG.GB.LockUINum = LG.GB.LockUINum + 1
     coroutine.start(function ()
         if not AsyncUI.wait(delay_time) then return end;
         LG.GB.LockUINum = LG.GB.LockUINum - 1
-        SceneManager.LoadScene("LoadingScene")
+        LuaFramework.RuntimeScenes.Load("LoadingScene")
 
         doCollect()
         -- if NEXT_SCENE == "BattleScene" then

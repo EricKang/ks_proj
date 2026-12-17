@@ -50,7 +50,9 @@ return SCMaterial;
 #endregion
 void Start () 
 {
-Texture2 = Resources.Load ("CameraFilterPack_Glasses_On2") as Texture2D;
+        if(LuaFramework.RuntimeResourceCache.Defer(this,"Start",()=>Start()))return;
+
+Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_Glasses_On2");
 SCShader = Shader.Find("CameraFilterPack/Glasses_On");
 if(!SystemInfo.supportsImageEffects)
 {
@@ -88,12 +90,14 @@ Graphics.Blit(sourceTexture, destTexture);
 // Update is called once per frame
 void Update () 
 {
+        if(Application.isPlaying&&!LuaFramework.RuntimeAssets.IsReady)return;
+
 
 #if UNITY_EDITOR
 if (Application.isPlaying!=true)
 {
 SCShader = Shader.Find("CameraFilterPack/Glasses_On");
-Texture2 = Resources.Load ("CameraFilterPack_Glasses_On2") as Texture2D;
+Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_Glasses_On2");
 
 }
 #endif

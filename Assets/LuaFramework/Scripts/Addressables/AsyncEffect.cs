@@ -26,7 +26,7 @@ namespace LuaFramework {
         public static AsyncEffectEntry Find(string kind,string id) {
             if(catalog==null) {
                 catalog=new Dictionary<string,AsyncEffectEntry>(StringComparer.OrdinalIgnoreCase);
-                var json=Resources.Load<TextAsset>("AsyncEffectCatalog");
+                var json=RuntimeAssets.GetCached<TextAsset>("AsyncEffectCatalog");
                 if(json!=null)foreach(var entry in JsonUtility.FromJson<AsyncEffectCatalog>(json.text).entries)catalog[entry.path]=entry;
             }
             AsyncEffectEntry result;catalog.TryGetValue(PathFor(kind,id).Replace('\\','/'),out result);return result;

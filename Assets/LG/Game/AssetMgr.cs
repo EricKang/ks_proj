@@ -3,7 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using LuaFramework;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -22,12 +24,8 @@ namespace LG
 		/// <returns></returns>
 		public static Sprite LoadWindowsSprite(string path)
         {
-			Sprite prefab = null;
-#if UNITY_EDITOR
-			prefab = AssetDatabase.LoadAssetAtPath<Sprite>(path);
-#endif
-	        return prefab;
-		}
+            return LuaFramework.RuntimeResourceCache.Load<Sprite>(path);
+        }
 		/// <summary>
 		/// 加载下载文件夹下的手机端ab sprite
 		/// </summary>
@@ -36,82 +34,7 @@ namespace LG
 		/// <returns></returns>
 		public static Sprite LoadMobileSprite(string bname, string abname)
         {
-            
-            AssetBundle ret = null;
-
-	        bname = bname.ToLower();
-	        if (_binCache.ContainsKey(bname))
-            {
-                
-                ret = _binCache[bname];
-	        }
-	        else
-            {
-                
-                var path_ = string.Format("{0}{1}",
-			        LuaFramework.Util.DataPath,
-			        bname);
-
-		        if (File.Exists(path_))
-                {
-                    
-                    /*byte[] data = File.ReadAllBytes(path_);
-			        ret = AssetBundle.LoadFromMemory(data);*/
-
-                    ret = AssetBundle.LoadFromFile(path_);
-                    _binCache[bname] = ret;
-		        }
-		        else
-                {
-                    
-                    //安卓
-                    if (Application.platform == RuntimePlatform.Android)
-                    {
-                       
-                      
-				        string path = Application.dataPath + "!assets/" + bname;
-				        try
-                        {
-                            
-                            ret = AssetBundle.LoadFromFile(path);
-					        _binCache[bname] = ret;
-                            
-                        }
-				        catch (Exception e)
-                        {
-                           
-                            Debug.LogError(e);
-				        }    
-			        }
-			        //ios
-			        else
-			        {
-						
-				        
-				        string path = Application.dataPath + "/Raw/" + bname;
-				        try
-				        {
-					        ret = AssetBundle.LoadFromFile(path);
-					        _binCache[bname] = ret;
-				        }
-				        catch (Exception e)
-				        {
-					        Debug.LogError(e);
-				        }
-					}
-					
-				}
-	        }
-	        if (ret == null)
-            {
-
-	            Debug.LogError(string.Format("AB加载了错误的Spine:{0}", abname));
-            }
-           
-            Sprite sp = ret.LoadAsset<Sprite>(abname);
-            
-
-            return sp;
+            return LuaFramework.RuntimeAssets.GetCached<Sprite>(LuaFramework.RuntimeLegacyResources.Key(bname,abname));
         }
 
 
@@ -122,12 +45,8 @@ namespace LG
 		/// <returns></returns>
 		public static Texture LoadWindowsTexture(string path)
 		{
-			Texture prefab = null;
-#if UNITY_EDITOR
-			prefab = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
-#endif
-			return prefab;
-		}
+            return LuaFramework.RuntimeResourceCache.Load<Texture2D>(path);
+        }
 
 		/// <summary>
 		/// 加载下载文件夹下的手机端ab sprite
@@ -137,51 +56,8 @@ namespace LG
 		/// <returns></returns>
 		public static Texture LoadMobileTexture(string bname, string abname)
 		{
-			AssetBundle ret = null;
-
-			bname = bname.ToLower();
-
-			Debug.Log("LoadMobileTexture:" + bname);
-			if (_binCache.ContainsKey(bname))
-			{
-				ret = _binCache[bname];
-			}
-			else
-			{
-				var path_ = string.Format("{0}{1}",
-					LuaFramework.Util.DataPath,
-					bname);
-
-				if (File.Exists(path_))
-				{
-					byte[] data = File.ReadAllBytes(path_);
-					ret = AssetBundle.LoadFromMemory(data);
-					_binCache[bname] = ret;
-				}
-				else
-				{
-					string path = Application.streamingAssetsPath + "/" + bname;
-
-					try
-					{
-						ret = AssetBundle.LoadFromFile(path);
-						_binCache[bname] = ret;
-					}
-					catch (Exception e)
-					{
-						Debug.LogError(e);
-					}
-
-				}
-			}
-			if (ret == null)
-			{
-				Debug.LogError(string.Format("AB加载了错误的Spine:{0}", abname));
-			}
-			Texture2D sp = ret.LoadAsset<Texture2D>(abname);
-
-			return sp;
-		}
+            return LuaFramework.RuntimeAssets.GetCached<Texture2D>(LuaFramework.RuntimeLegacyResources.Key(bname,abname));
+        }
 
 		/// <summary>
 		/// 加载windows的prefab
@@ -190,14 +66,10 @@ namespace LG
 		/// <returns></returns>
 		public static GameObject LoadWindowsPrefab(string path)
 		{
-            GameObject emptySpine;
-            if (AsyncSpineCatalog.TryGetTemplate(path, out emptySpine)) return emptySpine;
-			GameObject prefab = null;
-#if UNITY_EDITOR
-			prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-#endif
-	        return prefab;
-		}
+            GameObject template;
+            if(AsyncSpineCatalog.TryGetTemplate(path,out template))return template;
+            return LuaFramework.RuntimeResourceCache.Load<GameObject>(path);
+        }
 		/// <summary>
 		/// 加载下载文件夹下的手机端ab prefab
 		/// </summary>
@@ -206,89 +78,10 @@ namespace LG
 		/// <returns></returns>
 		public static GameObject LoadMobilePrefab(string bname, string abname,bool needAddToCache=true)
         {
-            GameObject emptySpine;
-            if (AsyncSpineCatalog.TryGetBundleTemplate(bname, abname, out emptySpine)) return emptySpine;
-
-            
-            AssetBundle ret = null;
-
-			bname = bname.ToLower();
-			if (_binCache.ContainsKey(bname))
-			{
-                
-                ret = _binCache[bname];
-			}
-			else
-			{
-                
-                var path_ = string.Format("{0}{1}",
-					LuaFramework.Util.DataPath,
-					bname);
-
-				if (File.Exists(path_))
-				{
-                   
-                    /*byte[] data = File.ReadAllBytes(path_);
-					ret = AssetBundle.LoadFromMemory(data);
-                    */
-                    ret = AssetBundle.LoadFromFile(path_);
-                    if (needAddToCache)
-						_binCache[bname] = ret;
-				}
-				else
-				{
-                    
-                    //安卓
-                    if (Application.platform == RuntimePlatform.Android)
-					{
-                        
-                        
-						string path = Application.dataPath + "!assets/" + bname;
-						try
-						{
-                            
-                            ret = AssetBundle.LoadFromFile(path);
-							if (needAddToCache)
-								_binCache[bname] = ret;
-						}
-						catch (Exception e)
-						{
-							Debug.LogError(e);
-						}
-                        
-                    }
-					//ios
-					else
-					{
-						
-						
-						string path = Application.dataPath + "/Raw/" + bname;
-						try
-						{
-							ret = AssetBundle.LoadFromFile(path);
-							if (needAddToCache)
-								_binCache[bname] = ret;
-						}
-						catch (Exception e)
-						{
-							Debug.LogError(e);
-						}
-						
-					}
-				}
-			}
-			if (ret == null)
-			{
-                
-                Debug.LogError(string.Format("AB加载了错误的Spine:{0}", abname));
-				return null;
-            }
-            
-            GameObject go = ret.LoadAsset<GameObject>(abname);
-            
-
-            return go;
-		}
+            GameObject template;
+            if(AsyncSpineCatalog.TryGetBundleTemplate(bname,abname,out template))return template;
+            return LuaFramework.RuntimeAssets.GetCached<GameObject>(LuaFramework.RuntimeLegacyResources.Key(bname,abname));
+        }
 		/// <summary>
 		/// 异步加载下载文件夹下的手机端ab prefab
 		/// </summary>
@@ -297,70 +90,7 @@ namespace LG
 		/// <returns></returns>
 		public static IEnumerator LoadMobilePrefabAsny(string bname, string abname, UnityAction<GameObject> afterLoad)
 		{
-            GameObject emptySpine;
-            if (AsyncSpineCatalog.TryGetBundleTemplate(bname, abname, out emptySpine)) {
-                afterLoad(emptySpine);
-                yield break;
-            }
-           
-            AssetBundle ret = null;
-			if (_binCache.ContainsKey(bname))
-			{
-				ret = _binCache[bname];
-			}
-			else
-			{
-                
-                var path_ = string.Format("{0}{1}",
-					LuaFramework.Util.DataPath,
-					bname);
-				if (File.Exists(path_))
-				{
-                    
-                    var bundleLoadRequest = AssetBundle.LoadFromFileAsync(path_);
-					yield return bundleLoadRequest;
-					ret = bundleLoadRequest.assetBundle;
-				}
-				else
-				{
-					//安卓
-					if (Application.platform == RuntimePlatform.Android)
-					{
-                        
-                        string path = Application.dataPath + "!assets/" + bname;
-						var bundleLoadRequest = AssetBundle.LoadFromFileAsync(path);
-						yield return bundleLoadRequest;
-						ret = bundleLoadRequest.assetBundle;
-                    }
-					//ios
-					else
-					{
-						
-
-						string path = Application.dataPath + "/Raw/" + bname;
-						var bundleLoadRequest = AssetBundle.LoadFromFileAsync(path);
-						yield return bundleLoadRequest;
-						ret = bundleLoadRequest.assetBundle;
-						
-					}
-				}
-
-				if (ret == null)
-				{
-					Debug.Log("Failed to load AssetBundle!");
-					yield break;
-				}
-				_binCache[bname] = ret;
-			}
-            
-            var assetLoadRequest = ret.LoadAssetAsync<GameObject>(abname);
-			yield return assetLoadRequest;
-            
-            GameObject prefab = assetLoadRequest.asset as GameObject;
-			GameObject go = GameObject.Instantiate(prefab);
-			go.SetActive(false);
-			afterLoad.Invoke(go);
-            
+            yield return LuaFramework.RuntimeLegacyResources.Instance(bname,abname,afterLoad);
         }
 
 
@@ -372,32 +102,7 @@ namespace LG
 		/// <returns></returns>
 		public static void LoadAtlasAb(string atlasName, UnityAction<GameObject> callback = null)
 		{
-#if UNITY_EDITOR
-
-
-			if (AppConst.DebugMode)
-			{
-				var bname2 = string.Format("atlas_{0}.unity3d", atlasName);
-				var abname2 = atlasName;
-				callback.Invoke(LoadMobilePrefab(bname2, abname2, false));
-			}
-			else
-			{
-				string hexie = "";
-				if (AppConst.IsHexie)
-				{
-					hexie = "_hexie";
-				}
-				string path = "Assets/LuaFramework/AB_Datas/Atlas"+ hexie + "/" + atlasName + ".prefab";
-				callback.Invoke(LoadWindowsPrefab(path));
-
-			}
-			return;
-#endif
-            
-            var bname = string.Format("atlas_{0}.unity3d", atlasName);
-			var abname = atlasName; 
-            callback.Invoke(LoadMobilePrefab(bname, abname,false)); 
+            LuaFramework.LuaHelper.GetResManager().LoadPrefab("atlas_"+atlasName,new[]{atlasName},new Action<UnityEngine.Object[]>(values=>{if(callback!=null)callback(values.Length>0?values[0] as GameObject:null);}));
         }
 
 
@@ -468,42 +173,8 @@ namespace LG
 		/// <returns></returns>
 		public static GameObject LoadChangePrefab(string pName)
 		{
-
-
-			GameObject go = null;
-
-#if UNITY_EDITOR
-			if (AppConst.DebugMode)
-			{
-				var bname2 = string.Format("prefabs_{0}.unity3d", pName);
-				var abname2 = pName;
-				go = LoadMobilePrefab(bname2, abname2);
-			}
-			else
-			{
-				string path = "Assets/LuaFramework/AB_Datas/Prefabs/" + pName + ".prefab";
-				go = LoadWindowsPrefab(path);
-			}
-#else
-			var bname = string.Format("prefabs_{0}.unity3d", pName);
-			var abname = pName;
-			go = LoadMobilePrefab(bname, abname);
-            
-            
-#endif
-
-            if (go == null)
-            {
-                
-                return Resources.Load<GameObject>("ComicBox");
-			}
-			else
-            {
-                
-                return go;
-			}
-
-		}
+            return LuaFramework.RuntimeAssets.GetCached<GameObject>(LuaFramework.AsyncUICatalog.Resolve("@change",pName));
+        }
 
 		/// <summary>
 		/// 加载SkillSpine
@@ -625,49 +296,8 @@ namespace LG
         /// <returns></returns>
         public static IEnumerator LoadHomeFgAnsy(string spineId, UnityAction<GameObject> afterLoad)
 		{
-#if UNITY_EDITOR
-
-			if (AppConst.DebugMode)
-			{
-				var bname2 = string.Format("fgspine_selectspine{0}.unity3d", spineId);
-				var abname2 = string.Format("SelectSpine{0}", spineId);
-				yield return LoadMobilePrefabAsny(bname2, abname2, afterLoad);
-			}
-			else
-			{
-				string hexie = "";
-				if (AppConst.IsHexie)
-				{
-					hexie = "_hexie";
-				}
-				GameObject gotemp2 = LoadWindowsPrefab("Assets/LuaFramework/AB_Datas/FgSpine"+ hexie + "/SelectSpine" + spineId + ".prefab");
-				if (gotemp2 != null)
-				{
-					GameObject go2 = GameObject.Instantiate(gotemp2);
-					//Debug.LogError(go2.name);
-					go2.SetActive(false);
-					afterLoad(go2);
-				}
-				else
-				{
-					afterLoad(null);
-				}
-			}
-
-
-
-
-			yield break;
-#endif
-
-           
-            var bname = string.Format("fgspine_selectspine{0}.unity3d", spineId);
-			var abname = string.Format("SelectSpine{0}", spineId);
-			yield return LoadMobilePrefabAsny(bname, abname,afterLoad);
-
-
-
-		}
+            yield return RuntimeLegacyResources.InstancePath(RuntimeLegacyResources.PrefabPath("FgSpine","SelectSpine"+spineId,true),afterLoad);
+        }
 
 
 
@@ -677,51 +307,7 @@ namespace LG
 		///  LoadGameResAnsy("spinehero_hero10019", "Hero10019","SpineHero",false)
 		public static IEnumerator LoadGameResAnsy(string _abname, string _prefabname,string _flodername, UnityAction<GameObject> afterLoad, bool needHexie=false)
         {
-#if UNITY_EDITOR
-
-	        if (AppConst.DebugMode)
-	        {
-		        var bname2 = string.Format("{0}.unity3d", _abname);
-		        var abname2 = _prefabname;
-		        yield return LoadMobilePrefabAsny(bname2, abname2, afterLoad);
-	        }
-	        else
-	        {
-		        string hexie = "";
-		        if (needHexie)
-		        {
-			        if (AppConst.IsHexie)
-			        {
-				        hexie = "_hexie";
-			        }
-				}
-		        GameObject gotemp2 = LoadWindowsPrefab("Assets/LuaFramework/AB_Datas/"+ _flodername + hexie + "/" + _prefabname + ".prefab");
-		        if (gotemp2 != null)
-		        {
-			        GameObject go2 = GameObject.Instantiate(gotemp2);
-			        //Debug.LogError(go2.name);
-			        go2.SetActive(false);
-			        afterLoad(go2);
-		        }
-		        else
-		        {
-			        afterLoad(null);
-		        }
-	        }
-
-
-
-
-	        yield break;
-#endif
-
-
-	        var bname = string.Format("{0}.unity3d", _abname);
-	        var abname = _prefabname;
-	        yield return LoadMobilePrefabAsny(bname, abname, afterLoad);
-
-
-
+            yield return RuntimeLegacyResources.InstancePath(RuntimeLegacyResources.PrefabPath(_flodername,_prefabname,needHexie),afterLoad);
         }
 
 
@@ -777,48 +363,8 @@ namespace LG
         /// <returns></returns>
         public static IEnumerator LoadFgHeroSelectAysn(string spineId, UnityAction<GameObject> acterLoad)
 		{
-			//Debug.LogError("LoadFgHeroSelectAysn");
-#if UNITY_EDITOR
-			//yield return new WaitForSeconds(0.2f);
-
-
-			if (AppConst.DebugMode)
-			{
-				var bname2 = string.Format("heroselect_heroselect{0}.unity3d", spineId);
-				var abname2 = string.Format("HeroSelect{0}", spineId);
-				yield return LoadMobilePrefabAsny(bname2, abname2, acterLoad);
-			}
-			else
-			{
-				string hexie = "";
-				if (AppConst.IsHexie)
-				{
-					hexie = "_hexie";
-				}
-				GameObject gotemp2 = LoadWindowsPrefab("Assets/LuaFramework/AB_Datas/HeroSelect"+ hexie + "/HeroSelect" + spineId + ".prefab");
-				if (gotemp2 != null)
-				{
-					GameObject go2 = GameObject.Instantiate(gotemp2);
-					go2.SetActive(false);
-					acterLoad(go2);
-				}
-				else
-				{
-					acterLoad(null);
-				}
-			}
-
-
-			yield break;
-#endif
-
-			var bname = string.Format("heroselect_heroselect{0}.unity3d", spineId);
-
-            
-            var abname = string.Format("HeroSelect{0}", spineId);
-			yield return LoadMobilePrefabAsny(bname, abname, acterLoad);
-
-		}
+            yield return RuntimeLegacyResources.InstancePath(RuntimeLegacyResources.PrefabPath("HeroSelect","HeroSelect"+spineId,true),acterLoad);
+        }
 
 
 		/// <summary>

@@ -42,7 +42,7 @@ namespace LuaFramework {
             if (paths != null) return;
             paths = new Dictionary<string, AsyncSpineCatalogEntry>(StringComparer.OrdinalIgnoreCase);
             aliases = new Dictionary<string, AsyncSpineCatalogEntry>(StringComparer.OrdinalIgnoreCase);
-            var text = Resources.Load<TextAsset>("AsyncSpineCatalog");
+            var text = RuntimeAssets.GetCached<TextAsset>("AsyncSpineCatalog");
             if (text == null) return;
             foreach (var entry in JsonUtility.FromJson<AsyncSpineCatalogData>(text.text).entries) {
                 paths[entry.path] = entry;

@@ -35,7 +35,9 @@ return SCMaterial;
 #endregion
 void Start ()
 {
-Texture2 = Resources.Load ("CameraFilterPack_TV_HorrorFX") as Texture2D;
+        if(LuaFramework.RuntimeResourceCache.Defer(this,"Start",()=>Start()))return;
+
+Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_TV_HorrorFX");
 SCShader = Shader.Find("CameraFilterPack/TV_Horror");
 if(!SystemInfo.supportsImageEffects)
 {
@@ -63,11 +65,13 @@ Graphics.Blit(sourceTexture, destTexture);
 }
 void Update ()
 {
+        if(Application.isPlaying&&!LuaFramework.RuntimeAssets.IsReady)return;
+
 #if UNITY_EDITOR
 if (Application.isPlaying!=true)
 {
 SCShader = Shader.Find("CameraFilterPack/TV_Horror");
-Texture2 = Resources.Load ("CameraFilterPack_TV_HorrorFX") as Texture2D;
+Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_TV_HorrorFX");
 }
 #endif
 }

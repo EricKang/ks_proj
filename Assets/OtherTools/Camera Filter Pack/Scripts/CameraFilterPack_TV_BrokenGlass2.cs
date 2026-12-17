@@ -52,7 +52,9 @@ return SCMaterial;
 #endregion
 void Start () 
 {
-Texture2 = Resources.Load ("CameraFilterPack_TV_BrokenGlass_2") as Texture2D;
+        if(LuaFramework.RuntimeResourceCache.Defer(this,"Start",()=>Start()))return;
+
+Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_TV_BrokenGlass_2");
 SCShader = Shader.Find("CameraFilterPack/TV_BrokenGlass2");
 if(!SystemInfo.supportsImageEffects)
 {
@@ -114,11 +116,13 @@ Graphics.Blit(sourceTexture, destTexture);
 // Update is called once per frame
 void Update () 
 {
+        if(Application.isPlaying&&!LuaFramework.RuntimeAssets.IsReady)return;
+
 #if UNITY_EDITOR
 if (Application.isPlaying!=true)
 {
 SCShader = Shader.Find("CameraFilterPack/TV_BrokenGlass2");
-Texture2 = Resources.Load ("CameraFilterPack_TV_BrokenGlass_2") as Texture2D;
+Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_TV_BrokenGlass_2");
 }
 #endif
 }

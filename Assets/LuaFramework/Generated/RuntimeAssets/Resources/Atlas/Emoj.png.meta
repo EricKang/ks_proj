@@ -1,0 +1,816 @@
+fileFormatVersion: 2
+guid: 048fa8d30bda272409a5d684f3a2a6fc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Emoj
+  - first:
+      213: 21300002
+    second: 1
+  - first:
+      213: 21300004
+    second: 3
+  - first:
+      213: 21300006
+    second: 4
+  - first:
+      213: 21300008
+    second: 5
+  - first:
+      213: 21300010
+    second: 6
+  - first:
+      213: 21300012
+    second: 7
+  - first:
+      213: 21300014
+    second: 8
+  - first:
+      213: 21300016
+    second: 9
+  - first:
+      213: 21300018
+    second: 10
+  - first:
+      213: 21300020
+    second: 11
+  - first:
+      213: 21300022
+    second: 12
+  - first:
+      213: 21300024
+    second: 13
+  - first:
+      213: 21300026
+    second: 14
+  - first:
+      213: 21300028
+    second: 15
+  - first:
+      213: 21300030
+    second: 16
+  - first:
+      213: 21300032
+    second: 17
+  - first:
+      213: 21300034
+    second: 18
+  - first:
+      213: 21300036
+    second: 19
+  - first:
+      213: 21300038
+    second: 20
+  - first:
+      213: 21300040
+    second: 21
+  - first:
+      213: 21300042
+    second: 22
+  - first:
+      213: 21300044
+    second: 23
+  - first:
+      213: 21300046
+    second: 24
+  - first:
+      213: 21300048
+    second: 2
+  - first:
+      213: 21300050
+    second: pvpEmoj1
+  - first:
+      213: 21300052
+    second: pvpEmoj2
+  - first:
+      213: 21300054
+    second: pvpEmoj3
+  - first:
+      213: 21300056
+    second: pvpEmoj4
+  - first:
+      213: 21300058
+    second: pvpEmoj5
+  - first:
+      213: 21300060
+    second: pvpEmoj6
+  - first:
+      213: 21300062
+    second: pvpEmoj7
+  - first:
+      213: 21300064
+    second: pvpEmoj8
+  - first:
+      213: 21300066
+    second: pvpEmoj9
+  - first:
+      213: 21300068
+    second: pvpEmoj10
+  - first:
+      213: 21300070
+    second: pvpEmoj11
+  - first:
+      213: 21300072
+    second: pvpEmoj12
+  - first:
+      213: 21300074
+    second: pvpEmoj13
+  - first:
+      213: 21300076
+    second: pvpEmoj14
+  - first:
+      213: 21300078
+    second: pvpEmoj15
+  - first:
+      213: 21300080
+    second: pvpEmoj16
+  - first:
+      213: 21300082
+    second: pvpEmoj17
+  - first:
+      213: 21300084
+    second: pvpEmoj18
+  - first:
+      213: 21300086
+    second: pvpEmoj19
+  - first:
+      213: 21300088
+    second: pvpEmoj20
+  - first:
+      213: 21300090
+    second: pvpEmoj21
+  - first:
+      213: 21300092
+    second: pvpEmoj22
+  - first:
+      213: 21300094
+    second: pvpEmoj23
+  - first:
+      213: 21300096
+    second: pvpEmoj24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pvpEmoj1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 871
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1446304f5f169f342893da6930a0aa4b
+      internalID: 21300050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj2
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 717
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bdce65fcb106ab4c95e77c80df4d295
+      internalID: 21300052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj3
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 717
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 503ac9fe5623088459c608bc8f2c6dda
+      internalID: 21300054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj4
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 717
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9829cb65941e3ad4a8087bdb52028d2e
+      internalID: 21300056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj5
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 717
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80f619aa5e113b340ab8e8564fd45555
+      internalID: 21300058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj6
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 563
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70dcce102c6fd9c449985676dc086868
+      internalID: 21300060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj7
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 409
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63866653186fdac4ca3c1d03ad38a338
+      internalID: 21300062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj8
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 255
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48c904e02c0d553448821a0dd9f6f4d6
+      internalID: 21300064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj9
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 101
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78653aef09965f14da569ede60074560
+      internalID: 21300066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj10
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 717
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfdf97db4a9ed174298ebbcdb99a9ca6
+      internalID: 21300068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj11
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 563
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1779df9d5cbd55f40a875c3facf54509
+      internalID: 21300070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj12
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 409
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 122eac8aba2b53f47b48b98a65e01769
+      internalID: 21300072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj13
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 255
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbf6e75aa33cd154190887126aaa15cc
+      internalID: 21300074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj14
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 101
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd725d3a62586ff469ec7b253a0cb77c
+      internalID: 21300076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj15
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 871
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adf89b629f23d2b45a433ea802cb401d
+      internalID: 21300078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj16
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 871
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c8047cbe66cb5d42be9fbfa458c10a5
+      internalID: 21300080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj17
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 871
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea5dee33c29d81c488e00e124a4fce54
+      internalID: 21300082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj18
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 871
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1508dc0fd6d0c6343a7eec46bc9b1ed0
+      internalID: 21300084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj19
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 871
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94e3271669a1ffe4c97af6a00c95ca0e
+      internalID: 21300086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj20
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 563
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5e1083621a449c41a39042bfea5131b
+      internalID: 21300088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj21
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 409
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eef8a8d640d45c4a871fdcde81aafb6
+      internalID: 21300090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj22
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 255
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eac4c6e37f787849a11d36b2638d160
+      internalID: 21300092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj23
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 101
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d55c41c1b871184d84a63a08eca471d
+      internalID: 21300094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pvpEmoj24
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 717
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7742282646ba28d4fab128edd17c7258
+      internalID: 21300096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f92625acbc9ddc446b5ac5f16f9ed7d9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      pvpEmoj1: 21300050
+      pvpEmoj10: 21300068
+      pvpEmoj11: 21300070
+      pvpEmoj12: 21300072
+      pvpEmoj13: 21300074
+      pvpEmoj14: 21300076
+      pvpEmoj15: 21300078
+      pvpEmoj16: 21300080
+      pvpEmoj17: 21300082
+      pvpEmoj18: 21300084
+      pvpEmoj19: 21300086
+      pvpEmoj2: 21300052
+      pvpEmoj20: 21300088
+      pvpEmoj21: 21300090
+      pvpEmoj22: 21300092
+      pvpEmoj23: 21300094
+      pvpEmoj24: 21300096
+      pvpEmoj3: 21300054
+      pvpEmoj4: 21300056
+      pvpEmoj5: 21300058
+      pvpEmoj6: 21300060
+      pvpEmoj7: 21300062
+      pvpEmoj8: 21300064
+      pvpEmoj9: 21300066
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

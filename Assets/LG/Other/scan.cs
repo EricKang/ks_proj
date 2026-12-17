@@ -18,9 +18,11 @@ public class scan : MonoBehaviour {
     
     // Use this for initialization
     public void Init () {
+        if(LuaFramework.RuntimeResourceCache.Defer(this,"Init",()=>Init()))return;
+
         cubes1 = new List<GameObject>();
 		cubes2 = new List<GameObject>();
-		cube = Resources.Load("scan/cube") as GameObject;
+		cube = LuaFramework.RuntimeResourceCache.Load<GameObject>("scan/cube");
 
 		Transform tr1 = transform.Find("scans1");
 		Transform tr2 = transform.Find("scans2");

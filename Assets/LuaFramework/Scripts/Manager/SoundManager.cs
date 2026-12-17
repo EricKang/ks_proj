@@ -1,139 +1,21 @@
 using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
-
 namespace LuaFramework {
-    public class SoundManager : Manager {
-        private AudioSource audio;
-        private Hashtable sounds = new Hashtable();
-
-        void Start() {
-            audio = GetComponent<AudioSource>();
+    public class SoundManager:Manager {
+        AudioSource source;
+        AudioSource Source {get{if(!source)source=GetComponent<AudioSource>();if(!source)source=gameObject.AddComponent<AudioSource>();return source;}}
+        public AudioClip LoadAudioClip(string path){return RuntimeAssets.GetCached<AudioClip>(path);}
+        public bool CanPlayBackSound(){return PlayerPrefs.GetInt(AppConst.AppPrefix+"BackSound",1)==1;}
+        public bool CanPlaySoundEffect(){return PlayerPrefs.GetInt(AppConst.AppPrefix+"SoundEffect",1)==1;}
+        public void PlayBacksound(string name,bool canPlay) {
+            if(!canPlay){StopBackground();return;}
+            if(Source.clip&&name.Contains(Source.clip.name))return;
+            RuntimeAssets.Load<AudioClip>(this,"framework-bgm",name,clip=>{Source.clip=clip;Source.loop=true;Source.Play();});
         }
-
-        /// <summary>
-        /// 添加一个声音
-        /// </summary>
-        void Add(string key, AudioClip value) {
-            if (sounds[key] != null || value == null) return;
-            sounds.Add(key, value);
+        public void PlayBacksoundAB(string bundle,string asset,bool loop,bool canPlay) {
+            if(!canPlay){StopBackground();return;}
+            RuntimeAssets.Load<AudioClip>(this,"framework-bgm",RuntimeLegacyResources.Key(bundle,asset),clip=>{Source.clip=clip;Source.loop=loop;Source.Play();});
         }
-
-        /// <summary>
-        /// 获取一个声音
-        /// </summary>
-        AudioClip Get(string key) {
-            if (sounds[key] == null) return null;
-            return sounds[key] as AudioClip;
-        }
-
-        /// <summary>
-        /// 载入一个音频
-        /// </summary>
-        public AudioClip LoadAudioClip(string path) {
-            AudioClip ac = Get(path);
-            if (ac == null) {
-                ac = (AudioClip)Resources.Load(path, typeof(AudioClip));
-                Add(path, ac);
-            }
-            return ac;
-        }
-
-
-
-        /// <summary>
-        /// 是否播放背景音乐，默认是1：播放
-        /// </summary>
-        /// <returns></returns>
-        public bool CanPlayBackSound() {
-            string key = AppConst.AppPrefix + "BackSound";
-            int i = PlayerPrefs.GetInt(key, 1);
-            return i == 1;
-        }
-        
-        /// <summary>
-        /// 播放背景音乐
-        /// </summary>
-        /// <param name="canPlay"></param>
-        public void PlayBacksound(string name, bool canPlay) {
-            if (audio.clip != null) {
-                if (name.IndexOf(audio.clip.name) > -1) {
-                    if (!canPlay) {
-                        audio.Stop();
-                        audio.clip = null;
-                        Util.ClearMemory();
-                    }
-                    return;
-                }
-            }
-            if (canPlay) {
-                audio.loop = true;
-                audio.clip = LoadAudioClip(name);
-                audio.Play();
-            } else {
-                audio.Stop();
-                audio.clip = null;
-                Util.ClearMemory();
-            }
-        }
-
-
-
-
-
-
-
-        /// <summary>
-        /// 播放背景音乐 AB assetBundle
-        /// </summary>
-        /// <param name="canPlay"></param>
-        public void PlayBacksoundAB(string abname , string assetName , bool loop, bool canPlay)
-        {
-            if (audio.clip != null)
-            {
-                if (name.IndexOf(audio.clip.name) > -1)
-                {
-                    if (!canPlay)
-                    {
-                        audio.Stop();
-                        audio.clip = null;
-                        Util.ClearMemory();
-                    }
-                    return;
-                }
-            }
-            if (canPlay)
-            {
-                audio.loop = loop;
-                audio.clip = LuaHelper.GetResManager().LoadAudioClip(abname, assetName);
-                audio.Play();
-            }
-            else
-            {
-                audio.Stop();
-                audio.clip = null;
-                Util.ClearMemory();
-            }
-        }
-
-        /// <summary>
-        /// 是否播放音效,默认是1：播放
-        /// </summary>
-        /// <returns></returns>
-        public bool CanPlaySoundEffect() {
-            string key = AppConst.AppPrefix + "SoundEffect";
-            int i = PlayerPrefs.GetInt(key, 1);
-            return i == 1;
-        }
-
-        /// <summary>
-        /// 播放音频剪辑
-        /// </summary>
-        /// <param name="clip"></param>
-        /// <param name="position"></param>
-        public void Play(AudioClip clip, Vector3 position) {
-            if (!CanPlaySoundEffect()) return;
-            AudioSource.PlayClipAtPoint(clip, position); 
-        }
+        void StopBackground(){Source.Stop();Source.clip=null;RuntimeAssets.Cancel(this,"framework-bgm");}
+        public void Play(AudioClip clip,Vector3 position){if(CanPlaySoundEffect()&&clip)RuntimeAudio.PlayClip(clip,position,1);}
     }
 }

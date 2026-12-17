@@ -33,94 +33,22 @@ function LuaResManager:loadAtlas(ats, oncallback)
 end
 
 --背景
-function LuaResManager:loadBg( bgid , oncallback )
-
-	if UnityEngine.Application.isEditor and IS_EDITING == true then
-
-		local prefab = Util.CreatePrefabWithEditorEnv("Assets/LuaFramework/AB_Datas/Bg/Bg"..bgid..".prefab");
-		
-		self:deliverPrefab(prefab, oncallback);
-
-	else
-
-		local prefab =LG.AssetMgr.LoadBgAb(bgid);
-		self:deliverPrefab(prefab, oncallback);
-
-		--[[
-		resMgr:LoadPrefab( "bg_bg"..bgid ,{ "Bg"..bgid } ,function ( _prefabs )
-                        self:deliverPrefab(_prefabs[0], oncallback);
-		end);
-		]]
-
-		--spines_spinehero_hero10013
-	end
-
+function LuaResManager:loadBg(bgid, oncallback)
+    return require("Utils.AsyncUI").loadContent(
+        "Assets/LuaFramework/AB_Datas/Bg/Bg"..bgid..".prefab", oncallback)
 end
 
---加载file.txt
 function LuaResManager:LoadFilesTxt()
-
-
-	if LuaResManager.updatefiles== nil then
-		LuaResManager.updatefiles={};
-		
-		LuaFramework.FileUtil.Instance:LoadFile(
-			"luaframework/files.txt",
-			function(_data)
-
-				local str=_data;
-
-				if str=="" or str==nil then
-					str=LuaFramework.FileUtil.Instance:LoadFileInPackage("files.txt");
-				end
-
-				local temp=string.split(str,'\n');
-				for i=1,#temp do
-
-					local name=string.split(temp[i],'|')[1];
-					table.insert( LuaResManager.updatefiles,name);
-				end
-
-
-				
-
-			end
-		);
-
-
-
-	end
-
+    if self.updatefiles == nil then
+        self.updatefiles = string.split(LuaFramework.RuntimeAssets.GetResourceFiles(), "\n")
+    end
 end
 
-
---播放语音
-function LuaResManager:PlayVoice(name)
-
-	local ishave=false;
-	if UnityEngine.Application.isEditor then
-		ishave=true;
-	else
-		local tempname=string.format( "sound_voice_jp_%s.unity3d",name );
-		for i=1,#LuaResManager.updatefiles do
-			if LuaResManager.updatefiles[i]==tempname then
-				ishave=true;
-				break;
-			end
-		end
-	end
-
-	if ishave then
-		return VoiceManager.Instance:PlayVoice(name,function (  )
-			
-		end)
-	else
-		return 0
-	end
-
+function LuaResManager:PlayVoice(name, onstarted, onfinished)
+    LuaFramework.RuntimeAssets.PlayVoice(name, onstarted, onfinished)
+    return 0
 end
 
---房间的spine
 function LuaResManager:loadHeroRoomRes( heroid , oncallback )
 	if UnityEngine.Application.isEditor and IS_EDITING == true then
 
@@ -208,22 +136,12 @@ function LuaResManager:split( str,reps )
     return resultStrList
 end
 
-function LuaResManager:loadCommonRes(path,oncallback)
-	if UnityEngine.Application.isEditor and IS_EDITING == true then
-		local prefab = Util.CreatePrefabWithEditorEnv("Assets/LuaFramework/AB_Datas/"..path..".prefab");
-		self:deliverPrefab(prefab, oncallback)
-	else
-		local arr = self:split( path,"/" )
-		local fn = arr[#arr];
-		path = string.lower(path);
-		path = string.gsub(path,"/","_");
-		--path = "skillfx_"..path
-		
-		resMgr:LoadPrefab( path,{ fn } ,function ( _prefabs )
-                        self:deliverPrefab(_prefabs[0], oncallback);
-		end);
-	end
+function LuaResManager:loadCommonRes(path, oncallback)
+    local fullPath = "Assets/LuaFramework/AB_Datas/"..path
+    if not string.match(fullPath, "%.prefab$") then fullPath = fullPath..".prefab" end
+    return require("Utils.AsyncUI").loadContent(fullPath, function(prefab)
+        self:deliverPrefab(prefab, oncallback)
+    end)
 end
-
 
 return LuaResManager

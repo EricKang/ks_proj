@@ -308,7 +308,7 @@ public class HotupdateBridge : MonoBehaviour
 			go_tt.SetActive(false);
             if (isSwitchScene == false) {
                 isSwitchScene = true;
-                SceneManager.LoadScene("LoginScene");
+                LuaFramework.RuntimeScenes.Load("LoginScene");
             }
 
 		}
@@ -318,7 +318,7 @@ public class HotupdateBridge : MonoBehaviour
 	{
         if (can_click)
         {
-	        //SceneManager.LoadScene("LoginScene");
+	        //LuaFramework.RuntimeScenes.Load("LoginScene");
 		}
     }
 }

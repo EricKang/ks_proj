@@ -433,7 +433,13 @@ namespace LuaFramework {
         /// 取得行文本
         /// </summary>
         public static string GetFileText(string path) {
-            return File.ReadAllText(path);
+#if UNITY_EDITOR
+            if(!Application.isPlaying)return File.ReadAllText(path);
+#endif
+            var data=RuntimeAssets.ReadLua(path);if(data!=null)return System.Text.Encoding.UTF8.GetString(data);
+            string value;if(RuntimeTextFiles.TryGetCached(path,out value))return value;
+            string address;if(RuntimeAssets.TryResolve(path,out address))return RuntimeAssets.GetCached<TextAsset>(address).text;
+            throw new InvalidOperationException("Preload text asynchronously with FileUtil.LoadFile before reading its cached value: "+path);
         }
 
         /// <summary>
@@ -773,17 +779,9 @@ namespace LuaFramework {
         }
 
         public static UnityEngine.Object CreatePrefabWithEditorEnv(string filepath ) {
-            GameObject emptySpine;
-            if (AsyncSpineCatalog.TryGetTemplate(filepath, out emptySpine)) return emptySpine;
-#if UNITY_EDITOR
-            UnityEngine.Object prefab = AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(filepath);
-
-
-            return prefab;
-#else
-            return null;
-#endif
-
+            GameObject template;
+            if(AsyncSpineCatalog.TryGetTemplate(filepath,out template))return template;
+            return RuntimeResourceCache.Load<UnityEngine.Object>(filepath);
         }
 
         public static Color RedColor()

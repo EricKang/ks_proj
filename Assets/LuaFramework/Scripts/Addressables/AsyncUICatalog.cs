@@ -13,7 +13,7 @@ namespace LuaFramework
         {
             if (aliases != null) return;
             aliases = new Dictionary<string, AsyncUIAlias>(StringComparer.OrdinalIgnoreCase);
-            var json = Resources.Load<TextAsset>("AsyncUICatalog");
+            var json = RuntimeAssets.GetCached<TextAsset>("AsyncUICatalog");
             if (json == null) throw new InvalidOperationException("Configure UI Addressables before playing.");
             foreach (var entry in JsonUtility.FromJson<AsyncUIAliasData>(json.text).aliases)
                 aliases[entry.group + "|" + entry.name] = entry;

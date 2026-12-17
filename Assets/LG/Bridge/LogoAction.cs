@@ -9,7 +9,7 @@ public class LogoAction : MonoBehaviour
     public string movieName;
     private bool moviePlaying;
 
-    public void LoadHotUpdate() { SceneManager.LoadScene("hotupdate"); }
+    public void LoadHotUpdate() { LuaFramework.RuntimeScenes.Load("hotupdate"); }
 
     public void PlayMovie()
     {

@@ -45,8 +45,10 @@ public class _2dxFX_Ice : MonoBehaviour
 		}
 	}
 	void Start ()
-	{  
-		__MainTex2 = Resources.Load ("_2dxFX_FireTXT") as Texture2D;
+	{
+        if(LuaFramework.RuntimeResourceCache.Defer(this,"Start",()=>Start()))return;
+
+		__MainTex2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("_2dxFX_FireTXT");
 		ShaderChange = 0;
 			if(this.gameObject.GetComponent<SpriteRenderer>() != null)
 			{
@@ -68,6 +70,8 @@ public class _2dxFX_Ice : MonoBehaviour
 
 	void Update()
 	{
+        if(Application.isPlaying&&!LuaFramework.RuntimeAssets.IsReady)return;
+
       
        		if (this.gameObject.GetComponent<Image> () != null) 
 		{
@@ -130,7 +134,7 @@ public class _2dxFX_Ice : MonoBehaviour
 				CanvasImage.material = ForceMaterial;
 				}
 			}
-			__MainTex2 = Resources.Load ("_2dxFX_FireTXT") as Texture2D;
+			__MainTex2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("_2dxFX_FireTXT");
 			if(this.gameObject.GetComponent<SpriteRenderer>() != null)
 			{
 					this.GetComponent<Renderer>().sharedMaterial.SetTexture ("_MainTex2", __MainTex2);
@@ -217,6 +221,8 @@ public class _2dxFX_Ice : MonoBehaviour
 
 	void OnEnable()
 	{
+        if(LuaFramework.RuntimeResourceCache.Defer(this,"OnEnable",()=>OnEnable()))return;
+
 		if (this.gameObject.GetComponent<Image> () != null) 
 		{
 			if (CanvasImage==null) CanvasImage = this.gameObject.GetComponent<Image> ();
@@ -240,7 +246,7 @@ public class _2dxFX_Ice : MonoBehaviour
 			{
 				CanvasImage.material = tempMaterial;
 			}
-			__MainTex2 = Resources.Load ("_2dxFX_FireTXT") as Texture2D;
+			__MainTex2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("_2dxFX_FireTXT");
 		}
 		else
 		{
@@ -254,7 +260,7 @@ public class _2dxFX_Ice : MonoBehaviour
 			{
 				CanvasImage.material = ForceMaterial;
 			}
-			__MainTex2 = Resources.Load ("_2dxFX_FireTXT") as Texture2D;
+			__MainTex2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("_2dxFX_FireTXT");
 		}
 		
 		if (__MainTex2)	

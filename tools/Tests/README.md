@@ -20,3 +20,5 @@ unity command script eval --project-path "项目绝对路径" --code (Get-Conten
 完整覆盖、缺口和实际运行结果见 Docs/UI-Async-Test-Matrix.md。资源/预加载通过不等于所有业务交互通过。
 
 Run-UIAsyncExtraMenus.csx 验证抽卡页面（不抽取）和玩家信息各两轮；Run-UIAsyncShopTabs.csx 在商店已打开时验证分类及子分类，结束自动返回。额外页面使用 menus 状态，商店使用 shop 状态；请逐组运行。
+
+资源加载迁移新增 Run-RuntimeResources.csx（在正常登录页启动专项）和 Run-RuntimeAudio.csx（BGM 播放、换曲和取消），详见 Docs/Resource-Async-Test-Matrix.md。

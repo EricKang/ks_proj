@@ -44,7 +44,9 @@ return SCMaterial;
 #endregion
 void Start () 
 {
-Texture2 = Resources.Load ("CameraFilterPack_Paper3") as Texture2D;
+        if(LuaFramework.RuntimeResourceCache.Defer(this,"Start",()=>Start()))return;
+
+Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_Paper3");
 SCShader = Shader.Find("CameraFilterPack/Drawing_Paper2");
 if(!SystemInfo.supportsImageEffects)
 {
@@ -78,11 +80,13 @@ Graphics.Blit(sourceTexture, destTexture);
 }
 void Update () 
 {
+        if(Application.isPlaying&&!LuaFramework.RuntimeAssets.IsReady)return;
+
 #if UNITY_EDITOR
 if (Application.isPlaying!=true)
 {
 SCShader = Shader.Find("CameraFilterPack/Drawing_Paper2");
-Texture2 = Resources.Load ("CameraFilterPack_Paper3") as Texture2D;
+Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_Paper3");
 }
 #endif
 }

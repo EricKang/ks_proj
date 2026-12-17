@@ -49,8 +49,10 @@ return SCMaterial;
 #endregion
 void Start ()
 {
+        if(LuaFramework.RuntimeResourceCache.Defer(this,"Start",()=>Start()))return;
 
-Texture2 = Resources.Load ("CameraFilterPack_Atmosphere_Rain_FX") as Texture2D;
+
+Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_Atmosphere_Rain_FX");
 SCShader = Shader.Find("CameraFilterPack/Atmosphere_Rain_Pro");
 if(!SystemInfo.supportsImageEffects)
 {
@@ -87,12 +89,14 @@ Graphics.Blit(sourceTexture, destTexture);
 }
 void Update ()
 {
+        if(Application.isPlaying&&!LuaFramework.RuntimeAssets.IsReady)return;
+
 
 #if UNITY_EDITOR
 if (Application.isPlaying!=true)
 {
 SCShader = Shader.Find("CameraFilterPack/Atmosphere_Rain_Pro");
-Texture2 = Resources.Load ("CameraFilterPack_Atmosphere_Rain_FX") as Texture2D;
+Texture2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_Atmosphere_Rain_FX");
 
 }
 #endif

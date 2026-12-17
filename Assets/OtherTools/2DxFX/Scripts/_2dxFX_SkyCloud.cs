@@ -46,8 +46,10 @@ public class _2dxFX_SkyCloud : MonoBehaviour
 		}
 	}
 	void Start ()
-	{  
-		__MainTex2 = Resources.Load ("_2dxFX_ShadowTXT") as Texture2D;
+	{
+        if(LuaFramework.RuntimeResourceCache.Defer(this,"Start",()=>Start()))return;
+
+		__MainTex2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("_2dxFX_ShadowTXT");
 		ShaderChange = 0;
 			if(this.gameObject.GetComponent<SpriteRenderer>() != null)
 			{
@@ -67,6 +69,8 @@ public class _2dxFX_SkyCloud : MonoBehaviour
 
 	void Update()
 	{
+        if(Application.isPlaying&&!LuaFramework.RuntimeAssets.IsReady)return;
+
        
        	if (this.gameObject.GetComponent<Image> () != null) 
 		{
@@ -125,7 +129,7 @@ public class _2dxFX_SkyCloud : MonoBehaviour
 				Image img = this.gameObject.GetComponent<Image>();
 				if (img.material==null) CanvasImage.material = ForceMaterial;
 			}
-			__MainTex2 = Resources.Load ("_2dxFX_ShadowTXT") as Texture2D;
+			__MainTex2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("_2dxFX_ShadowTXT");
 				if(this.gameObject.GetComponent<SpriteRenderer>() != null)
 			{
 					this.GetComponent<Renderer>().sharedMaterial.SetTexture ("_MainTex2", __MainTex2);
@@ -269,6 +273,8 @@ public class _2dxFX_SkyCloud : MonoBehaviour
 
 	void OnEnable()
 	{
+        if(LuaFramework.RuntimeResourceCache.Defer(this,"OnEnable",()=>OnEnable()))return;
+
 		if (this.gameObject.GetComponent<Image> () != null) 
 		{
 			if (CanvasImage==null) CanvasImage = this.gameObject.GetComponent<Image> ();
@@ -292,7 +298,7 @@ public class _2dxFX_SkyCloud : MonoBehaviour
 			{
 				CanvasImage.material = tempMaterial;
 			}
-			__MainTex2 = Resources.Load ("_2dxFX_ShadowTXT") as Texture2D;
+			__MainTex2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("_2dxFX_ShadowTXT");
 		}
 		else
 		{
@@ -306,7 +312,7 @@ public class _2dxFX_SkyCloud : MonoBehaviour
 			{
 				CanvasImage.material = ForceMaterial;
 			}
-			__MainTex2 = Resources.Load ("_2dxFX_ShadowTXT") as Texture2D;
+			__MainTex2 = LuaFramework.RuntimeResourceCache.Load<Texture2D>("_2dxFX_ShadowTXT");
 		}
 		
 		if (__MainTex2)	

@@ -33,8 +33,10 @@ return SCMaterial;
 #endregion
 void Start () 
 {
+        if(LuaFramework.RuntimeResourceCache.Defer(this,"Start",()=>Start()))return;
+
 SCShader = Shader.Find("CameraFilterPack/TV_Vignetting");
-Vignette = Resources.Load ("CameraFilterPack_TV_Vignetting1") as Texture2D;
+Vignette = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_TV_Vignetting1");
 
 if (!SystemInfo.supportsImageEffects)
 {
@@ -62,11 +64,13 @@ Graphics.Blit(sourceTexture, destTexture);
 }
 void Update () 
 {
+        if(Application.isPlaying&&!LuaFramework.RuntimeAssets.IsReady)return;
+
 #if UNITY_EDITOR
 if (Application.isPlaying!=true)
 {
 SCShader = Shader.Find("CameraFilterPack/TV_Vignetting");
-Vignette = Resources.Load ("CameraFilterPack_TV_Vignetting1") as Texture2D;
+Vignette = LuaFramework.RuntimeResourceCache.Load<Texture2D>("CameraFilterPack_TV_Vignetting1");
 }
 #endif
 }
