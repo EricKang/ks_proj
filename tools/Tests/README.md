@@ -22,3 +22,5 @@ unity command script eval --project-path "项目绝对路径" --code (Get-Conten
 Run-UIAsyncExtraMenus.csx 验证抽卡页面（不抽取）和玩家信息各两轮；Run-UIAsyncShopTabs.csx 在商店已打开时验证分类及子分类，结束自动返回。额外页面使用 menus 状态，商店使用 shop 状态；请逐组运行。
 
 资源加载迁移新增 Run-RuntimeResources.csx（在正常登录页启动专项）和 Run-RuntimeAudio.csx（BGM 播放、换曲和取消），详见 Docs/Resource-Async-Test-Matrix.md。
+
+特效坐标回归：Run-EffectTransformParity.csx 对比迁移前后的子弹/爆点对象池；Run-EffectExtractionParity.csx 检查提取内部特效后的变换与随机旋转。先等待前一组结束再运行下一组，详见 Docs/Effect-Transform-Regression.md。

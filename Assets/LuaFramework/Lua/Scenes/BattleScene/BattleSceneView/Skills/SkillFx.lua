@@ -52,9 +52,8 @@ function SkillFx:New(transform, skillbase)
         for i = 1, t.childCount do
             t2 = t:GetChild(i - 1)
             t2.gameObject:SetActive(false);
-            local template = newObject(t2.gameObject)
-            template.transform:SetParent(t)
-            local pool = ObjectPool:New(template, 15, t)
+            -- Keep the original detached template pose for hits and actor turns.
+            local pool = ObjectPool:New(newObject(t2.gameObject), 15, t)
             table.insert(self.BulletPoolList, pool)
         end
     end
@@ -67,9 +66,8 @@ function SkillFx:New(transform, skillbase)
         for i = 1, t.childCount do
             t2 = t:GetChild(i - 1)
             t2.gameObject:SetActive(false);
-            local template = newObject(t2.gameObject)
-            template.transform:SetParent(t)
-            local pool = ObjectPool:New(template, 15, t)
+            -- Keep the original detached template pose for hits and actor turns.
+            local pool = ObjectPool:New(newObject(t2.gameObject), 15, t)
             table.insert(self.BustPoolList, pool)
         end
     end

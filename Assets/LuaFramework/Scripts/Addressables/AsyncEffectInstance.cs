@@ -61,8 +61,11 @@ namespace LuaFramework {
             if(!IsReady || child==null || !child.transform.IsChildOf(transform))throw new ArgumentException("Effect child is not ready or does not belong to this root.");
             var old=Payload;
             if(old==child)return;
+            // Keep the selected node world rotation without changing the stable root pose.
+            var rotation=child.transform.rotation;
             child.transform.SetParent(transform,false);
             child.transform.localPosition=Vector3.zero;child.transform.localRotation=Quaternion.identity;child.transform.localScale=Vector3.one;
+            child.transform.rotation=rotation;
             Payload=child;
             if(old!=null)UnityEngine.Object.Destroy(old);
         }
